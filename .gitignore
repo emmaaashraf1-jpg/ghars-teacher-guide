@@ -1,7 +1,10 @@
 .claude/skills/
+.agents/
+skills-lock.json
 _preview-*.html
 _review-index.html
 tools/lnbuild/orig/
+scratchpad/
 
 # ===== أمان: منع رفع الأسرار وملفات الإعدادات الحساسة =====
 .env
@@ -21,3 +24,6 @@ credentials.*
 config.local.*
 .DS_Store
 Thumbs.db
+
+# MCP config (contains API key — never commit)
+.mcp.json
