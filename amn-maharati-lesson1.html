@@ -1601,14 +1601,14 @@ html{scrollbar-width:thin;scrollbar-color:#c3b89d transparent}
         <div class="wa-body">
           <span class="wa-day">اليوم</span>
           <div class="wa-bub">
-            <div class="wa-text">بسم الله الرحمن الرحيم 🌿
+            <div class="wa-text">بسم الله الرحمن الرحيم <i class="gi" data-i="غصن"></i>
 السلام عليكم ورحمة الله وبركاته
 
-📖 تعرّف أبناؤكم اليوم بحمد الله على <strong>الرقم ٥</strong>، سمعوه في كتاب الله، ثم اكتشفوا شكله بنشاط الرمل وتتبّعوه، وكوّنوا معدوده من أشياء الفصل.
+<i class="gi" data-i="كتاب مفتوح"></i> تعرّف أبناؤكم اليوم بحمد الله على <strong>الرقم ٥</strong>، سمعوه في كتاب الله، ثم اكتشفوا شكله بنشاط الرمل وتتبّعوه، وكوّنوا معدوده من أشياء الفصل.
 
-🏡 <strong>نشاط بيتي:</strong> اطلبوا من طفلكم أن يحضر لكم خمسة أشياء ويعدّها، وعُدّوا أصابع يده معه. من غير واجبٍ كتابيّ.
+<i class="gi" data-i="ركن المسكن"></i> <strong>نشاط بيتي:</strong> اطلبوا من طفلكم أن يحضر لكم خمسة أشياء ويعدّها، وعُدّوا أصابع يده معه. من غير واجبٍ كتابيّ.
 
-💚 جزاكم الله خيرًا، ونسأل الله أن يبارك في أبنائنا وأن ينفعهم بما تعلّموا — <strong>فريق نادي غرس القيم</strong></div>
+<i class="gi" data-i="قلب"></i> جزاكم الله خيرًا، ونسأل الله أن يبارك في أبنائنا وأن ينفعهم بما تعلّموا — <strong>فريق نادي غرس القيم</strong></div>
             <div class="wa-meta"><span class="t">٨:٣٠ ص</span><svg class="ck" viewBox="0 0 17 11" fill="none" stroke="#53BDEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3.2 3.4L11 2"/><path d="M6.2 9.4L6.7 8.8 16 1"/></svg></div>
           </div>
         </div>
@@ -1617,7 +1617,7 @@ html{scrollbar-width:thin;scrollbar-color:#c3b89d transparent}
           <span class="wa-send" title="رسالة لولي الأمر"><svg viewBox="0 0 24 24"><path d="M3 20.5v-6l8-2.5-8-2.5v-6l19 8.5z"/></svg></span>
         </div>
       </div>
-      <div class="wa-copybar"><button class="copy-btn wa-copy" data-copy=".wa-text">📋 نسخ الرسالة لإرسالها</button></div>
+      <div class="wa-copybar"><button class="copy-btn wa-copy" data-copy=".wa-text"><i class="gi" data-i="قائمة"></i> نسخ الرسالة لإرسالها</button></div>
       <div class="wa-hint">انسخي الرسالة وأرسليها عبر واتساب أو تيليجرام — يُنسّق الغامق <code>*هكذا*</code> والمائل <code>_هكذا_</code> تلقائيًا عند اللصق.</div>
     </div>
   </div>
@@ -1809,7 +1809,7 @@ html{scrollbar-width:thin;scrollbar-color:#c3b89d transparent}
   try{ var saved=localStorage.getItem(KEY); if(saved){ var b=doc.querySelector('.tab[data-p="'+saved+'"]'); if(b) activate(b,false,false); } }catch(e){}
   function fallback(txt,cb){ var ta=doc.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; body.appendChild(ta); ta.select(); try{doc.execCommand('copy');}catch(e){} body.removeChild(ta); cb(); }
   doc.querySelectorAll('.copy-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){ var target=doc.querySelector(btn.getAttribute('data-copy')); if(!target) return; var clone=target.cloneNode(true); clone.querySelectorAll('.l,.copy-btn').forEach(function(n){n.remove();}); clone.querySelectorAll('strong').forEach(function(n){n.textContent='*'+n.textContent+'*';}); clone.querySelectorAll('em').forEach(function(n){n.textContent='_'+n.textContent+'_';}); var txt=(clone.innerText||clone.textContent||'').replace(/\n{3,}/g,'\n\n').trim(); function done(){ var o=btn.getAttribute('data-lbl'); if(!o){o=btn.textContent; btn.setAttribute('data-lbl',o);} btn.textContent='✓ نُسخ'; btn.classList.add('copied'); setTimeout(function(){ btn.textContent=o; btn.classList.remove('copied'); },1500); } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(function(){fallback(txt,done);}); } else { fallback(txt,done); } });
+    btn.addEventListener('click',function(){ var target=doc.querySelector(btn.getAttribute('data-copy')); if(!target) return; var clone=target.cloneNode(true); clone.querySelectorAll('.l,.copy-btn,.gi').forEach(function(n){n.remove();}); clone.querySelectorAll('strong').forEach(function(n){n.textContent='*'+n.textContent+'*';}); clone.querySelectorAll('em').forEach(function(n){n.textContent='_'+n.textContent+'_';}); var txt=(clone.innerText||clone.textContent||'').replace(/[ \t\u00a0]+\n/g,'\n').replace(/\n[ \t\u00a0]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim(); function done(){ var o=btn.getAttribute('data-lbl'); if(!o){o=btn.innerHTML; btn.setAttribute('data-lbl',o);} btn.textContent='✓ نُسخ'; btn.classList.add('copied'); setTimeout(function(){ btn.innerHTML=o; btn.classList.remove('copied'); },1500); } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(function(){fallback(txt,done);}); } else { fallback(txt,done); } });
   });
 })();
 </script>
