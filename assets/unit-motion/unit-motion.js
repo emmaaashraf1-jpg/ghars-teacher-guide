@@ -87,7 +87,7 @@ makhlouq:{dap:.17,rip:R(890,443,88,52),dust:.2},
  }
  function tex(s){var t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,s);
   g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);return t}
- function get(n){var i=new Image();i.src=DIR+n+'.webp';return i.decode().then(function(){return i})}
+ function get(n){var i=new Image();i.fetchPriority='high';i.src=DIR+n+'.webp';return i.decode().then(function(){return i})}
  function load(b){return b.tx||(b.tx=Promise.all([b.img.decode().then(function(){return b.img}),get(b.k+'-m'),get(b.k+'-d')]).then(function(x){if(!g)throw 0;g.activeTexture(g.TEXTURE0);b.t3=x.map(tex)}))}
  var Z=[0,0,1,0];
  function paint(b){
