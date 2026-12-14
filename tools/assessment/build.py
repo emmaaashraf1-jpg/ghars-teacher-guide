@@ -28,7 +28,7 @@ def build(n):
     for k, pg in enumerate(PAGES):
         rows = sum(len(d[i]) for i in pg)
         rh = round(min(12.6, (200, 221, 200)[k] / rows), 2)  # الصفوف تملأ الصفحة
-        head = f'''<header class="mast"><img class="lg" src="{ROOT}brand/logo-ghars.webp" alt="نادي غرس القيم للطفولة"><div class="tt"><h1>سجل قياس مهارات الطفل</h1><p>للفصل الدراسي {term}</p></div><img class="hr" src="brand/logo-hrsd.png" alt="الموارد البشرية والتنمية الاجتماعية"></header>
+        head = f'''<header class="mast"><img class="lg" src="{ROOT}brand/logo-ghars.webp" alt="نادي غرس القيم للطفولة"><div class="tt"><h1>سجل قياس مهارات الطفل</h1><p>للفصل الدراسي {term}</p></div><img class="hr" src="brand/logo-hrsd.svg" alt="الموارد البشرية والتنمية الاجتماعية"></header>
 <div class="who"><span>اسم الطفل/ة:<b></b></span><span>مقدمة الرعاية:<b></b></span><span class="age">الفئة: ٤ – ٦ سنوات</span></div>''' if k == 0 else \
             f'<header class="run"><img src="{ROOT}brand/logo-ghars.webp" alt=""><span>{title}</span><span class="nm">اسم الطفل/ة:<b></b></span></header>'
         tail = '<div class="sign"><div><span>توقيع المعلمة</span></div><div><span>توقيع المديرة</span></div></div>' if k == 2 else ''

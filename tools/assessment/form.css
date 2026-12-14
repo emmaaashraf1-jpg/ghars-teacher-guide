@@ -11,7 +11,7 @@ body{font-family:'Saudi',sans-serif;color:var(--ink);background:#F0ECE4;-webkit-
 .pg{width:210mm;height:297mm;margin:0 auto 8mm;background:#fff;padding:11mm 13mm 9mm;display:flex;flex-direction:column;overflow:hidden;break-after:page}
 .pg:last-child{break-after:auto}
 .mast{display:flex;align-items:center;justify-content:space-between;height:27mm}
-.lg{height:27mm}.hr{width:24mm}
+.lg{height:27mm}.hr{width:36mm}
 .tt{text-align:center}
 .tt h1{font:700 23pt/1.35 'AlAwwal';color:var(--trunk)}
 .tt p{font-size:13.5pt;line-height:1.5;color:var(--mut)}
