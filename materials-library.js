@@ -583,13 +583,6 @@
       desc: "نشيد أصابع مناسب قبل النشاط اليدوي."
     },
     {
-      title: "أنشودة: يدان يدان",
-      category: "media",
-      type: "video",
-      src: "assets/video_006_61b742e6906dc87f.mp4",
-      desc: "تنشيط لليدين والعضلات الصغيرة."
-    },
-    {
       title: "أنشودة الطقس بالحركات",
       category: "media",
       type: "video",
