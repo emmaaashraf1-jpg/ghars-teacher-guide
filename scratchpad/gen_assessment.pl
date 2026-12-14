@@ -153,7 +153,7 @@ sub sheet {
   my $out = qq{<section class="sheet">\n};
   # header
   $out .= qq{<header class="masthead">
-  <div class="mast-brand"><img src="brand/logo-ghars.webp" alt="غرس القيم"><div><b>نادي غرس القيم للطفولة</b><span>المرحلة التمهيديّة · ٥–٦ سنوات</span></div></div>
+  <div class="mast-brand"><img src="brand/logo-ghars.webp" alt="غرس القيم"><div><b>نادي غرس القيم للطفولة</b><span>المرحلة التمهيديّة · ٤–٦ سنوات</span></div></div>
   <div class="mast-title"><span class="mast-eyebrow">سجلّ قياس مهارات الطفل</span><h1>$t->{title}</h1></div>
 </header>
 <div class="pupil">
@@ -296,13 +296,13 @@ for my $n (1,2,3){
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>سجلّ قياس مهارات الطفل ٥–٦ · $t->{title} — غرس القيم</title>
+<title>سجلّ قياس مهارات الطفل ٤–٦ · $t->{title} — غرس القيم</title>
 <style>
 $css
 </style>
 </head>
 <body>
-<div class="toolbar"><b>سجلّ قياس مهارات الطفل · ٥–٦ سنوات · $t->{title}</b><button onclick="window.print()">طباعة / حفظ PDF</button></div>
+<div class="toolbar"><b>سجلّ قياس مهارات الطفل · ٤–٦ سنوات · $t->{title}</b><button onclick="window.print()">طباعة / حفظ PDF</button></div>
 <div class="wrap">
 $body
 </div>
