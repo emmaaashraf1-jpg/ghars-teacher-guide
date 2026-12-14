@@ -1,0 +1,43 @@
+@font-face{font-family:'AlAwwal';src:url('assets/fonts/AlAwwal-Bold.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#241C18;--trunk:#723B19;--mut:#6B5D54;--line:#E3DBD0}
+body{font-family:'Saudi',sans-serif;color:var(--ink);background:#F0ECE4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{position:sticky;top:0;z-index:2;display:flex;justify-content:center;padding:14px;background:#F0ECE4}
+.bar button{font:700 17px 'Saudi';color:#fff;background:var(--trunk);border:0;border-radius:999px;min-height:46px;padding:0 28px;cursor:pointer}
+.bar button:focus-visible{outline:3px solid #F7AE32;outline-offset:3px}
+.pg{width:210mm;height:297mm;margin:0 auto 8mm;background:#fff;padding:11mm 13mm 9mm;display:flex;flex-direction:column;overflow:hidden;break-after:page}
+.pg:last-child{break-after:auto}
+.mast{display:flex;align-items:center;justify-content:space-between;height:27mm}
+.lg{height:27mm}.hr{width:24mm}
+.tt{text-align:center}
+.tt h1{font:700 23pt/1.35 'AlAwwal';color:var(--trunk)}
+.tt p{font-size:13.5pt;line-height:1.5;color:var(--mut)}
+.who{display:flex;align-items:flex-end;gap:7mm;font-size:11.5pt;font-weight:700;margin:4mm 0 3mm}
+.who span{flex:1;display:flex;align-items:flex-end;gap:2mm;white-space:nowrap}
+.who b,.nm b{flex:1;border-bottom:1.1px solid #A99A8C;height:6mm}
+.who .age{flex:none;color:var(--trunk)}
+.run{display:flex;align-items:center;gap:4mm;height:13mm;margin-bottom:3mm;font-size:11pt;color:var(--mut)}
+.run img{height:13mm}
+.nm{display:flex;align-items:flex-end;gap:2mm;width:70mm;margin-inline-start:auto;color:var(--ink);font-weight:700}
+main{flex:1;min-height:0;display:flex;flex-direction:column;gap:4mm}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+.a{width:87mm}.r{width:14mm}
+th{font-size:10.5pt;font-weight:700;color:var(--ink2);background:var(--tint);height:9mm;text-align:center}
+th:first-child{border-radius:0 2.5mm 2.5mm 0}th:last-child{border-radius:2.5mm 0 0 2.5mm}
+th.dom{text-align:start;font:700 14pt/1 'AlAwwal';padding-inline-start:3mm}
+.leaf{width:5mm;height:5mm;vertical-align:-1mm;margin-inline-end:2mm}
+td{height:var(--rh,8.4mm);border-bottom:1px solid var(--line);vertical-align:middle}
+td.i{font-size:11.5pt;line-height:1.35;padding:.6mm 3mm .6mm 1mm}
+td.i small{font-size:10pt;color:#5A4C43}
+td.c{text-align:center}
+td.c i{display:block;margin:auto;width:4.8mm;height:4.8mm;border:1.2px solid #9C8D80;border-radius:1.3mm}
+td.note{border-inline-start:1px solid var(--line)}
+.gap{display:inline-block;width:11mm}
+th+th{box-shadow:1px 0 0 var(--tint)}
+.sign{display:flex;gap:10mm;margin-top:auto;padding-bottom:6mm}
+.sign div{flex:1;height:26mm;border:1px solid var(--line);border-radius:3mm;text-align:center;padding-top:2.5mm;font-weight:700;font-size:11.5pt;color:var(--trunk)}
+footer{display:flex;justify-content:space-between;font-size:9pt;color:var(--mut);padding-top:3mm}
+@media print{body{background:#fff}.bar{display:none}.pg{margin:0}}
