@@ -1,0 +1,114 @@
+/* خطّ الآيات: كان يظهر فقط على جهازٍ مثبَّت عليه الخطّ */
+@font-face{font-family:'Amiri';src:url('Amiri.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Amiri';src:url('Amiri-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+/* صفحات البطاقات وأوراق العمل. الورقة A4 بوحدة --u: مليمتر عند الطباعة، ونسبة من العرض على الشاشة */
+@font-face{font-family:'AlAwwal';src:url('../fonts/AlAwwal-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'AlAwwal';src:url('../fonts/AlAwwal-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Saudi';src:url('../fonts/Saudi-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Saudi';src:url('../fonts/Saudi-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--act:#0B6F69;--leaf:#20A596;--ink:#241C18;--mut:#6A5D55;--paper:#F8F5F0;--well:#F1ECE5;--cut:#B9ADA3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:18px/1.8 'Saudi',system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{max-width:760px;margin:auto;padding:56px 5% 36px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.bar h1{font:700 clamp(32px,5vw,50px)/1.3 'AlAwwal';text-wrap:balance}.bar p{color:var(--mut);max-width:36em}
+.bar .ay{color:var(--ink);font:400 24px/2 'Amiri','Noto Naskh Arabic',serif}.bar .ay small{font:400 15px 'Saudi';color:var(--mut);white-space:nowrap}
+.go{font:700 18px 'Saudi',sans-serif;background:var(--act);color:#fff;border:0;border-radius:12px;min-height:52px;padding:0 28px;cursor:pointer}
+.go:hover{filter:brightness(.88)}.go:active{transform:scale(.98)}.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main{max-width:760px;margin:auto;padding:0 5% 96px}
+.a4{width:100%;container-type:inline-size;background:#fff;box-shadow:0 18px 50px rgba(36,28,24,.10)}
+.p{--u:calc(100cqw/210);position:relative;height:calc(297*var(--u));overflow:hidden}
+/* بطاقات */
+.grid{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/1fr 1fr}
+.c{position:relative;display:flex;flex-direction:column;justify-content:center;padding:calc(12*var(--u)) calc(13*var(--u))}
+.c:nth-child(odd){border-inline-end:calc(.3*var(--u)) dashed var(--cut)}.c:nth-child(-n+4){border-bottom:calc(.3*var(--u)) dashed var(--cut)}
+.c .n{position:absolute;top:calc(7*var(--u));inset-inline-start:calc(12*var(--u));font:700 calc(24*var(--u))/1.2 'AlAwwal';color:var(--leaf)}
+.c h2{font:700 calc(13.4*var(--u))/1.3 'AlAwwal';margin-top:calc(20*var(--u));text-wrap:balance}
+.c h2 small{display:block;font:400 calc(5*var(--u))/1.6 'Saudi';color:var(--mut)}
+.dots{position:absolute;bottom:calc(9*var(--u));inset-inline-start:calc(13*var(--u));display:flex;gap:calc(2.2*var(--u))}
+.dots b{width:calc(2.4*var(--u));height:calc(2.4*var(--u));border-radius:50%;background:#DDD5CC}.dots b.on{background:var(--act);width:calc(8*var(--u));border-radius:calc(2*var(--u))}
+/* بطاقات اللعب: الرقم هو البطل، يراه الطفل من بعيد */
+.play .c{align-items:center;text-align:center;padding-block:calc(5*var(--u))}
+.play .n{position:static;font-size:calc(46*var(--u));line-height:1.15}.play h2{margin-top:0;font-size:calc(12*var(--u))}
+/* النصف والنصف: وصلة يقسمها خطّ القصّ */
+.half .c{overflow:hidden;align-items:center;text-align:center}.half h2{margin:0;font-size:calc(15*var(--u))}
+.half .c:after{content:'';position:absolute;top:50%;left:0;width:calc(17*var(--u));aspect-ratio:1;translate:-50% -50%;background:var(--leaf);border-radius:50%}.half .c:nth-child(even):after{left:100%}
+.half .k1:after{border-radius:calc(1.5*var(--u))}.half .k2:after{border-radius:calc(1.5*var(--u));rotate:45deg}
+/* أوراق الطفل */
+.w{padding:calc(14*var(--u)) calc(15*var(--u));display:flex;flex-direction:column}
+.w header{display:flex;align-items:center;gap:calc(5*var(--u))}.w header img{width:calc(17*var(--u));height:auto}.w header p{font-size:calc(4*var(--u));line-height:1.5;color:var(--mut)}
+.nm{margin-inline-start:auto;font-size:calc(4.4*var(--u));line-height:2.1}
+.w h2{font:700 calc(11.5*var(--u))/1.35 'AlAwwal';margin:calc(9*var(--u)) 0 calc(2*var(--u))}.ld{font-size:calc(5.2*var(--u));line-height:1.7;color:var(--mut)}
+.sl,.tl{display:grid;grid-template-columns:repeat(3,1fr)}.sl{gap:calc(5*var(--u));margin-top:calc(9*var(--u))}
+.s{height:calc(43*var(--u));border-radius:calc(4*var(--u));background:var(--well);padding:calc(1*var(--u)) calc(4*var(--u))}.s span{font:700 calc(11*var(--u))/1.5 'AlAwwal';color:var(--leaf)}
+.cl{margin-top:auto;font-size:calc(4.6*var(--u));color:var(--mut);padding-bottom:calc(3*var(--u));text-align:center}
+.tl{margin-inline:calc(12*var(--u));border:dashed var(--cut);border-width:calc(.3*var(--u)) 0 0 calc(.3*var(--u))}
+.t{height:calc(34*var(--u));display:grid;place-items:center;text-align:center;font:700 calc(7*var(--u))/1.45 'AlAwwal';padding:0 calc(4*var(--u));border:dashed var(--cut);border-width:0 calc(.3*var(--u)) calc(.3*var(--u)) 0;text-wrap:balance}
+.qs{list-style:none;margin-top:calc(7*var(--u))}.qs li{font:700 calc(6.4*var(--u))/1.5 'AlAwwal';border-bottom:calc(.4*var(--u)) solid #D8CFC6;height:calc(27*var(--u));padding-top:calc(4*var(--u))}
+.mt{flex:1;display:flex;justify-content:space-between;margin-top:calc(14*var(--u))}.mt div{width:calc(62*var(--u));display:flex;flex-direction:column;gap:calc(14*var(--u))}
+.mt h3{font:400 calc(5.6*var(--u))/1.4 'Saudi';color:var(--mut);text-align:center}
+.mt p{position:relative;height:calc(44*var(--u));display:grid;place-items:center;text-align:center;border-radius:calc(4*var(--u));background:var(--well);font:700 calc(8.6*var(--u))/1.4 'AlAwwal'}
+.mt p:after{content:'';position:absolute;top:50%;inset-inline-end:calc(-7*var(--u));translate:0 -50%;width:calc(4*var(--u));aspect-ratio:1;border-radius:50%;background:var(--act)}.mt div+div p:after{inset-inline:calc(-7*var(--u)) auto}
+.dr{flex:1;margin-top:calc(9*var(--u));border-radius:calc(5*var(--u));border:calc(.7*var(--u)) solid var(--leaf);padding:calc(4*var(--u)) calc(6*var(--u));font:700 calc(6.4*var(--u))/1.5 'AlAwwal';color:var(--act)}
+/* الدروس ٣–٩ */
+.mid .c{align-items:center;text-align:center}.mid h2{margin:0;font-size:calc(15*var(--u))}
+.e{align-items:center}.e img{width:calc(34*var(--u));height:auto}
+.grid.r4{grid-template-rows:repeat(4,1fr)}.r4 .c:nth-child(-n+6){border-bottom:calc(.3*var(--u)) dashed var(--cut)}
+.half .k3:after{border-radius:0;clip-path:polygon(50% 4%,100% 92%,0 92%)}
+.ck{list-style:none;flex:1;display:flex;flex-direction:column;gap:calc(8*var(--u));margin-top:calc(12*var(--u))}
+.ck li{flex:1;display:flex;align-items:center;gap:calc(9*var(--u));padding:0 calc(10*var(--u));border-radius:calc(4*var(--u));background:var(--well);font:700 calc(9*var(--u))/1.4 'AlAwwal'}
+.ck li:before{content:'';flex:none;width:calc(17*var(--u));height:calc(17*var(--u));border-radius:calc(3*var(--u));background:#fff;border:calc(.8*var(--u)) solid var(--act)}
+.ink{display:block;width:100%;height:auto;overflow:visible;fill:#fff;stroke:var(--ink);stroke-width:.9;stroke-linejoin:round;stroke-linecap:round}
+.ink text,.sx text{font-family:'AlAwwal';font-weight:700;text-anchor:middle;fill:#fff;stroke:var(--ink);stroke-width:1.9;paint-order:stroke;stroke-linejoin:round}
+.art{position:relative;margin-top:calc(9*var(--u))}
+.in{margin-top:calc(5*var(--u))}.in .ink{stroke:var(--act);stroke-width:1.1}.in b{position:absolute;inset-inline:0;bottom:calc(9*var(--u));text-align:center;font:700 calc(9.5*var(--u))/1.4 'AlAwwal';color:var(--act)}
+.v5{grid-template-columns:repeat(5,1fr)}.sl.v5{gap:calc(3.5*var(--u));margin-top:calc(16*var(--u))}.v5 .s{height:calc(96*var(--u));padding-inline:calc(3*var(--u))}.tl.v5{margin-inline:0}.v5 .t{height:calc(40*var(--u));font-size:calc(7.6*var(--u));padding:0}
+.six{margin-inline:calc(5*var(--u));border:0;display:flex;flex-wrap:wrap;justify-content:center;gap:calc(4*var(--u))}.six .t{width:calc(50*var(--u));height:calc(25*var(--u));border-width:calc(.3*var(--u))}
+.m5{margin-top:calc(8*var(--u))}.mt.m5 div{gap:calc(6.5*var(--u))}.mt.m5 p{height:calc(30*var(--u));font-size:calc(8*var(--u))}
+.sx{flex:1;display:grid;grid-template:repeat(3,1fr)/1fr 1fr;gap:calc(6*var(--u));margin-top:calc(9*var(--u))}
+.sx div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(1*var(--u));border:calc(.9*var(--u)) solid var(--ink);border-radius:calc(5*var(--u))}
+.sx svg{width:calc(54*var(--u));overflow:visible}.sx p{font:700 calc(7.4*var(--u))/1.4 'AlAwwal'}
+/* قال رسولي: أربع بطاقات، الركن واعتقاده */
+.grid.r2{grid-template-rows:1fr 1fr}.r2 .c:nth-child(n+3){border-bottom:0}.r2 h2{font-size:calc(14*var(--u));line-height:1.5}
+.r2 .c{padding-inline:calc(8*var(--u)) calc(19*var(--u))}.r2 .c:nth-child(even){padding-inline:calc(19*var(--u)) calc(8*var(--u))}
+/* كتابي المنير: صفوف أزواج، خمسة أشكال فأكثر، وأكثر من ورقة */
+.a4+.a4{margin-top:32px}
+.grid.m4{grid-template-rows:repeat(4,1fr)}.grid.m5{grid-template-rows:repeat(5,1fr)}
+.mt2 .c{border-bottom:calc(.3*var(--u)) dashed var(--cut);padding:calc(4*var(--u)) calc(9*var(--u)) calc(4*var(--u)) calc(15*var(--u))}
+.mt2 .c:nth-child(even){padding-inline:calc(15*var(--u)) calc(9*var(--u))}.mt2 .c:nth-child(odd){padding-inline:calc(9*var(--u)) calc(15*var(--u))}
+.mt2 .c:nth-last-child(-n+2){border-bottom:0}
+.mt2 h2{font-size:calc(9.6*var(--u));line-height:1.45}.mt2 h2.ay{font:400 calc(10.6*var(--u))/1.75 'Amiri',serif}
+.mt2 h2 em{display:block;font:400 calc(4.6*var(--u))/1.6 'Saudi';color:var(--act)}.mt2 h2 small{font:400 calc(4.4*var(--u))/1.5 'Saudi'}
+.mt2 .lg h2.ay{font-size:calc(8.6*var(--u));line-height:1.65}.m3 h2{font-size:calc(11.5*var(--u))}.m3 h2.ay{font-size:calc(12.6*var(--u))}
+.m4 h2.ay{font-size:calc(17*var(--u));line-height:1.6}
+.mt2 .e:after{display:none}
+.half .k4:after{border-radius:0;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+.half .k5:after{border-radius:0;clip-path:polygon(0 8%,100% 8%,50% 96%)}
+.half .k6:after{border-radius:50% 50% calc(1*var(--u)) calc(1*var(--u))}
+.half .k7:after{border-radius:calc(9*var(--u));width:calc(22*var(--u));aspect-ratio:2/1}
+/* علوم السورة: ورقة A4 بالعرض */
+.p.ls{--u:calc(100cqw/297);height:calc(210*var(--u))}
+.two{margin-top:32px}.two>div{display:grid;grid-template-columns:1fr 1fr;gap:24px 0}.two .a4{margin:0;box-shadow:none}
+/* لوحة العرض: من الليل إلى الضحى، ثمّ ثلاث حقائق كبيرة */
+.bd{display:grid;grid-template:calc(30*var(--u)) calc(88*var(--u)) calc(43*var(--u)) calc(28*var(--u)) 1fr/1fr;padding:0 calc(18*var(--u))}
+.bd:before{content:'';position:absolute;inset:0 0 auto;height:calc(118*var(--u));background:url(hero/naziat.webp) 100% 66%/145% auto}
+.bd>*{position:relative}.bd :is(.bc-grid,.bc-main){display:contents}.bd .bc-kicker{display:none}
+.bc-top{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;font-size:calc(5.4*var(--u));color:#fff;padding-top:calc(6*var(--u))}
+.bc-brand{display:flex;align-items:center;gap:calc(4*var(--u));color:var(--ink)}.bc-brand img{width:calc(18*var(--u));height:auto}
+.bc-title{position:relative;grid-row:2;align-self:end;padding-bottom:calc(8*var(--u));font:700 calc(33*var(--u))/1.35 'AlAwwal';color:#fff}
+.bc-side{position:relative;grid-row:3}.bc-arch{display:grid;grid-template-columns:repeat(3,1fr);height:100%;align-items:center}
+.bc-fact+.bc-fact{border-inline-start:calc(.3*var(--u)) solid #DDD5CC;padding-inline-start:calc(10*var(--u))}
+.bc-fact{display:flex;flex-direction:column-reverse}.bc-fact .l{font-size:calc(5*var(--u));line-height:1.5;color:var(--mut)}
+.bc-fact .v{font:700 calc(19*var(--u))/1.3 'AlAwwal';color:var(--act)}.bc-fact .v small{font:400 calc(6*var(--u)) 'Saudi';color:var(--mut)}
+.bc-verses{position:relative;grid-row:4;display:grid;grid-template-columns:1fr 1.32fr;border-top:calc(.3*var(--u)) solid #DDD5CC;align-items:center}
+.vt{font-size:calc(4.6*var(--u));line-height:1.4;color:var(--mut)}.va{font:400 calc(10*var(--u))/1.6 'Amiri',serif;color:var(--ink);white-space:nowrap}
+.bc-axis{position:relative;grid-row:5;border-top:calc(.3*var(--u)) solid #DDD5CC;padding-top:calc(3*var(--u));font-size:calc(4.5*var(--u));line-height:1.6;color:var(--mut)}.bc-axis b{font-weight:400;color:var(--ink)}
+/* العنوان وجوابه قطعةٌ واحدة: لون واحد مقلوب، وشكلٌ كبير يكتمل عند التطابق */
+.q{--d:#1F4D33;--l:#E4EDE5;display:grid;place-items:center;text-align:center}.q1{--d:#723B19;--l:#F3E8DF}.q2{--d:#3F7F58;--l:#E6F0E8}.q3{--d:#8A6A3C;--l:#F3ECDF}
+.q:after{content:'';position:absolute;top:50%;left:0;width:calc(112*var(--u));aspect-ratio:1;translate:-50% -50%;border-radius:50%}
+.q1:after{border-radius:calc(14*var(--u));width:calc(98*var(--u))}.q2:after{border-radius:calc(10*var(--u));width:calc(84*var(--u));rotate:45deg}.q3:after{border-radius:50% 50% calc(6*var(--u)) calc(6*var(--u));width:calc(100*var(--u))}
+.q.an:after{left:100%}.q.tt{background:var(--d);color:#fff}.q.tt:after,.q.an{background:var(--l)}.q.an{color:var(--d)}.q.an:after{background:var(--d)}
+.q h2{font:700 calc(60*var(--u))/1.4 'AlAwwal';white-space:nowrap}.q.tt h2{margin-right:0;margin-left:calc(56*var(--u))}.q.an h2{margin-right:calc(56*var(--u))}
+.q h2.w2{font-size:calc(47*var(--u))}.q h2.num{font-size:calc(112*var(--u));line-height:1.2}.q h2 small{position:absolute;top:calc(9*var(--u));right:calc(14*var(--u));font:400 calc(7.5*var(--u))/1.5 'Saudi'}.q.an h2 small{right:auto;left:calc(14*var(--u))}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar{display:none}main{max-width:none;padding:0}.a4+.a4{margin:0;break-before:page}.a4{box-shadow:none;width:210mm;container-type:normal}.p{--u:1mm;height:296.5mm}}
+
+@media print{.two,.two>div{display:block;margin:0}.two .a4{break-before:page}.a4:has(.ls){width:297mm}.p.ls{--u:1mm;height:209.5mm}.q h2 small{display:none}}

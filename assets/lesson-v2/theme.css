@@ -1,0 +1,14 @@
+/* اللحظة الكبيرة بلون ورقة المادّة: نصّها يتبع --on. ولوحة الآية والكفّارة بالدرجة الغامقة من لون المادّة نفسها (--bark لكلّ مادّة في palette.subjects)، باعتماد المستخدمة 2026-12-14؛ البنّيّ للجذع وحده */
+:root :is(#p1,.v2) :is(.m-focus .lh-q,.m-focus .lh-q *,.bleed :is(p,h4,blockquote),.bleed :is(p,h4,blockquote) *){color:var(--on)!important}
+:root :is(#p1,.v2) :is(.m-focus :is(.lh-lbl,.lh-foot,.lh-foot *),.bleed :is(small,.wsrc,.wsrc *,.forT,.forT *,.cref)){color:var(--on2)!important}
+:root :is(#p1,.v2) .m-focus .lh-lbl:before{background:var(--onleaf)!important}
+@media screen{
+:root :is(#p1,.v2) :is(.ayah.big,.dua.kaffara),:root #ptahdir .pbody .ayah,:root #p6 .pbody .card>.ayah{background:var(--bark)!important}
+:root :is(#p1,.v2) :is(.ayah.big,.dua.kaffara) :is(.cref,.k,small,.seal,.l),:root #ptahdir .pbody .ayah .cref,:root #p6.v2 .pbody .card>.ayah:not(.big) .cref{color:var(--bark2)!important}
+:root :is(#p1,.v2) .dua.kaffara:before{border-color:var(--bark2);opacity:.28}
+}
+
+/* مجالات المؤشّرات بلون المادّة نفسه: ألوان «علّمني ربي» (المعتمدة) دخيلة على عائلة غيرها */
+:root[data-s]:not([data-s=allamni]){--dk:var(--gi-ln);--dv:var(--gi-ln);--dm:var(--gi-ln);--db:var(--gi-ln);--df:var(--gi-ln)}
+/* لا كلمة وحيدة في سطر العنوان الثاني */
+.hc h1{text-wrap:balance}

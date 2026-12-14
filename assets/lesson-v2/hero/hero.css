@@ -1,0 +1,7 @@
+/* غلاف القارب: صورة واحدة يحرّكها hero.js. الصورة تلتصق بأسفل الغلاف، والضباب يملأ ما فوقها */
+.hv{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#E0E6E6;container-type:size;-webkit-mask:linear-gradient(0deg,transparent,#000 13%);mask:linear-gradient(0deg,transparent,#000 13%)}
+.hv :is(img,canvas){position:absolute;bottom:0;left:50%;translate:-50% 0;width:max(100cqw,min(177.7cqh,262cqw));aspect-ratio:1672/941;height:auto;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+.hv canvas{opacity:0;transition:opacity .8s}.hv.on canvas{opacity:1}
+.hero:after{display:none}
+@media (prefers-reduced-motion:reduce){.hv canvas{display:none}}
+@media print{.hv{display:none!important}}

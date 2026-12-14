@@ -1,0 +1,142 @@
+/* خطّ الآيات: كان يظهر فقط على جهازٍ مثبَّت عليه الخطّ */
+@font-face{font-family:'Amiri';src:url('Amiri.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Amiri';src:url('Amiri-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+/* ما تحتاجه الصفحة الحقيقيّة فوق النموذج المعتمد: أدوات المعلمة، حقوق الإعداد، الظهور داخل صفحة الوحدة، وورقة اليوم */
+.ltools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 24px}
+.ltools button{font:inherit;font-size:16px;font-weight:700;color:rgb(var(--k1D2B2A));background:rgb(var(--kF8FAF9));border:0;min-height:44px;cursor:pointer;transition:background-color .2s}
+.ltools button:hover{background:rgb(var(--kDCE3DF))}.ltools button:active{background:rgb(var(--kCBD5D0))}
+.ltools button:focus-visible{outline:2px solid rgb(var(--k1D2B2A));outline-offset:2px}
+.ltools button:disabled{color:rgb(var(--k8C9794));cursor:default;background:rgb(var(--kF8FAF9))}
+.ltools .day{border-radius:10px;padding:8px 18px}
+.lzoom{display:flex;align-items:center;border-radius:10px;overflow:hidden;background:rgb(var(--kF8FAF9));font-size:16px;color:rgb(var(--k3E4B49))}
+.lzoom span{padding:0 14px}.lzoom output{min-width:56px;text-align:center;font-weight:700}.lzoom button{width:46px;font-size:22px;line-height:1}
+.shell{--z:1}
+:is(#p1,.v2) :is(.moment,.ayah.big,.bleed){min-height:calc(100svh / var(--z))}:is(#p1,.v2) .dua.kaffara{min-height:calc(60vh / var(--z))}
+/* العمود لا يضيق عن المتاح حين يكبر الخطّ على الموبايل */
+#p1 .feedback ol.qa{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#p1 .checks{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.gq-dev-credit{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 5% 56px;text-align:center;font-size:16px;color:rgb(var(--k55615E))}
+.gq-dev-credit img{display:block;width:104px;height:auto}.gq-dev-credit a{color:rgb(var(--k1D2B2A));text-decoration:none;font-weight:700}.gq-dev-credit a:hover{text-decoration:underline;text-underline-offset:4px}
+.gq-dev-credit .w{font-weight:400}
+.foot{padding-bottom:28px!important}
+.lzimg{cursor:zoom-in}
+dialog.lbox{margin:auto;border:0;padding:0;background:none;max-width:94vw;max-height:94vh}dialog.lbox::backdrop{background:rgb(var(--k14201D)/.82)}
+dialog.lbox img{display:block;max-width:94vw;max-height:88vh;border-radius:12px;cursor:zoom-out}
+dialog.lbox button{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border:0;border-radius:10px;background:rgb(var(--kF8FAF9));color:rgb(var(--k1D2B2A));font:700 22px/1 system-ui;cursor:pointer}
+
+/* داخل صفحة الوحدة: الإطار يكبر بقدر محتواه، فلا ارتفاع منسوبًا إلى الشاشة ولا عنصر مثبّتًا */
+html.embed .hero{height:560px;min-height:0}html.embed .hc{top:32px}html.embed .hc h1{font-size:clamp(40px,5.4vw,68px)}
+html.embed :is(.top,.lnav,.manifesto,.side,.bgstage,.secbtn,.secsheet,.secveil,.gq-dev-credit){display:none!important}
+html.embed .shell{display:block}
+html.embed .tabs-m{display:block;position:static;backdrop-filter:none;background:none}
+html.embed .tabs-m .in{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:1100px;margin:auto;padding:8px 4% 24px}
+html.embed .tabs-m .ltab{width:auto;flex:none;white-space:nowrap;padding:8px 16px;font-size:16px}
+html.embed .hero:after{background:linear-gradient(180deg,rgb(var(--kEDF0EF)/.95) 0%,rgb(var(--kEDF0EF)/.9) 44%,rgb(var(--kEDF0EF)/.3) 62%,rgb(var(--kEDF0EF)/0) 74%),linear-gradient(0deg,var(--paper) 0%,rgb(var(--kEDF0EF)/0) 18%)}
+html.embed .hero video{object-position:50% 100%}
+html.embed :is(#p1,.v2) :is(.moment,.ayah.big,.bleed,.dua.kaffara){min-height:500px}
+html.embed #p3 :is(.evrail,.evh){position:static}
+html.embed .bd-deep{background:rgb(var(--k1E2C29))!important;box-shadow:0 0 0 100vmax rgb(var(--k1E2C29))!important;clip-path:inset(0 -100vmax)}
+html.embed .foot{padding-top:40px}
+
+/* قائمة الأقسام للموبايل وحده؛ وعلى الكمبيوتر فهرس جانبيّ */
+@media (min-width:901px){.secsheet,.secveil{display:none}}
+/* مرجع الآية داخل البطاقات: يُقرأ على لون كلّ مادّة */
+:root :is(#p1,.v2) .pbody .ayah:not(.big) .cref{color:#F3E8CF}
+/* أدلّة المفاهيم على ورق فاتح لا على بطاقة ملوّنة */
+:root #p6.v2 .pbody .ayah:not(.big) .cref{color:rgb(var(--k55615E))}
+
+/* اقتباس داخل جملة المعنى المركزيّ يبقى في سطره (لقاءا المراجعة) */
+:root :is(#p1,.v2) .flow>.step.st-key.stay q.say{display:inline}
+
+/* مصدر المعلومة تحتها، وما يعود به الطفل من البيت */
+.ksrc{display:block;margin-top:10px;font-size:15px;line-height:1.75;color:rgb(var(--k55615E))}
+.rs .rback{grid-column:2;margin-top:14px}
+
+.wa-copy{--gi-ln:currentColor}.wa-head .ics svg{fill:currentColor}
+/* كلمة غامقة داخل شرح تبقى في سطرها */
+:root .v2 .ktiles .kt p b{display:inline!important;color:inherit!important;font-size:inherit!important}
+
+/* أسماء البطاقات فوق صورة النشاط تكبر وتصغر معها */
+.actim{position:relative;container-type:inline-size;overflow:hidden}
+:root :is(#p1,.v2) .actful-impl .actim{border-radius:0 0 28px 28px}
+.actim img{display:block;width:100%!important;height:auto!important;max-height:none!important;border-radius:0!important}
+.actim span{position:absolute;translate:-50% -50%;white-space:nowrap;text-align:center;font:700 2.35cqw/1.45 'AlAwwal';color:#241C18;pointer-events:none}
+.mk{width:1.15em;height:1.15em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.actim span b{color:rgb(var(--k0B4A44))}.actim span em{font-style:normal;color:#F6EBD0}
+.lbox .actim{width:min(92vw,118vh);border-radius:14px}
+@media print{.actful-impl .actim{width:93mm}}
+
+@media print{
+ :is(#p1,.v2) :is(.moment,.ayah.big,.bleed,.dua.kaffara){min-height:0!important}
+ .ltools,.gq-dev-credit,dialog.lbox{display:none!important}.shell{zoom:1!important}
+ html.pr-day :is(.manifesto,.foot,.phead,#p1 .spine,#p1 .tfoot,.hero .hc p,.hero .top){display:none!important}
+ html.pr-day #p1 .pbody>*:not(.moment,.bd-qs,:has(.card.feedback)){display:none!important}
+ html.pr-day #p1 .pbody>*:has(.card.feedback)>*:not(.card.feedback,:has(.card.feedback)){display:none!important}
+ html.pr-day :is(.hero,.hero .hc,#p1 .feedback .note,.shell,#panels,#p1 .moment){margin-block:0!important;padding-block:0!important}html.pr-day .hero h1{font-size:20pt!important}html.pr-day .hmeta{margin:6px 0!important}
+ html.pr-day #p1 .band,html.pr-day #p1 .moment.band{padding:0 0 8px!important}
+ html.pr-day #p1 .moment.band .lh .lh-q{font-size:15pt!important}html.pr-day #p1 .moment.band .lh *{font-size:11pt;line-height:1.6!important}
+ html.pr-day #p1 .bd-qs *{line-height:1.4!important}html.pr-day #p1 .bd-qs :is(.quick-sheet,.quick-sheet *){margin-block:0!important;padding-block:2px!important;min-height:0!important}
+ html.pr-day #p1 .moment.band .lh .lh-foot b{color:rgb(var(--k1D2B2A))!important}
+ html.pr-day #p1 .pbody{zoom:.78}html.pr-day #p1 .feedback ol.qa{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+ html.pr-day #p1 .feedback ol.qa:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)!important}
+ html.pr-day #p1 .feedback ol.qa>li{padding-block:6px!important}html.pr-day #p1 .feedback *{line-height:1.5!important}html.pr-day #p1 .feedback{margin:0!important;padding-block:0!important}
+}
+/* فيديو بلا إطار وسائط: لا يتجاوز عمود الخطوة، وبحجم مشاهدة معقول */
+:is(#p1,.v2) video{display:block;max-width:min(100%,720px)!important;height:auto!important}
+
+/* أيّ الركنين الموصى به اليوم: يظهر بجانب اسم الركن */
+.cnh:has(.crec){display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px}
+.crec{font-size:var(--t14);font-weight:700;color:var(--mut);padding:4px 12px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--hair2)}
+.crec.on{background:var(--gi-ln);color:#fff;box-shadow:none}
+.actim .ns{font-family:'Amiri',serif;font-style:normal}
+
+/* «كتابي المنير»: التاريخ الهجريّ والتلاوات وبطاقة علوم السورة */
+.kitabi-hijri-tool{margin:24px 0;padding:24px 28px;border-radius:24px;background:#FBFAF7}
+.kitabi-hijri-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.kitabi-hijri-moon{display:none}
+.kitabi-hijri-kicker{font-size:var(--t14);font-weight:700;color:var(--gi-ln)}
+.kitabi-hijri-date{font-size:clamp(22px,2.4vw,30px);font-weight:700;line-height:1.5}
+.kitabi-hijri-sub{font-size:var(--t14);color:var(--mut)}
+.kitabi-hijri-actions{display:flex;align-items:center;gap:8px}
+.kitabi-hijri-actions button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:var(--gi-ln);font:700 var(--t14)/1 inherit;font-family:inherit;box-shadow:inset 0 0 0 1px var(--hair2);cursor:pointer}
+.kitabi-hijri-actions button:hover{background:var(--gi-ln);color:#fff}
+.kitabi-hijri-actions button:focus-visible{outline:3px solid var(--gi-ln);outline-offset:2px}
+.kitabi-hijri-status{min-width:2.5em;font-size:var(--t14);font-weight:700;color:var(--gi-ln)}
+.kitabi-hijri-status:empty{display:none}
+.kitabi-hijri-prompt{margin-top:16px;padding-top:16px;border-top:1px solid var(--hair2)}
+:is(.gq-surah-audio,.gq-belief-quran-audio){margin:20px 0;padding:18px 22px;border-radius:20px;background:#FBFAF7}
+.bd-sand :is(.gq-surah-audio,.gq-belief-quran-audio),.bd-sand .kitabi-hijri-tool{background:#fff}
+:is(.gq-surah-audio,.gq-belief-quran-audio)>div{margin-bottom:12px;font-weight:700}
+:is(.gq-surah-audio,.gq-belief-quran-audio)>div>span:first-child{display:none}
+:is(.gq-surah-audio,.gq-belief-quran-audio) audio{display:block;width:100%;height:44px}
+.gitem svg{--t1:var(--gi-ln);--elm:var(--gi-ln)}
+/* بطاقة علوم السورة: من الليل إلى الضحى، ثمّ ثلاث حقائق كبيرة (مثل لوحة الطباعة) */
+.ulum-flow{container-type:inline-size;position:relative;margin:28px 0;border-radius:28px;background:#fff;box-shadow:0 18px 50px rgba(36,28,24,.10);overflow:hidden;--pd:clamp(20px,5vw,44px)}
+.ulum-flow .wm,.ulum-flow .bc-quote,.ulum-flow .bc-kicker{display:none}
+.ulum-flow:before{content:'';position:absolute;inset:0 0 auto;height:var(--ph);background:url(hero/naziat.webp) 100% 66%/145% auto no-repeat #2C3D47}
+.ulum-flow{--ph:clamp(230px,36vw,330px)}
+.ulum-flow .bc-top{position:absolute;inset:0 0 auto;z-index:1;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;padding:18px var(--pd);font-size:var(--t14);font-weight:700}
+.ulum-flow .bc-brand{display:flex;align-items:center;gap:10px;color:#241C18}
+:root .ulum-flow .bc-brand img{width:44px!important;height:44px!important;object-fit:contain;border-radius:0!important;margin:0!important}
+.ulum-flow .bc-badge{color:#fff}
+.ulum-flow .bc-grid{position:relative;display:flex;flex-direction:column}.ulum-flow .bc-main{display:contents}
+.ulum-flow .bc-title{order:-2;height:var(--ph);display:flex;align-items:flex-end;padding:0 var(--pd) 18px;font-size:clamp(34px,9.6cqw,74px);font-weight:700;line-height:1.35;color:#fff}
+.ulum-flow .bc-side{order:-1;padding:0 var(--pd)}
+.ulum-flow .bc-arch{display:grid;grid-template-columns:repeat(3,1fr);padding:26px 0 22px}
+.ulum-flow .bc-fact{display:flex;flex-direction:column-reverse;justify-content:flex-end}.ulum-flow .bc-fact+.bc-fact{border-inline-start:1px solid var(--hair2);padding-inline-start:clamp(12px,3cqw,28px)}
+.ulum-flow :is(.bc-vrow .t,.bc-fact .l){font-size:var(--t14);color:var(--mut)}
+.ulum-flow .bc-fact .v{font-size:clamp(26px,6cqw,46px);font-weight:700;line-height:1.4;color:var(--gi-ln)}.ulum-flow .bc-fact .v small{font-size:var(--t14);font-weight:400;color:var(--mut)}
+.ulum-flow .bc-verses{margin:0 var(--pd);padding:20px 0;border-top:1px solid var(--hair2);display:grid;grid-template-columns:1fr 1.3fr;gap:16px}
+.ulum-flow .bc-vrow .a{font:400 clamp(21px,3.7cqw,29px)/1.8 'Amiri',serif;color:#241C18}
+.ulum-flow .bc-axis{margin:0 var(--pd);padding:18px 0 30px;border-top:1px solid var(--hair2);line-height:1.9;color:var(--mut)}.ulum-flow .bc-axis b{font-weight:400;color:#241C18}
+.ulum-mini{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;width:100%;height:100%;min-height:118px;padding:12px 16px;background:url(hero/naziat.webp) 100% 66%/170% auto #2C3D47;color:#fff;border-radius:inherit;text-align:start}
+.ulum-mini :is(.um-badge,.um-facts){font-size:var(--t14);line-height:1.6}.ulum-mini .um-name{font-size:20px;font-weight:700;line-height:1.5}
+.gitem-ulum .imgwrap{padding:0!important;overflow:hidden}
+.gitem-ulum .imgwrap{cursor:zoom-in}
+.lbox .ulum-flow{width:min(92vw,900px);max-height:88vh;overflow:auto;margin:0;direction:rtl}
+@media(max-width:560px){.ulum-flow .bc-verses{grid-template-columns:1fr}.ulum-flow:before{background-size:auto 130%;background-position:72% 100%}.kitabi-hijri-tool{padding:20px}}
+@media print{.gq-surah-audio,.gq-belief-quran-audio,.kitabi-hijri-actions{display:none}}
+:is(#p1,.v2) .flow-card.stay{padding-bottom:clamp(40px,6vw,72px)}
+@media print{html[data-s="kitabi"].pr-day #p1 .pbody{zoom:.74}}
+.ulum-flow,.ulum-flow:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ulum-flow{break-inside:avoid}
+.lbox .ulum-flow .bc-top{padding-left:76px}
+@media(max-width:560px){.ulum-flow .bc-fact .v{font-size:22px}.ulum-flow .bc-fact+.bc-fact{padding-inline-start:10px}.ulum-flow .bc-fact .v small{display:block;line-height:1.5}.ulum-flow .bc-fact{justify-content:flex-end}}

@@ -1,0 +1,796 @@
+[
+{
+"n": 1,
+"title": "الإيمان بالله (الركن الأوّل)",
+"items": [
+{
+"label": "أذكار وتربية بدنية",
+"kind": "dhikr",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "كتابي المنير",
+"kind": "lesson",
+"src": "amn-kitabi-lesson1.html",
+"time": ""
+},
+{
+"label": "علّمني ربي",
+"kind": "lesson",
+"src": "amn-allamni-lesson1.html",
+"time": ""
+},
+{
+"label": "وجبة أولى",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لساني عربي",
+"kind": "lesson",
+"src": "amn-lisani-lesson1.html",
+"time": ""
+},
+{
+"label": "أحبّك ربّي",
+"kind": "lesson",
+"src": "amn-ohb-lesson1.html",
+"time": ""
+},
+{
+"label": "أدب واقتداء",
+"kind": "lesson",
+"src": "amn-adab-lesson1.html",
+"time": ""
+},
+{
+"label": "قال رسولي",
+"kind": "lesson",
+"src": "amn-rasuli-lesson1.html",
+"time": ""
+},
+{
+"label": "الساحة الداخلية",
+"kind": "yard",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "مهاراتي",
+"kind": "lesson",
+"src": "amn-maharati-lesson1.html",
+"time": ""
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "وجبة ثانية",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لقاء المنظومة",
+"kind": "manzoom",
+"src": "",
+"time": "آخر ٣٠ دقيقة"
+}
+]
+},
+{
+"n": 2,
+"title": "الإيمان بالملائكة (الركن الثاني)",
+"items": [
+{
+"label": "أذكار وتربية بدنية",
+"kind": "dhikr",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "كتابي المنير",
+"kind": "lesson",
+"src": "amn-kitabi-lesson2.html",
+"time": ""
+},
+{
+"label": "علّمني ربي",
+"kind": "lesson",
+"src": "amn-allamni-lesson2.html",
+"time": ""
+},
+{
+"label": "وجبة أولى",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لساني عربي",
+"kind": "lesson",
+"src": "amn-lisani-lesson2.html",
+"time": ""
+},
+{
+"label": "أحبّك ربّي",
+"kind": "lesson",
+"src": "amn-ohb-lesson2.html",
+"time": ""
+},
+{
+"label": "أدب واقتداء",
+"kind": "lesson",
+"src": "amn-adab-lesson2.html",
+"time": ""
+},
+{
+"label": "قال رسولي",
+"kind": "lesson",
+"src": "amn-rasuli-lesson2.html",
+"time": ""
+},
+{
+"label": "الساحة الداخلية",
+"kind": "yard",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "مهاراتي",
+"kind": "lesson",
+"src": "amn-maharati-lesson2.html",
+"time": ""
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "وجبة ثانية",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لقاء المنظومة",
+"kind": "manzoom",
+"src": "",
+"time": "آخر ٣٠ دقيقة"
+}
+]
+},
+{
+"n": 3,
+"title": "الإيمان بالكتب (الركن الثالث)",
+"items": [
+{
+"label": "أذكار وتربية بدنية",
+"kind": "dhikr",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "كتابي المنير",
+"kind": "lesson",
+"src": "amn-kitabi-lesson3.html",
+"time": ""
+},
+{
+"label": "علّمني ربي",
+"kind": "lesson",
+"src": "amn-allamni-lesson3.html",
+"time": ""
+},
+{
+"label": "وجبة أولى",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لساني عربي",
+"kind": "lesson",
+"src": "amn-lisani-lesson3.html",
+"time": ""
+},
+{
+"label": "أحبّك ربّي",
+"kind": "lesson",
+"src": "amn-ohb-lesson3.html",
+"time": ""
+},
+{
+"label": "قال رسولي",
+"kind": "lesson",
+"src": "amn-rasuli-lesson3.html",
+"time": ""
+},
+{
+"label": "الساحة الداخلية",
+"kind": "yard",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "مهاراتي",
+"kind": "lesson",
+"src": "amn-maharati-lesson3.html",
+"time": ""
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "وجبة ثانية",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لقاء المنظومة",
+"kind": "manzoom",
+"src": "",
+"time": "آخر ٣٠ دقيقة"
+}
+]
+},
+{
+"n": 4,
+"title": "الإيمان بالرسل (الركن الرابع)",
+"items": [
+{
+"label": "أذكار وتربية بدنية",
+"kind": "dhikr",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "كتابي المنير",
+"kind": "lesson",
+"src": "amn-kitabi-lesson4.html",
+"time": ""
+},
+{
+"label": "علّمني ربي",
+"kind": "lesson",
+"src": "amn-allamni-lesson4.html",
+"time": ""
+},
+{
+"label": "وجبة أولى",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لساني عربي",
+"kind": "lesson",
+"src": "amn-lisani-lesson4.html",
+"time": ""
+},
+{
+"label": "أحبّك ربّي",
+"kind": "lesson",
+"src": "amn-ohb-lesson4.html",
+"time": ""
+},
+{
+"label": "قال رسولي",
+"kind": "lesson",
+"src": "amn-rasuli-lesson4.html",
+"time": ""
+},
+{
+"label": "الساحة الداخلية",
+"kind": "yard",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "مهاراتي",
+"kind": "lesson",
+"src": "amn-maharati-lesson4.html",
+"time": ""
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "وجبة ثانية",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لقاء المنظومة",
+"kind": "manzoom",
+"src": "",
+"time": "آخر ٣٠ دقيقة"
+}
+]
+},
+{
+"n": 5,
+"title": "مراجعة المنتصف — الأركان الأربعة",
+"items": [
+{
+"label": "أذكار وتربية بدنية",
+"kind": "dhikr",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "كتابي المنير",
+"kind": "lesson",
+"src": "amn-kitabi-lesson5.html",
+"time": ""
+},
+{
+"label": "علّمني ربي",
+"kind": "lesson",
+"src": "amn-allamni-midreview.html",
+"time": ""
+},
+{
+"label": "وجبة أولى",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لساني عربي",
+"kind": "lesson",
+"src": "amn-lisani-lesson5.html",
+"time": ""
+},
+{
+"label": "الساحة الداخلية",
+"kind": "yard",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "مهاراتي",
+"kind": "lesson",
+"src": "amn-maharati-lesson5.html",
+"time": ""
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "وجبة ثانية",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "مركز اللغة",
+"kind": "lesson",
+"src": "amn-markaz-lugha-lesson1.html",
+"time": ""
+},
+{
+"label": "لقاء المنظومة",
+"kind": "manzoom",
+"src": "",
+"time": "آخر ٣٠ دقيقة"
+}
+]
+},
+{
+"n": 6,
+"title": "الإيمان باليوم الآخر (الركن الخامس)",
+"items": [
+{
+"label": "أذكار وتربية بدنية",
+"kind": "dhikr",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "كتابي المنير",
+"kind": "lesson",
+"src": "amn-kitabi-lesson6.html",
+"time": ""
+},
+{
+"label": "علّمني ربي",
+"kind": "lesson",
+"src": "amn-allamni-lesson5.html",
+"time": ""
+},
+{
+"label": "وجبة أولى",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لساني عربي",
+"kind": "lesson",
+"src": "amn-lisani-lesson6.html",
+"time": ""
+},
+{
+"label": "الساحة الداخلية",
+"kind": "yard",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "مهاراتي",
+"kind": "lesson",
+"src": "amn-maharati-lesson6.html",
+"time": ""
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "وجبة ثانية",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "مركز الرياضيات",
+"kind": "lesson",
+"src": "amn-markaz-math-lesson1.html",
+"time": ""
+},
+{
+"label": "لقاء المنظومة",
+"kind": "manzoom",
+"src": "",
+"time": "آخر ٣٠ دقيقة"
+}
+]
+},
+{
+"n": 7,
+"title": "نعيم الجنّة والفوز",
+"items": [
+{
+"label": "أذكار وتربية بدنية",
+"kind": "dhikr",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "كتابي المنير",
+"kind": "lesson",
+"src": "amn-kitabi-lesson7.html",
+"time": ""
+},
+{
+"label": "علّمني ربي",
+"kind": "lesson",
+"src": "amn-allamni-lesson6.html",
+"time": ""
+},
+{
+"label": "وجبة أولى",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لساني عربي",
+"kind": "lesson",
+"src": "amn-lisani-lesson7.html",
+"time": ""
+},
+{
+"label": "الساحة الداخلية",
+"kind": "yard",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "وجبة ثانية",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "مركز اللغة",
+"kind": "lesson",
+"src": "amn-markaz-lugha-lesson2.html",
+"time": ""
+},
+{
+"label": "لقاء المنظومة",
+"kind": "manzoom",
+"src": "",
+"time": "آخر ٣٠ دقيقة"
+}
+]
+},
+{
+"n": 8,
+"title": "الإيمان بالقدر — خيره وشرّه (الركن السادس)",
+"items": [
+{
+"label": "أذكار وتربية بدنية",
+"kind": "dhikr",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "كتابي المنير",
+"kind": "lesson",
+"src": "amn-kitabi-lesson8.html",
+"time": ""
+},
+{
+"label": "علّمني ربي",
+"kind": "lesson",
+"src": "amn-allamni-lesson7.html",
+"time": ""
+},
+{
+"label": "وجبة أولى",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لساني عربي",
+"kind": "lesson",
+"src": "amn-lisani-lesson8.html",
+"time": ""
+},
+{
+"label": "الساحة الداخلية",
+"kind": "yard",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "وجبة ثانية",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "مركز الرياضيات",
+"kind": "lesson",
+"src": "amn-markaz-math-lesson2.html",
+"time": ""
+},
+{
+"label": "لقاء المنظومة",
+"kind": "manzoom",
+"src": "",
+"time": "آخر ٣٠ دقيقة"
+}
+]
+},
+{
+"n": 9,
+"title": "كلُّ ما كتبه الله خير",
+"items": [
+{
+"label": "أذكار وتربية بدنية",
+"kind": "dhikr",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "كتابي المنير",
+"kind": "lesson",
+"src": "amn-kitabi-lesson9.html",
+"time": ""
+},
+{
+"label": "علّمني ربي",
+"kind": "lesson",
+"src": "amn-allamni-lesson8.html",
+"time": ""
+},
+{
+"label": "وجبة أولى",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لساني عربي",
+"kind": "lesson",
+"src": "amn-lisani-lesson9.html",
+"time": ""
+},
+{
+"label": "لساني عربي",
+"kind": "lesson",
+"src": "amn-lisani-lesson10.html",
+"time": "",
+"same": true
+},
+{
+"label": "الساحة الداخلية",
+"kind": "yard",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "وجبة ثانية",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لقاء المنظومة",
+"kind": "manzoom",
+"src": "",
+"time": "آخر ٣٠ دقيقة"
+}
+]
+},
+{
+"n": 10,
+"title": "مراجعة أركان الإيمان الستّة · ختام",
+"items": [
+{
+"label": "أذكار وتربية بدنية",
+"kind": "dhikr",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "كتابي المنير",
+"kind": "lesson",
+"src": "amn-kitabi-lesson10.html",
+"time": ""
+},
+{
+"label": "علّمني ربي",
+"kind": "lesson",
+"src": "amn-allamni-lesson9.html",
+"time": ""
+},
+{
+"label": "وجبة أولى",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لساني عربي",
+"kind": "lesson",
+"src": "amn-lisani-lesson11.html",
+"time": ""
+},
+{
+"label": "لساني عربي",
+"kind": "lesson",
+"src": "amn-lisani-lesson12.html",
+"time": "",
+"same": true
+},
+{
+"label": "الساحة الداخلية",
+"kind": "yard",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "أركان",
+"kind": "corner",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "وجبة ثانية",
+"kind": "meal",
+"src": "",
+"time": "٣٠ دقيقة"
+},
+{
+"label": "لقاء المنظومة",
+"kind": "manzoom",
+"src": "",
+"time": "آخر ٣٠ دقيقة"
+}
+]
+}
+]

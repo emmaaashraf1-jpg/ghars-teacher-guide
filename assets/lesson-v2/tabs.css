@@ -1,0 +1,135 @@
+/* ما يخصّ كلّ تبويب بعد القواعد المشتركة في guide.css */
+/* العبارة الافتتاحيّة: فكرة التبويب في سطرين كبيرين */
+.v2 .pbody .info.lead{background:none!important;border:0!important;padding:0!important;margin:0 0 72px!important;max-width:30em;font-size:clamp(21px,2.1vw,28px)!important;line-height:1.75!important;font-weight:700;color:rgb(var(--k4A5856))!important;text-wrap:pretty}
+.v2 .pbody .info.lead svg{display:none}
+#p1 .pbody .info.lead{font:inherit}
+.v2 .pbody .sec-head+.info{margin:-32px 0 56px!important}
+.v2 .pbody .info.lead:last-child{margin-bottom:0!important}
+.v2 .pbody>.tfoot,.v2>.tfoot{position:relative}
+
+/* عناوين الأقسام التي ليست sec-head */
+.v2 .v-h{display:block!important;border:0!important;background:none!important;padding:0!important;margin:0 0 48px!important}
+.v2 .v-h .ib,.v2 .v-h .cnt{display:none!important}
+.v2 .v-h :is(b,h4){display:block;font-family:'AlAwwal'!important;font-size:clamp(34px,4.2vw,52px)!important;line-height:1.3!important;color:rgb(var(--k1D2B2A))!important;margin:0!important}
+.v2 .v-h small{display:block!important;font-size:18px!important;color:rgb(var(--k5A6764))!important;margin:10px 0 0!important}
+
+/* الأرقام تقف على الغصن */
+.v2 :is(.evst,.situ,.mis,.fq){position:relative}
+.v2 :is(.evst .evn,.situ .mn,.mis .mn,.fq .qm){position:absolute!important;right:calc(var(--col)*-1)!important;left:auto!important;top:20px!important;width:48px!important;height:48px!important;margin:0!important;border-radius:50%!important;display:grid!important;place-items:center;box-sizing:border-box;background:rgb(var(--kF8FAF9))!important;color:var(--trunk)!important;outline:2px solid var(--trunk);outline-offset:-2px;border:0!important;font-family:'AlAwwal'!important;font-size:20px!important;line-height:1!important;font-weight:700;z-index:2;opacity:1!important}
+.v2 :is(.situ.open .mn,.mis.open .mn,.fq.open .qm,.evst.on .evn){background:var(--trunk)!important;color:#fff!important}
+.v2 .ax-btn>span>b,.v2 .ax-btn>span>div>b{font:inherit;color:inherit}
+.v2 .ax-btn>span small{font:inherit}
+.v2 .ax-btn>span svg{display:none}
+.v2 .ax-btn .pill{font-family:'Saudi';font-size:16px;font-weight:400;margin-inline-start:14px;background:none!important;border:0!important;padding:0!important;color:rgb(var(--k5A6764))}
+.v2 :is(.faq,.situgrid){display:block!important}
+.v2 .ax:is(.fq,.situ,.mis,.cnb,.cnn,.cnfree,.cnact){width:auto!important;max-width:none!important;grid-column:auto!important}
+.v2 .ax:is(.cnb,.cnn,.cnfree,.cnact)>.ib{display:none!important}
+.v2 .rulebar{margin-top:64px!important}
+
+/* لحظات بملء الشاشة */
+.v2 .bleed{position:relative;z-index:4;box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex!important;flex-direction:column;justify-content:center;background:rgb(var(--k1E2C29))!important;border:0!important;border-radius:0!important;padding:96px 10%!important;overflow:clip!important}
+.v2 .m-chain{gap:56px!important;margin-block:0 calc(var(--pad)*-1)!important}
+.v2 .m-chain:before,.v2 .m-chain .tc:before,.v2 .m-chain .tc:after{display:none!important}
+.v2 .m-chain .tc{background:none!important;border:0!important;padding:0!important;display:block!important;text-align:start!important}
+.v2 .m-chain .tc small{display:block;font-size:18px!important;font-weight:700;color:rgb(var(--kB9CEC6))!important;margin:0 0 10px!important;background:none!important;padding:0!important}
+.v2 .m-chain .tc p{font-family:'AlAwwal'!important;font-weight:700;font-size:clamp(22px,2.2vw,28px)!important;line-height:1.7!important;color:rgb(var(--kDCE7E3))!important;margin:0!important;max-width:none!important}
+.v2 .m-chain .tc:nth-child(2) p{font-size:clamp(34px,4.6vw,60px)!important;line-height:1.5!important;color:#fff!important;text-wrap:balance}
+.v2 .wasiya.bleed{margin-top:var(--pad)!important;margin-bottom:calc(var(--pad)*-1)!important;text-align:start!important;align-items:flex-start}
+.v2 .wasiya.bleed .wq{display:none}
+.v2 .wasiya.bleed small{font-size:18px!important;color:rgb(var(--kB9CEC6))!important}
+.v2 .wasiya.bleed h4{font-family:'AlAwwal';font-size:clamp(34px,4.8vw,64px)!important;line-height:1.45!important;color:#fff!important;margin:16px 0 48px!important;text-wrap:balance}
+.v2 .wasiya.bleed blockquote{font-size:clamp(20px,1.9vw,25px)!important;line-height:1.95!important;color:rgb(var(--kEAF1EE))!important;background:none!important;border:0!important;padding:0!important;margin:10px 0 32px!important;max-width:32em}
+.v2 .wasiya.bleed :is(.wsrc,.forT,.forT *){color:rgb(var(--kB9CEC6))!important;font-size:17px!important}
+.v2 .wasiya.bleed .forT{background:none!important;border:0!important;padding:0!important}
+
+/* التكامل اليومي: الغصن نفسه يمرّ بالمواد بدل الخيط القديم */
+.v2 .tday{padding:0!important}.v2 .tday :is(.tthread,.tnode){display:none!important}
+.v2 .tknot{padding:0!important;margin:0 0 56px!important;background:none!important}
+.v2 .tst{padding:0!important;margin:0!important;display:block!important}.v2 .tst .tsb{margin:0!important}
+.v2 .tknot:before{display:none!important}
+
+/* التقويم */
+.v2 .evrail{margin:56px 0 0!important}
+.v2 .evst{padding:28px 0 64px!important}
+.v2 .evst .evh{padding:0!important}
+
+/* الأركان: العنوان ثمّ الهدف، والبقيّة عند الطلب */
+.v2 .cn2{border:0!important;background:none!important;padding:0!important;margin:0!important;box-shadow:none!important}
+.v2 .cn2 .cntop{border:0!important;padding:0!important;margin:0 0 56px!important}
+.v2 .cn2 .cngal{margin:72px 0 0!important}
+.v2 .cn2 .cfaith{margin:72px 0 0!important;background:none!important;border:0!important;padding:0!important;text-align:start!important}
+.v2 .cn2 .cfaith p{font-family:'AlAwwal'!important;font-weight:700;font-size:clamp(25px,2.7vw,36px)!important;line-height:1.8!important;color:rgb(var(--k1D2B2A))!important;margin:0!important}
+.v2 .cn2 .cfaith .l{font-size:18px!important;color:rgb(var(--k1B6F63))!important;margin:0 0 10px!important}
+.v2 .card.vocc,.v2 .card.inst,.v2 .card.kcard{background:none!important;border:0!important;padding:0!important}
+.v2 .rb{border:0!important;padding:0!important;margin:0!important}
+
+/* مقاس القراءة: المتن ١٨ فأكثر، والعنوان الداخليّ ٢٢ — عدا دليل الدرس فله مقاساته */
+.v2:where(:not(#p1)) .pbody :where(p,li,.fba,.ev,.slink,.pto,.tip):not(.ayah *,.bleed *,.cfaith *,.info.lead){font-size:18px!important;line-height:1.95!important}
+.v2:where(:not(#p1)) .pbody :is(.dch>b,.vt>b,.stt>b,.adv>b,.ind>b,.pth>b,.mc>b,.ach>b,.remh b,.kid b,.fbq b,.pch b,.opt>b,.pqs .insth b,.ktiles .kt>b){font-size:22px!important;line-height:1.5!important}
+.v2:where(:not(#p1)) .pbody :where(small,.srcline,.srcline *,.cref,.evl,.hint,.vchip,.pill,.tag,em):not(.v-h *,.bleed *,.evrail *,.ax-btn *){font-size:16px!important}
+.v2 .evst .evh h3{font-size:26px!important;line-height:1.45!important}
+.v2 .evst .evq p{font-size:20px!important}
+.v2 .tst header b{font-size:30px!important}
+.v2 .evrail{background:rgb(var(--kDCE3DF))!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding-inline:0!important;z-index:3}
+.v2 .ktiles{margin-top:0!important}
+
+/* تبويبات المرجع: هواء أقلّ من «دليل الدرس» لأنّ المعلمة تقلّبها بسرعة */
+.v2:where(:not(#p1)){--pad:84px}
+.v2:where(#p8,#p6){--pad:68px}
+.v2 .card.kcard+.card.kcard{margin-top:88px!important}
+.v2 .kcard .ktiles{margin-top:32px!important}
+.v2 .cngal .gallery:has(>:only-child){display:block!important}
+.v2 .cngal .gallery>:only-child{width:min(100%,440px)}
+.v2 .cngal .gallery>:only-child .imgwrap{aspect-ratio:auto!important;height:auto!important}
+.v2 .cngal .gallery>:only-child img{width:100%!important;height:auto!important;object-fit:contain}
+.v2 .cn2 .cngal{border:0!important;padding:0!important}
+
+#p1 .ax-fix{display:block!important;margin:0!important;padding:26px 0 8px!important;border:0!important;background:none!important;font-family:'AlAwwal'!important;font-weight:700;font-size:34px!important;line-height:1.45!important;color:rgb(var(--k1D2B2A))!important}
+#p1 .ax-fix :is(.gi,.ib,svg){display:none!important}
+@media(max-width:900px){
+ #p1 .ax-fix{font-size:25px!important}
+ .v2:where(:not(#p1)){--pad:60px}.v2:where(#p8,#p6){--pad:52px}
+ .v2 :is(.evst .evn,.situ .mn,.mis .mn,.fq .qm){width:36px!important;height:36px!important;font-size:17px!important;top:18px!important}
+ .v2 .bleed{padding:72px 24px!important}
+ .v2 .v-h{margin-bottom:32px!important}
+ .v2 .pbody .sec-head+.info{margin-top:-16px!important}
+}
+
+/* الطباعة: التبويب المفتوح وحده، حبر على ورق أبيض، وكلّ ما كان مطويًّا مفتوح */
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ :root{--col:44px!important;--pad:0px!important}
+ html,body{background:#fff!important}
+ .bgstage,.secsheet,.secveil,.secbtn,.side,.tabs-m,.ltabs,.tfoot,.spine,.ax-next,.ax-all,.ax-btn>i,.copy-btn,.wa-copybar,.evrail,.btn-print{display:none!important}
+ .v2,:is(#p1,.v2) .pbody,:is(#p1,.v2) .band,:is(#p1,.v2) .band.lit{background:none!important;box-shadow:none!important}
+ :is(#p1,.v2){--pad:0px!important}
+ :is(#p1,.v2) .band,:is(#p1,.v2) .band.lit,:is(#p1,.v2) .moment.band{padding-block:0 26px!important;min-height:0!important;display:block!important}
+ .hero{height:auto!important;min-height:0!important;background:none!important;overflow:visible!important}.hero video,.hero .back,.hero:before,.hero:after,.lnav,.foot{display:none!important}
+ .hero .top,.hero .hc{position:static!important;transform:none!important;opacity:1!important}.hero .logo img{max-height:18mm!important;width:auto!important}
+ .hero h1{font-size:26pt!important;margin:4px 0!important}.hero :is(h1,p,dl,span){color:rgb(var(--k1D2B2A))!important}
+ .manifesto{min-height:0!important;padding:12px 0 18px!important;margin:0!important;background:none!important}.manifesto h2{font-size:15pt!important}.manifesto .w{opacity:1!important;color:rgb(var(--k1D2B2A))!important}
+ .shell{display:block!important;padding:0!important}
+ :is(#p1,.v2) .phead{padding:0 0 18px!important}:is(#p1,.v2) .phead h2{font-size:30pt!important}
+ :is(#p1,.v2) *{animation:none!important;transition:none!important;text-shadow:none!important}
+ :is(#p1,.v2) *:not(.vweb2,.vweb2 *,svg,svg *){opacity:1!important;transform:none!important;translate:none!important;clip-path:none!important;visibility:visible!important}
+ :is(#p1,.v2) :is(.sec-head,.lside>.ax-h2,.v-h){margin:0 0 16px!important}
+ :is(#p1,.v2) :is(.sec-head h2,.ax-h2,.v-h b,.v-h h4,.qs-head b:first-child){font-size:21pt!important}
+ :is(#p1,.v2) .ax-btn,:is(#p1,.v2) .ax-btn[aria-expanded=true],#p1 .ax-fix{font-size:15pt!important;min-height:0!important;padding:10px 0 4px!important;color:rgb(var(--k1D2B2A))!important}
+ :is(#p1,.v2) .ax-in{padding:0 0 18px!important}
+ :is(#p1,.v2) .pbody :where(p,li,q,.fba,.ev){font-size:11.5pt!important;line-height:1.8!important}
+ :is(#p1,.v2) :is(.ayah.big,.bleed,.dua.kaffara,.ayah){min-height:0!important;width:auto!important;max-width:none!important;margin:14px 0!important;padding:18px!important;background:#fff!important;border:1px solid rgb(var(--k9FB0AA))!important;border-radius:10px!important;color:rgb(var(--k1D2B2A))!important;box-shadow:none!important;font-size:17pt!important;line-height:2.1!important}
+ :is(#p1,.v2) :is(.ayah,.bleed,.dua.kaffara) *{color:rgb(var(--k1D2B2A))!important}:is(#p1,.v2) .ayah:before,:is(#p1,.v2) .ayah:after{display:none!important}
+ :is(#p1,.v2) .moment,:is(#p1,.v2) .moment *{color:rgb(var(--k1D2B2A))!important}:is(#p1,.v2) .moment .lh-q{font-size:20pt!important}:is(#p1,.v2) .moment .lh-t{font-size:15pt!important}
+ :is(#p1,.v2) :is(.flow>.step.stay){padding:12px 0!important;font-size:14pt!important}
+ :is(#p1,.v2) :is(.evst .evn,.situ .mn,.mis .mn,.fq .qm),:is(#p1,.v2) .opening>.flow-card:before,:is(#p1,.v2) .flow>.step:before{background:#fff!important;color:#723B19!important;width:30px!important;height:30px!important;font-size:11pt!important;top:8px!important}
+ :is(#p1,.v2) .flow>.step.stay:before{top:12px!important}
+ :is(#p1,.v2) :is(.sec-head,.ax-h,.v-h,.kid,.cnh){break-after:avoid}
+ :is(#p1,.v2) :is(.ayah,.bleed,.situ,.mis,.fq,.vt,.evc,.ri,.wcard,.pt,.fb,.adv,.stt,.ind,.askc,.rr,li,figure,.gitem){break-inside:avoid}
+ :is(#p1,.v2) :is(.imgwrap,.actful-impl)>img{max-height:70mm!important;width:auto!important;max-width:100%!important}
+ :is(#p1,.v2) video{display:none!important}
+ #p1 .moment.band .lh :is(.lh-lbl,.lh-q,.lh-t,.lh-foot),#p1 .moment.band .lh *{color:rgb(var(--k1D2B2A))!important}
+ #p1 .moment.band .lh .lh-q{font-size:20pt!important;line-height:1.6!important}
+ #p1 .moment.band .lh :is(.lh-foot,.lh-lbl){margin:8px 0!important;font-size:11.5pt!important}
+ .vweb2{display:none!important}
+ #p1 .ax-in :is(.greet,.hadith,.qapair,.sharia-note){break-inside:avoid}
+}

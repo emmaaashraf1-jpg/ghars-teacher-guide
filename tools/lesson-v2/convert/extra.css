@@ -1,0 +1,3 @@
+:root,body,.panel.v2{--dv:rgb(var(--k3F6C6C));--dk:var(--dv);--db:var(--dv);--dm:var(--dv)}
+@media(min-width:901px){.rflow.r3{grid-template-columns:1fr 26px 1fr 26px 1fr}}
+.v2 br+.btn-print.sm{margin-bottom:24px}

@@ -1,6 +1,11 @@
 import re,json,sys,html,subprocess
 # يقرأ النسخة المحفوظة في git (المنشورة)، لا المسوّدات الجارية في المجلّد
-def src(f): return subprocess.run(['git','show','HEAD:./'+f],capture_output=True,check=True).stdout.decode('utf-8').replace('\r\n','\n')
+# وحدة «أنا مؤمن» صارت بالتصميم الجديد؛ نصوصها ببنيتها الأصليّة في tools/lesson-v2/src
+def src(f):
+    for d in ('tools/lesson-v2/src/',''):
+        r=subprocess.run(['git','show','HEAD:./'+d+f],capture_output=True)
+        if r.returncode==0: return r.stdout.decode('utf-8').replace('\r\n','\n')
+    raise FileNotFoundError(f)
 U=[('unit-family','نعمة العائلة'),('unit-layl-nahar','الليل والنهار'),('unit-makhluq','أنا مخلوق كرّمني الله'),('unit-maskan','نعمة المسكن'),('unit-mumin','أنا مؤمن')]
 tx=lambda x:re.sub(r' ([.،؛:)»])',r'\1',re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',x))).strip())
 out=[];files={}
