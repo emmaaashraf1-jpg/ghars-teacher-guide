@@ -1,0 +1,50 @@
+import re,json,sys,html,subprocess
+# يقرأ النسخة المحفوظة في git (المنشورة)، لا المسوّدات الجارية في المجلّد
+def src(f): return subprocess.run(['git','show','HEAD:./'+f],capture_output=True,check=True).stdout.decode('utf-8').replace('\r\n','\n')
+U=[('unit-family','نعمة العائلة'),('unit-layl-nahar','الليل والنهار'),('unit-makhluq','أنا مخلوق كرّمني الله'),('unit-maskan','نعمة المسكن'),('unit-mumin','أنا مؤمن')]
+tx=lambda x:re.sub(r' ([.،؛:)»])',r'\1',re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',x))).strip())
+out=[];files={}
+for u,n in U:
+    s=src(u+'.html')
+    tabs=re.findall(r'<button class="daytab[^"]*" data-d="(\d+)"><span class="d-n">(.*?)</span><span class="d-t">(.*?)</span>',s)
+    parts=re.split(r'<div class="daypanel[^"]*"[^>]*id="d(\d+)"',s); D=dict(zip(parts[1::2],parts[2::2])); days=[]
+    for d,dn,dt in tabs:
+        p=D[d]; order=re.findall(r'<button class="subtab[^"]*" data-s="([^"]+)"',p); L=[]
+        for k in order:
+            m=re.search(r'<div class="subpanel[^"]*" data-s="%s"><div class="day-head" style="--sc:(#\w+)"><span class="subj">(.*?)</span><h2>(.*?)</h2><a class="open" href="([^"]+)"'%k,p)
+            if m and k!='9': L.append([tx(m[2]),tx(m[3]),m[4],m[1]]); files[m[4].split('#')[0]]=1
+        days.append([tx(dn),tx(dt),L])
+    out.append([u,n,days]); print(u,[len(x[2]) for x in days])
+
+def split_dots(t):
+    r=[];d=0;c=''
+    for ch in t:
+        if ch in '(«﴿': d+=1
+        if ch in ')»﴾': d-=1
+        if ch=='·' and d<=0 and ':' not in c: r.append(c);c=''  # «بطاقات: أ · ب» عنصرٌ واحد
+        else: c+=ch
+    r.append(c); return [re.sub('^وو','و',x.strip(' .،')) for x in r if x.strip(' .،')]
+def li(b): return [tx(x) for x in re.findall(r'<li[^>]*>(.*?)</li>',b,re.S)]
+def prep(f):
+    """أدوات اللقاء بلفظها من صفحة الدرس نفسها: قائمة التجهيز، وإلّا «الأدوات والكميات» (المراكز)، وإلّا «الأدوات» (النشاط)."""
+    s=src(f); s=re.sub(r'<(style|script)\b.*?</\1>','',s,flags=re.S)
+    s=re.sub(r'<span class="src"[^>]*>.*?</span>','',s,flags=re.S)
+    i=s.find('<h2>قائمة تجهيز اللقاء</h2>')
+    if i>0:
+        j=s.find('class="sec-head',i); k=s.find('<div class="panel',i); e=min([x for x in (j,k) if x>0]+[i+12000])
+        r=li(s[i:e])
+        if r: return r,'قائمة'
+    m=re.search(r'<h3>الأدوات والكميات</h3>\s*<ul>(.*?)</ul>',s,re.S)
+    if m: return li(m[1]),'مركز'
+    m=re.search(r'<b>الأدوات</b>(.*?)</div>',s,re.S)
+    if m: return split_dots(tx(m[1])),'نشاط'
+    return [],'—'
+from collections import Counter
+C=Counter();N=Counter()
+for u,n,days in out:
+    for d in days:
+        for l in d[2]:
+            r,k=prep(l[2].split('#')[0]); l.append(r); C[k]+=1; N[len(r)]+=1
+            if k=='—': print('بلا أدوات',l[2])
+print(C,sorted(N.items()))
+open('namathij-data.js','w',encoding='utf-8').write('/* مولّد من صفحات الوحدات والدروس: tools/namathij/build_tajheez.py */\nwindow.TAJHEEZ='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n')
