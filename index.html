@@ -373,8 +373,10 @@
     transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s}
   a.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(31,74,57,.1);border-color:var(--line-soft)}
   .card-art{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--cream)}
-  .card-art img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-  a.card:hover .card-art img{transform:scale(1.04)}
+  .card-art :is(img,canvas){display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+  .card-art canvas{position:absolute;inset:0;opacity:0;transition:transform .6s var(--ease),opacity .9s}
+  .card-art.mo-on canvas{opacity:1} .card-art.mo-on img{opacity:0;transition:transform .6s var(--ease),opacity 0s .9s}
+  a.card:hover .card-art :is(img,canvas){transform:scale(1.04)}
   .card-num{position:absolute;top:12px;inset-inline-end:12px;z-index:2;font-family:var(--display);
     font-size:13px;font-weight:700;color:var(--forest);background:rgba(251,249,242,.92);
     width:29px;height:29px;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 8px rgba(31,74,57,.08)}
@@ -390,7 +392,7 @@
   .tag-model{font-size:11px;font-weight:700;color:var(--ochre);background:rgba(192,146,46,.12);
     border-radius:6px;padding:3px 9px}
   .card.upcoming{background:var(--surface)}
-  .card.upcoming .card-art img{filter:saturate(.72) opacity(.9)}
+  .card.upcoming .card-art :is(img,canvas){filter:saturate(.72) opacity(.9)}
   .card.upcoming .muted{font-size:13px;color:var(--gray)}
 
   /* ============ Footer ============ */
@@ -862,14 +864,14 @@
       <span class="gdeco gd-kite" aria-hidden="true"></span>
       <div class="ch-head reveal"><span class="idx">٠١</span><h3>الفصل الدراسي الأول</h3><span class="count">٨ وحدات</span></div>
       <div class="grid">
-        <a class="card reveal" href="unit-makhluq.html"><div class="card-art"><span class="card-num">١</span><img src="units-art/unit-makhlouq.jpg?v=13" alt="وحدة أنا مخلوقٌ كرّمني الله" loading="lazy"></div><div class="card-body"><h4>أنا مخلوقٌ كرّمني الله</h4><div class="card-foot"><span class="open">افتحي الدليل <span class="ar">←</span></span></div></div></a>
-        <a class="card reveal" href="unit-mumin.html"><div class="card-art"><span class="card-num">٢</span><img src="units-art/unit-mumin.jpg?v=13" alt="وحدة أنا مؤمن" loading="lazy"></div><div class="card-body"><h4>أنا مؤمن</h4><div class="card-foot"><span class="open">افتحي الدليل <span class="ar">←</span></span></div></div></a>
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">٣</span><img src="units-art/unit-kitab-allah.jpg?v=13" alt="وحدة أنا مع كتاب الله" loading="lazy"></div><div class="card-body"><h4>أنا مع كتاب الله</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">٤</span><img src="units-art/unit-nabi-muhammad.jpg?v=13" alt="وحدة نبيّي محمد ﷺ" loading="lazy"></div><div class="card-body"><h4>نبيّي محمد ﷺ</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
-        <a class="card reveal" href="unit-family.html"><div class="card-art"><span class="card-num">٥</span><img src="units-art/unit-family.jpg?v=13" alt="نعمة العائلة" loading="lazy"></div><div class="card-body"><h4>نعمة العائلة</h4><div class="card-foot"><span class="open">افتحي الدليل <span class="ar">←</span></span></div></div></a>
-        <a class="card reveal" href="unit-maskan.html"><div class="card-art"><span class="card-num">٦</span><img src="units-art/unit-maskan.jpg?v=13" alt="نعمة المسكن" loading="lazy"></div><div class="card-body"><h4>نعمة المسكن</h4><div class="card-foot"><span class="open">افتحي الدليل <span class="ar">←</span></span></div></div></a>
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">٧</span><img src="units-art/unit-ashab.jpg?v=13" alt="نعمة الأصحاب" loading="lazy"></div><div class="card-body"><h4>نعمة الأصحاب</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">٨</span><img src="units-art/unit-water-food.jpg?v=13" alt="نعمة الماء والغذاء" loading="lazy"></div><div class="card-body"><h4>نعمة الماء والغذاء</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <a class="card reveal" href="unit-makhluq.html"><div class="card-art" data-scene="makhlouq"><span class="card-num">١</span><img src="units-art/unit-makhlouq.jpg?v=13" alt="وحدة أنا مخلوقٌ كرّمني الله" loading="lazy"></div><div class="card-body"><h4>أنا مخلوقٌ كرّمني الله</h4><div class="card-foot"><span class="open">افتحي الدليل <span class="ar">←</span></span></div></div></a>
+        <a class="card reveal" href="unit-mumin.html"><div class="card-art" data-scene="mumin"><span class="card-num">٢</span><img src="units-art/unit-mumin.jpg?v=13" alt="وحدة أنا مؤمن" loading="lazy"></div><div class="card-body"><h4>أنا مؤمن</h4><div class="card-foot"><span class="open">افتحي الدليل <span class="ar">←</span></span></div></div></a>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="kitab"><span class="soon-badge">قريبًا</span><span class="card-num">٣</span><img src="units-art/unit-kitab-allah.jpg?v=13" alt="وحدة أنا مع كتاب الله" loading="lazy"></div><div class="card-body"><h4>أنا مع كتاب الله</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="nabi"><span class="soon-badge">قريبًا</span><span class="card-num">٤</span><img src="units-art/unit-nabi-muhammad.jpg?v=13" alt="وحدة نبيّي محمد ﷺ" loading="lazy"></div><div class="card-body"><h4>نبيّي محمد ﷺ</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <a class="card reveal" href="unit-family.html"><div class="card-art" data-scene="family"><span class="card-num">٥</span><img src="units-art/unit-family.jpg?v=13" alt="نعمة العائلة" loading="lazy"></div><div class="card-body"><h4>نعمة العائلة</h4><div class="card-foot"><span class="open">افتحي الدليل <span class="ar">←</span></span></div></div></a>
+        <a class="card reveal" href="unit-maskan.html"><div class="card-art" data-scene="maskan"><span class="card-num">٦</span><img src="units-art/unit-maskan.jpg?v=13" alt="نعمة المسكن" loading="lazy"></div><div class="card-body"><h4>نعمة المسكن</h4><div class="card-foot"><span class="open">افتحي الدليل <span class="ar">←</span></span></div></div></a>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="ashab"><span class="soon-badge">قريبًا</span><span class="card-num">٧</span><img src="units-art/unit-ashab.jpg?v=13" alt="نعمة الأصحاب" loading="lazy"></div><div class="card-body"><h4>نعمة الأصحاب</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="water"><span class="soon-badge">قريبًا</span><span class="card-num">٨</span><img src="units-art/unit-water-food.jpg?v=13" alt="نعمة الماء والغذاء" loading="lazy"></div><div class="card-body"><h4>نعمة الماء والغذاء</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
       </div>
     </div>
 
@@ -878,16 +880,16 @@
       <span class="gdeco gd-boat" aria-hidden="true"></span>
       <div class="ch-head reveal"><span class="idx">٠٢</span><h3>الفصل الدراسي الثاني</h3><span class="count">١٠ وحدات</span></div>
       <div class="grid">
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">٩</span><img src="units-art/unit-amal-mal.jpg?v=13" alt="نعمة المال والعمل" loading="lazy"></div><div class="card-body"><h4>نعمة المال والعمل</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">١٠</span><img src="units-art/unit-sihha.jpg?v=13" alt="وحدة نعمة الصحة" loading="lazy"></div><div class="card-body"><h4>نعمة الصحة</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">١١</span><img src="units-art/unit-islam-deeni.jpg?v=13" alt="وحدة الإسلام ديني" loading="lazy"></div><div class="card-body"><h4>الإسلام ديني</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">١٢</span><img src="units-art/unit-warif.jpg?v=13" alt="وحدة وريف" loading="lazy"></div><div class="card-body"><h4>وريف</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
-        <a class="card reveal" href="unit-layl-nahar.html"><div class="card-art"><span class="card-num">١٣</span><img src="units-art/unit-layl-nahar.jpg?v=13" alt="وحدة الليل والنهار — الوحدة النموذجية" loading="lazy"></div><div class="card-body"><h4>الليل والنهار</h4><div class="card-foot"><span class="open">افتحي الدليل <span class="ar">←</span></span><span class="tag-model">نموذجية</span></div></div></a>
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">١٤</span><img src="units-art/unit-ramadan.jpg?v=13" alt="وحدة خير الشهور" loading="lazy"></div><div class="card-body"><h4>خير الشهور</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">١٥</span><img src="units-art/unit-khayr-quroon.jpg?v=13" alt="وحدة خير القرون" loading="lazy"></div><div class="card-body"><h4>خير القرون</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">١٦</span><img src="units-art/unit-past-present.jpg?v=13" alt="وحدة الماضي والحاضر" loading="lazy"></div><div class="card-body"><h4>الماضي والحاضر</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">١٧</span><img src="units-art/unit-azmina-mubaraka.jpg?v=13" alt="وحدة أزمنة مباركة" loading="lazy"></div><div class="card-body"><h4>أزمنة مباركة</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
-        <div class="card upcoming reveal"><div class="card-art"><span class="soon-badge">قريبًا</span><span class="card-num">١٨</span><img src="units-art/unit-abqariyat.jpg?v=13" alt="وحدة عبقريات" loading="lazy"></div><div class="card-body"><h4>عبقريات</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="amal"><span class="soon-badge">قريبًا</span><span class="card-num">٩</span><img src="units-art/unit-amal-mal.jpg?v=13" alt="نعمة المال والعمل" loading="lazy"></div><div class="card-body"><h4>نعمة المال والعمل</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="sihha"><span class="soon-badge">قريبًا</span><span class="card-num">١٠</span><img src="units-art/unit-sihha.jpg?v=13" alt="وحدة نعمة الصحة" loading="lazy"></div><div class="card-body"><h4>نعمة الصحة</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="islam"><span class="soon-badge">قريبًا</span><span class="card-num">١١</span><img src="units-art/unit-islam-deeni.jpg?v=13" alt="وحدة الإسلام ديني" loading="lazy"></div><div class="card-body"><h4>الإسلام ديني</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="warif"><span class="soon-badge">قريبًا</span><span class="card-num">١٢</span><img src="units-art/unit-warif.jpg?v=13" alt="وحدة وريف" loading="lazy"></div><div class="card-body"><h4>وريف</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <a class="card reveal" href="unit-layl-nahar.html"><div class="card-art" data-scene="layl"><span class="card-num">١٣</span><img src="units-art/unit-layl-nahar.jpg?v=13" alt="وحدة الليل والنهار — الوحدة النموذجية" loading="lazy"></div><div class="card-body"><h4>الليل والنهار</h4><div class="card-foot"><span class="open">افتحي الدليل <span class="ar">←</span></span><span class="tag-model">نموذجية</span></div></div></a>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="ramadan"><span class="soon-badge">قريبًا</span><span class="card-num">١٤</span><img src="units-art/unit-ramadan.jpg?v=13" alt="وحدة خير الشهور" loading="lazy"></div><div class="card-body"><h4>خير الشهور</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="quroon"><span class="soon-badge">قريبًا</span><span class="card-num">١٥</span><img src="units-art/unit-khayr-quroon.jpg?v=13" alt="وحدة خير القرون" loading="lazy"></div><div class="card-body"><h4>خير القرون</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="past"><span class="soon-badge">قريبًا</span><span class="card-num">١٦</span><img src="units-art/unit-past-present.jpg?v=13" alt="وحدة الماضي والحاضر" loading="lazy"></div><div class="card-body"><h4>الماضي والحاضر</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="azmina"><span class="soon-badge">قريبًا</span><span class="card-num">١٧</span><img src="units-art/unit-azmina-mubaraka.jpg?v=13" alt="وحدة أزمنة مباركة" loading="lazy"></div><div class="card-body"><h4>أزمنة مباركة</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
+        <div class="card upcoming reveal"><div class="card-art" data-scene="abq"><span class="soon-badge">قريبًا</span><span class="card-num">١٨</span><img src="units-art/unit-abqariyat.jpg?v=13" alt="وحدة عبقريات" loading="lazy"></div><div class="card-body"><h4>عبقريات</h4><div class="card-foot"><span class="muted">قيد الإعداد</span></div></div></div>
       </div>
     </div>
 
@@ -1225,5 +1227,6 @@
   });
 })();
 </script>
+<script defer src="assets/unit-motion/unit-motion.js?v=1"></script>
 </body>
 </html>
