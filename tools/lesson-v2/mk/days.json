@@ -1,0 +1,368 @@
+[
+ {
+  "n": 1,
+  "title": "مفهوم المسكن",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "mk-kitabi-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "mk-allamni-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "لساني عربي",
+    "kind": "lesson",
+    "src": "mk-lisani-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "أحبك ربي",
+    "kind": "lesson",
+    "src": "mk-ohb-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "مهاراتي",
+    "kind": "lesson",
+    "src": "mk-maharati-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الثانية",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "مركز الرياضيات",
+    "kind": "lesson",
+    "src": "mk-markaz-math-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "مركز اللغة",
+    "kind": "lesson",
+    "src": "mk-markaz-lugha-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "لقاء المنظومة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "title": "أنواع المساكن",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "mk-kitabi-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "mk-allamni-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أدب واقتداء",
+    "kind": "lesson",
+    "src": "mk-adab-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الثانية",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "لساني عربي",
+    "kind": "lesson",
+    "src": "mk-lisani-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "مركز اللغة",
+    "kind": "lesson",
+    "src": "mk-markaz-lugha-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "title": "أجزاء المسكن وآدابها",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "mk-kitabi-lesson3.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "mk-allamni-lesson3.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الثانية",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "قال رسولي",
+    "kind": "lesson",
+    "src": "mk-rasuli-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "title": "هداية المخلوقات",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "mk-kitabi-lesson4.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "mk-allamni-lesson4.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الثانية",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "مهاراتي",
+    "kind": "lesson",
+    "src": "mk-maharati-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "مركز الرياضيات",
+    "kind": "lesson",
+    "src": "mk-markaz-math-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "title": "المراجعة والختام",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "mk-kitabi-lesson5.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · مراجعة",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · مراجعة",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أحبك ربي",
+    "kind": "lesson",
+    "src": "mk-ohb-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ }
+]

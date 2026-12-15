@@ -529,15 +529,18 @@ def t_corners(seg):
         more = [x for x in f if x not in known]
         lead = re.search(r'<p>(.*?)</p>', act, re.S); ol = re.search(r'<ol>(.*?)</ol>', act, re.S)
         steps = ''.join(f'<li>{say(x)}</li>' for x in li_items(ol.group(1))) if ol else ''
+        # نموذج الركن مكتوبًا بلا صور: ما يبنيه الطفل، وما يمثّله
+        cu = [] if gal else re.findall(r'<span class="t">(.*?)</span><span class="d">(.*?)</span>(?:<span class="tag">(.*?)</span>)?', f.get('نموذج تطبيقي للركن', ''), re.S)
+        cues = f'<div class="cnb"><small>{ic("bulb")} نموذج تطبيقي للركن</small><ul class="rl">' + ''.join(f'<li><b>{t}</b> — {d}' + (f' ({g})' if g else '') + '</li>' for t, d, g in cu) + '</ul></div>' if cu else ''
         leadt = strip(lead.group(1)) if lead else ''
         lm = re.match(r'(.*?):\s*(.*)$', leadt)
         card = (f'<div class="cn2"><div class="cnh"><div><small>{k}</small><h4>{h4}</h4></div>{rec}</div>'
                 f'<div class="cntop"><div class="cng">{badge("target")}<small>هدف الركن</small><p>{P("هدف الركن")}</p></div><div class="cng out">{badge("check")}<small>{on_}</small><p>{P(on_)}</p></div></div>'
                 f'<div class="cnrow"><div class="cnb"><small>{ic("cards")} الأدوات والوسائل التعليمية</small><div class="tcs">{tchips}</div>{f"<p class=tnote>{tnote}</p>" if tnote else ""}</div>'
-                + (f'<div class="cnb"><small>{ic("shield")} قوانين الركن</small><ul class="rl">{rules}</ul></div>' if rules else '') + ''.join(f'<div class="cnb"><small>{ic("bulb")} {x}</small><p>{P(x)}</p></div>' for x in more) + '</div>'
+                + (f'<div class="cnb"><small>{ic("shield")} قوانين الركن</small><ul class="rl">{rules}</ul></div>' if rules else '') + ''.join(f'<div class="cnb"><small>{ic("bulb")} {x}</small><p>{P(x)}</p></div>' for x in more) + cues + '</div>'
                 f'<div class="cnfree">{badge("sprout")}<div><small>اللعب الحرّ في الركن</small><p>{P("اللعب الحرّ في الركن")}</p></div></div>'
                 f'<div class="cnact"><div class="cnah"><b>{an_}</b>' + (f'<span class="pill">{ic("clock")} {re.search(r"[٠-٩]+[–-][٠-٩]+ دقائق", leadt).group(0)}</span>' if re.search(r"[٠-٩]+[–-][٠-٩]+ دقائق", leadt) else '') + '</div>'
-                + (f'<p class="cnlead">{lm.group(1)}:</p><p class="cnfoc"><b>{lm.group(2)}</b></p>' if lm else '') + f'<ol class="stepper">{steps}</ol></div>'
+                + (f'<p class="cnlead">{lm.group(1)}:</p><p class="cnfoc"><b>{lm.group(2)}</b></p>' if lm else f'<p class="cnlead">{leadt}</p>' if leadt and ol else '') + f'<ol class="stepper">{steps}</ol></div>'
                 f'<div class="cn3">' + ''.join(f'<div class="cnn">{badge(ik)}<small>{t}</small><p>{P(t)}</p></div>' for t, ik in [('دور المعلمة', 'say'), ('خصوصية عقدية وتربوية', 'shield'), ('مناسب للفئة العمرية', 'users')] if t in f) + '</div>'
                 + (f'<div class="cngal"><small class="gl">{"نموذج تطبيقي للركن" if gal else "صور الركن"}</small>{gals}</div>' if gals else '')
                 + (f'<div class="dua cfaith"><div class="l">الجملة الختامية للركن</div><p>{faith.group(1).split(":",1)[-1].strip()}</p></div>' if faith else '')

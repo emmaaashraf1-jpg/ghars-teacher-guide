@@ -13,3 +13,5 @@ html.embed .hero .hc{padding-top:32px}
 @media print{.hero{display:block!important;min-height:0!important}.hero .hc{padding:0!important}.hp{display:none!important}}
 /* العائلة: معنى الصورة في الأيدي التي تقدّم الطعام أعلاها، فلا تُقصّ */
 @media (min-width:701px){.hp[data-k=family]{flex-basis:clamp(360px,40vw,620px);-webkit-mask:linear-gradient(transparent,#000 13%,#000 88%,transparent);mask:linear-gradient(transparent,#000 13%,#000 88%,transparent)}.hp[data-k=family] :is(img,canvas){object-position:50% 0}}
+/* المسكن: كلمات الحصيلة الطويلة في الجوال تنزل سطرًا بدل أن تخرج عن الشاشة */
+@media (max-width:760px){html:has(.hp[data-k=maskan]) .vw-w{width:max-content;max-width:5.6em;white-space:normal;line-height:1.5;text-align:start}html:has(.hp[data-k=maskan]) .mainmap.cgrid{grid-template-columns:minmax(0,1fr)!important}}

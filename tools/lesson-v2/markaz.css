@@ -97,3 +97,6 @@
 .mk-files a{display:flex;align-items:center;gap:16px;min-height:76px;padding:10px 0;font-size:18px;line-height:1.8;color:rgb(var(--k1D2B2A))!important;text-decoration:none}
 .mk-files a:hover span{text-decoration:underline;text-underline-offset:6px}.mk-files svg{width:22px;flex:none;color:var(--gi-ln)}
 @media(max-width:700px){.mk-files{grid-template-columns:1fr}.mk-ws iframe{height:520px}}
+/* نعمة المسكن: ما في ورقة العمل من أنشطة، والملفّات الاختياريّة */
+:root #p1 .mk-more{font-family:'AlAwwal';font-size:24px!important;line-height:1.5;margin:40px 0 8px;color:rgb(var(--k1D2B2A))}
+.mk-ind.at{margin-top:0}

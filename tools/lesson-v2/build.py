@@ -213,11 +213,11 @@ for L in LESSONS:
         return m[1]+m[2]+palette.LEAF[k]+m[3]+m[4]
     h,c=re.subn(r'(style="(?:--c|--pc):)()#[0-9A-Fa-f]{6}(">(?:(?!</small>).)*?<small>)([^<]+)',leaf,h); print('ألوان المسار',c)
     # بيانات الغلاف القديم كاملةً، من الأصل نفسه
-    o=rd(f'{HERE}/src/{L["f"]}.html'); g=lambda p:re.search(p,o)[1].strip()
+    o=rd(f'{HERE}/src/{L["f"]}.html'); o=getattr(UM,'norm',lambda x:x)(o) if U['p']!='amn' else o; g=lambda p:re.search(p,o)[1].strip()
     bd=g(r'class="c-badge">([^<]+)').replace('مادة: ','').split(' · ')
     # بندٌ بلا عنوان: يسقط إن كان مذكورًا في الشارة، وإلّا أُعطي عنوانه
     mt=dict(x.split(':',1) if ':' in x else ('التوقيت' if x.startswith('الفصل') else 'المجلس' if x.startswith('مجلس') else 'ترتيبه',x) for x in g(r'class="c-meta">([^<]+)').split(' · ') if x not in bd)
-    hl=re.search(r'<h1>(?:وحدة )?'+U['name']+r'(?: — ([^<]+?):?)?<br/>((?:[^<(]|\([^)]*\)(?=:| ·))+?)\s*(?:\(([^)]+)\))?</h1>',o)
+    hl=re.search(r'<h1>(?:وحدة )?'+U['name']+r'(?: — ([^<]+?):?)?<br/>((?:[^<(]|\([^)]*\)(?=:| ·| و))+?)\s*(?:\(([^)]+)\))?</h1>',o)
     for k in list(mt):
         if k.split()[0]=='اليوم' or (k+mt[k]).startswith(('المدة','ترتيبهالمدة')): mt.pop(k) # «موضعه» يذكر اليوم من جدول الوحدة، والقديم كان يخالفه
     h,c=re.subn(r'(<span class="tg"><i></i>)[^<]*( · )اللقاء [^<]+</span>',lambda m:m[1]+bd[0]+m[2]+' · '.join(x for x in hl.groups()[::2] if x and bd[0] not in x)+'</span>',h,count=1); assert c==1

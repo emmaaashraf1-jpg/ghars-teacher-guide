@@ -40,14 +40,18 @@ def extras(o):
     """ما يزيد في مراكز الوحدات الأقدم: خيارا الأركان، ومعاينة ورقة العمل، والملفّات"""
     GI=r'<i class="gi[^>]*></i>\s*'; b=re.sub(GI,'',o[o.index('<section class="mc-grid">'):])
     op=re.findall(r'<div[^>]*>(خيار[^<]*)<br/>([^<]*)</div>\s*<a href="([^"]+)"[^>]*>([^<]*)</a>',b); assert len(op)==2,op
-    oh=re.search(r'<span[^>]*></span>\s*([^<]*خياران[^<]*)</div>',b)[1].strip(); fl=re.search(r'<a href="(family-arkan[^"]+)"[^>]*>([^<]*)</a>',b).groups()
+    oh=re.search(r'(?:<span[^>]*></span>|<div[^>]*>)\s*([^<]*خياران[^<]*)</div>',b)[1].strip(); fl=re.search(r'<a href="((?:family|mk)-arkan[^"]+)"[^>]*>([^<]*)</a>',b).groups()
     opts=head(oh,'أركان')+f'<div class="opts2"><div class="optg">'+''.join(f'<div class="opt"><div class="oth"><span class="on">{an(i)}</span></div><b>{t.strip()}</b><small>{n.strip()}</small><a class="btn-print sm" href="{h}"{BLANK}>{PRINT} {x.strip()}</a></div>' for i,(n,t,h,x) in enumerate(op,1))+f'</div><a class="fulllink" href="{fl[0]}"{BLANK}>{fl[1].replace("↗","").strip()} {EXT}</a></div>'
     w,f=re.findall(r'(?s)<section class="mc-block">(.*?)</section>',b); T=lambda q:re.search(r'<h2>(.*?)</h2>',q)[1]
     bar,href,open_=re.search(r'<span>([^<]*)</span><a href="([^"]+)"[^>]*>([^<]*)</a>',w).groups(); wp=re.search(r'(?s)<p[^>]*>(.*?)</p>',w)[1]
     ws=head(T(w),'طباعة / PDF')+f'<div class="mk-ws"><div class="mk-wsb"><span>{bar}</span><a class="btn-print sm" href="{href}"{BLANK}>{PRINT} {open_.replace("↗","").strip()}</a></div><iframe src="{href}" title="{T(w)}" loading="lazy"></iframe></div><p class="mk-hint">{wp}</p>'
-    ln=re.findall(r'<a href="([^"]+)"[^>]*>([^<]*)</a>',f); assert ln[-1][0]=='family-child-portfolio.html' and len(ln)==len(re.findall('<a ',f))
+    ln=re.findall(r'<a href="([^"]+)"[^>]*>([^<]*)</a>',f); assert 'child-portfolio' in ln[-1][0] and len(ln)==len(re.findall('<a ',f))
     fp=re.search(r'(?s)<p[^>]*>(.*?)</p>',f)[1]
-    fs=head(T(f),'الوسائل والأدوات')+'<ul class="mk-files">'+''.join(f'<li><a href="{h}"{BLANK}>{PRINT}<span>{t.replace("↗","").strip()}</span></a></li>' for h,t in ln)+f'</ul><p class="mk-hint">{fp}</p>'
+    fl=lambda q:'<ul class="mk-files">'+''.join(f'<li><a href="{h}"{BLANK}>{PRINT}<span>{t.replace("↗","").strip()}</span></a></li>' for h,t in q)+'</ul>'
+    xt=re.search(r'(?s)<summary[^>]*>([^<]*)</summary>(.*?)</details>',f); more=re.findall(r'<a href="([^"]+)"[^>]*>([^<]*)</a>',xt[2]) if xt else []
+    fs=head(T(f),'الوسائل والأدوات')+fl([q for q in ln if q not in more])+f'<p class="mk-hint">{fp}</p>'+(f'<h3 class="mk-more">{xt[1]}</h3>'+fl(more) if more else '')
+    at=re.search(r'(?s)<h3>(أوراق العمل المرفقة[^<]*)</h3>(<ul>.*?</ul>)<p[^>]*>(.*?)</p>',b)   # ما في الورقة من أنشطة
+    if at: ws+=f'<h3 class="mk-more">{at[1]}</h3><div class="mk-ind at">{at[2]}</div><p class="mk-hint">{at[3]}</p>'
     return opts,ws,fs
 def body(o,L,V):
     sec=lambda a,z:o[o.index(a):o.index(z,o.index(a))]
@@ -70,11 +74,11 @@ def body(o,L,V):
     mx=max(num(m) for _,m,_ in st); strip=f'<ol class="mk-time"'+(f' style="--mx:{mx}"' if mx>9 else '')+'>'+''.join(f'<li style="--m:{num(m)}"><b>{t}</b><span><i>{m}</i> {"دقائق" if 3<=num(m)<=10 else "دقيقة"}</span></li>' for t,m,_ in st)+'</ol>'
     flow='<div class="flow">'+''.join(f'<div class="step"><b class="k">{t} ({m}د):</b> {sy(x)}</div>' for t,m,x in st)+'</div>'
     # ٣) الأهداف
-    og=cards['الأهداف ونواتج التعلّم']; pt=re.findall(r'(?s)<p[^>]*>(.*?)</p><ul>(.*?)</ul>',og); assert old or [p for p,_ in pt][1:]==['معرفيّة','وجدانيّة','مهاريّة']
+    og=cards['الأهداف ونواتج التعلّم']; pt=re.findall(r'(?s)<p[^>]*>(.*?)</p><ul>(.*?)</ul>',og); assert (old and not pt) or [p for p,_ in pt][1:]==['معرفيّة','وجدانيّة','مهاريّة']
     obj=lambda u,c='':''.join(f'<div class="obj"><span class="n{c}">{an(i)}</span><span class="t">{x}</span></div>' for i,x in enumerate(lis(u),1))
     nn=lambda u:(lambda n:f'{an(n)} أهداف' if n>2 else 'هدفان' if n==2 else 'هدف')(len(lis(u)))
     ic=dict(re.findall(r'(?s)class="dom dom-(\w)"><div class="dom-h">(<span class="dic">.*?</span>)',rd('amn-lisani-lesson1.html')))
-    if old:
+    if old and not pt:
         g0,*gs=lis(og); a,z=g0.split(':',1); pt=[(a.strip(),f'<li>{z.strip()}</li>')]
         goals=f'<div class="card"><div class="lbl">الأهداف ونواتج التعلّم</div><div class="obj-gen"><div class="obj-lead">{pt[0][0]}</div>{obj(pt[0][1])}</div>{obj("".join(f"<li>{x}</li>" for x in gs))}</div>'
     else: goals=f'<div class="card"><div class="lbl">الأهداف ونواتج التعلّم</div><div class="obj-gen"><div class="obj-lead">{pt[0][0]}</div>{obj(pt[0][1])}</div><div class="objgrid">'+''.join(f'<div class="dom dom-{k}"><div class="dom-h">{ic[k]}<b>{p}</b><small>{nn(u)}</small></div>{obj(u,c)}</div>' for k,c,(p,u) in zip('kvm',('',' o',' g'),pt[1:]))+'</div></div>'
@@ -100,7 +104,7 @@ def body(o,L,V):
     ev=re.findall(r'(?s)<strong>([^<]+)</strong>\s*(.*?)(?=<br>|$)',chips['التقويم']); assert old or len(ev)==4
     dl=lambda rows,c:f'<dl class="mk-dl {c}">'+''.join(f'<div><dt>{a}</dt><dd>{say(b)}</dd></div>' for a,b in rows)+'</dl>'
     ind=lis(cards['المؤشّرات والتوثيق']); crit=[re.fullmatch(r'(?s)<b>(.*?)</b>\s*(.*)',x).groups() for x in ind if x.startswith('<b>')]; assert len(crit)==1
-    evs=head('التقويم','مؤشر النجاح والتقويم')+(f'<p class="mk-ev">{chips["التقويم"]}</p>' if old else dl(ev,'q4'))+'<div class="mk-ind"><h3>المؤشّرات والتوثيق</h3><ul>'+''.join(f'<li>{x}</li>' for x in ind if not x.startswith('<b>'))+f'</ul><p class="mk-crit"><b>{crit[0][0]}</b> {crit[0][1]}</p></div>'
+    evs=head('التقويم','مؤشر النجاح والتقويم')+(f'<p class="mk-ev">{chips["التقويم"]}</p>' if len(ev)!=4 else dl(ev,'q4'))+'<div class="mk-ind"><h3>المؤشّرات والتوثيق</h3><ul>'+''.join(f'<li>{x}</li>' for x in ind if not x.startswith('<b>'))+f'</ul><p class="mk-crit"><b>{crit[0][0]}</b> {crit[0][1]}</p></div>'
     # ٦) التمايز والتنبيه
     df=[re.fullmatch(r'(?s)<b>(.*?)</b>\s*(.*)',x).groups() for x in lis(cards['التمايز حسب حاجة الطفل'])]; assert len(df)==(4 if old else 5)
     note=re.search(r'(?s)</section>\s*<div class="mc-note"><strong>([^<]+)</strong>\s*(.*?)</div>',o).groups()
@@ -135,7 +139,8 @@ def build(V,wr,UM=None):
         o=rd(f'{HERE}/src/{L["f"]}.html'); x=next(q for q in G['L'] if q['subj']==L['s'] and str(q['n'])==L['n']); h=G['page'](x)
         L.setdefault('day',G['day_of'](x)); assert G['day_of'](x)==L['day']
         g=lambda p:re.search(p,o,re.S)[1].strip()
-        ttl=re.search(r'<h1>(?:وحدة )?'+U['name'][5:]+r' — ([^<]+)<br/>(?:(لقاء تطبيقي [٠-٩]+): )?([^<(]+?)\s*(?:\(([^)]+)\))?</h1>',o).groups()
+        ttl=re.search(r'<h1>(?:وحدة )?'+U['name'][5:]+r' — ([^<]+)<br/>(?:(لقاء تطبيقي [٠-٩]+): )?((?:[^<(]|\([^)]*\)(?= و))+?)\s*(?:\(([^)]+)\))?</h1>',o).groups()
+        if '(' in ttl[2] and ttl[3]: ttl=(*ttl[:2],f'{ttl[2]} ({ttl[3]})',None)   # «حرفا التاء (ت) والهاء (هـ)» عنوان واحد
         bd=g(r'class="c-badge">([^<]+)').split(' · '); assert bd[0]==ttl[0]
         hero=h[h.index('<header class="hero">'):h.index('<nav class="tabs-m"')]
         hero=re.sub(r'(?s)<video.*?</video>',hv,hero)
