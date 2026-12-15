@@ -15,6 +15,7 @@ def part(c):
         P = [(i, txt(i.getnext()) if i.getnext() is not None and i.getnext().tag == 'span' else '') for i in c.xpath('.//img')]
         return t + f'<div class="tls n{len(P)}">' + ''.join(f'<figure><img src="{i.get("src")}" alt="{i.get("alt") or n}" loading="lazy">{f"<figcaption>{n}</figcaption>" if n else ""}</figure>' for i, n in P) + f'</div><p class="tn">{inner(nt)}</p>'
     raise SystemExit(f'مقطع ركن غير معروف: {k} {txt(c)[:60]}')
+corner0 = corner
 def review(c):
     """بطاقة ركن المراجعة (اليوم الخامس من العائلة): أركان بلا آية ولا خطوات"""
     im, r, pr = q1(c, 'hero'), q1(c, 'rules'), q1(c, 'print'); rl = re.sub(r'^\W+', '', txt(q1(c, 'rlabel')))
@@ -88,3 +89,9 @@ def l_fitness():
     return o
 PANX = {'usage': l_usage, 'manzooma': l_manzooma, 'week': l_week, 'corners': l_corners, 'fitness': l_fitness}
 if PX == 'mk': PANX.pop('fitness')  # بطاقات التمارين بصيغة «أنا مؤمن»
+if PX == 'am':  # صياغتها كـ«أنا مؤمن» إلّا خريطة الأسبوع؛ وصور اللقاءات في assets/lesson-v2/unit/am
+    PANX = {'week': l_week}; corner = corner0
+    def sheet(p): return sheet0(p)
+    def pic_of(k):
+        k = k[3:]; D = 'assets/lesson-v2/unit/am/'; s = re.sub(r'-lesson\w+$', '', k)
+        return next(D + n + '.webp' for n in (k, s, 'unit') if os.path.exists(D + n + '.webp'))

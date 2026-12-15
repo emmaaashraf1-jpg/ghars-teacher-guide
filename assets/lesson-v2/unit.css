@@ -138,3 +138,7 @@ footer{padding:36px 24px 110px;text-align:center;font-size:16px;color:var(--mut)
 @media print{.tools,.teach{display:none!important}}
 /* ارتفاع ثابت للشريط حتى لا تقفز الصفحة حين ينكمش */
 @media(min-width:1001px){.rail{height:170px;pointer-events:none}.ri{pointer-events:auto}.stuck .rail{background:none}}
+/* بطاقة حصيلة بلا حرف (مدخل الوحدة · مهارات ختامية) بعرض الصفّ، والحروف الأربعة معًا */
+.let .nog{grid-column:1/-1;background:var(--paper2,#f4eee5);border-radius:30px;padding:26px 30px}
+@media (min-width:701px){.let:has(.nog){grid-template-columns:repeat(4,1fr)}}
+.ri:has(.dy:nth-child(15)) .dy small{white-space:nowrap}

@@ -12,3 +12,6 @@
  html:not(.embed) .hero:has(.hmeta){height:auto;min-height:92svh}html:not(.embed) .hero:has(.hmeta) .hc{position:relative;inset:0;padding:max(15svh,112px) 6% 86vw}}
 @media (prefers-reduced-motion:reduce){.hv canvas{display:none}}
 @media print{.hv{display:none!important}}
+.hv[data-k=makhlouq-lake]{--sky:#dedcd0;--mw:290cqw;--mx:47%}
+/* أنا مخلوق: غلاف الوحدة في الجوال يطول مع الكلام فتبقى السنابل تحته */
+@media (max-width:700px){.hero:has(>[data-k=makhlouq-lake]):not(:has(.hmeta)){height:auto;min-height:92svh}.hero:has(>[data-k=makhlouq-lake]):not(:has(.hmeta)) .hc{position:relative;inset:0;padding:max(15svh,112px) 6% 94vw}}

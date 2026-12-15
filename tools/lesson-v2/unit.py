@@ -7,6 +7,7 @@ V = 'u9'  # بادئة خاصّة: sw.js يحفظ الأصول برقمها، و
 # وحدة أخرى: python -X utf8 tools/lesson-v2/unit.py ln (أو fam) — ما تختلف به في ln/unitpage.py
 UNITS = {'ln': dict(name='الليل والنهار', html='unit-layl-nahar.html', unit='layl-nahar', day='gq-layl-nahar-day', photo='layl', v='ln2'),
          'fam': dict(name='نعمة العائلة', html='unit-family.html', unit='family', day='gq-family-day', photo='family', v='fam2'),
+         'am': dict(name='أنا مخلوق', html='unit-makhluq.html', unit='makhluq', day='gq-makhluq-day', photo='makhlouq', v='am1'),
          'mk': dict(name='نعمة المسكن', html='unit-maskan.html', unit='maskan', day='gq-maskan-day', photo='maskan', v='mk2')}
 PX = next((a for a in sys.argv[1:] if a in UNITS), 'amn'); CF = UNITS.get(PX); LN = CF is not None
 UNIT, HTML = (CF['name'], CF['html']) if LN else ('أنا مؤمن', 'unit-mumin.html')
@@ -112,11 +113,12 @@ if LN: exec(open('tools/lesson-v2/ln/unitpage.py', encoding='utf-8').read())
 # ── الأيام ──
 ND = len(doc.xpath('//button[@data-d]'))
 themes = [(txt(q1(a, 'mpv-medday')), txt(q1(a, 'mpv-theme')), inner(clean(q1(a, 'mpv-aim')))) for a in q(doc.get_element_by_id('u-theme'), 'mpv-day')]
+themes += [('', txt(b), '') for b in doc.xpath('//button[@data-d]')[len(themes):]]  # يوم بلا فكرة في «الفكرة الناظمة» (أنا مخلوق: برنامج الوحدة)
 rail, days, total = '', '', 0
 split = lambda t: (re.sub(r'\s*\((الركن [^)]*)\)\s*$', '', t), (re.search(r'\((الركن [^)]*)\)\s*$', t) or ['', ''])[1])
 for d in range(1, ND + 1):
     tab = doc.xpath(f'//button[@data-d="{d}"]')[0]; t, rk = split(txt(q1(tab, 'd-t')) if q1(tab, 'd-t') is not None else txt(tab)); nm, _, aim = themes[d-1]
-    rail += f'<button type="button" class="dy" data-d="{d}"><i>{ar(d)}</i><small>{nm}</small><b>{t}</b></button>'
+    rail += f'<button type="button" class="dy" data-d="{d}"><i>{ar(d)}</i>{f"<small>{nm}</small>" if nm or not LN else ""}<b>{t}</b></button>'
     P = doc.get_element_by_id(f'd{d}'); li = ''; n = 0
     for b in P.xpath('.//button[@data-s]'):
         p = P.xpath(f'.//div[@data-s="{b.get("data-s")}"]')[0]
@@ -133,7 +135,7 @@ for d in range(1, ND + 1):
         if c is not None and 'mnz' in cls(c) and True: li += f'<li class="mz"><em>المنظومة عند الانتقال إلى الأركان والعودة</em></li>'
     pv = f'<button type="button" class="dgo" data-d="{d-1}">{ARR}<span><small>{themes[d-2][0]}</small><b>{split(themes[d-2][1])[0]}</b></span></button>' if d > 1 else '<span></span>'
     nx = f'<button type="button" class="dgo nx" data-d="{d+1}"><span><small>{themes[d][0]}</small><b>{split(themes[d][1])[0]}</b></span>{ARR}</button>' if d < ND else ''
-    days += f'<section class="day" id="d{d}" hidden><header><p class="ey">{nm}{" · "+rk if rk else ""}</p><h2>{t}</h2><p class="aim">{aim}</p></header><ol class="seq">{li}</ol><nav class="dnav">{pv}{nx}</nav></section>'
+    days += f'<section class="day" id="d{d}" hidden><header><p class="ey">{nm}{" · "+rk if rk else ""}</p><h2>{t}</h2>{f'<p class="aim">{aim}</p>' if aim or not LN else ''}</header>{f'<ol class="seq">{li}</ol>' if li else ''.join(f'<aside class="nt">{inner(clean(x))}</aside>' for x in q(P, 'u-note'))}<nav class="dnav">{pv}{nx}</nav></section>'
 
 # ── بقيّة التبويبات ──
 def panel(i): return clean(doc.get_element_by_id('u-' + i))
@@ -247,7 +249,7 @@ def p_lang():
         if 'u-grid' in cls(e):
             o += f'<div class="let" style="{col("lisani")}">'
             for x in e:
-                s = txt(x[0]); g = (re.search(r'\((.)\)', s) or re.search(r'\((..?)\)', txt(x[1])))[1]; o += f'<div><i lang="ar" aria-hidden="true">{g}</i><small>{s}</small><h4>{txt(x[1])}</h4><p>{inner(x[2])}</p>' + ''.join(L.tostring(y, encoding='unicode', with_tail=False) for y in x[3:]) + '</div>'
+                s = txt(x[0]); g = (re.search(r'\((.)\)', s) or re.search(r'\((..?)\)', txt(x[1]))); o += f'<div{"" if g else " class=nog"}>' + (f'<i lang="ar" aria-hidden="true">{g[1]}</i>' if g else '') + f'<small>{s}</small><h4>{txt(x[1])}</h4><p>{inner(x[2])}</p>' + ''.join(L.tostring(y, encoding='unicode', with_tail=False) for y in x[3:]) + '</div>'
             o += '</div>'
         else: o += flow([e])
     return o
@@ -298,7 +300,7 @@ CREDIT = re.search(r'<div class="gq-dev-credit">.*?</div>', open('amn-allamni-le
 ATTR = f' data-unit="{CF["unit"]}" data-day="{CF["day"]}"' if LN else ''
 COVER = f'<div class="hv mm" data-k="{CF["photo"]}-lake" aria-hidden="true"><img src="assets/unit-photo/{CF["photo"]}-lake.webp" alt="" fetchpriority="high"></div>' if LN else '<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>'
 CSS = f'<link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/lake.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}">' if LN else f'<link rel="stylesheet" href="assets/lesson-v2/hero/hero.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}">'
-MOTION = '<script src="assets/unit-photo/unit-photo.js?v=2" defer></script>' if LN else f'<script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script>'
+MOTION = f'<script src="assets/unit-photo/unit-photo.js?v={3 if PX == "am" else 2}" defer></script>' if LN else f'<script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script>'
 page = f'''<!DOCTYPE html>
 <html data-s="allamni"{ATTR} lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>وحدة {UNIT} · دليل المعلمة · غرس القيم</title><link rel="icon" href="favicon.ico">
