@@ -240,7 +240,10 @@ def t_taqwim(seg):
         for term, d in cis:
             k = term.replace('المؤشر', '').strip(); ik, cls = DOM.get(k, ('star', 'k'))
             t += f'<div class="ind d-{cls}">{badge(ik)}<small>المؤشّر</small><b>{k}</b><p>{d}</p></div>'
-        return f'<div class="indgrid">{t}</div>'
+        # شريط «ورقة التقييم» إن وُجد قبل المؤشّرات
+        w = re.search(r'<div[^>]*>\s*<div[^>]*>([^<]+)</div>\s*<div[^>]*>([^<]+)</div>\s*</div>\s*<a href="([^"]+)"[^>]*>(.*?)</a>', s, re.S)
+        w = f'<div class="tip" style="margin-bottom:44px">{badge("scroll")}<div><b>{w[1].strip()}</b><p>{w[2].strip()}</p><a class="btn-print sm" href="{w[3]}" target="_blank" rel="noopener">{ic("print")} {w[4].replace("↗","").strip()}</a></div></div>' if w else ''
+        return f'{w}<div class="indgrid">{t}</div>'
     return put(seg, 'مؤشرات النجاح', ind)
 
 # ───────────────────────── العلاج والإثراء
@@ -465,8 +468,7 @@ def t_refs(seg):
             badge_ = strip(re.search(r'<span class="rbadge[^"]*">(.*?)</span>', it).group(1))
             tt = re.search(r'<div class="tt">(.*?)</div>', it, re.S).group(1)
             dd = re.search(r'<div class="dd">(.*?)</div>', it, re.S)
-            ln = re.search(r'<a class="reflink"[^>]*>.*?</a>', it, re.S)
-            lnk = ln.group(0).replace('class="reflink"', 'class="rlink"').replace('</a>', f'{ic("ext")}</a>') if ln else ''
+            lnk = ''.join(x.replace('class="reflink"', 'class="rlink"').replace('</a>', f'{ic("ext")}</a>') for x in re.findall(r'<a class="reflink"[^>]*>.*?</a>', it, re.S))
             items.append(f'<div class="ri{" q" if badge_ == "قرآن" else ""}"><span class="rtag">{badge_}</span><div class="rtt">{tt}</div><div class="rmeta"><span>{dd.group(1) if dd else ""}</span>{lnk}</div></div>')
         blocks_.append(f'<section class="rb"><div class="rbh">{badge(k)}<div><b>{title.strip()}</b>{f"<small>{sub.strip()}</small>" if sub else ""}</div><span class="cnt">{AN(len(items))}</span></div><div class="rgrid">{"".join(items)}</div></section>')
     if span:
@@ -504,6 +506,13 @@ def t_corners(seg):
             x = fm.start(); y = block(c, x); body = c[fm.end():y - 6].strip(); f[fm.group(1)] = body
         faith = re.search(r'<div class="faith">(.*?)</div>', c, re.S)
         gal = re.search(r'<div class="gallery">.*', f.get('نموذج تطبيقي للركن', ''), re.S)
+        gals = gal.group(0) if gal else ''
+        for x in list(f):   # صورة داخل حقل (كبطاقة قوانين الركن) تُعرض مع صور الركن لا كلماتٍ في سطر القوانين
+            if x != 'نموذج تطبيقي للركن' and '<div class="gallery">' in f[x]:
+                q = f[x].find('<div class="gallery">'); z = block(f[x], q); gals += f[x][q:z]; f[x] = (f[x][:q] + f[x][z:]).strip()
+            for fg in re.findall(r'<figure.*?</figure>', f[x], re.S):
+                im_ = re.search(r'<img[^>]*>', fg)[0]; ct = re.search(r'<figcaption[^>]*>(.*?)</figcaption>', fg, re.S)
+                gals += f'<div class="gallery"><div class="gitem"><div class="imgwrap">{im_}</div><div class="cap">{ct[1] if ct else ""}</div></div></div>'; f[x] = f[x].replace(fg, '').strip()
         P = lambda t: re.sub(r'^<p>|</p>$', '', f.get(t, '').strip())
         tools = P('الأدوات والوسائل التعليمية'); tnote = ''
         tm = re.match(r'(.*?)\s*\((.*)\)\s*$', tools, re.S)
@@ -526,7 +535,7 @@ def t_corners(seg):
                 f'<div class="cnact"><div class="cnah"><b>{an_}</b>' + (f'<span class="pill">{ic("clock")} {re.search(r"[٠-٩]+[–-][٠-٩]+ دقائق", leadt).group(0)}</span>' if re.search(r"[٠-٩]+[–-][٠-٩]+ دقائق", leadt) else '') + '</div>'
                 + (f'<p class="cnlead">{lm.group(1)}:</p><p class="cnfoc"><b>{lm.group(2)}</b></p>' if lm else '') + f'<ol class="stepper">{steps}</ol></div>'
                 f'<div class="cn3">' + ''.join(f'<div class="cnn">{badge(ik)}<small>{t}</small><p>{P(t)}</p></div>' for t, ik in [('دور المعلمة', 'say'), ('خصوصية عقدية وتربوية', 'shield'), ('مناسب للفئة العمرية', 'users')] if t in f) + '</div>'
-                + (f'<div class="cngal"><small class="gl">نموذج تطبيقي للركن</small>{gal.group(0)}</div>' if gal else '')
+                + (f'<div class="cngal"><small class="gl">{"نموذج تطبيقي للركن" if gal else "صور الركن"}</small>{gals}</div>' if gals else '')
                 + (f'<div class="dua cfaith"><div class="l">الجملة الختامية للركن</div><p>{faith.group(1).split(":",1)[-1].strip()}</p></div>' if faith else '')
                 + '</div>')
         out.append((a, b, card))

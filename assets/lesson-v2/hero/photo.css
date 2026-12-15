@@ -1,0 +1,13 @@
+/* غلاف الوحدة بصورتها: الكلام أوّلًا على ورق الصفحة، والصورة تملأ ما بقي تحته وتتلاشى من أعلاها وأسفلها. تحرّكها unit-photo.js */
+.hero,html.embed .hero{display:flex;flex-direction:column;height:auto;min-height:max(92svh,640px);background:var(--paper)}
+html.embed .hero{min-height:620px}
+.hero .hc,html.embed .hero .hc{position:relative;top:auto;inset-inline:auto;padding:clamp(104px,15svh,150px) 6% 0;order:1}
+html.embed .hero .hc{padding-top:32px}
+.hero .hp{order:2;position:relative;flex:1 0 clamp(300px,44svh,470px);margin-top:4px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 22%,#000 86%,transparent);mask:linear-gradient(transparent,#000 22%,#000 86%,transparent)}
+.hp :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.hp canvas{opacity:0;transition:opacity .8s}.hp.mo-on canvas{opacity:1}
+.panel audio{max-width:100%}
+.hero:after{display:none!important}
+@media (max-width:700px){.hero .hc{padding-top:112px}.hp :is(img,canvas){object-position:62% 50%}}
+@media (prefers-reduced-motion:reduce){.hp canvas{display:none}}
+@media print{.hero{display:block!important;min-height:0!important}.hero .hc{padding:0!important}.hp{display:none!important}}

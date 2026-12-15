@@ -26,6 +26,9 @@
   function refit() { var q = document.querySelector('.panel.on') || document.querySelector('.panel:not([hidden])'); if (q) { thread(q); weave(q); vweb(q); }  Object.keys(stages).forEach(function (k) { if (!stages[k].hidden) place(stages[k]); }); }
   addEventListener('resize', refit);
   if (window.ResizeObserver) new ResizeObserver(refit).observe(document.documentElement);
+  /* الصور تُحمَّل متأخّرةً فتطول الصفحة: تُعاد مواضع الألواح وإلّا قطعت حافّةُ اللون الكتلةَ من وسطها */
+  var hh = 0, ht;
+  if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(ht); ht = setTimeout(function () { var h = document.documentElement.scrollHeight; if (!window.ScrollTrigger || Math.abs(h - hh) < 2) return; ScrollTrigger.refresh(); hh = document.documentElement.scrollHeight; }, 180); }).observe(document.body);
   function curtains(p, smooth) {
     var st = stages[p.id]; if (!st) return;
     var ls = st.children, bands = p.querySelectorAll('.band');
