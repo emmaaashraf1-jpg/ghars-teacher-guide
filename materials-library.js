@@ -86,7 +86,7 @@
       title: "بطاقة: سراجًا وهاجًا",
       category: "belief",
       type: "photo",
-      src: "assets/image_030_9b66bf82b1b6e569.jpg",
+      src: "assets/cards/ln-a2-siraj-puzzle.jpg",
       desc: "بطاقة استرشادية لمعنى الشمس في القرآن."
     },
 
