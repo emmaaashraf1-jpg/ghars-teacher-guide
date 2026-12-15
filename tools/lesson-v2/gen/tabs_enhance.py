@@ -194,16 +194,19 @@ def t_takamul(seg):
             mv = re.split(r'<b>حركةُ المعلمة:</b>', d)
             body = mv[0].strip(); move = mv[1].strip() if len(mv) > 1 else ''
             cards_.append(f'<div class="sb" style="--h:{hue_of(name)}"><div class="sbh"><span class="dot"></span><b>{name.strip()}</b>{f"<small>{topic.strip()}</small>" if topic else ""}</div><p>{body}</p>' + (f'<div class="move"><small>{ic("say")} حركةُ المعلمة</small><p>{move}</p></div>' if move else '') + '</div>')
-        tip = ''
+        tip = day = ''
         for _, _, c in cards(s):
             if 'فكرة للربط السريع' in c:
                 p = re.search(r'<p class="mini">(.*?)</p>', c, re.S)
                 tip = f'<div class="tip">{badge("bulb")}<div><b>فكرة للربط السريع</b><p>{p.group(1) if p else ""}</p></div></div>'
+            elif lbl(c) and 'class="ci"' not in c:  # «شريط اليوم» / «التكامل اليومي · اليوم…» بعد فكرة الربط
+                p = re.search(r'<div class="info">(.*?)</div>', c, re.S)
+                if p: day += f'<div class="tip">{badge("link")}<div><b>{strip(lbl(c))}</b><p>{p.group(1).strip()}</p></div></div>'
         ib = ''
         if intro:
             x = intro.group(1); k, _, v = x.partition('=')
             ib = f'<div class="defbar"><b>{k.strip()}</b><p>{v.strip()}</p></div>'
-        return ib + f'<div class="hub"><div class="hubc">{ic("link")}<b>علّمني ربي</b><small>الإيمان بالله</small></div><div class="sbgrid">{"".join(cards_)}</div></div>{tip}'
+        return ib + f'<div class="hub"><div class="hubc">{ic("link")}<b>علّمني ربي</b><small>الإيمان بالله</small></div><div class="sbgrid">{"".join(cards_)}</div></div>{tip}{day}'
     a = seg.find('<div class="card cardblue">')
     if a >= 0:
         b = block(seg, a); seg = seg[:a] + first(seg[a:b]) + seg[b:]
@@ -478,15 +481,16 @@ def t_refs(seg):
 # ───────────────────────── الأركان التطبيقية
 def t_corners(seg):
     # بطاقة الخيارين (فقدت أصنافها في التنظيف)
-    m = re.search(r'<div>\s*<div><span></span>\s*(.*?)</div>', seg, re.S)
+    GI = r'<i class="gi"[^>]*></i>\s*'   # وحدات أقدم: رمز قبل كلّ عنوان في البطاقة
+    m = re.search(r'<div>\s*<div><span>(?:' + GI + r')?</span>\s*(.*?)</div>', seg, re.S)
     if m:
-        a = m.start(); b = block(seg, a); blk = seg[a:b]
-        opts = re.findall(r'<div>\s*<div>(خيار[^<]*<br/>[^<]*)</div>\s*<div>(.*?)</div>\s*(?:<div>(.*?)</div>\s*)?<a href="([^"]+)"[^>]*>(.*?)</a>\s*</div>', blk, re.S)
+        a = m.start(); b = block(seg, a); blk = re.sub(GI, '', seg[a:b])
+        opts = re.findall(r'<div>\s*<div>(خيار[^<]*<br/>[^<]*)</div>\s*(?:<div>(.*?)</div>\s*)?(?:<div>(.*?)</div>\s*)?<a href="([^"]+)"[^>]*>(.*?)</a>\s*</div>', blk, re.S)
         full = re.findall(r'<a href="([^"]+)"[^>]*>([^<]*?)</a>\s*</div>\s*$', blk, re.S)
         oc = ''
         for i, (t, tag, d, href, _) in enumerate(opts):
             name, _, sub = t.partition('<br/>')
-            oc += (f'<div class="opt{" rec" if i == 0 else ""}"><div class="oth"><span class="on">{AN(i+1)}</span><span class="otag">{tag}</span></div>'
+            oc += (f'<div class="opt{" rec" if i == 0 and tag else ""}"><div class="oth"><span class="on">{AN(i+1)}</span>' + (f'<span class="otag">{tag}</span>' if tag else '') + '</div>'
                    f'<b>{sub.strip()}</b><small>{name.strip()}</small>' + (f'<p>{d}</p>' if d else '') +
                    f'<a class="btn-print sm" href="{href}" target="_blank" rel="noopener">{ic("print")} ملف الطباعة</a></div>')
         fl = f'<a class="fulllink" href="{full[-1][0]}" target="_blank" rel="noopener">{full[-1][1].replace("↗", "").strip()} {ic("ext")}</a>' if full else ''

@@ -107,7 +107,7 @@ LESSONS=[
 # كلمات قشرة الصفحة القديمة وحدها (عناوين أعمدة ووحدات)، لا محتوى
 SKIP=set('مادة المدة ورقة للطباعة المعنى ① ② ③ د الكبيرة المؤشر بيان المصطلح وبطاقةُ قولها'.split())
 if U['p']!='amn': LESSONS=UM.LESSONS
-OUT='assets/lesson-v2/' if U['p']=='amn' else tempfile.mkdtemp()+'/'; V='46' if 'ln' in sys.argv[1:] else '45'
+OUT='assets/lesson-v2/' if U['p']=='amn' else tempfile.mkdtemp()+'/'; V='45' if U['p']=='amn' else U.get('v','46')
 rd=lambda p:open(p,encoding='utf-8').read()
 def wr(p,s): open(p,'w',encoding='utf-8',newline='\n').write(s)
 def sub1(s,a,b):
@@ -197,7 +197,8 @@ for L in LESSONS:
     else:
         h,c=re.subn(r'<video autoplay.*?</video>','<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>',h); assert c==1
         h=sub1(h,'</head>',K('hero/hero.css')+'</head>'); h=sub1(h,'</body>',f'<script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script></body>')
-    h=re.sub(r'href="(kitabi|lisani|ohb|adab|rasuli|maharati|allamni|markaz-lugha|markaz-math)-(\d+)\.html',r'href="'+U['p']+r'-\1-lesson\2.html',h)
+    FN=getattr(UM,'FILES',{}) if U['p']!='amn' else {}   # وحدة لا تبدأ أسماء صفحاتها ببادئة
+    h=re.sub(r'href="((kitabi|lisani|ohb|adab|rasuli|maharati|allamni|markaz-lugha|markaz-math)-(\d+))\.html',lambda m:'href="'+(FN[m[1]] if FN else f'{U["p"]}-{m[2]}-lesson{m[3]}.html'),h)
     h=h.replace('href="allamni-4.5.html','href="amn-allamni-midreview.html')
     h=h.replace('href="unit.html','href="'+U['page'])
     h=sub1(h,'onclick="event.preventDefault();var h=this.href;',"onclick=\"event.preventDefault();var h=this.href;try{localStorage.setItem('%s','%s')}catch(e){}"%(U['key'],re.search(re.escape(U['page'])+r'#d(\d+)',h)[1]))
@@ -216,7 +217,7 @@ for L in LESSONS:
     bd=g(r'class="c-badge">([^<]+)').replace('مادة: ','').split(' · ')
     # بندٌ بلا عنوان: يسقط إن كان مذكورًا في الشارة، وإلّا أُعطي عنوانه
     mt=dict(x.split(':',1) if ':' in x else ('التوقيت' if x.startswith('الفصل') else 'المجلس' if x.startswith('مجلس') else 'ترتيبه',x) for x in g(r'class="c-meta">([^<]+)').split(' · ') if x not in bd)
-    hl=re.search(r'<h1>وحدة '+U['name']+r'(?: — ([^<]+?):?)?<br/>((?:[^<(]|\([^)]*\)(?=:| ·))+?)\s*(?:\(([^)]+)\))?</h1>',o)
+    hl=re.search(r'<h1>(?:وحدة )?'+U['name']+r'(?: — ([^<]+?):?)?<br/>((?:[^<(]|\([^)]*\)(?=:| ·))+?)\s*(?:\(([^)]+)\))?</h1>',o)
     for k in list(mt):
         if k.split()[0]=='اليوم' or (k+mt[k]).startswith(('المدة','ترتيبهالمدة')): mt.pop(k) # «موضعه» يذكر اليوم من جدول الوحدة، والقديم كان يخالفه
     h,c=re.subn(r'(<span class="tg"><i></i>)[^<]*( · )اللقاء [^<]+</span>',lambda m:m[1]+bd[0]+m[2]+' · '.join(x for x in hl.groups()[::2] if x and bd[0] not in x)+'</span>',h,count=1); assert c==1

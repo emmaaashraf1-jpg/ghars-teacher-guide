@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>معاني سورة الانفطار (الآيات ٥–٨) · كتابي المنير · نعمة العائلة</title>
+<style>
+@font-face{font-family:'AlAwwal';src:url('assets/fonts/AlAwwal-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'AlAwwal';src:url('assets/fonts/AlAwwal-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{
+  --fd:'AlAwwal','Noto Naskh Arabic',serif;   /* خط العناوين */
+  --fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif; /* خط المتن */
+  --t1:#1b5e34; --t2:#1E5631; --grn:#1E5631;
+  --gold:#C79A3B; --gold2:#C8A200; --cream:#F4EDDE;
+  --ink:#1E2E29; --muted:#565f58;
+  --elm:#1E5631; --elm-soft:#EAF5EE;
+  --line:transparent; --card:radial-gradient(85% 120% at 88% 6%, rgba(44,106,77,.10), transparent 62%), radial-gradient(95% 110% at 6% 96%, rgba(199,154,59,.09), transparent 58%), #FFFDF7;
+  --shadow:0 8px 22px rgba(20,50,35,.07);
+  --shadow-sm:0 2px 7px rgba(20,50,35,.045);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--fb);
+  color:var(--ink);line-height:1.95;font-size:16.5px;
+  background-color:#F7F2E6;background-image:radial-gradient(rgba(30,46,41,.05) 1px,transparent 1.2px),radial-gradient(70% 55% at 84% 4%,rgba(199,154,59,.13),transparent 70%),radial-gradient(60% 50% at 8% 34%,rgba(44,106,77,.09),transparent 72%);background-size:22px 22px,auto,auto;background-repeat:repeat,no-repeat,no-repeat;background-attachment:fixed;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:20px 16px 60px}
+b,strong{font-weight:700}
+/* العناوين فقط بخط AlAwwal */
+.cover h1,.c-badge,.c-unit,.sec-head h2,.flow-card h3,.lbl,.taq h3,.ci .term,
+.adab .h,.par .h,.corner .h h4,.story .h,.refblock .h,.dua .x,.dua .l,
+table.voc th,.actbar,.msg .l,.feedback h3,.chero p+.caution{font-family:var(--fd)}
+
+/* ===== الغلاف ===== */
+.cover{position:relative;overflow:hidden;border-radius:26px 12px 30px 14px/14px 28px 12px 26px;color:#fff;box-shadow:var(--shadow);min-height:200px}
+.cover-photo{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.cover::before{content:"";position:absolute;inset:0;z-index:1;opacity:.78;
+  background:linear-gradient(135deg,rgba(27,94,52,.91),rgba(30,86,49,.78) 52%,rgba(30,86,49,.87))}
+.cover::after{content:"";position:absolute;inset:0;z-index:1;opacity:.07;pointer-events:none;
+  background:radial-gradient(circle at 88% 18%,#fff 0 2px,transparent 3px) 0 0/34px 34px}
+.cover-main{position:relative;z-index:2;padding:28px 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cover-l{flex:1 1 60%;min-width:240px}
+.cover-r{text-align:center;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.c-badge{display:inline-block;background:var(--gold);color:#3a2a06;border-radius:20px 8px 18px 9px/9px 16px 8px 20px;transform:rotate(-.6deg);padding:6px 15px;font-weight:700;font-size:15px;margin-bottom:12px}
+.cover h1{font-size:33px;line-height:1.42;font-weight:700;margin-bottom:10px;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.c-meta{font-size:15px;color:#dcf3ef;line-height:1.9}
+.c-unit{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px 8px 15px 9px/9px 14px 8px 15px;
+  padding:12px 16px;font-weight:700;font-size:16px;line-height:1.6}
+.c-dur{color:#bfe6e0;font-size:14.5px}
+
+/* ===== شريط التبويبات ===== */
+.tabs{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:8px;
+  margin:16px 0 24px;padding:10px;background:rgba(255,251,242,.94);backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:16px 9px 18px 10px/10px 16px 9px 18px;box-shadow:0 4px 14px rgba(20,40,35,.05)}
+.tab{background:#fff;border:1px solid var(--line);color:var(--t2);border-radius:16px 22px 14px 20px/20px 14px 22px 16px;
+  padding:8px 15px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+.tab:hover{background:var(--elm-soft);border-color:var(--elm);color:var(--elm)}
+.tab.active{background:var(--elm);border-color:var(--elm);color:#fff;box-shadow:0 4px 12px rgba(30,86,49,.28)}
+.tab.gold{background:var(--gold);border-color:var(--gold);color:#3a2a06}
+.tab.gold.active{background:var(--gold2);border-color:var(--gold2);color:#241a00}
+
+/* ===== نظام اللوحات ===== */
+.panel{display:none;animation:fade .25s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== مكوّنات ===== */
+.sec-head{display:flex;align-items:center;gap:12px;margin:26px 0 15px}
+.sec-head .num{flex:none;width:38px;height:38px;border-radius:14px 8px 15px 9px/9px 14px 8px 15px;display:grid;place-items:center;
+  background:var(--elm);color:#fff;font-size:18px;box-shadow:0 4px 12px rgba(30,86,49,.28)}
+.sec-head .num.grn{background:var(--grn)}.sec-head .num.gold{background:var(--gold);color:#3a2a06}
+.sec-head h2{font-size:22px;color:var(--t1);font-weight:700}
+.sec-head .rule{flex:1;height:0;border-top:2px dashed rgba(176,132,46,.6)}
+.sec-head .stage{flex:none;font-family:var(--fd);font-weight:700;font-size:13.5px;color:#08636b;
+  background:var(--elm-soft);border:1px solid #bfe3e6;border-radius:999px;padding:3px 12px}
+.sec-head .stage.s2{color:#8a6410;background:#F7EECB;border-color:#ebd9a8}
+.sec-head .stage.s3{color:var(--grn);background:#eaf5ee;border-color:#bfe0cd}
+.first{margin-top:6px}
+
+/* ترويسة الدرس — بوصلة اللقاء (سؤال التركيز + جوهر اللقاء) · بنية مستفادة من أدلة هاركورت */
+.lhero{display:grid;grid-template-columns:1fr 1.35fr;gap:14px;margin:8px 0 20px}
+@media(max-width:760px){.lhero{grid-template-columns:1fr}}
+.lhero .lh{background:#fff;border:1px solid var(--line);border-radius:16px 9px 18px 10px/10px 16px 9px 18px;padding:15px 18px;box-shadow:var(--shadow-sm)}
+.lhero .lh.focus{border-inline-start:5px solid var(--elm)}
+.lhero .lh.key{border-inline-start:5px solid var(--gold);background:#fffdf6}
+.lhero .lh-lbl{display:flex;align-items:center;gap:8px;font-family:var(--fd);font-weight:700;font-size:15px;margin-bottom:8px}
+.lhero .focus .lh-lbl{color:var(--elm)}
+.lhero .key .lh-lbl{color:#8a6410}
+.lhero .lh-q{font-size:18px;line-height:1.85;color:var(--t1);font-weight:700;font-family:var(--fd)}
+.lhero .lh-t{font-size:15.5px;line-height:1.95}
+.lhero .lh-foot{margin-top:9px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.lhero .lh-foot b{color:var(--t2)}
+
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px 9px 18px 10px/10px 16px 9px 18px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+.grid{display:grid;gap:15px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}.cover h1{font-size:27px}}
+.lbl{color:var(--t1);font-weight:700;font-size:16px;border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:3px;margin-bottom:12px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:6px 13px;font-size:15px;border:1px solid var(--line);background:#fff}
+.chip.v{background:#F4EDDE;border-color:#ebd9a8;color:#8a6410}
+.chip.c{background:var(--elm-soft);border-color:#bcdcc7;color:#17563a}
+
+/* مسار البدء */
+.flow-card{border-radius:14px 8px 15px 9px/9px 14px 8px 15px;padding:15px 18px;margin-bottom:12px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.flow-card.sig{border-inline-start:5px solid var(--elm)}
+.flow-card.law{border-inline-start:5px solid var(--gold)}
+.flow-card.rev{border-inline-start:5px solid var(--grn)}
+.flow-card h3{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.flow-card.sig h3{color:var(--elm)}.flow-card.law h3{color:#8a6410}.flow-card.rev h3{color:var(--grn)}
+.greet{background:var(--elm-soft);border-radius:10px;padding:10px 14px;color:#17563a;font-weight:700;margin-bottom:10px}
+.linkbtn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#FFFDF7,#F6EFDD);color:#1F4A39;border:2px solid #B0842E;border-radius:999px;padding:11px 22px;font-weight:800;font-size:15px;line-height:1.5;text-decoration:none;margin:10px 0;box-shadow:0 2px 7px rgba(20,50,35,.05);transition:transform .18s ease,box-shadow .18s ease}.linkbtn:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(20,50,35,.07)}
+.law-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media(max-width:600px){.law-grid{grid-template-columns:1fr}}
+.law-grid > div{background:#fff;border:1px solid var(--line);border-radius:12px 8px 13px 9px/9px 12px 8px 13px;padding:10px 13px;font-size:15px}
+.law-grid small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+
+/* الشريط الجانبي/الأهداف */
+.two{display:grid;grid-template-columns:.9fr 1.4fr;gap:16px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.obj{margin-bottom:8px;display:flex;gap:9px;align-items:flex-start}
+.obj .n{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:13.5px;background:var(--elm)}
+.obj .n.o{background:var(--gold);color:#3a2a06}.obj .n.g{background:var(--grn)}.obj .n.p{background:#7a5cc0}
+.obj span.t{font-size:15.5px;line-height:1.8}
+.mini{font-size:15px;line-height:1.8;color:var(--ink)}
+.mini .src{color:var(--muted);font-size:13.5px}
+
+/* سير اللقاء */
+.flow{position:relative;padding-inline-start:26px}
+.flow::before{content:"";position:absolute;inset-inline-start:8px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--elm),var(--gold))}
+.step{position:relative;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:13px 9px 14px 8px/8px 13px 9px 14px;padding:13px 17px;box-shadow:var(--shadow-sm)}
+.step::before{content:"";position:absolute;inset-inline-start:-24px;top:17px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--elm)}
+.step b.k{color:var(--elm)}
+
+.story{background:#fff8ec;border:1px solid #ebd9a8;border-radius:16px 9px 18px 10px/10px 16px 9px 18px;padding:0;overflow:hidden;box-shadow:var(--shadow-sm);margin-top:6px}
+.story .h{background:linear-gradient(90deg,var(--gold),#b98a2a);color:#fff;padding:11px 18px;font-weight:700;font-size:16px}
+.story .h span{font-weight:400;opacity:.9;font-size:13.5px}
+.story .b{padding:14px 18px}
+.story .b p{margin-bottom:8px}
+
+/* التغذية الراجعة */
+.feedback{border-inline-start:5px solid var(--grn)}
+.feedback h3{color:var(--grn);font-size:16px;margin-bottom:8px}
+.feedback ol{margin-inline-start:20px;font-size:16px;line-height:2}
+.note{color:var(--muted);font-size:14.5px;margin-top:8px}
+
+/* اختيارات الأنشطة */
+.actbar{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#3a2a06;border-radius:14px 14px 0 0;font-weight:700;padding:11px;text-align:center;margin-top:8px}
+.actgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}
+@media(max-width:600px){.actgrid{grid-template-columns:1fr}}
+.actgrid > div{padding:13px 16px;border:1px solid #f0e8da;font-size:15px;line-height:1.85}
+.actgrid .t{color:var(--t1);font-weight:700;display:block;margin-bottom:5px}
+.actgrid .bd{color:var(--elm);font-weight:700}
+
+/* كفارة */
+.dua{text-align:center;background:linear-gradient(135deg,var(--t1),var(--grn));color:#fff;border-radius:18px 10px 20px 11px/11px 18px 10px 20px;padding:24px;box-shadow:var(--shadow);margin-top:16px}
+.dua .l{color:var(--gold);font-size:15px;letter-spacing:.5px;margin-bottom:6px}
+.dua .x{font-size:21px;line-height:2}
+
+/* info bar */
+.info{background:var(--elm-soft);border:1px solid #bcdcc7;color:#17563a;border-radius:12px 8px 13px 9px/9px 12px 8px 13px;padding:11px 15px;font-size:15.5px;font-weight:600;margin-bottom:14px}
+
+/* التقويم */
+.taq{border-top:4px solid var(--elm)}
+.taq.t{border-top-color:var(--gold2)}.taq.n{border-top-color:var(--grn)}
+.taq h3{font-size:16px;font-weight:700;margin-bottom:10px}
+.taq.q h3{color:var(--elm)}.taq.t h3{color:#b0851a}.taq.n h3{color:var(--grn)}
+.taq ul{list-style:none}
+.taq li{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-size:15.5px;line-height:1.8}
+.taq li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px}
+
+/* con-grid (قيم/مفاهيم/مؤشرات) */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.cg{grid-template-columns:1fr}}
+.ci{background:#fff;border:1px solid var(--line);border-radius:12px 8px 13px 9px/9px 12px 8px 13px;padding:11px 14px}
+.ci .term{color:var(--elm);font-weight:700;font-size:15.5px;margin-bottom:3px}
+.ci .def{font-size:15px;line-height:1.8}
+.steps{list-style:none;margin-top:6px}
+.steps li{display:flex;gap:9px;margin-bottom:7px;font-size:15.5px;line-height:1.85}
+.steps li::before{content:"•";color:var(--gold);font-weight:900;font-size:18px;line-height:1.2}
+.cardgold{border-top:4px solid var(--gold)}
+.cardpurple{border-top:4px solid #7a5cc0}
+.cardblue{border-top:4px solid var(--t2)}
+.card > .lbl.gold{border-color:var(--gold)}
+
+/* الآداب */
+.adab{border-radius:14px 8px 15px 9px/9px 14px 8px 15px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm);margin-bottom:14px;background:#fff}
+.adab .h{background:linear-gradient(90deg,var(--elm),#1b5e34);color:#fff;padding:11px 16px;font-weight:700;font-size:16px}
+.adab .b{padding:14px 16px}
+.adab .row{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;font-size:15.5px;line-height:1.8}
+.tag{flex:none;border-radius:8px;font-weight:700;font-size:13.5px;padding:3px 11px;color:#fff}
+.tag.s{background:#c46b2e}.tag.r{background:var(--t2)}.tag.v{background:var(--grn)}
+.adab .link{background:#F4EDDE;border:1px dashed #ebd9a8;border-radius:10px;color:#8a6410;font-size:15px;padding:8px 12px;margin-top:6px}
+
+/* تحضيرات ولي الأمر */
+.par{margin-bottom:12px}
+.par .h{color:var(--t1);font-weight:700;font-size:16.5px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.hs{display:flex;gap:9px;align-items:flex-start;margin-bottom:6px;font-size:15.5px;line-height:1.8}
+.hs .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--elm);color:#fff;display:grid;place-items:center;font-size:13.5px}
+.after{background:#f2faf5;border:1px solid #bfe0cd;border-radius:9px;padding:6px 12px;margin-top:5px;font-size:14.5px;color:#0A5030;font-style:italic}
+.pq{background:var(--elm-soft);border-radius:10px;color:#17563a;padding:8px 12px;margin:5px 0;font-size:15px;font-weight:600}
+.msg{border-inline-start:5px solid var(--grn);font-size:15.5px;line-height:1.95}
+.msg .l{color:var(--grn);font-weight:700;margin-bottom:6px}
+
+/* الحصيلة */
+table.voc{border-collapse:separate;border-spacing:0;width:100%;border:1px solid var(--line);border-radius:12px 8px 13px 9px/9px 12px 8px 13px;overflow:hidden;margin-top:4px}
+table.voc th{background:var(--elm);color:#fff;font-size:15px;padding:10px 12px;text-align:start}
+table.voc td{font-size:15px;line-height:1.8;padding:10px 12px;border-top:1px solid var(--line)}
+table.voc .w{color:var(--elm);font-weight:700}
+
+/* المراجع */
+.refblock{margin-bottom:14px}
+.refblock .h{color:var(--t1);font-weight:700;font-size:16px;margin-bottom:4px}
+.refblock .sub{color:var(--muted);font-size:14.5px;margin-bottom:8px}
+.refitem{display:flex;gap:10px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:10px 0}
+.rbadge{flex:none;border-radius:999px;font-size:12.5px;font-weight:700;padding:3px 10px;color:#fff}
+.rbadge.q{background:var(--grn)}.rbadge.t{background:var(--t2)}.rbadge.p{background:#7a5cc0}.rbadge.d{background:#546e7a}
+.refitem .tt{font-size:15.5px;font-weight:700}
+.refitem .dd{color:var(--muted);font-size:14.5px}
+.reflink{color:var(--t2);font-size:14.5px;text-decoration:underline;margin-inline-end:8px}
+
+/* الأركان */
+.chero h2{margin-bottom:6px}
+.chero p{color:var(--muted);font-size:15.5px}
+.caution{background:#F4EDDE;border:1px dashed #ebd9a8;border-radius:12px 8px 13px 9px/9px 12px 8px 13px;padding:11px 15px;color:#8a6410;font-size:15px;margin:12px 0}
+.corner{border-radius:18px 10px 20px 11px/11px 18px 10px 20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm);margin-bottom:16px;background:#fff}
+.corner .h{padding:13px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.corner .h .k{background:rgba(255,255,255,.2);border-radius:999px;padding:4px 13px;font-size:14.5px}
+.corner .h h4{font-size:17px}
+.corner .b{padding:16px 18px}
+.cfield{margin-bottom:10px}
+.cfield b{color:var(--elm);font-size:15px;display:block;margin-bottom:2px}
+.cfield p,.cfield li{font-size:15px;line-height:1.8}
+.cfield ol{margin-inline-start:20px}
+.faith{background:#F4EDDE;border:1px dashed #ebd9a8;border-radius:10px;color:#8a6410;padding:10px 14px;margin-top:8px;font-size:15px}
+
+.foot{text-align:center;color:var(--muted);font-size:14.5px;margin-top:34px}
+/* ==== إثراء الدليل ==== */
+.sig-video{margin:10px 0;border:1px solid var(--line);border-radius:12px 8px 13px 9px/9px 12px 8px 13px;overflow:hidden;background:#123f27}
+.sig-video video{display:block;width:100%;max-height:300px;background:#000}
+.sig-video .cap{background:var(--elm-soft);color:#17563a;font-size:13.5px;padding:8px 12px}
+.plan-wrap{overflow-x:auto}
+table.plan{border-collapse:separate;border-spacing:0;width:100%;border:1px solid var(--line);border-radius:12px 8px 13px 9px/9px 12px 8px 13px;overflow:hidden}
+table.plan th{background:var(--t2);color:#fff;font-size:14.5px;padding:9px 12px;text-align:start}
+table.plan td{font-size:14.5px;padding:9px 12px;border-top:1px solid var(--line);line-height:1.7}
+table.plan td:first-child{font-weight:700;color:var(--t1);white-space:nowrap}
+table.plan td.z{color:var(--gold2);font-weight:700;white-space:nowrap;text-align:center}
+table.plan tr.tot td{background:#F4EDDE;font-weight:700;color:#8a6410}
+.central{background:linear-gradient(135deg,#1b5e34,#1E5631);color:#fff;border-radius:14px 8px 15px 9px/9px 14px 8px 15px;padding:14px 18px;margin:6px 0 2px;box-shadow:var(--shadow-sm)}
+.central b{color:#ffe9b8;display:block;margin-bottom:3px}
+.cues{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cue{border:2px dashed #cdbf9e;background:#fffdf6;border-radius:14px 8px 15px 9px/9px 14px 8px 15px;padding:14px;text-align:center}
+.cue .ic{font-size:30px;display:block;margin-bottom:6px}
+.cue .t{font-weight:700;color:var(--t1);font-size:14.5px;display:block}
+.cue .d{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+.cue .tag{display:inline-block;margin-top:7px;background:var(--elm-soft);color:#17563a;border-radius:999px;padding:2px 10px;font-size:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.gitem{border:1px solid var(--line);border-radius:14px 8px 15px 9px/9px 14px 8px 15px;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm)}
+.gitem .imgwrap{background:#f6f1e6;height:180px;overflow:hidden}
+.gitem img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.gitem .cap{padding:9px 12px;font-size:14px;font-weight:700;color:var(--t1);text-align:center}
+.gitem .cap small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px}
+.step-media{margin:9px auto 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:330px;box-shadow:var(--shadow-sm)}
+.step-media img{display:block;width:100%;height:auto}
+.step-media .cap{background:var(--elm-soft);color:#17563a;font-size:12.5px;padding:5px 10px;text-align:center}
+.actful{border-inline-start:5px solid var(--gold);margin-top:8px}
+.actful h3{color:#8a6410;font-size:17px;margin-bottom:10px}
+.actful .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+@media(max-width:600px){.actful .row2{grid-template-columns:1fr}}
+.miniblock b{color:var(--elm);display:block;margin-bottom:3px;font-size:14.5px}
+.actful ol{margin-inline-start:20px;font-size:15px;line-height:1.95}
+.actful .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-top:8px}
+.actful .opt{background:#f7fbfa;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.7}
+.actful .opt b{color:var(--t2)}
+ol.qa{list-style:none;margin-inline-start:0}
+ol.qa li{margin-bottom:12px}
+ol.qa .q{font-weight:700;color:var(--t1);font-size:15.5px}
+ol.qa .a{display:block;margin-top:3px;background:#f2faf5;border-inline-start:3px solid var(--grn);border-radius:8px;padding:7px 12px;font-size:14.5px;color:#12563a;line-height:1.8}
+ol.qa .a::before{content:"الإجابة النموذجية: ";font-weight:700;color:var(--grn)}
+.strat{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin-bottom:8px}
+.strat .k{flex:none;background:var(--elm-soft);color:#17563a;border-radius:8px;padding:4px 11px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.strat .v{font-size:14.5px;line-height:1.8}
+.means{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.means .m{background:#fff;border:1px solid var(--line);border-radius:12px 8px 13px 9px/9px 12px 8px 13px;padding:12px 14px;border-top:4px solid var(--elm)}
+.means .m.s2{border-top-color:var(--gold2)}.means .m.s3{border-top-color:var(--grn)}.means .m.s4{border-top-color:#7a5cc0}
+.means .m h4{color:var(--t1);font-size:15px;margin-bottom:6px}
+.means .m .i{font-size:13.5px;line-height:1.7;color:var(--ink);display:block;padding-inline-start:12px;position:relative}
+.means .m .i::before{content:"•";color:var(--gold);position:absolute;inset-inline-start:0}
+/* تخطيط: شريط «حول الدرس» جانبي مصغّر + سير اللقاء أوسع */
+.les{display:grid;grid-template-columns:minmax(190px,0.72fr) 1.9fr;gap:16px;align-items:start;margin-top:6px}
+.objgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:600px){.objgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.objgrid{grid-template-columns:1fr}}
+.objgrid .lbl{font-size:13px;margin-bottom:8px;padding-bottom:2px}
+.objgrid .obj{margin-bottom:5px;gap:7px}
+.objgrid .obj .n{width:19px;height:19px;font-size:11.5px;border-radius:6px}
+.objgrid .obj span.t{font-size:13.5px;line-height:1.6}
+@media(max-width:560px){.les{grid-template-columns:1fr}}
+.side .card{padding:12px 14px;margin-bottom:12px}
+.side .card:last-child{margin-bottom:0}
+.side .lbl{font-size:14px;margin-bottom:9px}
+.side .chip{font-size:12.5px;padding:5px 10px}
+.side .mini{font-size:13.5px}
+.side .mini .src{font-size:12px}
+.side-title{font-family:var(--fd);font-weight:700;color:#17563a;font-size:15px;background:var(--elm-soft);border:1px solid #bcdcc7;border-radius:10px;padding:7px 12px;margin-bottom:12px;text-align:center}
+/* أهداف اللقاء داخل الشريط الجانبي: عمود واحد يمنع الفيضان */
+.side .objgrid{grid-template-columns:1fr!important;gap:10px}
+.side .objgrid>div{min-width:0}
+.side .objgrid .obj span.t{font-size:13px;line-height:1.7;word-break:break-word}
+/* ورقة التدريس السريعة (٣ مراحل · خطوات مرجعية) */
+.quick-sheet{margin:16px 0;background:linear-gradient(180deg,#fffdf8,#f4fbf1);border:1px solid rgba(30,86,49,.20);border-radius:18px 10px 20px 11px/11px 18px 10px 20px;box-shadow:var(--shadow-sm);overflow:hidden}
+.quick-sheet .qs-head{background:linear-gradient(90deg,var(--t1),var(--t2));color:#fff;padding:12px 16px;font-family:var(--fd);font-weight:700;font-size:15.5px}
+.quick-sheet .qs-phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:14px}
+.quick-sheet .qs-phase{background:#fff;border:1px solid rgba(30,86,49,.14);border-top:4px solid var(--t2);border-radius:14px 8px 15px 9px/9px 14px 8px 15px;padding:11px 13px}
+.quick-sheet .qs-ph-h{display:flex;align-items:center;gap:7px;color:var(--t1);font-family:var(--fd);font-weight:700;font-size:14px;margin-bottom:8px;flex-wrap:wrap}
+.quick-sheet .qs-n{width:26px;height:26px;border-radius:8px;background:var(--t2);color:#fff;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+.quick-sheet .qs-min{margin-inline-start:auto;background:var(--elm-soft);color:var(--t2);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700}
+.quick-sheet .qs-phase ul{margin:0;padding-inline-start:18px}
+.quick-sheet .qs-phase li{font-size:12.5px;line-height:1.8;margin-bottom:4px}
+.quick-sheet .qs-phase li::marker{color:var(--t2)}
+.quick-sheet .qs-home{margin:0 14px;background:#fbf3e3;border:1px solid #eccf94;border-radius:12px 8px 13px 9px/9px 12px 8px 13px;padding:9px 12px;font-size:12.5px;color:#7a5a10;line-height:1.75}
+.quick-sheet .qs-note{margin:12px 14px 14px;padding:9px 12px;border-radius:12px 8px 13px 9px/9px 12px 8px 13px;background:#fff;border:1px dashed rgba(30,86,49,.35);color:var(--muted);font-size:12px;line-height:1.75}
+/* ===== أداة التاريخ الهجري (تهيئة كتابي) ===== */
+.kitabi-hijri-tool{margin:0 0 12px;background:linear-gradient(135deg,#fffaf0,#f2fbf8);border:1px solid #e6d2a8;border-right:7px solid var(--gold);border-radius:18px 10px 20px 11px/11px 18px 10px 20px;box-shadow:var(--shadow-sm);overflow:hidden;direction:rtl;color:#102d36}
+.kitabi-hijri-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;background:linear-gradient(90deg,#fff,#f7fbfa)}
+.kitabi-hijri-main{display:flex;align-items:center;gap:11px;min-width:0}
+.kitabi-hijri-moon{width:48px;height:48px;border-radius:17px;background:linear-gradient(135deg,var(--t1),var(--t2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:25px;flex:0 0 48px}
+.kitabi-hijri-kicker{font-size:11px;font-weight:800;color:#7a4a00;margin-bottom:2px}
+.kitabi-hijri-date{font-family:var(--fd);font-size:23px;line-height:1.35;font-weight:800;color:#102d36}
+.kitabi-hijri-sub{font-size:11px;line-height:1.7;color:#5e6d70;margin-top:2px}
+.kitabi-hijri-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.kitabi-hijri-actions button{border:1px solid #dcc79c;background:#fff;color:#102d36;border-radius:999px;padding:5px 9px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.kitabi-hijri-actions button:hover{background:#F4EDDE;border-color:var(--gold)}
+.kitabi-hijri-status{font-size:10.5px;color:var(--t2);font-weight:800;min-width:40px;text-align:center}
+.kitabi-hijri-prompt{border-top:1px dashed #e1c991;background:#fffdf7;padding:10px 15px;font-size:12px;line-height:1.9;color:#5a3e00}
+.kitabi-hijri-prompt strong{color:var(--t2)}
+@media(max-width:760px){.kitabi-hijri-top{flex-direction:column;align-items:flex-start}.kitabi-hijri-actions{justify-content:flex-start}.kitabi-hijri-date{font-size:19px}}
+.mainflow .sec-head{margin-top:0}
+.mainflow .flow{padding-inline-start:24px}
+/* ==== تحسينات حديثة هادئة + شعار ==== */
+.gq-progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:120;background:linear-gradient(90deg,var(--gold),var(--elm));transition:width .12s ease-out}
+.gq-top{position:fixed;bottom:22px;inset-inline-start:22px;width:46px;height:46px;border-radius:50%;background:var(--elm);color:#fff;border:0;cursor:pointer;display:grid;place-items:center;font-size:22px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s;z-index:110}
+.gq-top.show{opacity:1;pointer-events:auto;transform:none}
+.gq-lb{position:fixed;inset:0;background:rgba(8,28,30,.88);display:none;place-items:center;z-index:200;padding:26px;cursor:zoom-out}
+.gq-lb.open{display:grid}
+.gq-lb figure{margin:0;text-align:center;max-width:96vw}
+.gq-lb img{max-width:96vw;max-height:86vh;border-radius:12px 8px 13px 9px/9px 12px 8px 13px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+.gq-lb .cap{color:#fff;font-size:15px;margin-top:10px;font-family:var(--fd)}
+.gq-lb .close{position:absolute;top:16px;inset-inline-start:18px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:20px;cursor:pointer}
+.gitem img,.step-media img{cursor:zoom-in}
+.gitem .imgwrap{position:relative}
+.gitem .imgwrap:has(img)::after{content:"";position:absolute;bottom:6px;inset-inline-end:6px;width:30px;height:30px;background:url('brand/seedling.webp') center/contain no-repeat;opacity:.9;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));pointer-events:none}
+.copy-btn{margin-inline-start:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:inherit;border-radius:8px;padding:3px 10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--fb);vertical-align:middle}
+.copy-btn:hover{background:rgba(255,255,255,.3)}
+.copy-btn.copied{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
+
+/* تطوير-النشاط: تخطيط صندوق النشاط المصاحب */
+.actful .miniblock{margin-top:15px}
+.actful .row2 .miniblock{margin-top:0}
+.actful .miniblock>b{display:block;color:var(--t1);font-size:14px;font-weight:700;padding:6px 13px;margin-bottom:9px;border-inline-start:4px solid var(--gold);border-radius:0 9px 9px 0;background:linear-gradient(90deg,rgba(199,154,59,.16),rgba(199,154,59,.03))}
+.actful ol{margin-top:2px;padding-inline-start:8px}
+.actful ol li{margin-bottom:6px}
+.actful .opts{margin-top:2px}
+
+.flow-card.belief{border-inline-start:5px solid var(--t1)}
+.flow-card.belief h3{color:var(--t1);font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+
+/* ===== توحيد أيقونات الدليل (الخيار أ) ===== */
+.sec-head .num{background:#EEF4F1!important;border:1px solid #D6E5DF;color:#1F4A39!important;box-shadow:none!important}
+.sec-head .num .gi-svg,.sec-head .num .gi{width:22px;height:22px}
+h2 .gi,h3 .gi{vertical-align:-.18em}
+</style>
+<style id="wa-msg-css">
+.wa-wrap{margin:8px 0 2px}
+.wa{max-width:440px;margin:0 auto;border-radius:16px 9px 18px 10px/10px 16px 9px 18px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.18);background:#ECE5DD;direction:rtl}
+.wa-head{background:#128C7E;color:#fff;display:flex;align-items:center;gap:10px;padding:9px 12px}
+.wa-head .bk{font-size:22px;line-height:1;opacity:.9}
+.wa-head .av{width:40px;height:40px;border-radius:50%;background:#fff;overflow:hidden;display:grid;place-items:center;flex:none}
+.wa-head .av img{width:34px;height:34px;object-fit:contain}
+.wa-head .who{flex:1;min-width:0}
+.wa-head .nm{font-family:var(--fd);font-weight:700;font-size:15.5px;line-height:1.2}
+.wa-head .st{font-size:11.5px;opacity:.85;margin-top:1px}
+.wa-head .ics{display:flex;gap:15px;align-items:center;opacity:.92}
+.wa-head .ics svg{width:19px;height:19px;fill:#fff}
+.wa-body{background:#ECE5DD;background-image:radial-gradient(rgba(0,0,0,.028) 1px,transparent 1px);background-size:18px 18px;padding:16px 12px 12px;display:flex;flex-direction:column}
+.wa-day{align-self:center;background:#e2f2ea;color:#5a7a68;font-size:11px;border-radius:8px;padding:3px 12px;margin-bottom:12px;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.wa-bub{position:relative;background:#DCF8C6;border-radius:12px 12px 12px 4px;padding:8px 12px 6px;max-width:90%;margin-inline-end:auto;box-shadow:0 1px 1.5px rgba(0,0,0,.13)}
+.wa-bub::after{content:"";position:absolute;top:0;inset-inline-start:-7px;width:0;height:0;border:7px solid transparent;border-top-color:#DCF8C6;border-inline-start:0}
+.wa-text{font-family:var(--fb);font-size:14px;line-height:1.95;color:#0b1f14;white-space:pre-wrap}
+.wa-text strong{font-weight:700;color:#075E54}
+.wa-text em{font-style:italic;color:#1a3a2a}
+.wa-meta{display:flex;align-items:center;gap:4px;justify-content:flex-start;margin-top:4px}
+.wa-meta .t{font-size:11px;color:#5a7768}
+.wa-meta .ck{width:17px;height:11px}
+.wa-foot{background:#F0F0F0;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.wa-foot .inp{flex:1;background:#fff;border-radius:22px;padding:9px 15px;color:#9aa5a0;font-size:13px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.wa-send{flex:none;background:#128C7E;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(18,140,126,.4)}
+.wa-send svg{width:20px;height:20px;fill:#fff}
+.wa-copybar{max-width:440px;margin:10px auto 0;display:flex;justify-content:center}
+.copy-btn.wa-copy{background:#128C7E;border:0;color:#fff;border-radius:999px;padding:9px 20px;font-family:var(--fb);font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;vertical-align:middle;margin:0}
+.copy-btn.wa-copy:hover{background:#0f7568}
+.copy-btn.wa-copy.copied{background:#2e9e5b}
+.wa-hint{max-width:440px;margin:8px auto 0;text-align:center;color:#6b7a72;font-size:12px;line-height:1.75}
+.wa-hint code{background:#eef3ef;border-radius:4px;padding:0 4px;font-size:11.5px;color:#075E54}
+</style>
+<style id="voc-web-css">
+.voc-web{position:relative;container-type:inline-size;max-width:680px;margin:2px auto 6px;background:transparent}
+.voc-web>img{display:block;width:100%;height:auto;aspect-ratio:1448/1086}
+.voc-web .vw{position:absolute;transform:translate(-50%,-50%);text-align:center;font-family:var(--fd,'AlAwwal',serif);color:#3a2f22;white-space:nowrap;line-height:1;z-index:2;animation:vwfade .7s ease both}
+.voc-web .vw::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1;border-radius:50%;
+  width:max(4.4em,calc(100% + 1.7em));height:max(1.7em,calc(100% + 1em));
+  background:radial-gradient(ellipse,#F3EBD6 0%,#F3EBD6 52%,rgba(243,235,214,.55) 70%,rgba(243,235,214,0) 82%)}
+.voc-web .vw.center{font-weight:700;font-size:clamp(21px,4.5cqw,33px)}
+.voc-web .vw.center::before{width:max(5em,calc(100% + 1.8em));height:max(2em,calc(100% + 1.1em))}
+.voc-web .vw.branch{font-size:clamp(13px,2.95cqw,19px)}
+@keyframes vwfade{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion:reduce){.voc-web .vw{animation:none}}
+</style>
+<style id="actful-v2">
+.card.actful{padding:0;overflow:hidden;border:1px solid #ece1c6;border-radius:20px;
+  background:linear-gradient(180deg,#fffdf9,#fbf6ec);box-shadow:0 14px 34px rgba(20,64,46,.10)}
+.card.actful>h3{margin:0;background:linear-gradient(120deg,#1F4A39,#0E6E6B);color:#fff;font-family:var(--fd);
+  font-weight:700;font-size:18.5px;line-height:1.4;padding:15px 56px 15px 20px;position:relative}
+.card.actful>h3::before{content:"";position:absolute;inset-inline-start:17px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h2.5a1.8 1.8 0 1 1 3.5 0H13V6.5a1.8 1.8 0 1 1 0-3.5'/%3E%3Cpath d='M13 3h4a1 1 0 0 1 1 1v4h1.5a1.8 1.8 0 1 1 0 3.5H18v4a1 1 0 0 1-1 1h-4'/%3E%3Cpath d='M13 20a1.8 1.8 0 1 1-3.5 0H6a1 1 0 0 1-1-1v-4H3.5a1.8 1.8 0 1 1 0-3.5H5V9'/%3E%3C/svg%3E") center/contain no-repeat}
+.card.actful>h3::after{content:"نشاطٌ تطبيقيّ";position:absolute;inset-inline-end:15px;top:50%;transform:translateY(-50%);
+  font-family:var(--fb);font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.card.actful>*:not(h3){margin-inline:20px}
+
+/* الهدف / الأدوات */
+.card.actful .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 20px 4px}
+@media(max-width:600px){.card.actful .row2{grid-template-columns:1fr}}
+.card.actful .row2 .miniblock{background:#fff;border:1px solid #ece3d2;border-radius:14px 8px 15px 9px/9px 14px 8px 15px;
+  padding:12px 14px 13px;padding-inline-start:46px;box-shadow:0 3px 10px rgba(20,64,46,.05);position:relative;
+  font-size:14.5px;line-height:1.8;color:var(--ink)}
+.card.actful .row2 .miniblock:first-child{border-top:3px solid var(--t2)}
+.card.actful .row2 .miniblock:last-child{border-top:3px solid var(--gold)}
+.card.actful .row2 .miniblock::before{content:"";position:absolute;inset-inline-start:13px;top:13px;width:23px;height:23px}
+.card.actful .row2 .miniblock:first-child::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C6A4D' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%232C6A4D'/%3E%3C/svg%3E") center/contain no-repeat}
+.card.actful .row2 .miniblock:last-child::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8862B' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-5 9 5v8l-9 5-9-5z'/%3E%3Cpath d='M3 8l9 5 9-5'/%3E%3Cpath d='M12 13v8'/%3E%3C/svg%3E") center/contain no-repeat}
+.card.actful .row2 .miniblock>b{display:block;font-family:var(--fd);font-weight:700;color:var(--t1);font-size:15px;margin-bottom:4px;background:none;border:0;padding:0}
+
+/* عناوين الأقسام (miniblock خارج row2) */
+.card.actful>.miniblock{margin-top:17px}
+.card.actful>.miniblock>b{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;margin:0 0 10px;
+  color:var(--t1);font-family:var(--fd);font-weight:700;font-size:16px}
+.card.actful>.miniblock>b::before{content:"";width:5px;height:19px;border-radius:3px;
+  background:linear-gradient(var(--gold),var(--gold2));display:inline-block}
+
+/* خطوات التنفيذ — بطاقات مرقّمة */
+.card.actful>ol{list-style:none;counter-reset:step;margin:4px 20px 0;padding:0}
+.card.actful>ol>li{counter-increment:step;position:relative;background:#fff;border:1px solid #eee4d3;border-radius:13px 9px 14px 8px/8px 13px 9px 14px;
+  padding:13px 15px;padding-inline-start:54px;margin-bottom:9px;font-size:14.5px;line-height:1.8;color:var(--ink);box-shadow:0 2px 8px rgba(20,64,46,.04)}
+.card.actful>ol>li::before{content:counter(step);position:absolute;inset-inline-start:11px;top:50%;transform:translateY(-50%);
+  width:31px;height:31px;border-radius:50%;background:linear-gradient(135deg,#2C6A4D,#0E6E6B);color:#fff;
+  font-family:var(--fd);font-weight:700;font-size:15.5px;display:grid;place-items:center;box-shadow:0 3px 9px rgba(14,110,107,.32)}
+
+/* أسئلة / اختيارات — رقائق */
+.card.actful .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:2px 20px 0}
+.card.actful .opt{background:#f6faf8;border:1px solid #dceae3;border-radius:12px 8px 13px 9px/9px 12px 8px 13px;padding:11px 13px;font-size:14px;line-height:1.75;color:var(--ink)}
+.card.actful .opt b{display:inline-block;color:#fff;background:var(--t2);border-radius:7px;padding:1px 9px;font-size:12.5px;margin-bottom:3px}
+
+/* صور النشاط (معرض مصغّر) */
+.card.actful .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:2px 20px 0}
+.card.actful .gitem{border:1px solid var(--line);border-radius:12px 8px 13px 9px/9px 12px 8px 13px;overflow:hidden;background:#fff}
+.card.actful .imgwrap{height:120px;background:linear-gradient(135deg,#F4EDDE,#e9f2ee);display:grid;place-items:center;overflow:hidden}
+.card.actful .imgwrap img{width:100%;height:100%;object-fit:cover}
+.card.actful .cap{padding:8px 10px;font-size:12.5px;color:var(--t1);font-weight:700;line-height:1.5}
+.card.actful .cap small{display:block;color:var(--muted);font-weight:400;font-size:11.5px;margin-top:2px}
+
+/* دعاء الختام */
+.card.actful .central{margin:16px 20px 20px;background:linear-gradient(135deg,#1F4A39,#0E6E6B);color:#fff;
+  border-radius:16px 9px 18px 10px/10px 16px 9px 18px;padding:15px 18px;padding-inline-start:52px;position:relative;box-shadow:0 8px 20px rgba(14,110,107,.22)}
+.card.actful .central::before{content:"";position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffe9b8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20c0-8 5-14 16-15-1 10-7 15-16 15z'/%3E%3Cpath d='M4 20c3-6 7-9 12-10'/%3E%3C/svg%3E") center/contain no-repeat}
+.card.actful .central b{color:#ffe9b8;display:block;margin-bottom:3px;font-family:var(--fd)}
+
+/* اختيارات إضافية */
+.actbar{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#3a2a06;border-radius:14px 8px 15px 9px/9px 14px 8px 15px;font-weight:700;
+  font-family:var(--fd);padding:12px;text-align:center;margin-top:18px;font-size:15px;box-shadow:0 6px 16px rgba(199,154,59,.22)}
+.actgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:600px){.actgrid{grid-template-columns:1fr}}
+.actgrid>div{background:#fff;border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:12px 8px 13px 9px/9px 12px 8px 13px;
+  padding:12px 15px;font-size:14px;line-height:1.8;box-shadow:0 3px 10px rgba(20,64,46,.04)}
+.actgrid .t{color:var(--t1);font-family:var(--fd);font-weight:700;display:block;margin-bottom:6px;font-size:14.5px}
+.actgrid .bd{color:var(--elm);font-weight:700}
+</style>
+
+<style id="actscene-css">
+.card.actful>.actscene{margin-inline:0;padding:14px 18px 8px;text-align:center}
+.actscene .scene-lbl{font-family:var(--fb);font-size:11.5px;font-weight:700;color:var(--gold);letter-spacing:.3px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.actscene .scene-lbl::before,.actscene .scene-lbl::after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,rgba(199,154,59,.6))}
+.actscene .scene-lbl::after{background:linear-gradient(90deg,rgba(199,154,59,.6),transparent)}
+.actscene svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;border-radius:14px 8px 15px 9px/9px 14px 8px 15px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap"/>
+<style id="qv-amiri">.qv,.ayah,.ayah-cell,.lafz,.aya{font-family:'Amiri','Noto Naskh Arabic',serif!important}.wcard,.wcard.g,.wcard.a,.wcard.p{background:#fff!important;box-shadow:none!important}.mcard2.aya,.aya.mcard2{background:#fff!important;box-shadow:none!important}</style>
+<style id="ghars-box-identity">
+.dua,.central{background:#fff!important;color:#1E2E29!important;border:1px solid #EAE2D3!important;box-shadow:0 12px 26px rgba(20,40,35,.06)!important;border-radius:14px!important}
+.dua .copy-btn,.central .copy-btn{background:#EEF4F1!important;border:1px solid #EAE2D3!important;color:#1E5631!important}
+.quick-sheet,.kitabi-hijri-tool{background:#fff!important;border:1px solid #EAE2D3!important;border-radius:14px!important}
+.kitabi-hijri-prompt{background:#fff!important}
+.taq h3{color:#1E5631}
+.cardblue h3,.cardblue h4,.cardblue .lbl{color:#1E5631}
+.cardgold h3,.cardgold h4{color:#B0842C}
+.cardgold .lbl{color:#B0842C;border-color:#EABF7A}
+.cardpurple h3,.cardpurple h4,.cardpurple .lbl{color:#7A5CC0;border-color:#C9B8EA}
+.flow-card.law .lbl,.flow-card.law h3,.flow-card.law h4{color:#B0842C}
+.flow-card.belief .lbl,.flow-card.sig .lbl,.flow-card.rev .lbl{color:#1E5631}
+.taq .gi,.cardblue .gi{--ic-t:#1E5631}
+.cardgold .gi,.flow-card.law .gi{--ic-t:#B0842C}
+.cardpurple .gi{--ic-t:#7A5CC0}
+.story .h,.adab .h,.corner .h{background:#fff!important;border-bottom:1px solid #EAE2D3!important}
+.adab .h,.adab .h h4,.corner .h,.corner .h h4{color:#1E5631!important}
+.story .h,.story .h h4{color:#B0842C!important}
+.qs-head,.actbar,.kitabi-hijri-top{background:#fff!important;border-bottom:1px solid #EAE2D3!important}
+.qs-head,.qs-head *{color:#1E5631!important}
+.actbar,.actbar *{color:#B0842C!important}
+.actful .imgwrap{background:#F7F4ED!important}
+.actful .miniblock>b{background:transparent!important}
+h3,h4{border-bottom:2px solid #E7C98B!important;padding-bottom:7px!important;margin-bottom:11px!important}
+.cover h3,.cover h4,.wa h3,.wa h4,.wa-head *,.central h4:only-child{border-bottom:0!important;padding-bottom:0!important}
+.h,.story .h,.adab .h,.corner .h,.side-title,.qs-head,.actbar,.par .h,.refblock .h{border-bottom:2px solid #E7C98B!important;padding-bottom:7px!important;margin-bottom:9px!important}
+.wa-head,.wa-head *{border-bottom:0!important;padding-bottom:0!important}
+b.k{background:rgba(30,86,49,.10)!important;padding:2px 10px!important;border-radius:7px!important}
+.qa .a{background:rgba(30,86,49,.10)!important;color:#15502F!important;padding:1px 9px!important;border-radius:6px!important}
+.central>b{color:#1E5631!important}
+.actgrid .t{display:inline-block!important;padding:3px 11px!important;border-radius:8px!important;margin-bottom:7px!important;font-weight:700!important;border-bottom:0!important}
+.actgrid>div:nth-child(1) .t{background:rgba(30,86,49,.12)!important;color:#1E5631!important}
+.actgrid>div:nth-child(2) .t{background:rgba(176,132,44,.17)!important;color:#8A5A12!important}
+.actgrid>div:nth-child(3) .t{background:rgba(14,110,107,.14)!important;color:#0E6E6B!important}
+.actgrid>div:nth-child(4) .t{background:rgba(122,92,192,.14)!important;color:#5A3F9A!important}
+.dua{background:linear-gradient(150deg,#0F5747,#123f27)!important;border:1px solid rgba(214,154,51,.5)!important;text-align:center!important;box-shadow:0 16px 34px rgba(15,45,32,.28)!important;padding:22px!important;border-radius:16px!important}
+.dua .seal{color:#D69A33;font-size:20px;margin-bottom:7px;letter-spacing:2px}
+.dua .l{color:#E7C98B!important;font-family:var(--fd)!important;border-bottom:0!important;letter-spacing:1px}
+.dua .x{font-family:'Amiri','Noto Naskh Arabic',serif!important;font-size:20px!important;line-height:2!important;color:#F6EFDD!important}
+.hadith{background:#fff!important;box-shadow:none!important;font-family:'Amiri','Noto Naskh Arabic',serif!important;border:1px solid #EAE2D3!important}
+.hadith::before{color:#8A6410!important;background:transparent!important;padding:0!important;font-family:var(--fd)!important;display:block;font-size:12px;font-weight:700;margin-bottom:6px;letter-spacing:.5px}
+.hadith .ref{font-family:var(--fb)!important}
+.acards-lead{background:#fff!important;border:1px solid #EAE2D3!important}
+</style>
+<style id="ghars-wahy-frame">
+/* Revelation boxes family: ayah = gold illuminated frame + rosette; hadith = green twin. Amiri, centered. */
+.ayah,.hadith,.mc-ayah{background:#fff!important;border:1px solid #EAE2D3!important;border-radius:16px!important;padding:30px 26px 24px!important;box-shadow:0 12px 30px rgba(20,40,35,.07)!important;text-align:center!important;position:relative!important;overflow:visible!important;margin:22px 0 16px!important;font-family:'Amiri','Scheherazade New','Noto Naskh Arabic',serif!important;color:#1a1a1a!important;line-height:2.15!important}
+/* gold rosette medallion (top-center) for ayah */
+.ayah::before,.mc-ayah::before{content:"\06DE"!important;position:absolute!important;inset-inline:auto!important;top:-15px!important;bottom:auto!important;right:auto!important;left:50%!important;transform:translateX(-50%)!important;width:34px!important;height:34px!important;padding:0!important;border-radius:50%!important;background:#fff!important;border:1.5px solid #E7C98B!important;color:#B0842C!important;display:grid!important;place-items:center!important;font-size:16px!important;font-family:'Amiri',serif!important;box-shadow:none!important;letter-spacing:0!important}
+/* gold inner frame for ayah (neutralizes the old vertical rule) */
+.ayah::after,.mc-ayah::after{content:""!important;position:absolute!important;inset-inline:auto!important;inset-block:auto!important;top:9px!important;left:9px!important;right:auto!important;bottom:auto!important;width:calc(100% - 18px)!important;height:calc(100% - 18px)!important;background:none!important;opacity:1!important;border:1.5px solid #E7C98B!important;border-radius:11px!important;pointer-events:none!important;transform:none!important}
+/* ayah citation pill: ochre */
+.ayah .ref,.mc-ayah .ref{position:relative!important;display:inline-block!important;margin-top:12px!important;font-family:var(--fb),'Segoe UI',sans-serif!important;font-weight:700!important;font-size:12.5px!important;color:#B07C22!important;background:#fff!important;border:1px solid #EEDFC0!important;border-radius:999px!important;padding:2px 12px!important;letter-spacing:.3px!important}
+/* verse/ayah text sits above the frame */
+.ayah *:not(.ref){position:relative!important}
+/* hadith: green pill label (hadith nabawi) top-center */
+.hadith::before{content:"\062D\062F\064A\062B\064C\0020\0646\0628\0648\064A\0651"!important;position:absolute!important;inset-inline:auto!important;top:-13px!important;bottom:auto!important;right:auto!important;left:50%!important;transform:translateX(-50%)!important;background:#fff!important;border:1.5px solid #BFD8C5!important;color:#1E5631!important;padding:3px 13px!important;border-radius:999px!important;font-family:var(--fd),'Amiri',serif!important;font-size:11.5px!important;font-weight:700!important;box-shadow:none!important;letter-spacing:.2px!important}
+/* hadith green inner frame */
+.hadith::after{content:""!important;position:absolute!important;inset-inline:auto!important;inset-block:auto!important;top:9px!important;left:9px!important;right:auto!important;bottom:auto!important;width:calc(100% - 18px)!important;height:calc(100% - 18px)!important;background:none!important;opacity:1!important;border:1.5px solid #BFD8C5!important;border-radius:11px!important;pointer-events:none!important;transform:none!important}
+.hadith{font-size:20px!important;color:#233333!important}
+.hadith .ref{position:relative!important;display:inline-block!important;margin-top:12px!important;font-family:var(--fb),'Segoe UI',sans-serif!important;font-weight:700!important;font-size:12.5px!important;color:#1E5631!important;background:#fff!important;border:1px solid #EAE2D3!important;border-radius:999px!important;padding:2px 12px!important}
+.hadith>*:not(.ref){position:relative!important}
+</style>
+
+<style id="ghars-subject-accent">
+/* subject color drives accents (icon/eyebrow/heading/underline/highlight). ayah+hadith+dua stay brand. ASCII only. */
+:root{--sc:#1E5631;--sc-soft:#E7F0EA;--sc-deep:#12401F}
+/* underline under titles -> material color */
+h3,h4,.h,.story .h,.adab .h,.corner .h,.side-title,.qs-head,.actbar,.par .h,.refblock .h{border-bottom-color:var(--sc)!important}
+/* heading + label text -> material deep */
+h3,h4,.taq h3,.cardblue h3,.cardblue h4,.cardblue .lbl,.cardgold h3,.cardgold h4,.cardgold .lbl,.flow-card.law .lbl,.flow-card.law h3,.flow-card.law h4,.flow-card.belief .lbl,.flow-card.sig .lbl,.flow-card.rev .lbl,.adab .h,.adab .h h4,.corner .h,.corner .h h4,.story .h,.story .h h4,.central>b,.qs-head,.qs-head *,.actbar,.actbar *{color:var(--sc-deep)!important}
+/* keep cover headings white (over image) */
+.cover h1,.cover h2,.cover h3,.cover h4,.cover .ttl{color:#fff!important}
+/* unified icons -> clean single-hue material: soft fill (--ic-t) + material line (--gi-ln). fixes the leftover teal line fallback var(--gi-ln,#00575C) */
+.gi svg,.gi .gi-svg{--ic-t:var(--sc-soft)!important;--gi-ln:var(--sc)!important}
+.gi{color:var(--sc)!important;--ic-t:var(--sc-soft)!important;--gi-ln:var(--sc)!important}
+.qs-n{background:var(--sc)!important}
+.qs-min{color:var(--sc)!important}
+/* lesson tabs -> material color (were --elm/green); deep shade for filled active = readable on all materials */
+.tab.active,.tab.gold.active{background:var(--sc-deep)!important;border-color:var(--sc-deep)!important;color:#fff!important}
+.tab:hover{background:#fff!important;border-color:var(--sc)!important;color:var(--sc-deep)!important}
+.tab.gold:not(.active){background:#fff!important;border-color:var(--sc)!important;color:var(--sc-deep)!important}
+/* cover badge -> material color (was gold) */
+.c-badge{background:var(--sc-deep)!important;color:#fff!important}
+/* cover: material-tinted color layer over the unit-card image (deep-weighted for white-text legibility on all materials) */
+.cover{position:relative!important}
+.cover::before{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(120deg,var(--sc-deep) 12%,var(--sc) 95%)!important;opacity:.35!important;pointer-events:none!important}
+.cover-main{position:relative!important;z-index:2!important}
+/* general highlights -> material soft/deep (activity-option distinct colors are left as-is) */
+b.k{background:var(--sc-soft)!important;color:var(--sc-deep)!important}
+.qa .a{background:var(--sc-soft)!important;color:var(--sc-deep)!important}
+.dua .copy-btn,.central .copy-btn{color:var(--sc-deep)!important}
+/* accompanying activity (actful) -> material (heading h3 already routed above) */
+.actful .opt b{background:var(--sc-deep)!important;color:#fff!important}
+.actful .cap,.actful .miniblock>b,.actscene .scene-lbl{color:var(--sc-deep)!important}
+/* kaffara/closing dua box -> material deep (dark scrim keeps cream/gold text readable); gold seal stays */
+.dua{background:linear-gradient(150deg,rgba(0,0,0,.10),rgba(0,0,0,.34)),var(--sc-deep)!important}
+/* numbering + activity header + markers fully material */
+.sec-head .num,.num{background:var(--sc)!important;border-color:var(--sc)!important;color:#fff!important}
+.sec-head .num .gi,.num .gi{color:#fff!important}
+.sec-head .num .gi svg,.num .gi svg,.num .gi .gi-svg{--ic-t:#fff!important;--gi-ln:#fff!important}
+.actful>ol>li::before{background:var(--sc)!important;color:#fff!important}
+.steps li::before{color:var(--sc)!important}
+.actbar{background:var(--sc-deep)!important;border-color:var(--sc-deep)!important}
+.actbar,.actbar *{color:#fff!important}
+.actbar .gi svg,.actbar .gi .gi-svg{--ic-t:#fff!important;--gi-ln:#fff!important}
+/* activity title header band (.card.actful>h3): was green/teal gradient -> material; text stays white so it never disappears */
+.card.actful>h3{background:var(--sc-deep)!important;color:#fff!important;border-bottom-color:var(--sc-deep)!important}
+.card.actful>h3 .gi svg,.card.actful>h3 .gi .gi-svg{--ic-t:#fff!important;--gi-ln:#fff!important}
+/* lesson-flow timeline: side line -> material gradient; dots smaller + cleaner + material ring */
+.flow::before{background:linear-gradient(var(--sc),var(--sc-deep))!important;width:2px!important}
+.step::before{width:11px!important;height:11px!important;border-width:2px!important;border-color:var(--sc)!important;background:#fff!important;inset-inline-start:-22px!important;top:18px!important;box-shadow:0 0 0 3px #fff!important}
+</style>
+
+<!--GHARS-SKIN-START-->
+<style id="ghars-skin">
+/* ════════════════════════════════════════════════════════════════
+   غرس — طبقة التصميم النظيفة (إعادة بناء من الصفر).
+   تتبع لون المادّة var(--sc)/--sc-deep/--sc-soft، فلا يتضارب لون.
+   القاعدة الحديديّة (لحلّ انهيار التباين):
+     • نصّ المتن  = حبرٌ غامق var(--ink) دائمًا.
+     • العناوين/الوسوم = var(--sc-deep) (غامقٌ مقروء على أيّ سطحٍ فاتح).
+     • لون المادّة var(--sc) = للأيقونات والحدود والتعبئة ذات النصّ الأبيض فقط
+       — لا يُستعمل أبدًا نصًّا صغيرًا على سطحٍ ملوّن.
+     • بلا color-mix · بلا تدرّج في الشارات · بلا أعمدة جانبيّة ملوّنة · زوايا منتظمة.
+   ════════════════════════════════════════════════════════════════ */
+
+:root{
+  --gold:#C79A3B;
+  --ink:#2C2318 !important;
+  --muted:#6E6554 !important;
+  --line:#D7CDB6 !important;        /* حدٌّ دافئٌ مرئيٌّ فعلًا يُعرّف البطاقة */
+  --card:#FFFDF8 !important;
+  --r:16px;
+  --shadow-sm:0 4px 16px rgba(30,45,30,.07) !important;
+  --shadow:0 14px 32px rgba(30,45,30,.11) !important;
+}
+/* درجةٌ افتراضيّةٌ آمنة (أولويّة صفريّة :where) لأيّ درسٍ لا يعرّف --sc، فلا ينكسر؛
+   وأيّ :root{--sc} خاصٌّ بالمادّة يتفوّق عليها تلقائيًّا فلا تطغى على ألوان الموادّ */
+:where(html){--sc:#1E5631;--sc-deep:#12401F;--sc-soft:#E7F0EA}
+
+/* ── عرضٌ أوسع + خطٌّ أكبر وأريح (المعلمة حسّاسة لصغر الخطّ) ── */
+.wrap{max-width:1060px !important}
+.panel{font-size:17px}
+.panel p,.panel li,.panel td,.panel .mini,.panel .opt,.panel .step,.panel .lh-t,.panel .lh-foot{
+  font-size:16.5px !important;line-height:2.0 !important;color:var(--ink) !important}
+
+/* ── زوايا منتظمة بدل المتموّجة (أبرز تلميح «ذكاء») ── */
+.cover,.lhero .lh,.card,.flow-card,.tab,.quick-sheet,.qs-phase,.taq,.law-grid>div,
+.cardblue,.cardgold,.cardpurple,.actful,.corner,.adab,.refblock,.story,.feedback,.msg,
+.par,.dua,.greet,.info,.central,.cue,.faith,.bc-embed,.gq-belief-quran-audio,.gq-surah-audio,
+figure img,.step-media img,video{border-radius:var(--r) !important}
+/* تسوية الزوايا المتموّجة المكتوبة سطرًا */
+[style*="9px 18px"],[style*="8px 13px"],[style*="8px 15px"],[style*="9px 13px"]{border-radius:14px !important}
+
+/* ── إزالة الأعمدة الجانبيّة/العلويّة الملوّنة → حدٌّ رفيعٌ كامل ── */
+.flow-card,.gq-belief-quran-audio,.gq-surah-audio,
+[style*="border-inline-start:5px"],[style*="border-inline-start:4px"],[style*="border-inline-start:3px"],
+[style*="border-right:6px"],[style*="border-right:5px"],[style*="border-right:4px"],[style*="border-right:3px"],
+[style*="border-top:3px"],[style*="border-top:4px"],[style*="border-top:5px"],[style*="border-top:6px"]{
+  border-width:1px !important;border-style:solid !important;border-color:var(--line) !important}
+
+/* ── الغلاف: ترويسةٌ تحريريّة (عنوانٌ كبير + خيطٌ ذهبيّ + شارةٌ عاجيّة بلون المادّة) ── */
+.cover{border-radius:24px !important;min-height:270px !important;box-shadow:0 24px 58px rgba(24,45,32,.26) !important}
+.cover-main{padding:34px 36px !important}
+.cover h1{font-family:var(--fd) !important;font-size:clamp(30px,4.4vw,46px) !important;line-height:1.32 !important;letter-spacing:-.4px !important;margin-bottom:14px !important}
+.cover h1::after{content:"";display:block;width:64px;height:3px;border-radius:3px;margin-top:16px;background:linear-gradient(90deg,#E7B64A,rgba(231,182,74,0))}
+.c-badge{transform:none !important;border-radius:999px !important;background:rgba(251,249,242,.95) !important;color:var(--sc-deep) !important;font-size:12.5px !important;letter-spacing:.3px;padding:7px 16px !important;box-shadow:0 6px 16px rgba(24,45,32,.2) !important}
+.c-meta{color:#eef6f0 !important;font-size:14.5px !important}
+.c-dur{color:var(--sc-deep) !important;background:rgba(251,249,242,.95) !important;border-radius:999px !important;padding:5px 14px !important;font-weight:700}
+
+/* ── رؤوس الأقسام: إيقاعٌ أوسع + عنوانٌ تحريريّ + أيقونةٌ مباشرة بلون المادّة ── */
+.sec-head{margin:48px 0 18px !important;gap:13px !important}
+.panel>.sec-head:first-of-type{margin-top:14px !important}
+.sec-head .num,.sec-head .num.grn,.sec-head .num.gold{background:transparent !important;border:0 !important;box-shadow:none !important;width:auto !important;height:auto !important;border-radius:0 !important}
+.sec-head .num .gi,.sec-head .num .gi svg,.sec-head .num .gi .gi-svg{--ic-t:var(--sc-soft) !important;--gi-ln:var(--sc) !important;color:var(--sc) !important;width:28px !important;height:28px !important}
+.sec-head h2{font-family:var(--fd) !important;font-size:clamp(22px,2.7vw,27px) !important;color:var(--sc-deep) !important;letter-spacing:-.01em !important}
+.sec-head .rule{border-top:1px solid var(--line) !important}
+.sec-head .stage{border-radius:999px !important;background:var(--sc-soft) !important;color:var(--sc-deep) !important}
+
+/* ── التبويبات: ألسنة ملفٍّ دافئة متّصلة باللوحة، النشط أبيضُ بنصٍّ بلون المادّة ── */
+.tabs{position:sticky;top:0;z-index:40;background:rgba(251,249,242,.92) !important;backdrop-filter:blur(8px) !important;
+  border:0 !important;border-bottom:1px solid var(--line) !important;border-radius:0 !important;box-shadow:none !important;
+  display:flex !important;flex-wrap:nowrap !important;overflow-x:auto;overflow-y:hidden;gap:3px !important;
+  padding:6px 8px 0 !important;margin:18px 0 26px !important;scrollbar-width:thin;scrollbar-color:#d4ccb9 transparent}
+.tabs::-webkit-scrollbar{height:6px}.tabs::-webkit-scrollbar-thumb{background:#d4ccb9;border-radius:999px}
+.tab{flex:none !important;white-space:nowrap !important;background:transparent !important;border:1px solid transparent !important;
+  border-bottom:0 !important;border-radius:11px 11px 0 0 !important;color:#5f6a63 !important;box-shadow:none !important;
+  padding:10px 16px !important;font-size:13.5px !important;font-weight:700 !important;position:relative;top:1px;transition:.18s}
+.tab:hover{background:rgba(255,255,255,.6) !important;color:var(--sc-deep) !important;border-color:transparent !important}
+.tab.active,.tab.gold.active{background:#fff !important;color:var(--sc-deep) !important;border-color:var(--line) !important;box-shadow:0 -1px 10px rgba(24,45,32,.06) !important}
+.tab.gold:not(.active){background:transparent !important;color:#9a7420 !important;border-color:transparent !important}
+
+/* ── بطاقاتٌ دافئة بظلٍّ ناعمٍ وحدٍّ مرئيّ (لا سطحيّة، لا سيَلان) ── */
+.card,.flow-card,.quick-sheet,.refblock,.taq,.msg,.feedback,.par,.story,.corner,.adab,
+.cardblue,.cardgold,.law-grid>div{
+  border:1px solid var(--line) !important;box-shadow:var(--shadow-sm) !important;background:var(--card) !important}
+
+/* ── ترويسة الدرس (lhero): بطلُ اللقاء — نصٌّ غامقٌ مقروء (إصلاح التباين الأساس) ── */
+.lhero{gap:16px !important;margin:10px 0 26px !important}
+.lhero .lh{border:1px solid var(--line) !important;box-shadow:var(--shadow) !important;padding:20px 22px !important}
+.lhero .lh.focus{background:var(--sc-soft) !important}
+.lhero .lh.key{background:#FBF5E6 !important}
+.lhero .lh-lbl{color:var(--sc-deep) !important;font-weight:800 !important}
+.lhero .key .lh-lbl{color:#8a6410 !important}
+.lhero .lh-q{font-family:var(--fd) !important;font-size:19px !important;line-height:1.85 !important;color:var(--ink) !important}
+.lhero .lh-t{color:var(--ink) !important}
+.lhero .lh-foot{color:var(--muted) !important}
+.lhero .lh-foot b{color:var(--sc-deep) !important}
+
+/* ── صناديق التمييز العامّة → سطحٌ واحدٌ ناعمٌ بلون المادّة + نصٌّ غامق ── */
+.greet,.info,.central,.cue,.faith,
+[style*="background:linear-gradient(135deg,#EFFAF4"],[style*="background:#EAF5EE"],[style*="background:#eaf5ee"]{
+  background:var(--sc-soft) !important;border-color:var(--line) !important;color:var(--ink) !important}
+.greet,.greet strong,.greet b,.central,.central b,.info{color:var(--ink) !important}
+
+/* ── الألوان المُقحَمة (خارج درجة المادّة) → تُردّ إلى درجة المادّة ── */
+[style*="color:#b8860b"],[style*="color:#B8860B"],[style*="color:#7a5cc0"],[style*="color:#7A5CC0"],
+[style*="color:#2D7A4B"],[style*="color:#2d7a4b"],[style*="color:#286A54"],[style*="color:#286a54"],
+[style*="color:#1b5e34"],[style*="color:#1B5E34"]{color:var(--sc-deep) !important}
+[style*="background:#286A54"],[style*="background:#286a54"],[style*="background:#2D7A4B"],[style*="background:#2d7a4b"]{
+  background:var(--sc) !important;color:#fff !important}
+
+/* ── أزرارٌ بروح الرئيسية: حبّةٌ بلون المادّة ترتفع عند المرور (والذهبيّ يبقى ذهبيًّا) ── */
+.panel a[style*="999px"],.panel .printbtn,.panel .copy-btn,.panel .linkbtn,
+.panel .kitabi-hijri-actions button{
+  background:var(--sc) !important;color:#fff !important;border:0 !important;border-radius:999px !important;
+  font-weight:700 !important;box-shadow:0 8px 20px rgba(30,45,30,.2) !important;transition:transform .2s,box-shadow .2s !important}
+.panel a[style*="999px"]:hover,.panel .printbtn:hover,.panel .copy-btn:hover,.panel .linkbtn:hover{
+  transform:translateY(-2px) !important;box-shadow:0 14px 26px rgba(30,45,30,.28) !important}
+.panel a[style*="999px"][style*="var(--gold)"],.panel a[style*="999px"][style*="#C79A3B"],.panel a[style*="999px"][style*="#gold"]{
+  background:var(--gold) !important;color:#3a2a06 !important}
+
+/* ── توحيد الوسوم متعدّدة الألوان → حبّةٌ واحدة بلون المادّة الناعم ── */
+.panel .tag,.panel .tag.s,.panel .tag.v,.panel .rbadge,.panel .rbadge.d,.panel .rbadge.p,.panel .rbadge.q,
+.panel .chip.v{background:var(--sc-soft) !important;color:var(--sc-deep) !important;border:1px solid var(--line) !important;border-radius:999px !important}
+.panel .obj .n,.panel .obj .n.o,.panel .obj .n.g,.panel .obj .n.p{background:var(--sc) !important;color:#fff !important}
+
+/* أداة التاريخ: هلالٌ ذهبيّ رفيع */
+.panel .kitabi-hijri-moon{background:transparent !important;border:2px solid #C79A3B !important}
+
+/* ── ورقة التدريس السريعة: ترويسةٌ صلبة بلون المادّة الغامق بنصٍّ أبيض + مراحلُ نظيفة ── */
+.quick-sheet{border:1px solid var(--line) !important;border-radius:var(--r) !important;background:var(--card) !important;overflow:hidden !important}
+.quick-sheet .qs-head{background:var(--sc-deep) !important;color:#fff !important;border-radius:0 !important;border-bottom:0 !important}
+.quick-sheet .qs-head *{color:#fff !important}
+.quick-sheet .qs-phase{border:1px solid var(--line) !important;background:#fff !important;border-radius:12px !important}
+.quick-sheet .qs-home{background:var(--sc-soft) !important;color:var(--ink) !important;border-radius:12px !important}
+.quick-sheet .qs-note{color:var(--muted) !important}
+.quick-sheet .qs-n{border-radius:9px !important}
+.quick-sheet .qs-min{background:#fff !important;color:var(--sc-deep) !important;border:1px solid var(--line) !important}
+
+/* الترويسات الصلبة الملوّنة (شريط النشاط/عنوانه) يبقى نصُّها أبيض فلا يختفي */
+.card.actful>h3,.card.actful>h3 *,.actbar,.actbar *{color:#fff !important}
+</style>
+<!-- ===== طبقة الحركة: Lenis + GSAP/ScrollTrigger (نفس إصدارات الرئيسيّة) ===== -->
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+  html.lenis,html.lenis body{height:auto}
+  html.lenis{scroll-behavior:auto !important}
+  .reveal-ms{will-change:transform,opacity}
+</style>
+<script id="ghars-lesson-motion">
+window.addEventListener('load',function(){
+  try{
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var lenis=null;
+    if(window.Lenis && !reduce){
+      lenis=new Lenis({duration:1.05,easing:function(t){return 1-Math.pow(1-t,3)}});
+      function raf(t){lenis.raf(t);requestAnimationFrame(raf)} requestAnimationFrame(raf);
+      document.documentElement.classList.add('lenis');
+    }
+    if(window.gsap && window.ScrollTrigger && !reduce){
+      gsap.registerPlugin(ScrollTrigger);
+      if(lenis){ lenis.on('scroll', ScrollTrigger.update); }
+      var sel='.panel.active .lhero .lh, .panel.active .sec-head, .panel.active .card, .panel.active .flow-card, .panel.active .step, .panel.active .quick-sheet, .panel.active .story, .panel.active table.voc';
+      var items=document.querySelectorAll(sel);
+      items.forEach(function(el){el.classList.add('reveal-ms')});
+      gsap.set(items,{opacity:0,y:18});
+      ScrollTrigger.batch(items,{start:'top 90%',once:true,onEnter:function(batch){
+        gsap.to(batch,{opacity:1,y:0,duration:.55,stagger:.05,ease:'power2.out'});
+      }});
+      ScrollTrigger.refresh();
+      /* failsafe: اكشف أيّ عنصرٍ بقي مخفيًّا بعد ثانيتين */
+      setTimeout(function(){ items.forEach(function(el){ if(getComputedStyle(el).opacity==='0'){ gsap.set(el,{opacity:1,y:0}); } }); },2200);
+    }
+  }catch(e){}
+});
+</script>
+<script id="ghars-contrast-guard">
+(function(){
+  function parse(c){var m=c&&c.match(/[\d.]+/g);if(!m)return null;return m.map(Number);}
+  function rl(c){var a=c.slice(0,3).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2];}
+  function mix(c){ if(c.length<4||c[3]>=1)return c.slice(0,3); var a=c[3],b=[236,227,206];return[0,1,2].map(function(i){return Math.round(c[i]*a+b[i]*(1-a));});}
+  function effBg(el){var e=el;while(e&&e.nodeType===1){var b=parse(getComputedStyle(e).backgroundColor);if(b&&(b.length<4||b[3]>0))return mix(b);e=e.parentElement;}return [236,227,206];}
+  function contrast(f,b){var lf=rl(f),lb=rl(b);return (Math.max(lf,lb)+.05)/(Math.min(lf,lb)+.05);}
+  function guard(){
+    try{
+      var all=document.querySelectorAll('.wrap *');
+      for(var i=0;i<all.length;i++){var el=all[i];
+        if(el.closest('.cover')||el.closest('.tabs'))continue;
+        var hasText=false,cn=el.childNodes;for(var j=0;j<cn.length;j++){if(cn[j].nodeType===3&&cn[j].textContent.trim().length>1){hasText=true;break;}}
+        if(!hasText)continue;
+        var cs=getComputedStyle(el);
+        var fg=parse(cs.color);if(!fg)continue;var bg=effBg(el);
+        if(contrast(fg,bg)<4.5){var best=contrast([30,46,41],bg)>=contrast([255,255,255],bg)?'#1b2e29':'#ffffff';el.style.setProperty('color',best,'important');}
+      }
+    }catch(e){}
+  }
+  window.addEventListener('load',function(){ setTimeout(guard,300); });
+  document.addEventListener('click',function(e){ if(e.target&&e.target.classList&&e.target.classList.contains('tab')){ setTimeout(guard,60); } });
+})();
+</script>
+<style id="ghars-variant">
+/* ===== الاتجاه (ج): عميق قويّ — تباينٌ عالٍ وتسلسلٌ واضح (بطاقاتٌ بيضاء تبرز على كريميٍّ أعمق) ===== */
+:root{
+  --line:#CBBE9C !important;        /* حدٌّ أقوى */
+  --card:#FFFFFF !important;        /* بطاقاتٌ بيضاء ناصعة تبرز */
+  --shadow-sm:0 6px 20px rgba(25,40,28,.10) !important;
+  --shadow:0 18px 40px rgba(25,40,28,.14) !important;
+}
+body{background-color:#ECE3CE !important}
+/* عناوينُ أكبر وأبرز */
+.sec-head h2{font-size:clamp(24px,3vw,30px) !important;font-weight:800 !important}
+.cover h1{font-size:clamp(32px,4.8vw,50px) !important}
+/* رقم القسم: حبّةٌ خضراءُ غامقةٌ مملوءة بنصٍّ أبيض */
+.sec-head .num{background:var(--sc-deep) !important;border-radius:13px !important;width:44px !important;height:44px !important;display:grid !important;place-items:center !important;box-shadow:0 6px 16px rgba(25,40,28,.2) !important}
+.sec-head .num .gi,.sec-head .num .gi svg,.sec-head .num .gi .gi-svg{color:#fff !important;--gi-ln:#fff !important;--ic-t:var(--sc) !important;width:22px !important;height:22px !important}
+/* بطاقة التركيز بتظليلٍ أوضح */
+.lhero .lh.focus{background:#E0ECE3 !important}
+/* التبويب النشط مملوءٌ أخضرَ غامقًا (أقوى) */
+.tab.active,.tab.gold.active{background:var(--sc-deep) !important;color:#fff !important;border-color:var(--sc-deep) !important;box-shadow:0 6px 16px rgba(25,40,28,.18) !important}
+.tab.active{top:0 !important}
+</style>
+<style id="ghars-pro">
+/* ════════════════════════════════════════════════════════════════
+   طبقة الإتقان الاحترافيّ (impeccable + taste-skill) فوق الاتجاه (ج).
+   مبدأ: مسافاتٌ مدروسةٌ على شبكة ٨px · سلّمٌ خطّيٌّ متناسب · حبرٌ وتباينٌ
+   محسوبان (WCAG AA) · تفاصيلُ نهائيّةٌ لا يلحظها إلّا المحترف.
+   لا يمسّ البنية ولا المحتوى ولا قاعدة التباين الحديديّة.
+   ════════════════════════════════════════════════════════════════ */
+:root{
+  /* سلّم مسافاتٍ ثماني — إيقاعٌ واحدٌ يحكم الصفحة كلّها */
+  --sp-1:8px; --sp-2:12px; --sp-3:16px; --sp-4:22px; --sp-5:32px; --sp-6:48px; --sp-7:68px;
+  /* حبرٌ أدفأ أعمق قليلًا → تباينٌ ممتاز على البطاقات البيضاء */
+  --ink:#241E18 !important; --muted:#6B6253 !important;
+}
+
+/* ── إيقاعٌ عموديٌّ موحّد (تنفّسٌ مدروسٌ بين الأقسام والبطاقات) ── */
+.panel{padding-top:var(--sp-2) !important}
+.sec-head{margin:var(--sp-7) 0 var(--sp-4) !important;gap:14px !important}
+.panel>.sec-head:first-of-type{margin-top:var(--sp-3) !important}
+.lhero{gap:var(--sp-3) !important;margin:var(--sp-2) 0 var(--sp-5) !important}
+.flow-card,.story,.quick-sheet{margin-bottom:var(--sp-4) !important}
+.les{gap:var(--sp-4) !important}
+.side .card{margin-bottom:var(--sp-3) !important}
+
+/* ── حشوٌ مدروسٌ موحّدٌ للبطاقات ── */
+.flow-card,.story,.corner,.adab,.refblock{padding:var(--sp-4) !important}
+.side .card{padding:18px 18px !important}
+.lhero .lh{padding:var(--sp-4) !important}
+.quick-sheet .qs-phase{padding:16px 18px !important}
+
+/* ── سلّمٌ خطّيٌّ متناسب (modular ≈ 1.25) بخطّ العرض AlAwwal للعناوين ── */
+.cover h1{font-size:clamp(32px,4.6vw,48px) !important;line-height:1.3 !important;margin-bottom:14px !important}
+.sec-head h2{font-size:clamp(23px,2.8vw,29px) !important;line-height:1.35 !important}
+.flow-card h3,.story .h{font-size:19px !important;line-height:1.5 !important;margin-bottom:12px !important}
+.lhero .lh-q{font-size:20px !important;line-height:1.78 !important;margin:6px 0 10px !important}
+.lhero .lh-lbl{font-size:13px !important;letter-spacing:.3px !important;margin-bottom:6px !important}
+.panel p,.panel li{font-size:16.5px !important;line-height:1.95 !important}
+.panel p{margin-bottom:var(--sp-2) !important}
+.panel p:last-child{margin-bottom:0 !important}
+.card .lbl{font-size:13px !important;letter-spacing:.3px !important;margin-bottom:10px !important}
+
+/* ── تفاصيلُ نهائيّة: تركيزُ لوحة المفاتيح + انتقالاتٌ ناعمة + اتّساقُ زوايا ── */
+.tab:focus-visible,.panel a:focus-visible,.panel button:focus-visible{outline:2px solid var(--sc) !important;outline-offset:2px !important;border-radius:7px !important}
+.panel a,.panel button,.tab{transition:color .18s,background .18s,transform .18s,box-shadow .18s !important}
+.lhero .lh,.card,.flow-card,.quick-sheet,.story,.corner,.adab{border-radius:16px !important}
+.quick-sheet .qs-phase,.quick-sheet .qs-home{border-radius:12px !important}
+
+/* ── فاصلُ القسم خيطٌ شعريٌّ هادئ (لا ثقيل) ── */
+.sec-head .rule{border-top:1px solid var(--line) !important;opacity:.85 !important}
+
+/* ── اللمسة الذهبيّة الهويّتيّة محصورةٌ (خيط الغلاف + إطار الآية) لا تُبعثر ── */
+.cover h1::after{height:3px !important;width:60px !important}
+</style>
+<style id="ghars-fixes">
+/* تنسيقُ أصناف الأعمدة الثلاثة ضمن لوحةٍ متناسقة (أخضر/ذهبيّ/حجريّ) ومطابقة WCAG AA */
+.actgrid>div:nth-child(1) .t{background:var(--sc-soft) !important;color:var(--sc-deep) !important}
+.actgrid>div:nth-child(2) .t{background:#F6ECD3 !important;color:#6E4710 !important}
+.actgrid>div:nth-child(3) .t{background:#ECEAE0 !important;color:#49453A !important}
+/* إزالة التركوازيّ الدخيل من روابط/أزرار الأركان → درجة المادّة */
+[style*="color:#0d6e6e"],[style*="color:#0D6E6E"],[style*="color:#0e6e6b"],[style*="color:#0E6E6B"]{color:var(--sc-deep) !important}
+[style*="background:#eef6f4"],[style*="background:#EEF6F4"],[style*="background:#eef6f6"]{background:var(--sc-soft) !important}
+</style>
+<style id="ghars-fixes2">.wa-head{background:var(--sc-deep) !important}.wa-head .nm,.wa-head .st{color:#fff !important}</style>
+<style id="ghars-pro2">
+/* ════════ طبقة المبادئ العلميّة (craft-floor + colorize) ════════ */
+
+/* 1) مقاسُ السطر القرائيّ 66–72 محرفًا */
+.flow-card p,.flow-card li,.story .b,.story .b p,.step,.greet,.central,.info,.belief p,.rev p{max-width:72ch}
+.lhero .lh-q,.lhero .lh-t,.lhero .lh-foot{max-width:60ch}
+
+/* 2) نصٌّ ثانويٌّ مشتقٌّ من درجة المادّة (لا رماديّ باهت) */
+:root{--muted:#5B6957 !important}
+
+/* 3) سطوحُ المتصفّح مثمّنةٌ بالهويّة */
+::selection{background:var(--sc-soft);color:var(--sc-deep)}
+.wrap,.wrap *{caret-color:var(--sc)}
+html{scrollbar-width:thin;scrollbar-color:#c3b89d transparent}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-thumb{background:#c9bfa6;border-radius:999px;border:3px solid #F3EADB;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:var(--sc)}
+.panel a{text-underline-offset:3px;text-decoration-thickness:1.5px}
+.panel td,.bc-fact .v,.qs-min,.c-dur{font-variant-numeric:tabular-nums}
+
+/* 4) عناوينُ متّزنة + سبكٌ محكم */
+.cover h1,.sec-head h2,.flow-card h3,.story .h,.lhero .lh-q{text-wrap:balance}
+.cover h1{letter-spacing:-.02em !important}
+.sec-head h2{letter-spacing:-.012em !important}
+
+/* 5) نظامُ ارتفاعٍ متدرّج: بطاقاتٌ رئيسةٌ مرتفعة · عمودٌ مسطّح */
+.flow-card,.lhero .lh,.quick-sheet,.story{box-shadow:0 10px 30px rgba(25,40,28,.08) !important;border:1px solid #E6DCC6 !important}
+.side .card{box-shadow:none !important;border:1px solid #E6DCC6 !important;background:#FFFDF8 !important}
+
+/* 6) لا إطارٌ داخل إطار — الصناديق الداخليّة تُفصَل بالفراغ لا بحدٍّ ثانٍ */
+.side .card [style*="background:"],.card .objgrid>div{border:0 !important;box-shadow:none !important}
+</style>
+<style id="ghars-fix3">
+/* ═══ (1) بطاقة علوم السورة: توحيدُ كلّ الأخضر على درجة المادّة + تسطيحُ التدرّج + لابلٌ نظيف ═══ */
+.bc-embed .bc-arch{background:var(--sc-soft) !important;border:1.5px solid var(--sc) !important}
+.bc-embed .bc-fact+.bc-fact{border-top:1px dashed var(--line) !important}
+.bc-embed .bc-fact .l{color:var(--sc-deep) !important}
+.bc-embed .bc-fact .v,.bc-embed .bc-brand b,.bc-embed .bc-title,.bc-embed .bc-kicker,
+.bc-embed .bc-axis b,.ulum-mini .um-name,.ulum-mini .um-facts{color:var(--sc-deep) !important}
+.bc-embed .bc-fact .v small{color:var(--muted) !important}
+/* بطاقات العناوين المتدرّجة → تعبئةٌ صلبةٌ بلون المادّة الغامق (نصٌّ أبيض مريح) */
+[style*="linear-gradient(135deg,#1b5e34,#2D7A4B)"]{background:var(--sc-deep) !important;border-color:var(--sc-deep) !important}
+[style*="2px dashed #2D7A4B"]{border-color:var(--sc) !important}
+[style*="2px solid #1E5631"]{border-color:var(--sc-deep) !important}
+[style*="color:#1b5e34"],[style*="color:#9a7d33"],[style*="color:#8a6410"]{color:var(--sc-deep) !important}
+
+/* ═══ (2)+(3) صناديق الهدف/الأدوات/التهيئة: عناوينُ تحريريّةٌ نظيفة — بلا شريطٍ ملوّن ولا أيقونةٍ زخرفيّة، ═══
+   بلا لصقٍ (display:block) وبمسافةٍ مريحةٍ أسفل العنوان */
+.card.actful .row2 .miniblock{border:1px solid var(--line) !important;padding:16px 18px !important}
+.card.actful .row2 .miniblock::before{display:none !important}
+.card.actful .row2 .miniblock,.card.actful>.miniblock{position:relative}
+.miniblock>b,.card.actful .row2 .miniblock>b,.card.actful>.miniblock>b{
+  display:block !important;color:var(--sc-deep) !important;background:none !important;border:0 !important;
+  padding:0 !important;margin:0 0 9px !important;font-family:var(--fd) !important;font-weight:700 !important;font-size:15.5px !important;letter-spacing:.2px !important}
+.card.actful>.miniblock>b::before{display:none !important}
+</style>
+<style id="ghars-fix4">
+/* (٢) زرّ الصعود وشريط التقدّم بلون المادّة (كانا var(--elm) أخضر ثابتًا) */
+.gq-top{background:var(--sc) !important}
+.gq-progress{background:linear-gradient(90deg,var(--gold),var(--sc)) !important}
+/* (١) توازن عمودَي «حول الدرس / سير اللقاء»: تقريبُ العرضين يقرّب ارتفاعهما
+   فيكادان يختمان معًا، وكلّ البطاقات تبقى مقروءةً (بلا لصقٍ يُخفي السفليّة) */
+.les{grid-template-columns:minmax(240px,1fr) 1.5fr !important;align-items:start !important}
+</style>
+<style id="ghars-fix5">
+/* «وقفة التدبّر» شريطٌ كامل العرض أسفل العمودين (JS ينقلها خارج عمود المتن):
+   نصُّها عمودٌ مُوسَّطٌ بمقاسٍ مريح، فلا تبدو مترامية */
+.les + .story{margin-top:var(--sp-4,22px) !important}
+.story .h{max-width:860px;margin-inline:auto}
+.story .b{max-width:860px;margin-inline:auto}
+</style>
+<script id="ghars-layout">
+(function(){
+  function run(){
+    try{
+      document.querySelectorAll('.les').forEach(function(les){
+        var story=les.querySelector('.story');
+        if(story){ les.parentNode.insertBefore(story, les.nextSibling); }
+      });
+    }catch(e){}
+  }
+  if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
+})();
+</script>
+<style id="ghars-balancer-css">
+.ghars-extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.ghars-extra > .card{margin:0 !important}
+</style>
+<script id="ghars-balancer">
+(function(){
+  function balance(){
+    try{
+      if(window.matchMedia('(max-width:760px)').matches) return; /* الجوّال: عمودٌ واحد، لا موازنة */
+      document.querySelectorAll('.les').forEach(function(les){
+        var side=les.querySelector('.side'), main=les.querySelector('.mainflow');
+        if(!side||!main) return;
+        var holder=null, guard=0;
+        while(side.offsetHeight > main.offsetHeight + 80 && side.children.length > 4 && guard++ < 6){
+          if(!holder){ holder=document.createElement('div'); holder.className='ghars-extra'; les.parentNode.insertBefore(holder, les.nextSibling); }
+          holder.insertBefore(side.lastElementChild, holder.firstChild);
+        }
+      });
+    }catch(e){}
+  }
+  if(document.readyState!=='loading') setTimeout(balance,60); else document.addEventListener('DOMContentLoaded',function(){setTimeout(balance,60);});
+})();
+</script>
+<style id="ghars-fix6">
+/* تحسين المواد الفاتحة: كلّ تعبئةٍ نصُّها أبيض تُبنى على --sc-deep (الدرجة الغامقة) فيُقرأ الأبيض على كلّ الدرجات */
+.panel .obj .n,.panel .obj .n.o,.panel .obj .n.g,.panel .obj .n.p{background:var(--sc-deep) !important}
+.qs-n{background:var(--sc-deep) !important}
+.gq-top{background:var(--sc-deep) !important}
+.panel a[style*="999px"],.panel .printbtn,.panel .copy-btn,.panel .linkbtn,.panel .kitabi-hijri-actions button{background:var(--sc-deep) !important}
+.panel a[style*="999px"][style*="var(--gold)"],.panel a[style*="999px"][style*="#C79A3B"]{background:var(--gold) !important;color:#3a2a06 !important}
+[style*="background:#286A54"],[style*="background:#286a54"],[style*="background:#2D7A4B"],[style*="background:#2d7a4b"]{background:var(--sc-deep) !important}
+</style>
+<style id="ghars-mobile">
+/* ===== نسخة الجوّال ===== ضبطٌ مدروس لئلّا يفيض المحتوى أو يتكدّس */
+/* شبكةٌ ذكيّة: عمودان على اللوحيّ، عمودٌ واحد على الهاتف */
+@media (max-width: 860px){
+  .les{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) !important}
+}
+@media (max-width: 760px){
+  /* حبسُ أيّ زخرفةٍ فائضة (علامات مائيّة .wm) دون كسر الألسنة اللاصقة: clip لا hidden */
+  html,body{overflow-x:clip}
+  /* عمودٌ واحد: سير اللقاء أوّلًا ثمّ حول الدرس تحته بكامل العرض */
+  .les{grid-template-columns:1fr !important;gap:var(--sp-4) !important}
+  .mainflow,.side{min-width:0 !important}
+  .les > .mainflow{order:0 !important}   /* سير اللقاء أعلى */
+  .les > .side{order:1 !important}       /* حول الدرس تحته */
+  .les > .story{order:2 !important}      /* وقفة التدبّر آخرًا إن بقيت داخل الشبكة */
+  .ghars-extra{grid-template-columns:1fr !important}
+  /* لا وسيطٍ يتجاوز عرض الشاشة */
+  .wrap img,.wrap svg,.wrap video,.wrap canvas,.wrap table,.wrap pre,.wrap iframe{max-width:100% !important;height:auto}
+  .bc-embed,.ulum-flow,.flow{overflow:hidden}        /* حبس العلامة المائيّة في حاوِيتها */
+  /* الألسنة: تمريرٌ أفقيّ مريحٌ ناعم (٩ تبويبات) */
+  .tabs{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs > *{scroll-snap-align:start;flex:0 0 auto}
+  /* إراحة الحشو الجانبيّ للبطاقات على الشاشة الضيّقة */
+  .wrap{padding-inline:14px !important}
+  .flow-card,.card,.story .b,.lhero{padding-inline:clamp(14px,4vw,20px)}
+}
+/* الهواتف الصغيرة: تهدئة العنوان الكبير والغلاف */
+@media (max-width: 480px){
+  .cover{min-height:230px !important}
+  .cover h1,.cover-main h1,.cov-title{font-size:clamp(23px,7vw,28px) !important;line-height:1.28 !important}
+  .lhero .lh-t{font-size:clamp(17px,5vw,20px) !important}
+}
+</style>
+
+<!--GHARS-SKIN-END-->
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== الغلاف ===== -->
+  <div class="cover">
+    <div class="cover-photo" style="background-image:url('units-art/unit-family.jpg?v=13')"></div>
+    <div class="cover-main">
+      <div class="cover-l">
+        <span class="c-badge">مادة: كتابي المنير · الفصل الدراسي الأول</span>
+        <h1>نعمة العائلة — اللقاء الخامس<br/>معاني سورة الانفطار (الآيات ٥–٨)</h1>
+        <div class="c-meta">المرحلة: تمهيدي (4–6 سنوات) · المجلس: مجلس القرآن · اليوم: الخامس</div>
+      </div>
+      <div class="cover-r">
+        <div class="c-unit" style="background:#fff;padding:8px 10px;display:grid;place-items:center"><img src="brand/logo-ghars.webp" alt="شعار نادي غرس القيم للطفولة" style="display:block;width:88px;height:88px;object-fit:contain"/></div>
+        <div class="c-dur">المدة: نصف ساعة</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== التبويبات ===== -->
+  <div class="tabs">
+    <button class="tab active" data-p="p1">دليل الدرس كامل</button>
+    <button class="tab" data-p="p2">التكامل اليومي</button>
+    <button class="tab" data-p="p3">التقويم</button>
+    <button class="tab" data-p="p4">الآداب الصفية</button>
+    <button class="tab" data-p="p5">تحضيرات ولي الأمر</button>
+    <button class="tab" data-p="p6">القيم والمفاهيم والاستراتيجيات</button>
+    <button class="tab" data-p="p7">الحصيلة اللغوية</button>
+    <button class="tab" data-p="p8">مراجع المعلمة</button>
+    <button class="tab gold" data-p="p9">الأركان التطبيقية</button>
+  </div>
+
+  <!-- ══════════ 1) دليل الدرس ══════════ -->
+  <div class="panel active" id="p1">
+
+    <!-- ترويسة الدرس: بوصلة اللقاء — سؤالٌ يفتح، وفكرةٌ تبقى -->
+    <div class="lhero">
+      <div class="lh focus">
+        <div class="lh-lbl"><i class="gi" data-i="سؤال اليوم" data-size="20"></i> سؤال التركيز</div>
+        <div class="lh-q">ماذا تعلمُ كلُّ نفسٍ يوم القيامة، وكيف خلقنا اللهُ وسوّانا فنشكره؟</div>
+        <div class="lh-foot">بوصلةُ اللقاء: تفتح به المعلمةُ الحوار وتعود إليه عند الغلق. <b>يقيسه</b> سؤالُ التغذية الراجعة الأول ومؤشراتُ النجاح.</div>
+      </div>
+      <div class="lh key">
+        <div class="lh-lbl"><i class="gi" data-i="الهدف" data-size="20"></i> جوهر اللقاء</div>
+        <div class="lh-t">تعلم كل نفس أعمالها يوم القيامة، والله هو الذي خلق الإنسان وسوّاه وعدله وركّبه في الصورة التي شاءها؛ فنشكر الله على نعمة خلقه بالعمل الصالح ولا نُقصّر في حقّه.</div>
+        <div class="lh-foot">تظهر موسّعةً في «المعنى المركزي» بسير اللقاء؛ لو لم يبقَ من الدرس إلا جملةٌ فهي هذه.</div>
+      </div>
+    </div>
+
+    <div class="quick-sheet">
+      <div class="qs-head"> ورقة التدريس السريعة — خطوات اللقاء أثناء الدرس</div>
+      <div class="qs-phases">
+        <div class="qs-phase">
+          <div class="qs-ph-h"><span class="qs-n">①</span> تهيئة وبداية اللقاء <span class="qs-min">٩ د</span></div>
+          <ul>
+            <li>التاريخ الهجري وسؤال اليوم وأنشودة الأيّام والطقس (أوّل لقاء اليوم).</li>
+            <li>إشارة بدء اللقاء: أبيات نونية القحطاني، ثم جواب الإشارة.</li>
+            <li>آداب لقاء القرآن، ثم بطاقة «اعتقادنا في القرآن».</li>
+            <li>مراجعة سريعة: علوم سورة الانفطار ومعاني الآيات ١–٤.</li>
+          </ul>
+        </div>
+        <div class="qs-phase">
+          <div class="qs-ph-h"><span class="qs-n">②</span> بناء وسير اللقاء <span class="qs-min">١٣ د</span></div>
+          <ul>
+            <li>المعنى المركزي: علم النفس بأعمالها، ونعمة خلق الله وتسويته وتعديله.</li>
+            <li>معاني الآيات ٥–٨ ومطابقة كل آية بمعناها.</li>
+            <li>الاستماع والترديد: تلاوة الآيات ٥–٨ (المصحف المعلّم · المنشاوي).</li>
+            <li>وقفة تدبّر: شكر نعمة الخلق بالعمل الصالح لا الحفظ المجرّد.</li>
+          </ul>
+        </div>
+        <div class="qs-phase">
+          <div class="qs-ph-h"><span class="qs-n">③</span> إغلاق وتقويم <span class="qs-min">٨ د</span></div>
+          <ul>
+            <li>النشاط المصاحب: «نعمة الخلق وشكر المنعم» (اختيار نعمة وعمل صالح).</li>
+            <li>أسئلة التقويم: ماذا تعلم كل نفس؟ من خلقك وسوّاك؟ كيف تشكر الله؟</li>
+            <li>دعاء كفارة المجلس وختام اللقاء.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qs-home"> <strong>ربط الأسرة:</strong> يستمع الطفل مع أسرته إلى الآيات ٥–٨، ويختار عملًا صالحًا يشكر الله به داخل أسرته.</div>
+      <div class="qs-note">ورقةٌ مرجعية سريعة أثناء الدرس — الخطوات فقط دون الأهداف والزيادات؛ والنصّ الكامل في تبويب «دليل الدرس كامل».</div>
+    </div>
+
+    <div class="sec-head first"><div class="num gold"><i class="gi" data-i="مسار بداية اللقاء" data-size="22"></i></div><h2>تهيئة بداية اليوم</h2><div class="rule"></div></div>
+    <div class="flow-card" style="border-inline-start:5px solid var(--gold)">
+      <p style="margin-bottom:10px"><strong>تُنفَّذ تهيئة بداية اليوم في أوّل لقاء من اليوم فقط — وهو لقاء «كتابي المنير»</strong> — ثم تنتقل المعلمة في بقيّة اللقاءات مباشرةً إلى إشارة بدء اللقاء.</p>
+      <div class="kitabi-hijri-tool" contenteditable="false" aria-label="أداة التاريخ الهجري في تهيئة اليوم">
+        <div class="kitabi-hijri-top">
+          <div class="kitabi-hijri-main">
+            <span class="kitabi-hijri-moon" aria-hidden="true"></span>
+            <div>
+              <div class="kitabi-hijri-kicker">التوقيت الهجري لتهيئة اليوم</div>
+              <div class="kitabi-hijri-date" id="kitabi-hijri-date">جارٍ حساب التاريخ الهجري…</div>
+              <div class="kitabi-hijri-sub" id="kitabi-hijri-sub">تاريخ اليوم الهجري بحسب تقويم المتصفح.</div>
+            </div>
+          </div>
+          <div class="kitabi-hijri-actions" aria-label="ضبط التاريخ الهجري">
+            <button type="button" onclick="kitabiAdjustHijri(-1)">− يوم</button>
+            <button type="button" onclick="kitabiAdjustHijri(1)">+ يوم</button>
+            <button type="button" onclick="kitabiResetHijri()">إعادة</button>
+            <span class="kitabi-hijri-status" id="kitabi-hijri-status"></span>
+          </div>
+        </div>
+        <div class="kitabi-hijri-prompt"><strong>تسأل المعلمة:</strong> ما تاريخنا الهجري اليوم؟ ثم تذكر اليوم والشهر والسنة، وتربطه ببداية حلقة كتابي المنير.</div>
+      </div>
+      <p style="margin-bottom:6px"><strong>سؤال اليوم:</strong> أيّ يوم هذا؟ تُنشد المعلمة مع الأطفال <strong>أنشودة أيّام الأسبوع</strong> كاملة، ثم تسأل: اليوم هو؟ — وأمس كان؟ — وغدًا سيكون بإذن الله يوم؟</p>
+      <p style="margin-bottom:6px"><strong>أنشودة الطقس بالحركات:</strong> تُشغّل المعلمة الأنشودة ويشارك الأطفال بالإشارات والحركات المناسبة، ثم الربط بالتوحيد: من خلق الشمس؟ ومن يرسل المطر؟ ومن يدبّر الطقس؟ ثم تؤكّد: الله سبحانه وتعالى.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px">
+        <a href="https://www.youtube.com/watch?v=8_BrLlgTOmw" target="_blank" rel="noopener" style="display:inline-block;background:var(--t2);color:#fff;border-radius:999px;padding:7px 15px;font-weight:700;text-decoration:none;font-size:13.5px">▶ أنشودة أيّام الأسبوع</a>
+        <a href="https://www.youtube.com/watch?v=hYhp-OpCfng" target="_blank" rel="noopener" style="display:inline-block;background:var(--t2);color:#fff;border-radius:999px;padding:7px 15px;font-weight:700;text-decoration:none;font-size:13.5px">▶ أنشودة الطقس بالحركات</a>
+      </div>
+      <p>تقول المعلمة: نبدأ يومنا بذكر الله وشكره على نعمة القرآن الذي سنتعلّمه.</p>
+    </div>
+
+    <div class="sec-head"><div class="num"><i class="gi" data-i="مسار بداية اللقاء" data-size="22"></i></div><h2>مسار بداية اللقاء</h2><span class="stage">① تهيئة</span><div class="rule"></div></div>
+    <div class="flow-card sig">
+      <h3><i class="gi" data-i="إشارات اللقاءات" data-size="20"></i> إشارة بدء اللقاء — نونية القحطاني</h3>
+      <div class="greet">السلام عليكم ورحمة الله وبركاته يا أحباب القرآن. <strong>نستمع الآن إلى إشارة بدء اللقاء لنعرف ماذا سيكون لقاؤنا.</strong></div>
+      <p><strong>منهجية الإشارة:</strong> تبدأ المعلمة بتحية الإسلام، ثم تدعو الأطفال للاستماع <strong>دون أن تُسمّي اللقاء</strong>؛ فيستمعون إلى أبيات <strong>نونية القحطاني</strong> ويتعرّفون على لقائهم بأنفسهم — فيرتبط كلّ لقاء بإشارته في أذهانهم — ثم <strong>تؤكّد المعلمة:</strong> «نعم، لقاؤنا الآن هو لقاء كتابي المنير، نتعلّم فيه القرآن»، فيتهيّؤون للجلوس والإنصات.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;margin:12px 0">
+        <div style="flex:1.5 1 300px;min-width:270px;background:linear-gradient(135deg,#EFFAF4,#FFFCF5);border:1px solid #C9DED5;border-right:6px solid var(--t2);border-radius:16px 9px 18px 10px/10px 16px 9px 18px;padding:14px 18px;text-align:center;font-family:var(--fd);font-size:18px;line-height:2.05;color:#1b5e34;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:center">
+          يا مُنْزِلَ الآيَاتِ وَالْفُرْقَانِ<br/>
+          بَيْنِي وَبَيْنَكَ حُرْمَةُ الْقُرْآنِ<br/>
+          اِشْرَحْ بِهِ صَدْرِي لِمَعْرِفَةِ الْهُدَى<br/>
+          وَاعْصِمْ بِهِ قَلْبِي مِنَ الشَّيْطَانِ<br/>
+          يَسِّرْ بِهِ أَمْرِي وَاقْضِ مَآرِبِي<br/>
+          وَأَجِرْ بِهِ جَسَدِي مِنَ النِّيرَانِ
+        </div>
+        <div class="sig-video" style="flex:1 1 260px;min-width:250px;max-width:430px;display:flex;flex-direction:column;justify-content:center">
+          <div style="display:flex;align-items:center;gap:8px;color:var(--t2);font-weight:800;font-size:13.5px;margin-bottom:8px"><span>▶</span><span>فيديو إشارة بدء لقاء كتابي المنير</span></div>
+          <video controls preload="metadata" style="width:100%;border-radius:14px 8px 15px 9px/9px 14px 8px 15px;border:1px solid var(--line);display:block"><source src="assets/video_013_9f80e8e0f229034b.mp4" type="video/mp4"/>لا يدعم المتصفح تشغيل الفيديو المضمّن.</video>
+          <div style="color:var(--muted);font-size:12px;margin-top:6px">تستعين المعلمة بالفيديو لضبط نغمة الإشارة، مع بقاء الأبيات ظاهرة في البطاقة.</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin:2px 0 10px"><a href="https://www.youtube.com/watch?v=aJPA3weJ7cc" target="_blank" rel="noopener" style="display:inline-block;background:var(--gold);color:#3a2a06;border-radius:999px;padding:8px 18px;font-weight:700;text-decoration:none;font-size:14.5px">▶ تشغيل نشيد كتابي المنير</a></div>
+      <div class="greet"><strong>جواب الإشارة:</strong> «لقاؤنا كتابي المنير، نتعلم فيه القرآن».</div>
+    </div>
+    <div class="flow-card law">
+      <h3>آداب لقاء القرآن</h3>
+      <div class="law-grid">
+        <div><b><i class="gi" data-i="جلوس مؤدَّب"></i> أجلس بسكينة ووقار</b><small>يجلس الأطفال على شكل حلقة علم وأمامهم لوحةُ الآيات المقرَّرة.</small></div>
+        <div><b><i class="gi" data-i="إنصات"></i> أستمع وأنصت لكلام الله</b><small>حسن الإنصات من أدب المجلس.</small></div>
+        <div><b><i class="gi" data-i="استعاذة وبسملة"></i> أستعيذ وأبسمل قبل القراءة</b><small>قبل أن أبدأ القرآن.</small></div>
+        <div><b><i class="gi" data-i="كتاب مفتوح"></i> أرتّل بصوت جميل واضح</b><small>أقرأ القرآن ترتيلًا.</small></div>
+      </div>
+    </div>
+    <div class="flow-card belief">
+      <h3>الاعتقاد — اعتقادنا في القرآن الكريم</h3>
+      <p style="margin-bottom:10px">أصلٌ ثابتٌ في جميع لقاءات كتابي المنير؛ تعرض المعلمة هذه البطاقة <strong>وتقرأها عليهم</strong>، ثم يردّدونها معها.</p>
+      <figure style="margin:0">
+        <img src="assets/gq_kitabi_belief_quran_card.webp" alt="اعتقادنا في القرآن الكريم" loading="lazy" style="width:100%;max-width:760px;display:block;margin:0 auto;border-radius:14px 8px 15px 9px/9px 14px 8px 15px;border:1px solid var(--line);box-shadow:var(--shadow-sm)"/>
+        <figcaption style="text-align:center;color:var(--muted);font-size:12.5px;margin-top:8px">تعرض المعلمة هذه البطاقة في كل لقاء من لقاءات كتابي المنير وتقرأها عليهم.</figcaption>
+      </figure>
+      <div class="gq-belief-quran-audio" style="margin:12px auto 0;max-width:760px;background:linear-gradient(135deg,#EFFAF4,#FFFCF5);border:1px solid #C9DED5;border-right:6px solid #286A54;border-radius:16px 9px 18px 10px/10px 16px 9px 18px;padding:12px 14px;text-align:right;box-shadow:var(--shadow-sm)"><div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;color:#286A54;font-size:13px;font-weight:900;line-height:1.7"><span style="width:34px;height:34px;border-radius:12px 8px 13px 9px/9px 12px 8px 13px;background:#286A54;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex:0 0 auto">صوت</span><span>التسجيل الصوتي لبطاقة: اعتقادنا في القرآن</span></div><audio controls preload="metadata" style="width:100%;height:42px;display:block"><source src="assets/gq_belief_quran_audio.m4a" type="audio/mp4"/>المتصفح لا يدعم تشغيل الصوت.</audio></div>
+    </div>
+    <div class="flow-card rev">
+      <h3><i class="gi" data-i="استدعاء السابق" data-size="20"></i> مراجعة سريعة</h3>
+      <p>تُذكّر المعلمة الأطفال بعلوم <strong>سورة الانفطار</strong> (يضع الطفل البطاقة المناسبة عند سؤالها): ماذا سمّاها الله؟ <strong>الانفطار</strong>. كم عدد آياتها؟ <strong>١٩</strong>. ما تنزيلها؟ <strong>مكية</strong>. ثم تراجع معهم معاني <strong>الآيات الأربع الأولى</strong> قبل الانتقال إلى الآيات ٥–٨.</p>
+    </div>
+
+    
+
+    <div class="les">
+      <aside class="side">
+        <div class="side-title"> حول الدرس</div>
+        <div class="card">
+          <div class="lbl">أهداف اللقاء</div>
+          <div style="background:#EAF5EE;border-radius:12px 9px 13px 8px/8px 13px 9px 13px;padding:11px 14px;margin-bottom:12px">
+            <div class="lbl" style="margin-bottom:6px">أهداف عامة</div>
+            <div class="obj"><span class="n" style="background:#C79A3B;color:#fff">١</span><span class="t">أن يشكر الطفلُ اللهَ الذي خلقه فسوّاه فعدله</span></div>
+            <div class="obj"><span class="n" style="background:#C79A3B;color:#fff">٢</span><span class="t">أن يتدبّر نعمةَ الخلق فيحذر التقصيرَ في حقّ ربّه</span></div>
+          </div>
+          <div class="lbl" style="margin-bottom:8px">أهداف التعلّم المحدّدة</div>
+          <div class="objgrid" style="grid-template-columns:repeat(3,1fr)">
+            <div>
+              <div class="lbl">معرفية</div>
+              <div class="obj"><span class="n">١</span><span class="t">أن يذكر معانيَ الآيات ٥–٨، وأنّ اللهَ خلقه وسوّاه وعدله</span></div>
+            </div>
+            <div>
+              <div class="lbl">وجدانية قيمية</div>
+              <div class="obj"><span class="n o">١</span><span class="t">أن يعبّر عن شكره لله على نعمة خلقه</span></div>
+              <div class="obj"><span class="n o">٢</span><span class="t">أن يعزم على ترك التقصير في حقّ ربّه</span></div>
+            </div>
+            <div>
+              <div class="lbl">مهارية تطبيقية</div>
+              <div class="obj"><span class="n g">١</span><span class="t">أن يطابق بطاقةَ الآية بمعناها ويضعها في موضعها</span></div>
+              <div class="obj"><span class="n g">٢</span><span class="t">أن يختار نعمةً أنعم اللهُ بها ويربطها بعملٍ صالح</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="lbl">القيم والمفاهيم والاستراتيجيات</div>
+          <div style="font-size:12.6px;line-height:1.95">
+            <div style="margin-bottom:5px"><b style="color:#b8860b">القيم:</b> شكر الله · الاعتراف بنعمة الخلق · مراقبة العمل · عدم التقصير في حق الله</div>
+            <div style="margin-bottom:5px"><b style="color:#7a5cc0">المفاهيم:</b> علم النفس بأعمالها · نعمة الخلق والتسوية · الربّ الكريم · شكر المنعم</div>
+            <div><b style="color:#2D7A4B">الاستراتيجيات:</b> مطابقة الآية بالمعنى · التفكّر في نعم الله · الاستماع · السؤال والجواب · الشرح المبسّط</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="lbl">المفردات</div>
+          <div class="chips">
+            <span class="chip c">عَلِمَتْ</span><span class="chip c">قَدَّمَتْ</span><span class="chip c">أَخَّرَتْ</span><span class="chip c">غَرَّكَ</span><span class="chip c">الْكَرِيم</span><span class="chip c">خَلَقَكَ</span><span class="chip c">سَوَّاكَ</span><span class="chip c">عَدَلَكَ</span><span class="chip c">رَكَّبَكَ</span><span class="chip c">نعمة</span><span class="chip c">المنعم</span><span class="chip c">العمل الصالح</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="lbl">الآيات (٥–٨)</div>
+          <div class="mini"><span class="qv">﴿عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ﴾</span> <span class="src">الانفطار: 5</span></div>
+          <div class="mini" style="margin-top:6px"><span class="qv">﴿يَا أَيُّهَا الْإِنسَانُ مَا غَرَّكَ بِرَبِّكَ الْكَرِيمِ﴾</span> <span class="src">الانفطار: 6</span></div>
+          <div class="mini" style="margin-top:6px"><span class="qv">﴿الَّذِي خَلَقَكَ فَسَوَّاكَ فَعَدَلَكَ﴾</span> <span class="src">الانفطار: 7</span></div>
+          <div class="mini" style="margin-top:6px"><span class="qv">﴿فِي أَيِّ صُورَةٍ مَّا شَاءَ رَكَّبَكَ﴾</span> <span class="src">الانفطار: 8</span></div>
+        </div>
+        <div class="card" style="border-inline-start:4px solid #C79A3B;background:#fffdf6">
+          <div class="lbl" style="color:#8a6a12"> المثير</div>
+          <div class="mini" style="background:#FBF6EA;border-inline-start:3px solid #C79A3B;border-radius:0 8px 8px 0;padding:6px 10px;margin-bottom:5px;font-size:12.7px;line-height:1.75"><b style="color:#8a6a12">النوع:</b> لغويّ وجدانيّ (سؤالٌ مؤثّر) · <b style="color:#8a6a12">الوظيفة:</b> إثارةُ التفكّر ومساءلةُ الطفل وجدانيًّا: مَن خلقك فسوّاك؟.</div>
+          <div class="mini"> لوحة الآيات ٥–٨ من سورة الانفطار</div>
+          <div class="mini" style="margin-top:6px"> <span class="qv">﴿يَا أَيُّهَا الْإِنسَانُ مَا غَرَّكَ بِرَبِّكَ الْكَرِيمِ﴾</span> — مَن الذي خلقك فسوّاك؟</div>
+          <div class="mini" style="margin-top:6px;color:var(--muted,#565f58)">لنشكر الله على نعمة خلقنا ولا نُقصّر في حقّه.</div>
+        </div>
+        <div class="card">
+          <div class="lbl">المواد المساعدة</div>
+          <div class="mini"> لوحة الآيات ٥–٨</div>
+          <div class="mini">• بطاقةُ الآيات المقرَّرة ولوحتُها</div>
+          <div class="mini">• بطاقات الآيات والمعاني</div>
+          <div class="mini">• بطاقات نعم الله والأعمال الصالحة</div>
+          <div class="mini">• تسجيل تلاوة الآيات ٥–٨</div>
+        </div>
+        <div class="card">
+          <div class="lbl">ترابط المواد</div>
+          <div class="chips">
+            <span class="chip v">علّمني ربي</span><span class="chip v">قال رسولي</span><span class="chip v">أدب واقتداء</span><span class="chip v">أحبك ربي</span><span class="chip v">لساني</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="mainflow">
+        <div class="sec-head first"><div class="num"><i class="gi" data-i="سير اللقاء" data-size="22"></i></div><h2>سير اللقاء</h2><span class="stage s2">② سير وإغلاق</span><div class="rule"></div></div>
+        <div class="flow">
+          <div class="step"><b class="k">المرحلة الأولى — البناء:</b> تُذكّر المعلمة الأطفال أن للقرآن أوصافًا، ومن أوصافه أنه <b>برهان</b>، قال تعالى: <span class="qv">﴿يَا أَيُّهَا النَّاسُ قَدْ جَاءَكُمْ بُرْهَانٌ مِنْ رَبِّكُمْ وَأَنْزَلْنَا إِلَيْكُمْ نُورًا مُبِينًا﴾</span> <span class="src">النساء: 174</span> — أي أنّ هذا القرآن بيّن لنا الله فيه الحقّ ووضّحه، ليهدينا به إلى الصراط المستقيم والوصولِ إلى جنّات النعيم؛ وهو هذا القرآن العظيم الذي اشتمل على علوم الأوّلين والآخِرين والأخبارِ الصادقةِ النافعة، والأمرِ بكلِّ عدلٍ وإحسانٍ وخير، والنهيِ عن كلِّ ظلمٍ وشرّ، فالناسُ في ظلمةٍ إن لم يستضيئوا بأنواره، وفي شقاءٍ عظيمٍ إن لم يقتبسوا من خيره، ثم تخبرهم ماذا يعلّمنا الله في سورة الانفطار.</div>
+          <div class="step"><b class="k">المرحلة الثانية — معاني الآيات:</b> قال تعالى: <span class="qv">﴿عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ﴾</span> (٥) — في يوم القيامة تُعرض الأعمال، فتعلم كل نفس ما قدّمت من عملٍ صالح أو سيّئ.</div>
+          <div class="step"><b class="k"><span class="qv">﴿مَا غَرَّكَ بِرَبِّكَ الْكَرِيمِ﴾</span>:</b> <span class="qv">﴿يَا أَيُّهَا الْإِنسَانُ مَا غَرَّكَ بِرَبِّكَ الْكَرِيمِ﴾</span> (٦) — يعاتب الله الإنسان المقصّر في حق ربه الكريم.</div>
+          <div class="step"><b class="k"><span class="qv">﴿خَلَقَكَ فَسَوَّاكَ فَعَدَلَكَ﴾</span>:</b> <span class="qv">﴿الَّذِي خَلَقَكَ فَسَوَّاكَ فَعَدَلَكَ · فِي أَيِّ صُورَةٍ مَّا شَاءَ رَكَّبَكَ﴾</span> (٧–٨) — هو الذي خلقك في أحسن تقويم، وركّبك تركيبًا قويمًا معتدلًا في أجمل هيئة؛ أفيليق أن تكفر نعمة المنعم؟ فأشكره ولا تُقصّر في حقّه.<div class="step-media" style="max-width:680px"><img src="assets/gq_kitabi_infitar_5-8.jpg" alt="لوحة الآيات ٥ إلى ٨ من سورة الانفطار"/><div class="cap"> لوحة الآيات ٥–٨ التي تعرضها المعلمة — يُطابَق كل آية بمعناها</div></div>
+            <div class="gq-surah-audio" style="margin:10px auto 0;max-width:680px;background:linear-gradient(135deg,#EFFAF4,#FFFCF5);border:1px solid #C9DED5;border-right:6px solid #1E5631;border-radius:16px 9px 18px 10px/10px 16px 9px 18px;padding:12px 14px;text-align:right;box-shadow:var(--shadow-sm)"><div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;color:#1b5e34;font-size:13px;font-weight:900;line-height:1.7"><span style="width:34px;height:34px;border-radius:12px 8px 13px 9px/9px 12px 8px 13px;background:#1E5631;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto">▶</span><span>تلاوة الآيات — المصحف المعلّم بصوت الشيخ محمد صديق المنشاوي (الآيات ٥–٨)</span></div><audio controls preload="none" style="width:100%;height:42px;display:block"><source src="assets/infitar_minshawi_5-8.mp3" type="audio/mpeg"/>المتصفح لا يدعم تشغيل الصوت.</audio></div></div>
+          <div class="step"><b class="k">المعنى المركزي:</b> تعلم كل نفس أعمالها يوم القيامة، والله هو الذي خلق الإنسان وسوّاه وعدله وركّبه في الصورة التي شاءها؛ فنشكر الله على نعمة خلقه بالعمل الصالح ولا نُقصّر في حقّه.</div>
+          <div class="bc-embed ulum-flow" id="ulumFlowCard"><svg class="wm" preserveAspectRatio="xMidYMid slice" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="bcStars" width="58" height="58" patternUnits="userSpaceOnUse"><g fill="#2D7A4B" opacity="0.06"><rect x="16" y="16" width="24" height="24" rx="2"/><rect x="16" y="16" width="24" height="24" rx="2" transform="rotate(45 28 28)"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#bcStars)"/></svg><div class="bc-top"><div class="bc-brand"><img src="brand/logo-ghars.webp" alt="نادي غرس القيم"/><b>كتابي المنير</b></div><div class="bc-badge">بطاقةُ علوم السورة</div></div><div class="bc-grid"><div class="bc-side"><div class="bc-arch"><div class="bc-fact"><div class="l">عددُ الآيات</div><div class="v">١٩ <small>آية</small></div></div><div class="bc-fact"><div class="l">التنزيل</div><div class="v">مكّيّة</div></div><div class="bc-fact"><div class="l">الجزء</div><div class="v">عَمَّ <small>(الثلاثون)</small></div></div></div></div><div class="bc-main"><div class="bc-kicker">عُلومُ السُّورة</div><div class="bc-title">سُورةُ الإنفِطار</div><div class="bc-quote">”</div><div class="bc-verses"><div class="bc-vrow"><div class="t">أوّلُ آية</div><div class="a"><span class="qv">﴿إِذَا السَّمَاءُ انفَطَرَتْ﴾</span></div></div><div class="bc-vrow"><div class="t">آخِرُ آية</div><div class="a"><span class="qv">﴿وَالْأَمْرُ يَوْمَئِذٍ لِّلَّهِ﴾</span></div></div></div><div class="bc-axis">محورُها: <b>عظمةُ يوم القيامة · الكِرامُ الكاتبون · إحسانُ الله للإنسان</b></div></div></div></div>
+          <div class="step"><b class="k"> تصحيح فهم الطفل:</b> ليس معنى أن الله خلقني وأنعم عليّ أن أغترّ أو أنسى شكره؛ بل كلّما تذكّرت أن الله خلقني وسوّاني ازددتُ شكرًا وطاعةً له. ونعمةُ الخلق من الله وحده، فلا نُفاضل بين الأطفال بصورهم وأشكالهم، ولا نصف الخالق سبحانه بصفات المخلوقين.</div>
+          <div class="step"><b class="k">الترديد والسؤال:</b> تعيد المعلمة تلاوة الآيات ٥–٨، ويردّدها الأطفال في مقاطع قصيرة، ثم تسألهم عن المنعم الذي خلقهم وسوّاهم.</div>
+          <div class="step"><b class="k">جملة اللقاء الختامية:</b> «الله خلقني وسوّاني وعدلني، فأشكره ولا أُقصّر في حقّه».</div>
+        </div>
+        <div class="story">
+          <div class="h"> وقفة تدبّر: نعمة الخلق وشكر المنعم <span>(تربطها المعلمة بالعمل الصالح لا بالحفظ المجرّد)</span></div>
+          <div class="b">
+            <p>«خلقك الله في أحسن الأشكال، وأجمل الهيئات، وركّبك تركيبًا قويمًا معتدلًا؛ فهل يليق بك أن تكفر نعمة المنعم أو تجحد إحسان المحسن؟».</p>
+            <p><strong>تنبيه منهجي:</strong> تُنسب نعمة الخلق إلى الله، ويُتجنّب عقد مقارنات بين صور الأطفال أو أشكالهم أو إصدار أحكام جمالية عليهم.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head"><div class="num"><i class="gi" data-i="الوسائل والأدوات" data-size="22"></i></div><h2>الوسائل والصور المعروضة في اللقاء</h2><div class="rule"></div></div>
+    
+    <style>
+.bc-embed{position:relative;max-width:880px;margin:2px auto 8px;background:#F6F1E6;border:2px solid #ddcfa8;border-radius:20px;overflow:hidden;padding:18px 22px 20px;box-shadow:0 10px 26px rgba(20,50,35,.13);display:flex;flex-direction:column}
+.bc-embed .wm{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bc-embed .bc-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bc-embed .bc-brand{display:flex;align-items:center;gap:9px}
+.bc-embed .bc-brand img{height:44px;width:auto;display:block}
+.bc-embed .bc-brand b{font-family:var(--fd);color:#1b5e34;font-size:15.5px}
+.bc-embed .bc-badge{font-family:var(--fd);color:#4a5a50;font-size:13px;border:1.5px solid #9aa79d;border-radius:999px;padding:5px 16px;background:rgba(255,255,255,.55)}
+.bc-embed .bc-grid{position:relative;z-index:2;display:flex;gap:20px;margin-top:14px;align-items:stretch;flex-wrap:wrap}
+.bc-embed .bc-side{flex:1 1 240px;display:flex}
+.bc-embed .bc-arch{flex:1;background:#eef4f0;border:2px solid #2D7A4B;border-radius:70px 70px 14px 14px;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.bc-embed .bc-fact{text-align:center}
+.bc-embed .bc-fact+.bc-fact{border-top:1px dashed #c4d8cb;padding-top:10px}
+.bc-embed .bc-fact .l{font-family:var(--fd);color:#9a7d33;font-weight:700;font-size:13px}
+.bc-embed .bc-fact .v{font-family:var(--fd);color:#1b5e34;font-weight:700;font-size:26px;margin-top:1px}
+.bc-embed .bc-fact .v small{font-size:13px;color:#565f58;font-weight:400}
+.bc-embed .bc-main{flex:1 1 320px;display:flex;flex-direction:column;justify-content:center}
+.bc-embed .bc-kicker{font-family:var(--fd);color:#2D7A4B;font-size:14px;letter-spacing:1px}
+.bc-embed .bc-title{font-family:var(--fd);font-weight:700;color:#1b5e34;font-size:38px;line-height:1.15;margin-top:2px}
+.bc-embed .bc-quote{font-family:Georgia,serif;font-size:44px;color:#cdb680;line-height:0;height:14px;margin:12px 0 4px}
+.bc-embed .bc-verses{display:flex;flex-direction:column;gap:7px}
+.bc-embed .bc-vrow .t{font-family:var(--fd);color:#C79A3B;font-weight:700;font-size:12.5px}
+.bc-embed .bc-vrow .a{font-family:'Noto Naskh Arabic',serif;color:#12271d;font-size:18px;line-height:1.8}
+.bc-embed .bc-axis{margin-top:11px;color:#3f5147;font-size:13px;line-height:1.7}
+.bc-embed .bc-axis b{color:#2D7A4B;font-family:var(--fd)}
+.ulum-flow{margin:16px 0 6px}
+.ulum-mini{width:100%;height:100%;background:#F6F1E6;border:1.5px solid #ddcfa8;border-radius:12px 8px 13px 9px/9px 12px 8px 13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px;text-align:center}
+.ulum-mini .um-badge{font-family:var(--fd);font-size:11px;color:#4a5a50;border:1px solid #9aa79d;border-radius:999px;padding:2px 12px;background:rgba(255,255,255,.6)}
+.ulum-mini .um-name{font-family:var(--fd);font-weight:700;color:#1b5e34;font-size:22px;line-height:1.2}
+.ulum-mini .um-facts{font-family:var(--fd);color:#2D7A4B;font-size:12.5px}
+.gitem-ulum{cursor:zoom-in}
+.gq-lb .lb-card{display:none;width:94vw;max-width:900px;max-height:88vh;overflow:auto}
+.gq-lb.card-open .lb-card{display:block}
+.gq-lb.card-open figure{display:none}
+</style>
+
+    <div class="gallery">
+      <div class="gitem gitem-ulum" data-enlarge="ulumFlowCard" title="اضغط لتكبير بطاقة علوم السورة"><div class="imgwrap" style="height:180px;padding:0"><div class="ulum-mini"><span class="um-badge">علوم السورة</span><span class="um-name">سُورةُ الإنفِطار</span><span class="um-facts">١٩ آية · مكّيّة · جزء عمّ</span></div></div><div class="cap">بطاقة علوم السورة<small>اضغط للتكبير ⤢</small></div></div>
+      <div class="gitem"><div class="imgwrap" style="height:230px"><img src="assets/gq_kitabi_infitar_5-8.jpg" alt="لوحة الآيات المقرَّرة" loading="lazy"/></div><div class="cap">لوحة الآيات المقرَّرة<small>كامل السورة أو الآيات المقرَّرة · تُعرَض كبيرةً أمام الأطفال</small></div></div>
+      <div class="gitem gitem-act" data-enlarge="actMatchK5" title="اضغط لتكبير بطاقات المطابقة" style="cursor:zoom-in"><div class="imgwrap" style="height:180px;padding:0"><div class="act-mini"><span class="am-badge">بطاقات نشاط</span><span class="am-pair">مطابقة</span><span class="am-sub">الآيات ↔ المعاني</span></div></div><div class="cap">بطاقات الآيات والمعاني<small>اضغط للتكبير ⤢</small></div></div>
+      <div class="gitem gitem-act" data-enlarge="actNiamK5" title="اضغط لتكبير البطاقات" style="cursor:zoom-in"><div class="imgwrap" style="height:180px;padding:0"><div class="act-mini"><span class="am-badge">بطاقات نشاط</span><span class="am-pair">نِعَمُ الله</span><span class="am-sub">٦ نِعَم</span></div></div><div class="cap">بطاقات نعم الله والأعمال<small>اضغط للتكبير ⤢</small></div></div>
+    </div>
+    <a href="surah-ulum-infitar-cards.html" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;justify-content:center;max-width:1000px;margin:10px auto 0;padding:11px 16px;background:var(--t1);color:#fff;border-radius:13px 9px 14px 8px/8px 13px 9px 14px;text-decoration:none;font-weight:700;font-size:13.5px"><i class="gi" data-i="طباعة / PDF"></i> بطاقاتُ علوم السورة والمطابقة جاهزةً للطباعة — اطبعيها وقُصّيها للنشاط ↗</a>
+
+    <div class="sec-head"><div class="num gold"><i class="gi" data-i="النشاط المصاحب" data-size="22"></i></div><h2>النشاط المصاحب</h2><div class="rule"></div></div>
+    <style id="gp-matchcards">
+.matchhead{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.matchhead img{height:34px}.matchhead b{font-family:var(--fd);color:var(--t1);font-size:15px}
+.matchhead .dh-title{font-family:var(--fd);color:var(--elm);font-size:16px;font-weight:700}
+.matchhead .db{font-family:var(--fd);color:#4a5a50;font-size:11.5px;border:1.3px solid #9aa79d;border-radius:999px;padding:3px 12px;background:rgba(255,255,255,.6)}
+.matchwrap{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;max-width:820px;margin:0 auto}
+.matchcol{flex:1 1 320px;min-width:270px}
+.matchcol h4{font-family:var(--fd);color:var(--gold);text-align:center;font-size:13.5px;margin-bottom:10px}
+.mcard2{background:#F6F1E6;border:2px solid var(--elm);border-radius:14px 8px 15px 9px/9px 14px 8px 15px;padding:11px 14px;margin-bottom:10px;text-align:center;box-shadow:0 4px 12px rgba(20,50,35,.08)}
+.mcard2.aya{font-family:'Noto Naskh Arabic',serif;color:#12271d;font-size:19px;line-height:1.9}
+.mcard2.aya small{display:block;color:var(--gold);font-size:12px;font-family:var(--fd);margin-top:2px}
+.mcard2.mean{font-family:var(--fd);font-weight:700;color:var(--t1);font-size:16px;line-height:1.6}
+</style>
+<div class="acards" id="actMatchK5"><div class="acards-lead">بطاقات «مطابقةُ الآية بمعناها — الآيات ٥–٨» بهويّة غرس — تُطبع وتُقصّ؛ يطابق الطفلُ كلَّ بطاقةٍ بما يناسبها <a href="kitabi-lesson5-match-cards.html" target="_blank" rel="noopener"><i class="gi" data-i="طباعة / PDF"></i> للطباعة الكبيرة ↗</a></div><div class="matchhead"><img src="brand/logo-ghars.webp" alt="نادي غرس القيم"/><b>كتابي المنير</b><span class="dh-title">مطابقةُ الآية بمعناها — الآيات ٥–٨</span><span class="db">بطاقات نشاط</span></div><div class="matchwrap"><div class="matchcol"><h4>الآيات</h4><div class="mcard2 aya"><span class="qv">﴿عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ﴾</span><small>الآية ٥</small></div><div class="mcard2 aya"><span class="qv">﴿يَا أَيُّهَا الْإِنسَانُ مَا غَرَّكَ بِرَبِّكَ الْكَرِيمِ﴾</span><small>الآية ٦</small></div><div class="mcard2 aya"><span class="qv">﴿الَّذِي خَلَقَكَ فَسَوَّاكَ فَعَدَلَكَ﴾</span><small>الآية ٧</small></div><div class="mcard2 aya"><span class="qv">﴿فِي أَيِّ صُورَةٍ مَّا شَاءَ رَكَّبَكَ﴾</span><small>الآية ٨</small></div></div><div class="matchcol"><h4>المعاني</h4><div class="mcard2 mean">تعلمُ كلُّ نفسٍ أعمالَها يوم القيامة</div><div class="mcard2 mean">عتابٌ للإنسان: ما الذي خدعَك عن ربِّك الكريم؟</div><div class="mcard2 mean">اللهُ خلقك وسوّى خلقك وجعلك معتدلًا</div><div class="mcard2 mean">ركّبك في أحسنِ الأشكال والهيئات</div></div></div></div>
+    <style id="gp-actcards">
+.acards{max-width:820px;margin:6px auto 16px}
+.acards-lead{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.acards-lead a{display:inline-flex;align-items:center;gap:6px;background:var(--t1);color:#fff;border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:700;font-size:12.5px}
+.deedhead{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.deedhead img{height:34px}
+.deedhead b{font-family:var(--fd);color:var(--t1);font-size:15px}
+.deedhead .dh-title{font-family:var(--fd);color:var(--elm);font-size:16px;font-weight:700}
+.deedhead .db{font-family:var(--fd);color:#4a5a50;font-size:11.5px;border:1.3px solid #9aa79d;border-radius:999px;padding:3px 12px;background:rgba(255,255,255,.6)}
+.deedgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:740px;margin:0 auto}
+.deedcard{background:#F6F1E6;border:2px solid var(--elm);border-radius:16px 9px 18px 10px/10px 16px 9px 18px;padding:15px 12px 17px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 16px rgba(20,50,35,.1)}
+.deedcard .dc-top{font-family:var(--fd);color:#8a6410;font-size:11.5px}
+.deedcard .dc-text{font-family:var(--fd);font-weight:700;color:var(--t1);font-size:23px;line-height:1.25}
+.act-mini{width:100%;height:100%;background:#F6F1E6;border:1.5px solid #ddcfa8;border-radius:12px 8px 13px 9px/9px 12px 8px 13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center}
+.act-mini .am-badge{font-family:var(--fd);font-size:11px;color:#4a5a50;border:1px solid #9aa79d;border-radius:999px;padding:2px 12px;background:rgba(255,255,255,.6)}
+.act-mini .am-pair{font-family:var(--fd);font-weight:700;color:var(--t1);font-size:20px;line-height:1.2}
+.act-mini .am-sub{font-family:var(--fd);color:var(--elm);font-size:12.5px}
+</style>
+<div class="acards" id="actNiamK5"><div class="acards-lead">بطاقات النشاط بهويّة غرس — تُطبع وتُغلَّف وتُستعمل في النشاط <a href="kitabi-lesson5-niam-cards.html" target="_blank" rel="noopener"><i class="gi" data-i="طباعة / PDF"></i> للطباعة الكبيرة ↗</a></div><div class="deedhead"><img src="brand/logo-ghars.webp" alt="نادي غرس القيم"/><b>كتابي المنير</b><span class="dh-title">نِعَمُ الله عليّ</span><span class="db">بطاقات نشاط</span></div><div class="deedgrid"><div class="deedcard"><span class="dc-top">أشكرُ الله على نعمة…</span><span class="dc-text">السَّمع</span></div><div class="deedcard"><span class="dc-top">أشكرُ الله على نعمة…</span><span class="dc-text">البصر</span></div><div class="deedcard"><span class="dc-top">أشكرُ الله على نعمة…</span><span class="dc-text">اليدان</span></div><div class="deedcard"><span class="dc-top">أشكرُ الله على نعمة…</span><span class="dc-text">القدمان</span></div><div class="deedcard"><span class="dc-top">أشكرُ الله على نعمة…</span><span class="dc-text">الكلام</span></div><div class="deedcard"><span class="dc-top">أشكرُ الله على نعمة…</span><span class="dc-text">الحركة</span></div></div></div>
+    <div class="card actful">
+      <h3>نعمة الخلق وشكر المنعم</h3><figure class="actful-impl" style="margin:6px auto 15px;max-width:560px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfdfb;box-shadow:0 4px 14px rgba(20,50,35,.07)"><figcaption style="background:var(--elm-soft,#eef3e2);color:#2e3a16;font-family:var(--fd,'AlAwwal'),serif;font-weight:700;font-size:13.5px;padding:8px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px"><i class="gi" data-i="النشاط المصاحب" data-size="16"></i> آليّةُ التنفيذ بلمحة &#8212; هكذا يُهيَّأ النشاط</figcaption><img src="assets/cards/kitabi-lesson5-actful.jpg" alt="آلية تنفيذ النشاط المصاحب" loading="lazy" style="display:block;width:100%;height:auto"/></figure>
+      <div class="actscene" style="background:linear-gradient(180deg,#fbf6ea,#f3ead6);padding:16px 14px 18px">
+        <div class="scene-lbl">مواد النشاط الفعليّة — بطاقاتُ نِعَم الله (تُطبَع وتُغلَّف)</div>
+        <div style="max-width:620px;margin:8px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:9px">
+          <div style="background:#F6F1E6;border:2px solid #2D7A4B;border-radius:12px 9px 13px 8px/8px 13px 9px 13px;padding:12px 8px;text-align:center;font-family:var(--fd);font-weight:700;color:#1b5e34;font-size:16px"><small style="display:block;color:#9a7d33;font-size:10.5px;font-weight:400;margin-bottom:2px">نعمة من الله</small>السَّمع</div>
+          <div style="background:#F6F1E6;border:2px solid #2D7A4B;border-radius:12px 9px 13px 8px/8px 13px 9px 13px;padding:12px 8px;text-align:center;font-family:var(--fd);font-weight:700;color:#1b5e34;font-size:16px"><small style="display:block;color:#9a7d33;font-size:10.5px;font-weight:400;margin-bottom:2px">نعمة من الله</small>البصر</div>
+          <div style="background:#F6F1E6;border:2px solid #2D7A4B;border-radius:12px 9px 13px 8px/8px 13px 9px 13px;padding:12px 8px;text-align:center;font-family:var(--fd);font-weight:700;color:#1b5e34;font-size:16px"><small style="display:block;color:#9a7d33;font-size:10.5px;font-weight:400;margin-bottom:2px">نعمة من الله</small>اليدان</div>
+          <div style="background:#F6F1E6;border:2px solid #2D7A4B;border-radius:12px 9px 13px 8px/8px 13px 9px 13px;padding:12px 8px;text-align:center;font-family:var(--fd);font-weight:700;color:#1b5e34;font-size:16px"><small style="display:block;color:#9a7d33;font-size:10.5px;font-weight:400;margin-bottom:2px">نعمة من الله</small>القدمان</div>
+          <div style="background:#F6F1E6;border:2px solid #2D7A4B;border-radius:12px 9px 13px 8px/8px 13px 9px 13px;padding:12px 8px;text-align:center;font-family:var(--fd);font-weight:700;color:#1b5e34;font-size:16px"><small style="display:block;color:#9a7d33;font-size:10.5px;font-weight:400;margin-bottom:2px">نعمة من الله</small>الكلام</div>
+          <div style="background:#F6F1E6;border:2px solid #2D7A4B;border-radius:12px 9px 13px 8px/8px 13px 9px 13px;padding:12px 8px;text-align:center;font-family:var(--fd);font-weight:700;color:#1b5e34;font-size:16px"><small style="display:block;color:#9a7d33;font-size:10.5px;font-weight:400;margin-bottom:2px">نعمة من الله</small>الحركة</div>
+        </div>
+        <div style="text-align:center;color:var(--muted);font-size:12.3px;margin-top:11px">يذكرُ الطفلُ نعمةَ الله ويشكره عليها ويربطها بالسورة — بلا كتابة · <a href="kitabi-lesson5-niam-cards.html" target="_blank" rel="noopener" style="color:var(--t1);font-weight:700">بطاقات النِّعَم</a> · <a href="kitabi-lesson5-match-cards.html" target="_blank" rel="noopener" style="color:var(--t1);font-weight:700">بطاقات المطابقة ↗</a></div>
+      </div>
+
+      <div class="row2">
+        <div class="miniblock"><b>الهدف</b>ربط نعمة خلق الله للإنسان بشكر الله والعمل الصالح.</div>
+        <div class="miniblock"><b>الأدوات</b>بطاقات الآيات ٥–٨ · بطاقات نعم (السمع · البصر · اليدان · القدمان · الكلام · الحركة) · بطاقات أعمال صالحة.</div>
+      </div>
+      <div class="miniblock"><b>التهيئة</b>تقول المعلمة: «الله هو الذي خلقنا وسوّانا، فالحمد لله»، وتضع بطاقات النعم والأعمال أمام الأطفال.</div>
+      <div class="miniblock" style="margin-top:8px"><b>خطوات التنفيذ</b></div>
+      <ol>
+        <li>تستمع المجموعة إلى الآيات ٥–٨.</li>
+        <li>تعرض المعلمة بطاقة: <span class="qv">﴿الَّذِي خَلَقَكَ فَسَوَّاكَ فَعَدَلَكَ﴾</span>.</li>
+        <li>يختار الطفل بطاقة نعمة أنعم الله بها عليه، ويقول بمساعدة المعلمة: «أنعم الله عليّ بـ… فالحمد لله».</li>
+        <li>يختار عملًا صالحًا يشكر الله به (طاعة الوالدين · الرفق بالإخوة · حفظ اللسان).</li>
+        <li>تربط المعلمة العمل بالآية: <span class="qv">﴿عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ﴾</span>، ثم تختم بإعادة تلاوة الآيات.</li>
+      </ol>
+      <div class="miniblock" style="margin-top:8px"><b>أسئلة أثناء النشاط (التغذية الراجعة)</b></div>
+      <div class="opts">
+        <div class="opt">ماذا تعلم كل نفس يوم القيامة؟ (أعمالها)</div>
+        <div class="opt">من الذي خلقنا وسوّانا وعدلنا؟ (الله)</div>
+        <div class="opt">كيف نشكر الله على نعمه؟ (بالعمل الصالح)</div>
+      </div>
+      <div class="miniblock" style="margin-top:10px"><b>اختيارات المعلمة حسب حاجة الطفل</b></div>
+      <div class="opts">
+        <div class="opt"><b>الخجول:</b> يختار بطاقة نعمة، وتقول المعلمة الجملة ليتمّها بكلمة واحدة.</div>
+        <div class="opt"><b>السريع:</b> يربط النعمة بعمل صالح يشكر الله به.</div>
+        <div class="opt"><b>كثير الحركة:</b> يتولّى ترتيب بطاقات النعم والأعمال تحت العنوانين المناسبين.</div>
+      </div>
+      <div class="central" style="margin-top:12px;background:linear-gradient(135deg,#1b5e34,#1E5631)"><b> الجملة الختامية</b>الحمد لله الذي خلقني وسوّاني، اللهم أعنّي على شكرك وطاعتك.</div>
+    </div>
+
+    <div class="actbar"> اختيارات الأنشطة الإضافية</div>
+    <div class="actgrid">
+      <div><span class="t">تلبية الاحتياجات الفردية</span><span class="bd">البطيء:</span> إعادة سماع الآية وتكرار البطاقة بلطف. <span class="bd">الخجول:</span> «جزاك الله خيرًا» عند أول مطابقة. <span class="bd">النشيط:</span> يوزّع بطاقات النعم والأعمال ويجمعها.</div>
+      <div><span class="t">الربط بالمواد الأخرى</span><span class="bd">علّمني ربي:</span> شكر الله على نعمه. <span class="bd">أدب واقتداء:</span> برّ الوالدين والرفق بالإخوة. <span class="bd">لساني:</span> ترديد جملة الشكر واضحًا.</div>
+      <div><span class="t">التوسيع والإثراء</span><span class="bd">بيتي:</span> يستمع مع أسرته إلى الآيات ٥–٨ ويخبرهم أن الله خلقه وسوّاه. <span class="bd">فني:</span> تلوين بطاقة نعمة من نعم الله (بلا صور ذوات أرواح).</div>
+      <div><span class="t">اقتراحات للتكرار</span> مراجعة معاني الآيات ٥–٨ ومطابقتها بمعانيها ٣ دقائق في مطلع اللقاء التالي قبل الدرس الجديد.</div>
+    </div>
+
+    <div class="dua">
+      <div class="l">كفارة المجلس · خاتمة اللقاء</div>
+      <div class="x">سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك.</div>
+    </div>
+  </div>
+
+  <!-- ══════════ 2) التكامل اليومي ══════════ -->
+  <div class="panel" id="p2">
+    <div class="sec-head first"><div class="num"><i class="gi" data-i="التكامل اليومي" data-size="22"></i></div><h2>العلاقة التكاملية لهذا اللقاء</h2><div class="rule"></div></div>
+    <div class="card cardblue">
+      <div class="mini" style="font-size:16px"><b style="color:var(--t1)">الفكرة الناظمة لليوم:</b> أشكر الله على نعمه بالإحسان إلى عائلتي.</div>
+      <div class="mini" style="font-size:16px;margin-top:8px"><b style="color:var(--t1)">سؤال اليوم:</b> بأي عمل صالح أشكر الله داخل عائلتي؟</div>
+      <div class="mini" style="font-size:16px;margin-top:8px"><b style="color:var(--t1)">هذا اللقاء:</b> كتابي المنير — معاني سورة الانفطار (الآيات ٥–٨).</div>
+    </div>
+    <div class="sec-head"><div class="num" style="background:var(--elm)"><i class="gi" data-i="التكامل اليومي" data-size="22"></i></div><h2>كيف يتكامل هذا اللقاء مع بقية دروس اليوم والوحدة؟</h2><div class="rule"></div></div>
+    <p class="mini" style="font-size:15px;margin-bottom:10px">التعليمُ التكامليّ = يعيشُ الطفلُ <b>المعنى الواحد</b> في كلّ حصص يومه؛ فلا يكون درسُ «معاني سورة الانفطار» جزيرةً منعزلة، بل خيطًا يربط القرآنَ بالعائلة والأدبِ والاقتداء في تجربةٍ واحدة. وهذه جسورُ الربط العمليّة:</p>
+    <div class="cg">
+      <div class="ci"><div class="term"><i class="gi" data-i="علّمني ربي" data-size="18"></i> علّمني ربي — عائلة النبي ﷺ</div><div class="def">الآياتُ تذكّرُ بكرم الله في خلقنا وتسويتنا؛ وشكرُه يكون بالإحسان إلى العائلة اقتداءً بإحسان النبيِّ ﷺ إلى أهله. <b>حركةُ المعلمة:</b> «نبيُّنا كان أرحمَ الناس بأهله… كيف نُحسنُ نحن إلى عائلتنا؟».</div></div>
+      <div class="ci"><div class="term"><i class="gi" data-i="قال رسولي" data-size="18"></i> قال رسولي — الإحسان إلى الأهل</div><div class="def">دلّ هديُ النبيِّ ﷺ على أنّ الإحسانَ إلى الأهل من علامات خيريّة المسلم؛ فيشكرُ الطفلُ ربَّه بخدمة عائلته. <b>حركةُ المعلمة:</b> «مَن أحسنَ إلى أهله كان من خيار الناس… ما إحسانُك اليوم؟».</div></div>
+      <div class="ci"><div class="term"><i class="gi" data-i="أدب واقتداء" data-size="18"></i> أدب واقتداء — أدب الشكر</div><div class="def">شكرُ النعمة يظهرُ في أدب الطفل مع والديه وإخوته وفي أذكار الشكر التي يعيشها في بيته. <b>حركةُ المعلمة:</b> «كيف نشكرُ اللهَ على نعمة العائلة؟ بالأدب والدعاء لهم».</div></div>
+      <div class="ci"><div class="term"><i class="gi" data-i="أحبك ربي" data-size="18"></i> أحبك ربي — معرفة الله الكريم</div><div class="def">مَن خلقَ الطفلَ فسوّاه وأنعمَ عليه بالعائلة؟ اللهُ الكريمُ؛ فحبُّه يثمرُ شكرًا وإحسانًا. <b>حركةُ المعلمة:</b> «ربُّنا الكريمُ أعطانا العائلة… فلنشكره بالإحسان إليها».</div></div>
+      <div class="ci"><div class="term"><i class="gi" data-i="أركان" data-size="18"></i> الأركان التطبيقية</div><div class="def">يقدّمُ الطفلُ في الأركان أعمالَ إحسانٍ صغيرة، تدريبًا عمليًّا على شكر الله بالإحسان إلى عائلته. <b>حركةُ المعلمة:</b> ربطُ نشاط الركن بعبارة اليوم: «أشكر الله بالإحسان إلى عائلتي».</div></div>
+    </div>
+    <div class="card" style="margin-top:15px">
+      <div class="lbl">فكرة للربط السريع</div>
+      <p class="mini" style="font-size:15.5px">اسألي: كيف يخدم هذا اللقاء معنى اليوم؟ يربط الطفل نعمة خلق الله له بالطاعة وحسن العمل؛ فيختار عملًا صالحًا يقدّمه لأسرته — كبرّ الوالدين أو مساعدة أحد أفرادها — مستعينًا بالله.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ 3) التقويم ══════════ -->
+  <div class="panel" id="p3">
+    <div class="info"> التقويم في منهج غرس القيم ثلاثي المراحل — يرصد الطفل قبل الدرس وأثناءه وبعده.</div>
+    <div class="grid g3">
+      <div class="card taq q"><h3><i class="gi" data-i="التقويم القبلي" data-size="20"></i> التقويم القبلي</h3><ul>
+        <li>ماذا علّمنا الله في بداية سورة الانفطار؟</li><li>ماذا يحدث للسماء والكواكب والبحار والقبور؟</li><li>ما اسم السورة؟</li>
+      </ul></div>
+      <div class="card taq t"><h3><i class="gi" data-i="التقويم التكويني" data-size="20"></i> التقويم التكويني</h3><ul>
+        <li>ملاحظة قدرة الطفل على ربط الآية ٥–٨ بمعناها</li><li>هل يذكر أن الله خلقه وسوّاه وعدله؟</li>
+        <li>هل يختار نعمة أنعم الله بها عليه؟</li><li>مدى تفكّره في نعم الله وشكره عليها</li>
+      </ul></div>
+      <div class="card taq n"><h3><i class="gi" data-i="التقويم النهائي" data-size="20"></i> التقويم النهائي</h3><ul>
+        <li>ماذا تعلم كل نفس يوم القيامة؟ (أعمالها)</li><li>من الذي خلقنا وسوّانا وعدلنا؟ (الله)</li>
+        <li>بأي شيء نشكر الله؟ (بالعمل الصالح)</li><li><b>المعيار: مطابقة آيتين على الأقل بمعنييهما + ذكر نعمة وعمل صالح</b></li>
+      </ul></div>
+    </div>
+    <div class="sec-head"><div class="num grn"><i class="gi" data-i="مؤشر النجاح والتقويم" data-size="22"></i></div><h2>مؤشرات النجاح</h2><div class="rule"></div></div>
+    <div class="cg">
+      <div class="ci"><div class="term">المؤشر المعرفي</div><div class="def">يذكر أن كل نفس تعلم أعمالها، وأن الله خلق الإنسان وسوّاه وعدله.</div></div>
+      <div class="ci"><div class="term">المؤشر المهاري</div><div class="def">يطابق آيتين على الأقل من الآيات ٥–٨ بمعنييهما.</div></div>
+      <div class="ci"><div class="term">المؤشر الوجداني</div><div class="def">شكر الله على نعمة خلقه والبعد عن التقصير في حقّه.</div></div>
+      <div class="ci"><div class="term">المؤشر التطبيقي</div><div class="def">يذكر نعمة أنعم الله بها عليه وعملًا صالحًا يشكر الله به.</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════ 4) الآداب الصفية ══════════ -->
+  <div class="panel" id="p4">
+    <div class="info"> الآداب الصفية لحظات تربوية ذهبية — تبدأ المعلمة كل فكرة بآية أو نص حديث، ولا يعلو صوتها على النص الشرعي. الحزم مع الهدوء دائمًا.</div>
+    <div class="card cardblue" style="margin-bottom:14px">
+      <div class="lbl">آداب المعلمة — مقدمة الرعاية</div>
+      <ul class="steps">
+        <li>تبدأ بالبسملة والحمدلة والدعاء: «اللهمّ انفعنا بما علّمتنا، وعلّمنا ما ينفعنا، وزدنا علمًا».</li>
+        <li>تنطلق كل فكرة بآية أو نص حديث شريف.</li>
+        <li>الحزم مع الهدوء — فلا يعلو صوت المعلمة على النص الشرعي.</li>
+      </ul>
+      <div class="lbl" style="margin-top:12px;font-size:15px">آداب الطفل مع القرآن</div>
+      <ul class="steps">
+        <li>الجلوس بسكينة ووقار في حلقة العلم أمام لوحة الآيات.</li><li>الإنصات لكلام الله وعدم المقاطعة أثناء التلاوة.</li><li>الاستعاذة والبسملة قبل القراءة، وحسن التعامل مع المصحف.</li>
+      </ul>
+    </div>
+
+    <div class="adab"><div class="h">١ · تعظيم كلام الله</div><div class="b">
+      <div class="row"><span class="tag s">الموقف</span><span>وضع طفل بطاقة النشاط فوق صفحة المصحف المفتوح.</span></div>
+      <div class="row"><span class="tag r">الرد المقترح</span><span>«المصحف كلام الله نعظّمه ولا نضع فوقه شيئًا. نرفع بطاقتنا برفق، ونضع المصحف في مكانٍ عالٍ نظيف».</span></div>
+      <div class="row"><span class="tag v">القيمة</span><span>تعظيم القرآن — حسن التعامل مع المصحف.</span></div>
+      <div class="link">ربط بالدرس: معاني الآيات ٥–٨ مدخل لشكر الله وتعظيم كلامه لا مسابقة معلومات.</div>
+    </div></div>
+    <div class="adab"><div class="h">٢ · حسن الاستماع والإنصات</div><div class="b">
+      <div class="row"><span class="tag s">الموقف</span><span>تحدّث طفل مع زميله أثناء تلاوة الآيات ٥–٨.</span></div>
+      <div class="row"><span class="tag r">الرد المقترح</span><span>«إذا سمعنا القرآن أنصتنا؛ قال الله: <span class="qv">﴿فَاسْتَمِعُوا لَهُ وَأَنْصِتُوا﴾</span>. نستمع بقلوبنا لكلام ربّنا. جزاك الله خيرًا».</span></div>
+      <div class="row"><span class="tag v">القيمة</span><span>حسن الاستماع — الإنصات لكلام الله.</span></div>
+      <div class="link">ربط بالدرس: نتعلّم معاني الآيات ٥–٨ استماعًا من المصحف المعلّم.</div>
+    </div></div>
+    <div class="adab"><div class="h">٣ · الاستعاذة والبسملة قبل القراءة</div><div class="b">
+      <div class="row"><span class="tag s">الموقف</span><span>بدأ طفل يردّد الآية دون استعاذة ولا بسملة.</span></div>
+      <div class="row"><span class="tag r">الرد المقترح</span><span>«قبل أن نقرأ القرآن نستعيذ بالله ونبسمل؛ فنبدأ باسم الله ونطلب حفظه. هيا نقولها معًا برفق».</span></div>
+      <div class="row"><span class="tag v">القيمة</span><span>أدب تلاوة القرآن — الاستعانة بالله.</span></div>
+      <div class="link">ربط بالدرس: من آداب لقاء القرآن التي رددناها في بدء اللقاء.</div>
+    </div></div>
+    <div class="adab"><div class="h">٤ · السكينة والوقار في الجلوس</div><div class="b">
+      <div class="row"><span class="tag s">الموقف</span><span>تحرّك طفل كثيرًا وهو في حلقة القرآن.</span></div>
+      <div class="row"><span class="tag r">الرد المقترح</span><span>«في حلقة القرآن نجلس بسكينة ووقار احترامًا لكلام الله. اجلس هادئًا يا بطل، وستضع بطاقتك بعد قليل».</span></div>
+      <div class="row"><span class="tag v">القيمة</span><span>السكينة — الوقار — احترام مجلس القرآن.</span></div>
+      <div class="link">ربط بالدرس: أول آداب اللقاء «أجلس بسكينة ووقار».</div>
+    </div></div>
+    <div class="adab"><div class="h">٥ · الانتظار وضبط النفس في النشاط</div><div class="b">
+      <div class="row"><span class="tag s">الموقف</span><span>أراد طفل أن يأخذ كل بطاقات النعم قبل أن يأتي دوره.</span></div>
+      <div class="row"><span class="tag r">الرد المقترح</span><span>«انتظر دورك يا بطل، لكلٍّ منّا نعمة يشكر الله عليها. حسن الانتظار من أدب المجلس. جزاك الله خيرًا».</span></div>
+      <div class="row"><span class="tag v">القيمة</span><span>ضبط النفس — أدب الدور — احترام المجموعة.</span></div>
+      <div class="link">ربط بالدرس: نشاط «نعمة الخلق وشكر المنعم» يتناوب فيه الأطفال.</div>
+    </div></div>
+  </div>
+
+  <!-- ══════════ 5) تحضيرات ولي الأمر ══════════ -->
+  <div class="panel" id="p5">
+    <div class="info"> القيمة تترسّخ حين تُعاش في البيت كما تُتعلَّم في الفصل — هذه التهيئات يُطبّقها ولي الأمر قبل الدرس وبعده.</div>
+    <div class="card par"><div class="h"> ١ · تهيئة وجدانية</div>
+      <div class="hs"><span class="n">أ</span><span>يُحدّث ولي الأمر طفله أن الله خلقه وسوّاه وأنعم عليه بنعمٍ كثيرة يجب شكرها.</span></div>
+      <div class="hs"><span class="n">ب</span><span>يقول له قبل النوم: «الحمد لله الذي خلقني وسوّاني».</span></div>
+      <div class="after">← يربط الطفل بين الدرس وشكر الله على نعمه في حياته الفعلية.</div>
+    </div>
+    <div class="card par"><div class="h"> ٢ · تهيئة معرفية</div>
+      <div class="hs"><span class="n">أ</span><span>يذكّره أن الله في سورة الانفطار يخبرنا أن كل نفس تعلم أعمالها يوم القيامة، وأن الله خلق الإنسان وسوّاه.</span></div>
+      <div class="hs"><span class="n">ب</span><span>يسأله بلطف: «من الذي خلقك وسوّاك؟ وكيف تشكره؟»</span></div>
+      <div class="after">← يرسّخ المعنى قبل سماعه في الصف.</div>
+    </div>
+    <div class="card par"><div class="h"> ٣ · تهيئة حسية سمعية</div>
+      <div class="hs"><span class="n">أ</span><span>يستمع الطفل مع أسرته إلى الآيات ٥–٨ من سورة الانفطار من المصحف المعلّم.</span></div>
+      <div class="hs"><span class="n">ب</span><span>يلفت انتباهه إلى قوله تعالى <span class="qv">﴿الَّذِي خَلَقَكَ فَسَوَّاكَ فَعَدَلَكَ﴾</span>.</span></div>
+      <div class="after">← يعيش الطفل المعنى واقعيًا قبل عرضه في الصف.</div>
+    </div>
+    <div class="card par"><div class="h"> ٤ · تهيئة عملية بسيطة</div>
+      <div class="hs"><span class="n">أ</span><span>يعدّد مع الطفل نعمًا أنعم الله بها عليه (السمع · البصر · اليدان · القدمان) ويشكر الله عليها.</span></div>
+      <div class="hs"><span class="n">ب</span><span>يساعده على اختيار عمل صالح يشكر الله به داخل البيت.</span></div>
+      <div class="after">← مشاركة الأسرة تعطي الطفل حافزًا للمشاركة أمام زملائه.</div>
+    </div>
+    <div class="card par"><div class="h"> ٥ · تهيئة سلوكية</div>
+      <div class="hs"><span class="n">أ</span><span>يشجّع طفله على شكر الله بالعمل الصالح وبرّ الوالدين والرفق بالإخوة.</span></div>
+      <div class="hs"><span class="n">ب</span><span>يذكّره ألّا يُقصّر في حقّ ربه الذي خلقه وأنعم عليه.</span></div>
+      <div class="after">← يصبح السلوك اليومي نفسه جزءًا من الدرس.</div>
+    </div>
+    <div class="card par"><div class="h"> ٦ · تهيئة تعاونية أسرية</div>
+      <p class="mini" style="font-size:15.5px">تتعاون الأسرة على شكر الله بالإحسان بعضها إلى بعض؛ فيختار الطفل عملًا صالحًا يقدّمه لأحد أفراد أسرته، ويربطه بأن الله خلقه وأنعم عليه، فيتعلّم أن شكر النعمة يكون بالعمل الصالح.</p>
+      <div class="after">← يزرع التعاون الأسري وشكر الله على نعمه في وجدان الطفل.</div>
+    </div>
+    <div class="card par"><div class="h"> أسئلة تطرحها على طفلك</div>
+      <div class="pq">ماذا تعلم كل نفس يوم القيامة؟</div>
+      <div class="pq">من الذي خلقك وسوّاك وعدلك؟</div>
+      <div class="pq">اذكر نعمة أنعم الله بها عليك.</div>
+      <div class="pq">كيف تشكر الله على نعمه؟</div>
+      <div class="pq">ما العمل الصالح الذي ستشكر الله به اليوم؟</div>
+    </div>
+    <div class="wa-wrap">
+      <div class="wa">
+        <div class="wa-head">
+          <span class="bk">‹</span>
+          <span class="av"><img src="brand/logo-ghars.webp" alt="غرس"/></span>
+          <div class="who"><div class="nm">أولياء أمور الفصل</div><div class="st">غرس القيم · دليل المعلمة</div></div>
+          <span class="ics"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg><svg viewBox="0 0 24 24"><path d="M20 15.5c-1.2 0-2.5-.2-3.6-.6a1 1 0 0 0-1 .2l-2.2 2.2a15 15 0 0 1-6.6-6.6l2.2-2.2a1 1 0 0 0 .2-1C8.7 6.5 8.5 5.2 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span>
+        </div>
+        <div class="wa-body">
+          <span class="wa-day">اليوم</span>
+          <div class="wa-bub">
+            <div class="wa-text">بسم الله الرحمن الرحيم <i class="gi" data-i="غصن"></i>
+السلام عليكم ورحمة الله وبركاته
+
+<i class="gi" data-i="كتاب مفتوح"></i> تعلّم طفلكم الكريم اليوم في مادة <strong>«كتابي المنير»</strong> معاني <strong>الآيات ٥–٨ من سورة الانفطار</strong>: أن كل نفس تعلم أعمالها يوم القيامة، وأن الله خلق الإنسان وسوّاه وعدله وركّبه في أحسن صورة؛ فيشكره بالعمل الصالح ولا يُقصّر في حقّه.
+
+<i class="gi" data-i="ركن المسكن"></i> <strong>نشاط بيتي:</strong> استمعوا مع طفلكم إلى الآيات ٥–٨، واسألوه: من الذي خلقك وسوّاك؟ واختاروا معًا عملًا صالحًا يشكر الله به، وقولوا: <em>«الحمد لله الذي خلقنا وسوّانا»</em>.
+
+<i class="gi" data-i="قلب"></i> جزاكم الله خيرًا على شراككم في تربية أبنائكم — <strong>فريق نادي غرس القيم</strong></div>
+            <div class="wa-meta"><span class="t">٨:٣٠ ص</span><svg class="ck" viewBox="0 0 17 11" fill="none" stroke="#53BDEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3.2 3.4L11 2"/><path d="M6.2 9.4L6.7 8.8 16 1"/></svg></div>
+          </div>
+        </div>
+        <div class="wa-foot">
+          <span class="inp">اكتب رسالة…</span>
+          <span class="wa-send" title="رسالة لولي الأمر"><svg viewBox="0 0 24 24"><path d="M3 20.5v-6l8-2.5-8-2.5v-6l19 8.5z"/></svg></span>
+        </div>
+      </div>
+      <div class="wa-copybar"><button class="copy-btn wa-copy" data-copy=".wa-text"><i class="gi" data-i="قائمة"></i> نسخ الرسالة لإرسالها</button></div>
+      <div class="wa-hint">انسخي الرسالة وأرسليها عبر واتساب أو تيليجرام — يُنسّق الغامق <code>*هكذا*</code> والمائل <code>_هكذا_</code> تلقائيًا عند اللصق.</div>
+    </div>
+  </div>
+
+
+  <!-- ══════════ 6) القيم والمفاهيم ══════════ -->
+  <div class="panel" id="p6">
+    <div class="sec-head first"><div class="num gold"><i class="gi" data-i="القيم الأساسية" data-size="22"></i></div><h2>القيم الأساسية للدرس</h2><div class="rule"></div></div>
+    <div class="cg">
+      <div class="ci"><div class="term">شكر الله</div><div class="def">الاعتراف بنعم الله ومقابلتها بالطاعة والعمل الصالح.</div></div>
+      <div class="ci"><div class="term">الاعتراف بنعمة الخلق</div><div class="def">إدراك أن الله خلق الإنسان وسوّاه وعدله في أحسن صورة.</div></div>
+      <div class="ci"><div class="term">مراقبة العمل</div><div class="def">تذكّر أن كل نفس تعلم أعمالها يوم القيامة فتحسن العمل.</div></div>
+      <div class="ci"><div class="term">عدم التقصير في حق الله</div><div class="def">ألّا يجحد العبد إحسان ربه الكريم الذي خلقه وأنعم عليه.</div></div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="lbl"> كيف تغرس المعلمة القيم أثناء الدرس؟</div>
+      <ul class="steps">
+        <li>تربط معاني الآيات بشكر الله والعمل الصالح، لا بالحفظ المجرّد.</li>
+        <li>تُنسب نعمة الخلق إلى الله، وتتجنّب المقارنة بين صور الأطفال وأشكالهم.</li>
+        <li>تُثني على من يختار نعمة ويشكر الله عليها: «الحمد لله على نعم الله».</li>
+        <li>تُظهر أثر النعمة: «خلقك الله وسوّاك، فأشكره بطاعته وحسن العمل».</li>
+      </ul>
+    </div>
+    <div class="sec-head"><div class="num p" style="background:#7a5cc0"><i class="gi" data-i="المفاهيم الأساسية" data-size="22"></i></div><h2>المفاهيم الأساسية</h2><div class="rule"></div></div>
+    <div class="cg">
+      <div class="ci"><div class="term">علم النفس بأعمالها</div><div class="def">تعلم كل نفس يوم القيامة ما قدّمت من عملٍ صالح أو سيّئ.</div></div>
+      <div class="ci"><div class="term">نعمة الخلق والتسوية</div><div class="def">الله خلق الإنسان وسوّاه وعدله وركّبه في أحسن صورة.</div></div>
+      <div class="ci"><div class="term">الربّ الكريم</div><div class="def">الله كثير الإحسان، يعاتب المقصّر في حقّه عتاب الكريم.</div></div>
+      <div class="ci"><div class="term">شكر المنعم</div><div class="def">مقابلة نعم الله بالطاعة والعمل الصالح لا بجحودها.</div></div>
+    </div>
+    <div class="sec-head"><div class="num"><i class="gi" data-i="الاستراتيجيات التعليمية" data-size="22"></i></div><h2>الاستراتيجيات التعليمية</h2><div class="rule"></div></div>
+    <div class="card">
+      <div class="strat"><span class="k">مطابقة الآية بالمعنى</span><span class="v">وضع بطاقة الآية ٥–٨ عند معناها المناسب لتقريب المعنى.</span></div>
+      <div class="strat"><span class="k">التفكّر في نعم الله</span><span class="v">اختيار نعمة أنعم الله بها وربطها بشكرٍ وعمل صالح.</span></div>
+      <div class="strat"><span class="k">الاستماع</span><span class="v">سماع الآيات ٥–٨ من المصحف المعلّم وتكرار السماع لتثبيتها.</span></div>
+      <div class="strat"><span class="k">السؤال والجواب</span><span class="v">أسئلة التغذية الراجعة: من خلقك؟ ماذا تعلم كل نفس؟ كيف نشكر الله؟</span></div>
+      <div class="strat"><span class="k">الشرح المبسّط</span><span class="v">تقريب معاني الآيات ٥–٨ بأسلوب يناسب المرحلة التمهيدية.</span></div>
+    </div>
+
+    <div class="sec-head"><div class="num gold"><i class="gi" data-i="الاستراتيجيات التعليمية" data-size="22"></i></div><h2>الأساليب العشرة</h2><div class="rule"></div></div>
+    <div class="cg">
+      <div class="ci"><div class="term">١ · المناقشة الهادفة</div><div class="def">أسئلة مباشرة تقرّب المعنى: من خلقك؟ ماذا تعلم كل نفس؟ كيف تشكر الله؟</div></div>
+      <div class="ci"><div class="term">٢ · العصف الذهني</div><div class="def">استدعاء نعم الله على الطفل قبل ربطها بالشكر والعمل.</div></div>
+      <div class="ci"><div class="term">٣ · الترديد الجماعي</div><div class="def">«الله خلقني وسوّاني وعدلني، فأشكره ولا أُقصّر في حقّه».</div></div>
+      <div class="ci"><div class="term">٤ · العرض البصري</div><div class="def">لوحة الآيات ٥–٨ وبطاقات الآيات والمعاني على شرائح واضحة.</div></div>
+      <div class="ci"><div class="term">٥ · الاستماع المؤثر</div><div class="def">سماع الآيات ٥–٨ من المصحف المعلّم ثم التفكّر في معانيها.</div></div>
+      <div class="ci"><div class="term">٦ · النشاط العملي</div><div class="def">اختيار بطاقة نعمة وربطها بعمل صالح يشكر الله به.</div></div>
+      <div class="ci"><div class="term">٧ · التنظيم بالدور</div><div class="def">تناوب الأطفال على اختيار النعم والأعمال مع الانتظار.</div></div>
+      <div class="ci"><div class="term">٨ · التعزيز الإيجابي</div><div class="def">جزاكِ الله خيرًا · بارك الله فيك · أحسنت الاستماع.</div></div>
+      <div class="ci"><div class="term">٩ · التفكّر في نعم الله</div><div class="def">تفكّر نعمة الخلق والتسوية وربطها بشكر المنعم.</div></div>
+      <div class="ci"><div class="term">١٠ · التكرار</div><div class="def">إعادة سماع الآيات وترديد معانيها لتثبيتها في الوجدان.</div></div>
+    </div>
+
+    <div class="sec-head"><div class="num grn"><i class="gi" data-i="الوسائل والأدوات" data-size="22"></i></div><h2>الوسائل</h2><div class="rule"></div></div>
+    <div class="means">
+      <div class="m"><h4>مرئية</h4><span class="i">لوحة الآيات ٥–٨</span><span class="i">بطاقةُ الآيات المقرَّرة</span><span class="i">بطاقات الآيات والمعاني · بطاقات نعم الله والأعمال الصالحة</span></div>
+      <div class="m s2"><h4>سمعية</h4><span class="i">مقطع نونية القحطاني (إشارة اللقاء)</span><span class="i">تسجيل تلاوة الآيات ٥–٨ من المصحف المعلّم</span><span class="i">تسجيل صوت بطاقة «اعتقادنا في القرآن»</span></div>
+      <div class="m s3"><h4>عملية (Hands-on)</h4><span class="i">مطابقة الآية بمعناها</span><span class="i">اختيار نعمة وربطها بعمل صالح</span><span class="i">ترتيب بطاقات النعم والأعمال بالدور</span></div>
+      <div class="m s4"><h4>قيمية (شرعية)</h4><span class="i">شكر الله على نعمة الخلق وعدم التقصير في حقّه</span><span class="i">الإنصات لتلاوة القرآن</span><span class="i">تعزيز شرعي: بارك الله فيك</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════ 7) الحصيلة اللغوية ══════════ -->
+  <div class="panel" id="p7">
+    <div class="info"> الحصيلة اللغوية تُعزّز الفهم وتُنمّي القدرة على التعبير — تُستخدَم بشكل طبيعي أثناء الدرس.</div>
+    <div class="voc-web">
+      <img src="assets/voc-web-book.png" alt="شبكة كلمات الحصيلة" loading="lazy"/>
+      <span class="vw center" style="left:50%;top:59%">عَلِمَتْ · قَدَّمَتْ · أَخَّرَتْ</span>
+      <span class="vw branch" style="left:31%;top:19.3%">غَرَّكَ</span>
+      <span class="vw branch" style="left:58%;top:27.4%">الْكَرِيم</span>
+      <span class="vw branch" style="left:74%;top:31.3%">خَلَقَكَ · سَوَّاكَ · عَدَلَكَ</span>
+      <span class="vw branch" style="left:28%;top:34.3%">رَكَّبَكَ</span>
+      <span class="vw branch" style="left:72.5%;top:45.1%">نعمة · المنعم</span>
+      <span class="vw branch" style="left:26%;top:46.5%">العمل الصالح</span>
+    </div>
+    <div class="card"><div class="lbl">الكلمات الأساسية في الدرس</div>
+      <table class="voc"><thead><tr><th style="width:22%">الكلمة</th><th>بيان المعنى</th></tr></thead><tbody>
+        <tr><td><span class="w">عَلِمَتْ · قَدَّمَتْ · أَخَّرَتْ</span></td><td>تعلم كل نفس يوم القيامة ما قدّمت من عملٍ وما أخّرت.</td></tr>
+        <tr><td><span class="w">غَرَّكَ</span></td><td>ما الذي خدعك حتى قصّرت في حق ربك الكريم؟</td></tr>
+        <tr><td><span class="w">الْكَرِيم</span></td><td>الله كثير الإحسان والعطاء، الذي يعامل عباده بكرمه.</td></tr>
+        <tr><td><span class="w">خَلَقَكَ · سَوَّاكَ · عَدَلَكَ</span></td><td>أوجدك من العدم، وأتمّ خلقك، وجعل أعضاءك معتدلة قويمة.</td></tr>
+        <tr><td><span class="w">رَكَّبَكَ</span></td><td>جعلك في الصورة التي شاءها في أحسن الأشكال وأجمل الهيئات.</td></tr>
+        <tr><td><span class="w">نعمة · المنعم</span></td><td>النعمة عطاءُ الله، والمنعم هو الله الذي أنعم به عليك.</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card" style="margin-top:15px"><div class="lbl">المصطلحات الأساسية</div>
+      <table class="voc"><thead><tr><th style="width:22%">المصطلح</th><th>بيان المعنى</th></tr></thead><tbody>
+        <tr><td><span class="w">العمل الصالح</span></td><td>كل عمل يحبّه الله ويرضاه؛ كبرّ الوالدين والرفق بالإخوة وحفظ اللسان.</td></tr>
+        <tr><td><span class="w">التقصير في حق الله</span></td><td>إهمال شكر النعمة أو التفريط في طاعة المنعم سبحانه.</td></tr>
+        <tr><td><span class="w">شكر المنعم</span></td><td>مقابلة نعم الله بالحمد والطاعة والعمل الصالح.</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card cardgold" style="margin-top:15px"><div class="lbl gold"> كيف تستخدم المعلمة هذه الحصيلة؟</div>
+      <ul class="steps">
+        <li>تُدرج الكلمات بشكل طبيعي في شرحها دون توقف مفاجئ.</li>
+        <li>تستخدم الكلمة في جملة واضحة: «الله <strong>خلقك</strong> — يعني أوجدك من العدم».</li>
+        <li>تكرّر الكلمات في سياقات مختلفة لتثبيتها.</li>
+        <li>تُشجّع الأطفال على استخدامها وتثني عليهم.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══════════ 8) المراجع ══════════ -->
+  <div class="panel" id="p8">
+    <div class="card refblock">
+      <div class="h"> القرآن الكريم — سورة الانفطار وتفسيرها</div>
+      <div class="sub">مصادر لضبط علوم السورة قبل اللقاء</div>
+      <div class="refitem"><span class="rbadge q">قرآن</span><div><div class="tt">المصحف الشريف — سورة الانفطار (١٩ آية)</div><div class="dd">جزء عمّ — سورة مكية.</div><a class="reflink" href="https://quran.com/82" target="_blank" rel="noopener noreferrer">quran.com/82</a></div></div>
+      <div class="refitem"><span class="rbadge q">تفسير</span><div><div class="tt">التفسير المختصر لسورة الانفطار</div><div class="dd">مركز تفسير للدراسات القرآنية.</div><a class="reflink" href="https://tafsir.app/mukhtasar/82/1" target="_blank" rel="noopener noreferrer">التفسير المختصر</a></div></div>
+      <div class="refitem"><span class="rbadge q">تفسير</span><div><div class="tt">الدرر السنية: موسوعة التفسير — سورة الانفطار</div><div class="dd">تفصيل معاني آيات السورة.</div><a class="reflink" href="https://dorar.net/tafseer/82" target="_blank" rel="noopener noreferrer">الدرر السنية</a></div></div>
+    </div>
+    <div class="card refblock">
+      <div class="h"> مواد اللقاء المعتمدة</div>
+      <div class="refitem"><span class="rbadge t">لوحة</span><div><div class="tt">لوحة سورة الانفطار وتسجيل التلاوة</div><div class="dd">المعتمدان في مكتبة الدليل — للعرض والاستماع.</div></div></div>
+      <div class="refitem"><span class="rbadge t">صوت</span><div><div class="tt">بطاقة «اعتقادنا في القرآن» وتسجيلها الصوتي</div><div class="dd">المعتمدان لترديد الاعتقاد مع الأطفال.</div></div></div>
+      <div class="refitem"><span class="rbadge t">صوت</span><div><div class="tt">مقطع نونية القحطاني (إشارة اللقاء)</div><div class="dd">يُربط تسجيل الإشارة المعتمد في مكتبة الدليل.</div></div></div>
+    </div>
+    <div class="card refblock">
+      <div class="h"> مراجع تربوية</div>
+      <div class="refitem"><span class="rbadge p">تربية</span><div><div class="tt">تعليم القرآن للأطفال — طرق ووسائل</div><div class="dd">تربية الطفل على تعظيم القرآن وحسن الاستماع إليه.</div></div></div>
+      <div class="refitem"><span class="rbadge p">تربية</span><div><div class="tt">غرس محبة القرآن في الطفل (دليل عملي للمربين)</div><div class="dd">مركز دلائل – الرياض، ط3.</div></div></div>
+    </div>
+    <div class="card refblock">
+      <div class="h"> مصادر رقمية إثرائية</div>
+      <div class="refitem"><span class="rbadge d">رقمي</span><div><div class="tt">موقع tafsir.app</div><div class="dd">تفاسير سورة الانفطار لضبط معانيها.</div><a class="reflink" href="https://tafsir.app/" target="_blank" rel="noopener noreferrer">tafsir.app</a></div></div>
+      <div class="refitem"><span class="rbadge d">رقمي</span><div><div class="tt">موقع quran.com</div><div class="dd">تلاوات مسموعة لسورة الانفطار من قرّاء متقنين.</div><a class="reflink" href="https://quran.com/82" target="_blank" rel="noopener noreferrer">quran.com</a></div></div>
+      <div class="refitem"><span class="rbadge d">رقمي</span><div><div class="tt">موقع dorar.net</div><div class="dd">موسوعة التفسير للتأكد من معاني الآيات.</div><a class="reflink" href="https://dorar.net/" target="_blank" rel="noopener noreferrer">dorar.net</a></div></div>
+    </div>
+    <div class="card refblock">
+      <div class="h"> مراجع علم التجويد للمعلمة</div>
+      <div class="sub">مراجع متخصصة تضبط بها المعلمة أحكام التلاوة ورواية حفص قبل التسميع، وتستعين بها في تحسين الأداء دون تقديم تفاصيلها للأطفال.</div>
+      <div class="refitem"><span class="rbadge q">تجويد</span><div><div class="tt"> كتاب التجويد المصور | د. أيمن سويد</div><div class="dd">مرجع مصور لأحكام التجويد على هيئة لوحات وصور توضيحية، تستعين به المعلمة لضبط أحكام التلاوة ومخارج الأداء.</div><a class="reflink" href="https://faculty.ksu.edu.sa/ar/mkaber/course-material/245309" target="_blank" rel="noopener noreferrer">اضغطي لفتح المرجع ↗</a></div></div>
+      <div class="refitem"><span class="rbadge q">تجويد</span><div><div class="tt"> الملخص المفيد في علم التجويد برواية حفص</div><div class="dd">مرجع مختصر في علم التجويد برواية حفص عن عاصم من طريق الشاطبية، مناسب لمراجعة أحكام التلاوة قبل اللقاء.</div><a class="reflink" href="https://quranpedia.net/book/20107" target="_blank" rel="noopener noreferrer">اضغطي لفتح المرجع ↗</a></div></div>
+      <div class="refitem"><span class="rbadge q">تجويد</span><div><div class="tt"> أصول رواية حفص عن عاصم — للدورات التأهيلية</div><div class="dd">مادة تأهيلية في أصول رواية الإمام حفص عن عاصم من طريق الشاطبية، تفيد المعلمة في ضبط الرواية والأداء.</div><a class="reflink" href="https://quranpedia.net/book/19821" target="_blank" rel="noopener noreferrer">اضغطي لفتح المرجع ↗</a></div></div>
+      <div class="refitem"><span class="rbadge q">تجويد</span><div><div class="tt"> أصول رواية الإمام حفص عن عاصم من طريق الشاطبية</div><div class="dd">كتاب مرجعي في أصول رواية حفص، تستعين به المعلمة عند مراجعة قواعد الرواية المرتبطة بتلاوة السورة.</div><a class="reflink" href="https://quranpedia.net/book/19284" target="_blank" rel="noopener noreferrer">اضغطي لفتح المرجع ↗</a></div></div>
+    </div>
+    <div class="card refblock">
+      <div class="h"> مراجع قرآنية للمعلمة</div>
+      <div class="sub">روابط مرجعية سريعة تستعين بها المعلمة قبل اللقاء أو أثناء الإعداد، ولا تُقدَّم للأطفال أثناء الدرس. تضغط المعلمة على الأيقونة للانتقال إلى المرجع.</div>
+      <div class="refitem"><span class="rbadge q">بطاقات</span><div><div class="tt">موقع البطاقات</div><div class="dd">بطاقة تعريفية موجزة بسورة الانفطار: اسم السورة، عدد الآيات، ومحاور عامة تساعد المعلمة في التهيئة.</div><a class="reflink" href="https://albitaqat.com/al-infitar/" target="_blank" rel="noopener noreferrer">اضغطي لفتح المرجع ↗</a></div></div>
+      <div class="refitem"><span class="rbadge d">تدبر</span><div><div class="tt">القرآن تدبر وعمل</div><div class="dd">وقفات تدبرية، أعمال مقترحة، توجيهات، معاني الكلمات، تفاسير، وأصوات عدد من القراء.</div><a class="reflink" href="https://www.altadabbur.com/" target="_blank" rel="noopener noreferrer">اضغطي لفتح المرجع ↗</a></div></div>
+      <div class="refitem"><span class="rbadge q">تفسير</span><div><div class="tt">الباحث القرآني — محاسن التأويل (سورة الانفطار)</div><div class="dd">بوابة للاستزادة من أمهات كتب التفسير والكتب المنتقاة والعامة، مع البحث في الآيات والكلمات.</div><a class="reflink" href="https://tafsir.app/mahasin-altaweel/82/1" target="_blank" rel="noopener noreferrer">اضغطي لفتح المرجع ↗</a></div></div>
+      <div class="refitem"><span class="rbadge q">تفسير</span><div><div class="tt">المختصر في تفسير القرآن الكريم — سورة الانفطار</div><div class="dd">تفسير ميسّر موجز لآيات السورة، يعين المعلمة على بناء المعنى العام بدقّة قبل تقديمه للأطفال.</div><a class="reflink" href="https://tafsir.app/mukhtasar/82/1" target="_blank" rel="noopener noreferrer">اضغطي لفتح المرجع ↗</a></div></div>
+      <div class="refitem"><span class="rbadge d">تدبر</span><div><div class="tt">قرآن بيديا — سورة الانفطار (تفسير وتدبر)</div><div class="dd">صفحة السورة في موسوعة القرآن: تفاسير، ومعاني كلمات، ومواد تدبرية منظّمة تعين المعلمة في الإعداد.</div><a class="reflink" href="https://quranpedia.net/surah/82" target="_blank" rel="noopener noreferrer">اضغطي لفتح المرجع ↗</a></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════ 9) الأركان ══════════ -->
+  <div class="panel" id="p9">
+    <div class="sec-head first chero"><div class="num gold"><i class="gi" data-i="أركان" data-size="22"></i></div><h2>وقت الأركان التطبيقية</h2><div class="rule"></div></div>
+    <div class="chero"><p style="margin-bottom:6px">الأركان مساحاتٌ غنيّة بأدوات التعلّم، مدّتها ٣٠ دقيقة، يستكشف فيها الأطفال الأدوات <strong>بحرّية ومرح</strong> — لا التزام بآداب مجالس العلم كالمواد الأساسية، مع بقاء المصحف والنصّ القرآني في موضع التلاوة والتعظيم. وتستقطع المعلمة وقتًا يسيرًا لتنفيذ <strong>نشاط تطبيقي سريع على الفكرة المركزية للدرس</strong>: الله خلقني وسوّاني فأشكره بالعمل الصالح. أمام المعلمة <strong>ركنان مقترحان تختار بينهما</strong> (أو تنفّذهما معًا) بحسب جاهزية البيئة.</p></div>
+    <div class="caution"><strong>ضابط منهجي:</strong> تُنسب نعمة الخلق إلى الله، ولا تُقارن أجسام الأطفال أو صورهم بعضها ببعض؛ ويُحافظ على آداب التعامل مع المصحف وعدم وضع البطاقات فوق صفحاته.</div>
+
+    <div style="border:2px solid #0d6e6e;border-radius:16px 9px 18px 10px/10px 16px 9px 18px;overflow:hidden;margin:16px 0 18px;box-shadow:0 5px 16px rgba(20,40,35,.1)">
+      <div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;padding:12px 16px;font-weight:700;display:flex;align-items:center;gap:9px;font-size:15px"><span style="font-size:19px"><i class="gi" data-i="لعب إدراكي"></i></span> الأركان التطبيقية المطوّرة — خياران جاهزان بملفات طباعة</div>
+      <div style="padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="border:1px solid #E9E1D2;border-top:4px solid #0d6e6e;border-radius:12px 8px 13px 9px/9px 12px 8px 13px;padding:12px 14px;background:#f7fbfa">
+          <div style="font-weight:700;color:#1F4A39;font-size:14.5px;line-height:1.6">خيار ١ · <i class="gi" data-i="ركن أكتشف ما حولي" data-size="16" style="--ic-t:#178A78"></i> ركن أكتشف ما حولي<br/>بديع خلقي</div>
+          <a href="fam-print-fb5a.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:9px;background:#0d6e6e;color:#fff;border-radius:9px;padding:7px 13px;text-decoration:none;font-size:12.5px;font-weight:700"><i class="gi" data-i="طباعة / PDF"></i> ملف الطباعة</a>
+        </div>
+        <div style="border:1px solid #E9E1D2;border-top:4px solid #C79A3B;border-radius:12px 8px 13px 9px/9px 12px 8px 13px;padding:12px 14px;background:#fffdf7">
+          <div style="font-weight:700;color:#1F4A39;font-size:14.5px;line-height:1.6">خيار ٢ · <i class="gi" data-i="ركن المسكن" data-size="16" style="--ic-t:#4A3B34"></i> ركن المسكن<br/>أُحسن لعائلتي شكرًا</div>
+          <a href="fam-print-fb5b.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:9px;background:#C79A3B;color:#3a2a06;border-radius:9px;padding:7px 13px;text-decoration:none;font-size:12.5px;font-weight:700"><i class="gi" data-i="طباعة / PDF"></i> ملف الطباعة</a>
+        </div>
+      </div>
+      <a href="family-arkan-tatbiqiyya.html#kitabi" target="_blank" rel="noopener" style="display:block;text-align:center;padding:11px;background:#eef6f4;color:#0d6e6e;text-decoration:none;font-weight:700;font-size:13px;border-top:1px solid #E9E1D2">افتحي صفحة الأركان التطبيقية الكاملة (الأهداف · الأدوات · الخطوات · القوانين · الروتين) ↗</a>
+    </div>
+    <div class="corner">
+      <div class="h" style="background:linear-gradient(90deg,#1b5e34,#1E5631)"><h4>أقرأ لأتعلّم معاني آياتي</h4><span class="k"> ركن أقرأ لأتعلّم</span></div>
+      <div class="b">
+        <div class="cfield"><b>الأدوات والوسائل التعليمية</b><p>لوحة الآيات ٥–٨ المطبوعة، المصحف المعلّم في حامله، تسجيل التلاوة، بطاقات الآيات والمعاني، بطاقات نعم الله (السمع · البصر · اليدان · القلب) وبطاقات الأعمال الصالحة، سلّة بطاقات، وجواز مرور الركن.</p></div>
+        <div class="cfield"><b>قوانين الركن</b><p>البقاء في مساحة الركن · آداب التعامل مع المصحف ولوحة الآيات · الإنصات عند التلاوة · انتظار الدور · إعادة البطاقات إلى مكانها.</p></div>
+        <div class="cfield"><b>اللعب الحرّ في الركن</b><p>يتصفّح الأطفال لوحة الآيات وبطاقات النعم والأعمال بحرّية وشوق، ويستمعون للتلاوة ويتفكّرون في نعم الله عليهم، ويعبّرون عمّا يعرفونه دون تلقين، مع بقاء المصحف في موضع التعظيم يُتناول بأدب.</p></div>
+        <div class="cfield"><b>النشاط التطبيقي السريع</b><p><em>تستقطع المعلمة نحو ٥–٧ دقائق لتطبيق سريع على الفكرة المركزية للدرس: <strong>الله خلقني وسوّاني، فأشكره بالعمل الصالح.</strong></em></p><ol>
+          <li>يستمع الطفل للآيات ٥–٨ ويطابق كل آية ببطاقة معناها على اللوحة.</li>
+          <li>يختار بطاقة نعمة أنعم الله بها عليه، ويربطها بعمل صالح يشكر الله به.</li>
+          <li>يختم بقول: «أنعم الله عليّ بـ… فأشكره بـ…».</li>
+        </ol></div>
+        <div class="cfield"><b>هدف الركن</b><p>أن يطابق الطفل الآيات ٥–٨ بمعانيها، ويربط نعمة الخلق والتسوية بالشكر بالعمل الصالح.</p></div>
+        <div class="cfield"><b>دور المعلمة</b><p>تُتيح التصفّح والاستماع أولًا، ثم تستقطع وقتًا يسيرًا للنشاط التطبيقي، وتُثبت نسبة النعمة إلى الله، وتساعد الطفل على صياغة جملة الشكر دون تلقين.</p></div>
+        <div class="cfield"><b>خصوصية عقدية وتربوية</b><p>تُنسب النعم إلى الله، ولا تُقارن أجسام الأطفال أو صورهم بعضها ببعض، ولا صور ساخرة ولا مقارنة بين الإنسان والحيوان؛ ويبقى النصّ القرآني في موضع التلاوة والتعظيم، ونحافظ على آداب المصحف.</p></div>
+        <div class="cfield"><b>مناسب للفئة العمرية</b><p>مطابقة محسوسة قصيرة وربط نعمة بعمل، مع طفل أو مجموعة صغيرة في كل دورة.</p></div>
+        <div class="cfield"><b>المخرج</b><p>بطاقات معانٍ يطابقها الطفل + بطاقة نعمة وعمل صالح + جملة يردّدها: «أنعم الله عليّ بـ… فأشكره بـ…».</p></div>
+        <div class="cfield"><b>نموذج تطبيقي للركن</b>
+          <div class="gallery" style="margin-top:6px"><div class="gitem"><div class="imgwrap" style="height:200px"><img src="assets/gq_kitabi_infitar_5-8.jpg" alt="لوحة الآيات ٥–٨ لمطابقة الآية بمعناها" loading="lazy"/></div><div class="cap">لوحة الآيات ٥–٨<small>يطابق الطفل الآية بمعناها ويختار نعمة وعملًا صالحًا</small></div></div></div>
+        </div>
+        <div class="faith">الجملة الختامية: الحمد لله الذي خلقني وسوّاني، اللهم أعنّي على شكرك وطاعتك.</div>
+      </div>
+    </div>
+
+    <div class="corner">
+      <div class="h" style="background:linear-gradient(90deg,#286A54,#0E6E6B)"><h4>أشكر نعمة خلقي بفنّي</h4><span class="k"> ركن فنوني الجميلة</span></div>
+      <div class="b">
+        <div class="cfield"><b>الأدوات والوسائل التعليمية</b><p>أوراق مقوّاة وألوان آمنة، حبر بصمة اليد الآمن، بطاقات نعم الله (السمع · البصر · اليدان · القلب)، ملصقات وقصاصات، بطاقة «شكرًا يا الله»، ولوحة عرض لأعمال الأطفال.</p></div>
+        <div class="cfield"><b>قوانين الركن</b><p>البقاء في مساحة الركن · استخدام الألوان والحبر بنظافة · عدم التلوين فوق المصحف · انتظار الدور · إعادة الأدوات إلى مكانها بعد اللعب.</p></div>
+        <div class="cfield"><b>اللعب الحرّ في الركن</b><p>يستكشف الأطفال أدوات الفنّ (ألوان، بصمة، قصاصات) بحرّية ومرح، ويجرّبون طبع أيديهم وتلوين بطاقات النعم دون تكليف؛ فالركن مساحة إبداع محبّبة لا حلقة علم.</p></div>
+        <div class="cfield"><b>النشاط التطبيقي السريع</b><p><em>تستقطع المعلمة نحو ٥–٧ دقائق لتطبيق سريع على الفكرة المركزية للدرس: <strong>الله خلقني وسوّاني، فأشكره بالعمل الصالح.</strong></em></p><ol>
+          <li>يطبع الطفل بصمة يده على ورقته متفكّرًا نعمة الخلق والتسوية التي أنعم الله بها عليه.</li>
+          <li>يلوّن بطاقة نعمة (السمع · البصر · اليدان) ويربطها بعمل صالح يشكر الله به.</li>
+          <li>يختم بقول: «الحمد لله الذي خلقني وسوّاني».</li>
+        </ol></div>
+        <div class="cfield"><b>هدف الركن</b><p>أن يعبّر الطفل بالفنّ عن شكره لله على نعمة الخلق والتسوية، ويربط النعمة بعمل صالح.</p></div>
+        <div class="cfield"><b>دور المعلمة</b><p>تهيّئ الأدوات وتتيح الفنّ الحرّ، ثم تستقطع وقتًا يسيرًا وتوجّه النشاط نحو الفكرة المركزية بجملة قصيرة، وتُثبت نسبة النعمة إلى الله بلا إطالة.</p></div>
+        <div class="cfield"><b>خصوصية عقدية وتربوية</b><p>الفنّ يخدم شكر الله وتعظيم كلامه؛ تُنسب النعم إلى الله ولا تُقارن أجسام الأطفال أو صورهم بعضها ببعض، ولا صور ساخرة، ولا يُلوَّن فوق المصحف، ويبقى النصّ القرآني في موضع التلاوة والتعظيم.</p></div>
+        <div class="cfield"><b>مناسب للفئة العمرية</b><p>مهارات فنّية بسيطة (بصمة، تلوين، لصق)، مع مجموعة صغيرة وإشراف على الأدوات.</p></div>
+        <div class="cfield"><b>المخرج</b><p>لوحة بصمة يد الطفل مع بطاقة نعمة وعمل صالح + جملة يردّدها عن شكر الله على نعمة خلقه.</p></div>
+        <div class="cfield"><b>نموذج تطبيقي للركن</b>
+          <div class="gallery" style="margin-top:6px"><div class="gitem"><div class="imgwrap" style="height:200px"><img src="assets/gq_kitabi_infitar_5-8.jpg" alt="لوحة الآيات ٥–٨ لشكر نعمة الخلق بالفنّ" loading="lazy"/></div><div class="cap">لوحة الآيات ٥–٨ لشكر نعمة الخلق<small>يطبع بصمة يده ويلوّن بطاقة نعمة وعملًا صالحًا</small></div></div></div>
+        </div>
+        <div class="faith">الجملة الختامية: الحمد لله الذي خلقني وسوّاني وعظّم قلبي بكلامه.</div>
+      </div>
+    </div>
+</div>
+
+  <div class="foot">نعمة العائلة · كتابي المنير · اللقاء الخامس — معاني الآيات ٥–٨ · نادي غرس القيم لضيافة الأطفال</div>
+  <div class="gq-dev-credit" style="margin:22px auto 0;max-width:540px;padding:18px 16px 4px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center"><span style="font-size:11.5px;color:var(--muted);letter-spacing:.3px">إعداد وتطوير وإخراج دليل المعلمة</span><a href="https://www.hadarah-consulting.com/" target="_blank" rel="noopener" style="display:inline-block;line-height:0"><img src="brand/hadarah-logo.png" alt="شركة حضارة للاستشارات التربوية والتعليمية" style="width:104px;height:auto;display:block"/></a><a href="https://www.hadarah-consulting.com/" target="_blank" rel="noopener" style="font-family:var(--fd);font-size:14.5px;color:#1e5631;text-decoration:none;font-weight:700">شركة حضارة للاستشارات التربوية والتعليمية</a><a href="https://www.hadarah-consulting.com/" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--elm,#0E6E6B);text-decoration:none">www.hadarah-consulting.com</a></div>
+</div>
+
+<script id="kitabi-hijri-tool-script">
+function kitabiHijriOffset(){try{return parseInt(localStorage.getItem('gqKitabiHijriOffset')||'0',10)||0;}catch(e){return 0;}}
+function kitabiSetHijriOffset(v){try{localStorage.setItem('gqKitabiHijriOffset',String(v));}catch(e){}}
+function kitabiFormatHijri(date){var opts={weekday:'long',day:'numeric',month:'long',year:'numeric'};var cals=['ar-SA-u-ca-islamic-umalqura','ar-SA-u-ca-islamic','ar-EG-u-ca-islamic'];for(var i=0;i<cals.length;i++){try{return new Intl.DateTimeFormat(cals[i],opts).format(date).replace(/،/g,'، ');}catch(e){}}return date.toLocaleDateString('ar-EG',opts);}
+function kitabiUpdateHijri(){var dateEl=document.getElementById('kitabi-hijri-date');if(!dateEl)return;var off=kitabiHijriOffset();var d=new Date();d.setDate(d.getDate()+off);dateEl.textContent=kitabiFormatHijri(d);var status=document.getElementById('kitabi-hijri-status');if(status)status.textContent=off===0?'':(off>0?'+'+off:off);var sub=document.getElementById('kitabi-hijri-sub');if(sub)sub.textContent=off===0?'تاريخ اليوم الهجري بحسب تقويم المتصفح. راجعيه مع تقويم المركز عند الحاجة.':'تم ضبط التاريخ '+(off>0?'+'+off:off)+' يوم حسب تقويم المركز.';}
+function kitabiAdjustHijri(delta){var n=kitabiHijriOffset()+delta;if(n>2)n=2;if(n<-2)n=-2;kitabiSetHijriOffset(n);kitabiUpdateHijri();}
+function kitabiResetHijri(){kitabiSetHijriOffset(0);kitabiUpdateHijri();}
+function kitabiCopyHijriPrompt(){var date=(document.getElementById('kitabi-hijri-date')||{}).textContent||'';var text='تهيئة اليوم: ما تاريخنا الهجري اليوم؟ اليوم هو: '+date;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){var s=document.getElementById('kitabi-hijri-status');if(s){s.textContent='نُسخ';setTimeout(kitabiUpdateHijri,1400);}}).catch(function(){});}}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',kitabiUpdateHijri);}else{kitabiUpdateHijri();}
+</script>
+
+<script>
+(function(){
+  var doc=document, root=doc.documentElement, body=doc.body;
+  var pb=doc.createElement('div'); pb.className='gq-progress'; body.appendChild(pb);
+  var top=doc.createElement('button'); top.className='gq-top'; top.setAttribute('aria-label','العودة للأعلى'); top.textContent='↑'; body.appendChild(top);
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  function onScroll(){ var sc=window.pageYOffset||root.scrollTop, max=(root.scrollHeight-root.clientHeight)||1; pb.style.width=Math.min(100,sc/max*100)+'%'; if(sc>320){top.classList.add('show');}else{top.classList.remove('show');} }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var lb=doc.createElement('div'); lb.className='gq-lb'; lb.innerHTML='<button class="close" aria-label="اغلاق">\u2715</button><figure><img alt=""/><figcaption class="cap"></figcaption></figure><div class="lb-card"></div>'; body.appendChild(lb);
+  var lbImg=lb.querySelector('img'), lbCap=lb.querySelector('.cap'), lbCard=lb.querySelector('.lb-card');
+  function closeLb(){lb.classList.remove('open'); lb.classList.remove('card-open'); lbImg.removeAttribute('src'); if(lbCard) lbCard.innerHTML='';}
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target.classList.contains('close')) closeLb(); });
+  doc.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLb(); });
+  doc.querySelectorAll('.gitem img, .step-media img').forEach(function(im){
+    im.addEventListener('click',function(){ var cap='', box=im.closest('.gitem')||im.closest('.step-media'); if(box){var c=box.querySelector('.cap'); if(c) cap=c.textContent;} lb.classList.remove('card-open'); lbImg.src=im.currentSrc||im.src; lbCap.textContent=cap; lb.classList.add('open'); });
+  });
+  doc.querySelectorAll('[data-enlarge]').forEach(function(el){ el.addEventListener('click',function(){ var t=doc.getElementById(el.getAttribute('data-enlarge')); if(!t||!lbCard) return; lbCard.innerHTML=''; var cl=t.cloneNode(true); cl.removeAttribute('id'); lbCard.appendChild(cl); lb.classList.add('open'); lb.classList.add('card-open'); }); });
+  var tabs=[].slice.call(doc.querySelectorAll('.tab'));
+  var KEY='gq-fam-tab-'+(doc.title||'l');
+  function activate(btn,save,scroll){ tabs.forEach(function(t){t.classList.remove('active');}); doc.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');}); btn.classList.add('active'); var p=doc.getElementById(btn.dataset.p); if(p) p.classList.add('active'); if(save){ try{localStorage.setItem(KEY,btn.dataset.p);}catch(e){} } if(scroll){ window.scrollTo({top:0,behavior:'smooth'}); } }
+  tabs.forEach(function(btn,i){ btn.setAttribute('tabindex','0'); btn.addEventListener('click',function(){ activate(btn,true,true); }); btn.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); var dir=(e.key==='ArrowLeft')?1:-1, ni=(i+dir+tabs.length)%tabs.length; tabs[ni].focus(); activate(tabs[ni],true,false); } }); });
+  try{ var saved=localStorage.getItem(KEY); if(saved){ var b=doc.querySelector('.tab[data-p="'+saved+'"]'); if(b) activate(b,false,false); } }catch(e){}
+  function fallback(txt,cb){ var ta=doc.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; body.appendChild(ta); ta.select(); try{doc.execCommand('copy');}catch(e){} body.removeChild(ta); cb(); }
+  doc.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){ var target=doc.querySelector(btn.getAttribute('data-copy')); if(!target) return; var clone=target.cloneNode(true); clone.querySelectorAll('.l,.copy-btn,.gi').forEach(function(n){n.remove();}); clone.querySelectorAll('strong').forEach(function(n){n.textContent='*'+n.textContent+'*';}); clone.querySelectorAll('em').forEach(function(n){n.textContent='_'+n.textContent+'_';}); var txt=(clone.innerText||clone.textContent||'').replace(/[ \t\u00a0]+\n/g,'\n').replace(/\n[ \t\u00a0]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim(); function done(){ var o=btn.getAttribute('data-lbl'); if(!o){o=btn.innerHTML; btn.setAttribute('data-lbl',o);} btn.textContent='\u2713 نُسخ'; btn.classList.add('copied'); setTimeout(function(){ btn.innerHTML=o; btn.classList.remove('copied'); },1500); } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(function(){fallback(txt,done);}); } else { fallback(txt,done); } });
+  });
+})();
+</script>
+<!--gq-credit-embed-hide--><script>try{if(window.self!==window.top){var _c=document.querySelector(".gq-dev-credit");if(_c)_c.style.display="none";}}catch(e){}</script>
+<script src="brand/guide-icons.js?v=3"></script>
+<script id="gq-lb-iframe-fix">
+(function(){if(window.self===window.top)return;var lb=document.querySelector('.gq-lb');if(!lb)return;function pos(){if(!lb.classList.contains('open'))return;try{var fr=window.frameElement;if(!fr)return;var t=window.top,r=fr.getBoundingClientRect(),vh=t.innerHeight,off=Math.max(0,-r.top);lb.style.position='absolute';lb.style.top=off+'px';lb.style.bottom='auto';lb.style.left='0';lb.style.right='0';lb.style.width='100%';lb.style.height=vh+'px';}catch(e){}}var mo=new MutationObserver(function(){if(lb.classList.contains('open'))pos();});mo.observe(lb,{attributes:true,attributeFilter:['class']});})();
+</script>
+<style id="lesson-size">
+/* ===== رفع حجم القراءة داخل الدرس (الخطّ الأساسيّ أكبر + أرضيّة للعناصر الصغيرة) ===== */
+body{font-size:18px}
+.step,.steps li,.ci .def,.mini,.taq li,.obj span.t,table.voc td,.strat .v,.adab .row,.cfield p,.cfield li,.hs,.qapair,.lh-t,.def,ol.qa .q,.flow-card p,.greet,.law-grid>div,.lh-foot,.means .m .i,.refitem .tt{font-size:16px}
+.side .mini,.side .chip,.chip,.src,.refitem .dd,.note,.objgrid .obj span.t,ol.qa .a,.obj .n{font-size:14.5px}
+.lhero .lh-q{font-size:19px}
+/* الآيات والأحاديث تبقى بإطار الوحي (Amiri) كما هي */
+</style>
+<style id="zoom-ui">
+#zc{position:fixed;inset-inline-end:16px;bottom:18px;z-index:120;display:flex;align-items:center;background:#fff;border:1px solid #e3dccb;border-radius:999px;box-shadow:0 8px 22px rgba(20,50,35,.16);overflow:hidden;font-family:var(--fb,'Saudi',sans-serif)}
+#zc button{border:0;background:#fff;color:#1F4A39;width:42px;height:42px;font-size:21px;font-weight:800;cursor:pointer;line-height:1;transition:.12s}
+#zc button:hover{background:#eef3ef}
+#zc button:active{background:#dfeae2}
+#zc .zl{font-size:12px;color:#5f6a60;padding:0 9px;min-width:50px;text-align:center;font-weight:700;border-inline:1px solid #eee4d3}
+#zc .zt{font-size:11px;color:#8a7a52;padding-inline-start:12px;padding-inline-end:4px;font-weight:700;white-space:nowrap}
+@media(max-width:540px){#zc .zt{display:none}}
+@media print{#zc{display:none!important}}
+</style>
+<script id="zoom-js">
+(function(){
+  var KEY='ghars-lesson-zoom', wrap=document.querySelector('.wrap')||document.body;
+  var steps=[0.9,1.0,1.1,1.2,1.3], i=1;
+  try{var s=localStorage.getItem(KEY); if(s!==null){var k=steps.indexOf(parseFloat(s)); if(k>=0)i=k;}}catch(e){}
+  function apply(){ try{wrap.style.zoom=steps[i];}catch(e){} var l=document.getElementById('zl'); if(l)l.textContent=Math.round(steps[i]*100)+'%'; try{localStorage.setItem(KEY,steps[i]);}catch(e){} }
+  var c=document.createElement('div'); c.id='zc';
+  c.innerHTML='<span class="zt">حجم الخطّ</span><button id="zmn" type="button" aria-label="تصغير الخطّ" title="تصغير">&#8722;</button><span class="zl" id="zl">100%</span><button id="zpl" type="button" aria-label="تكبير الخطّ" title="تكبير">+</button>';
+  document.body.appendChild(c);
+  document.getElementById('zmn').onclick=function(){ if(i>0){i--;apply();} };
+  document.getElementById('zpl').onclick=function(){ if(i<steps.length-1){i++;apply();} };
+  apply();
+})();
+</script>
+<style id="refero-a11y">
+/* تحسينات قرائية (مراجعة refero-design) — سلّم مقروئية بلا مساس بالهويّة */
+/* 1) حجاب نصّي موضعيّ أعلى الغلاف وأسفله فقط؛ يبقى وسط اللوحة المائية صافيًا */
+.cover-photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(16,40,28,.46) 0%, rgba(16,40,28,.14) 22%,
+    rgba(16,40,28,0) 42%, rgba(16,40,28,0) 60%,
+    rgba(16,40,28,.40) 84%, rgba(16,40,28,.56) 100%)}
+.cover-main{text-shadow:0 1px 3px rgba(10,28,18,.55)}
+/* 2) تلاشٍ على حافّة فيض شريط التبويبات (يسار في RTL) ليُشعر بإمكان التمرير */
+.tabs{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent);
+              mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent)}
+</style>
+</body>
+</html>

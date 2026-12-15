@@ -11,3 +11,5 @@ html.embed .hero .hc{padding-top:32px}
 @media (max-width:700px){.hero .hc{padding-top:112px}.hp :is(img,canvas){object-position:62% 50%}}
 @media (prefers-reduced-motion:reduce){.hp canvas{display:none}}
 @media print{.hero{display:block!important;min-height:0!important}.hero .hc{padding:0!important}.hp{display:none!important}}
+/* العائلة: معنى الصورة في الأيدي التي تقدّم الطعام أعلاها، فلا تُقصّ */
+@media (min-width:701px){.hp[data-k=family]{flex-basis:clamp(360px,40vw,620px);-webkit-mask:linear-gradient(transparent,#000 13%,#000 88%,transparent);mask:linear-gradient(transparent,#000 13%,#000 88%,transparent)}.hp[data-k=family] :is(img,canvas){object-position:50% 0}}

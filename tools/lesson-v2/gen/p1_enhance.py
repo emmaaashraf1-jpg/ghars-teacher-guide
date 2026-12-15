@@ -195,7 +195,7 @@ def enhance(h):
         seg = re.sub(r'<i class="gi" data-i="([^"]+)"[^>]*></i>\s*', lambda m: f'<span class="lic">{LAW.get(m.group(1), "")}</span>', h[a:e])
         h = h[:a] + seg + h[e:]
     # الفيديو: عنوان وملاحظة
-    h = re.sub(r'(<div class="step-media">.*?)<div class="cap">\s*((?:(?!</div>).)*?)\s*—\s*((?:(?!</div>).)*?)</div>',
+    h = re.sub(r'(<div class="step-media">.*?)<div class="cap">\s*((?:(?!</div>|<small).)*?)\s*—\s*((?:(?!</div>).)*?)</div>',
                lambda m: m.group(1) + f'<div class="cap"><span class="vic">{SV["film"]}</span><span><b>{strip(m.group(2))}</b><small>{m.group(3)}</small></span></div>', h, count=1, flags=re.S)
     h = re.sub(r'<span class="chip v">([^<]+)</span>', lambda m: f'<span class="chip v" style="--h:{HUE.get(m.group(1).strip(), 195)}">{m.group(1)}</span>', h)
     for f in (quick_sheet, objectives, values, stimulus, materials, links, activity, side_layout, reorder): h = f(h)

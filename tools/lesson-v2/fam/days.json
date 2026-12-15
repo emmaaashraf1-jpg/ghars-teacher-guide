@@ -1,0 +1,422 @@
+[
+ {
+  "n": 1,
+  "title": "مفهوم العائلة",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "kitabi-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "family-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "قال رسولي",
+    "kind": "lesson",
+    "src": "qal-rasuli-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أدب واقتداء",
+    "kind": "lesson",
+    "src": "adab-iqtida-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الثانية",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "لساني عربي",
+    "kind": "lesson",
+    "src": "lisani-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "مركز اللغة",
+    "kind": "lesson",
+    "src": "markaz-lugha-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "title": "آداب التعامل",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "kitabi-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "family-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أدب واقتداء",
+    "kind": "lesson",
+    "src": "adab-iqtida-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "لساني عربي",
+    "kind": "lesson",
+    "src": "lisani-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "مركز اللغة",
+    "kind": "lesson",
+    "src": "markaz-lugha-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الثانية",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "مهاراتي",
+    "kind": "lesson",
+    "src": "maharati-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "مركز الرياضيات",
+    "kind": "lesson",
+    "src": "markaz-math-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "title": "برّ الوالدين",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "kitabi-lesson3.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "family-lesson3.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أحبك ربي",
+    "kind": "lesson",
+    "src": "ohb-lesson3.html",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الثانية",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "لساني عربي",
+    "kind": "lesson",
+    "src": "lisani-lesson3.html",
+    "time": ""
+   },
+   {
+    "label": "مركز اللغة",
+    "kind": "lesson",
+    "src": "markaz-lugha-lesson3.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "title": "مسؤوليات الأفراد",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "kitabi-lesson4.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "family-lesson4.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "لساني عربي",
+    "kind": "lesson",
+    "src": "lisani-lesson4.html",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "مركز اللغة",
+    "kind": "lesson",
+    "src": "markaz-lugha-lesson4.html",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الثانية",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "مهاراتي",
+    "kind": "lesson",
+    "src": "maharati-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "مركز الرياضيات",
+    "kind": "lesson",
+    "src": "markaz-math-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "title": "عائلة النبي ﷺ",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "kitabi-lesson5.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "family-lesson5.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · مراجعة",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "قال رسولي",
+    "kind": "lesson",
+    "src": "qal-rasuli-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أحبك ربي",
+    "kind": "lesson",
+    "src": "ohb-lesson4.html",
+    "time": ""
+   },
+   {
+    "label": "أركان · مراجعة",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "لساني عربي",
+    "kind": "lesson",
+    "src": "lisani-lesson5.html",
+    "time": ""
+   },
+   {
+    "label": "مركز اللغة",
+    "kind": "lesson",
+    "src": "markaz-lugha-lesson5.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ }
+]
