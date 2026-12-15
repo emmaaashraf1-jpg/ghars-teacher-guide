@@ -75,7 +75,7 @@ card = lambda i, c, x: f'<div class="a4"><div class="p ls q q{i} {c}"><h2{" clas
 hd = q(b, 'head')[0]
 page(f, 'kitabi', inner(hd.xpath('.//h1')[0]), inner(hd.xpath('.//p')[0]), 'طباعة البطاقات', [('ls bd', board + '</div></div><div class="two"><div>' + ''.join(card(i, 'tt', T[i]) + card(i, 'an', A[i]) for i in range(4)))], f'<p>{inner(q(b, "hint")[0])}</p><style>@page{{size:A4 landscape!important}}</style>')
 # أوراق الأركان وأوراق العمل: البناء نفسه، وتنسيق الوحدة الجديد فوقه
-SUBP = dict(a='allamni', k='kitabi', l='lisani', o='ohb', r='rasuli', m='maharati', d_='adab', p='allamni', d='allamni', aqmar='allamni', shajara='kitabi', mizan='kitabi')
+SUBP = dict(a='allamni', k='kitabi', l='lisani', o='ohb', r='rasuli', m='maharati', d_='adab', p='allamni', d='allamni', aqmar='allamni', faida='allamni', shajara='kitabi', mizan='kitabi')
 def psub(f):
     if 'lugha' in f: return 'lisani'
     if 'math' in f: return 'maharati'
