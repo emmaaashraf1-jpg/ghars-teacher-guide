@@ -9,7 +9,7 @@ FAM = 'fam' in sys.argv[1:]
 LN = FAM or 'ln' in sys.argv[1:]
 PX, UNIT, UPAGE, OUT, ROWS = ('ln', 'الليل والنهار', 'unit-layl-nahar.html', 'sijil-layl-nahar.html', 16) if LN and not FAM else ('family', 'نعمة العائلة', 'unit-family.html', 'sijil-family.html', 16) if FAM else ('amn', 'أنا مؤمن', 'unit-mumin.html', 'sijil-amn.html', 15)
 SRC = 'tools/lesson-v2/src/' + OUT
-if LN: V = 'fam1' if FAM else 'ln1'
+if LN: V = 'fam2' if FAM else 'ln2'
 PH = 'family' if FAM else 'layl'
 d = L.parse(SRC, L.HTMLParser(encoding='utf-8')).getroot()
 T = lambda e: re.sub(r'\s+', ' ', e.text_content()).strip()
@@ -49,9 +49,9 @@ unit = L.parse(UPAGE, L.HTMLParser(encoding='utf-8')).getroot()
 rail = ''.join(L.tostring(x, encoding='unicode', with_tail=False) for x in q(unit, 'dy') if int(x.get('data-d')) in {y['d'] for y in sheets})
 data = {'sheets': sheets, 'lev': lev, 'club': T(q(s0, 'bclub')[0]), 'eye': T(q(s0, 'beyebrow')[0]), 'foot': foot, 'ord': ORD, **({'key': f'ghars-sijil-{"family" if FAM else "layl-nahar"}:v1', 'day': f'gq-{"family" if FAM else "layl-nahar"}-day', 'rows': ROWS} if LN else {})}
 h1a, h1b = H1.split(' — ')
-COVER = f'<div class="hp mm" data-card data-k="{PH}" aria-hidden="true"><img src="assets/unit-photo/{PH}.webp" alt="" fetchpriority="high"></div>' if LN else '<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>'
-HCSS, PCSS = ('', f'<link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}">') if LN else (f'<link rel="stylesheet" href="assets/lesson-v2/hero/hero.css?v={V}">', '')
-MOTION = '<script src="assets/unit-photo/unit-photo.js?v=1" defer></script>' if LN else f'<script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script>'
+COVER = f'<div class="hv mm" data-k="{PH}-lake" aria-hidden="true"><img src="assets/unit-photo/{PH}-lake.webp" alt="" fetchpriority="high"></div>' if LN else '<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>'
+HCSS, PCSS = ('', f'<link rel="stylesheet" href="assets/lesson-v2/hero/lake.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}">') if LN else (f'<link rel="stylesheet" href="assets/lesson-v2/hero/hero.css?v={V}">', '')
+MOTION = '<script src="assets/unit-photo/unit-photo.js?v=2" defer></script>' if LN else f'<script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script>'
 DAYB = '<button type="button" data-p="day">أوراق اليوم</button>'  # العائلة: ورقة واحدة لكلّ يوم فلا حاجة للزرّ
 page = f'''<!DOCTYPE html>
 <html data-s="allamni" lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

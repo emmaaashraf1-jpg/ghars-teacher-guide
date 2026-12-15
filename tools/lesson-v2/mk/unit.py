@@ -2,7 +2,7 @@
 """وحدة نعمة المسكن بالتصميم المعتمد: python -X utf8 tools/lesson-v2/build.py mk
 البيانات من mk/data.py، وتصحيح صور الأنشطة من mk/acts.py. نصّ الدروس يُعدَّل في src/."""
 import json, os
-U = dict(p='mk', name='نعمة المسكن', page='unit-maskan.html', key='gq-maskan-day', hero='maskan', v='48')
+U = dict(p='mk', name='نعمة المسكن', page='unit-maskan.html', key='gq-maskan-day', hero='maskan', v='48b')
 D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lessons.json'), encoding='utf-8'))
 FILES = {f"{x['subj']}-{x['n']}": x['file'] for x in D}
 P = lambda x, y, t, z=3, r=0: (round(x / 14, 1), round(y / 10.5, 1), r, t, z)

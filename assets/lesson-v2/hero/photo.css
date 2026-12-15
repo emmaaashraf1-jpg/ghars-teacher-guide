@@ -1,17 +1,5 @@
-/* غلاف الوحدة بصورتها: الكلام أوّلًا على ورق الصفحة، والصورة تملأ ما بقي تحته وتتلاشى من أعلاها وأسفلها. تحرّكها unit-photo.js */
-.hero,html.embed .hero{display:flex;flex-direction:column;height:auto;min-height:max(92svh,640px);background:var(--paper)}
-html.embed .hero{min-height:620px}
-.hero .hc,html.embed .hero .hc{position:relative;top:auto;inset-inline:auto;padding:clamp(104px,15svh,150px) 6% 0;order:1}
-html.embed .hero .hc{padding-top:32px}
-.hero .hp{order:2;position:relative;flex:1 0 clamp(300px,44svh,470px);margin-top:4px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 22%,#000 86%,transparent);mask:linear-gradient(transparent,#000 22%,#000 86%,transparent)}
-.hp :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
-.hp canvas{opacity:0;transition:opacity .8s}.hp.mo-on canvas{opacity:1}
+/* ما يخصّ لقاءات الوحدات ذات الصور. الغلاف في lake.css */
 .panel audio{max-width:100%}
-.hero:after{display:none!important}
-@media (max-width:700px){.hero .hc{padding-top:112px}.hp :is(img,canvas){object-position:62% 50%}}
-@media (prefers-reduced-motion:reduce){.hp canvas{display:none}}
-@media print{.hero{display:block!important;min-height:0!important}.hero .hc{padding:0!important}.hp{display:none!important}}
-/* العائلة: معنى الصورة في الأيدي التي تقدّم الطعام أعلاها، فلا تُقصّ */
-@media (min-width:701px){.hp[data-k=family]{flex-basis:clamp(360px,40vw,620px);-webkit-mask:linear-gradient(transparent,#000 13%,#000 88%,transparent);mask:linear-gradient(transparent,#000 13%,#000 88%,transparent)}.hp[data-k=family] :is(img,canvas){object-position:50% 0}}
+@media print{.hero{display:block!important;min-height:0!important}.hero .hc{padding:0!important}}
 /* المسكن: كلمات الحصيلة الطويلة في الجوال تنزل سطرًا بدل أن تخرج عن الشاشة */
-@media (max-width:760px){html:has(.hp[data-k=maskan]) .vw-w{width:max-content;max-width:5.6em;white-space:normal;line-height:1.5;text-align:start}html:has(.hp[data-k=maskan]) .mainmap.cgrid{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:760px){html:has(.hv[data-k=maskan-lake]) .vw-w{width:max-content;max-width:5.6em;white-space:normal;line-height:1.5;text-align:start}html:has(.hv[data-k=maskan-lake]) .mainmap.cgrid{grid-template-columns:minmax(0,1fr)!important}}

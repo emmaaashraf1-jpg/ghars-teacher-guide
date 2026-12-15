@@ -107,7 +107,7 @@ LESSONS=[
 # كلمات قشرة الصفحة القديمة وحدها (عناوين أعمدة ووحدات)، لا محتوى
 SKIP=set('مادة المدة ورقة للطباعة المعنى ① ② ③ د الكبيرة المؤشر بيان المصطلح وبطاقةُ وبطاقة قولها'.split())
 if U['p']!='amn': LESSONS=UM.LESSONS
-OUT='assets/lesson-v2/' if U['p']=='amn' else tempfile.mkdtemp()+'/'; V='45' if U['p']=='amn' else U.get('v','46')
+OUT='assets/lesson-v2/' if U['p']=='amn' else tempfile.mkdtemp()+'/'; V='45' if U['p']=='amn' else U.get('v','46b')
 rd=lambda p:open(p,encoding='utf-8').read()
 def wr(p,s): open(p,'w',encoding='utf-8',newline='\n').write(s)
 def sub1(s,a,b):
@@ -192,8 +192,8 @@ for L in LESSONS:
     # الغلاف: صورة غرس المولَّدة بدل الفيديو الخارجيّ، باختيارات المستخدمة (2026-12-14): حركة «أوضح» · حجم «وسط» · «خشب دافي»
     # وحدة لها صورة (hero في unit.py): غلافها صورة بطاقتها في الرئيسيّة بحركتها نفسها؛ والقارب لـ«أنا مؤمن»
     if U.get('hero'):
-        h,c=re.subn(r'<video autoplay.*?</video>',f'<div class="hp mm" data-card data-k="{U["hero"]}" aria-hidden="true"><img src="assets/unit-photo/{U["hero"]}.webp" alt="" fetchpriority="high"></div>',h); assert c==1
-        h=sub1(h,'</head>',K('hero/photo.css')+'</head>'); h=sub1(h,'</body>','<script src="assets/unit-photo/unit-photo.js?v=1" defer></script></body>')
+        h,c=re.subn(r'<video autoplay.*?</video>',f'<div class="hv mm" data-k="{U["hero"]}-lake" aria-hidden="true"><img src="assets/unit-photo/{U["hero"]}-lake.webp" alt="" fetchpriority="high"></div>',h); assert c==1
+        h=sub1(h,'</head>',K('hero/lake.css')+K('hero/photo.css')+'</head>'); h=sub1(h,'</body>','<script src="assets/unit-photo/unit-photo.js?v=2" defer></script></body>')
     else:
         h,c=re.subn(r'<video autoplay.*?</video>','<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>',h); assert c==1
         h=sub1(h,'</head>',K('hero/hero.css')+'</head>'); h=sub1(h,'</body>',f'<script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script></body>')

@@ -2,7 +2,7 @@
 """وحدة نعمة العائلة بالتصميم المعتمد: python -X utf8 tools/lesson-v2/build.py fam
 البيانات من fam/data.py، وتصحيح صور الأنشطة من fam/acts.py. نصّ الدروس يُعدَّل في src/. أسماء الصفحات هنا بلا بادئة وحدة، فتُربط بجدول FILES."""
 import json, os
-U = dict(p='fam', name='نعمة العائلة', page='unit-family.html', key='gq-family-day', hero='family', v='47')
+U = dict(p='fam', name='نعمة العائلة', page='unit-family.html', key='gq-family-day', hero='family', v='47b')
 D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lessons.json'), encoding='utf-8'))
 FILES = {f"{x['subj']}-{x['n']}": x['file'] for x in D}
 KEY = {v[:-5]: k for k, v in FILES.items()}

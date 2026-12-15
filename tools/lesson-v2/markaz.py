@@ -155,13 +155,13 @@ def build(V,wr,UM=None):
         nav2=re.search(r'(?s)<div class="nav2">.*?</div>',h)[0]
         page=f'''<!DOCTYPE html>
 <html data-s="{L["s"]}" class="mkz" lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{ttl[2]} · {bd[0]} · {U["name"]}</title>{K("base.css")}<script src="brand/guide-icons.js?v=3"></script><script>if(self!==top)document.documentElement.classList.add('embed')</script>{K("guide.css")}{K("tabs.css")}{K("real.css")}{K("subjects.css")}{K("theme.css")}{K("hero/photo.css" if UM else "hero/hero.css")}{K("markaz.css")}</head><body>
+<title>{ttl[2]} · {bd[0]} · {U["name"]}</title>{K("base.css")}<script src="brand/guide-icons.js?v=3"></script><script>if(self!==top)document.documentElement.classList.add('embed')</script>{K("guide.css")}{K("tabs.css")}{K("real.css")}{K("subjects.css")}{K("theme.css")}{K("hero/lake.css")+K("hero/photo.css") if UM else K("hero/hero.css")}{K("markaz.css")}</head><body>
 {hero}<div class="shell">
  <aside class="side" aria-label="فهرس المركز"><span class="lbl">فهرس المركز</span><button class="ltab on" type="button" data-p="p1" aria-controls="p1"><span>دليل المركز كامل</span></button><nav class="sub open" data-for="p1" aria-label="أقسام المركز"></nav>{nav2}</aside>
  <main><div id="panels">{body(o,L,V)}</div></main></div>
 <footer><div class="foot">{U["name"]} · {bd[0]} · {(ttl[1] or bd[1])} — {ttl[2]} · نادي غرس القيم لضيافة الأطفال</div>
 {credit}
-{J("base.js")}{J("guide.js")}{J("real.js")}{gs}{J("motion.js"," defer")}{'<script src="assets/unit-photo/unit-photo.js?v=1" defer></script>' if UM else J("hero/hero.js"," defer")}</body></html>'''
+{J("base.js")}{J("guide.js")}{J("real.js")}{gs}{J("motion.js"," defer")}{'<script src="assets/unit-photo/unit-photo.js?v=2" defer></script>' if UM else J("hero/hero.js"," defer")}</body></html>'''
         page=page.replace('"../','"')
         if UM: page=re.sub(r'href="((?:kitabi|lisani|ohb|adab|rasuli|maharati|allamni|markaz-lugha|markaz-math)-\d+)\.html',lambda m:'href="'+FILES[m[1]],page).replace('href="unit.html','href="'+U['page'])
         else: page=re.sub(r'href="(kitabi|lisani|ohb|adab|rasuli|maharati|allamni|markaz-lugha|markaz-math)-(\d+)\.html',r'href="amn-\1-lesson\2.html',page).replace('href="allamni-4.5.html','href="amn-allamni-midreview.html').replace('href="unit.html','href="unit-mumin.html')

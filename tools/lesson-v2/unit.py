@@ -5,9 +5,9 @@ import re, html, json, os, collections, sys
 import lxml.html as L
 V = 'u9'  # بادئة خاصّة: sw.js يحفظ الأصول برقمها، وأرقام الدروس (1–45) محفوظة بمحتوى أقدم
 # وحدة أخرى: python -X utf8 tools/lesson-v2/unit.py ln (أو fam) — ما تختلف به في ln/unitpage.py
-UNITS = {'ln': dict(name='الليل والنهار', html='unit-layl-nahar.html', unit='layl-nahar', day='gq-layl-nahar-day', photo='layl', v='ln1'),
-         'fam': dict(name='نعمة العائلة', html='unit-family.html', unit='family', day='gq-family-day', photo='family', v='fam1'),
-         'mk': dict(name='نعمة المسكن', html='unit-maskan.html', unit='maskan', day='gq-maskan-day', photo='maskan', v='mk1')}
+UNITS = {'ln': dict(name='الليل والنهار', html='unit-layl-nahar.html', unit='layl-nahar', day='gq-layl-nahar-day', photo='layl', v='ln2'),
+         'fam': dict(name='نعمة العائلة', html='unit-family.html', unit='family', day='gq-family-day', photo='family', v='fam2'),
+         'mk': dict(name='نعمة المسكن', html='unit-maskan.html', unit='maskan', day='gq-maskan-day', photo='maskan', v='mk2')}
 PX = next((a for a in sys.argv[1:] if a in UNITS), 'amn'); CF = UNITS.get(PX); LN = CF is not None
 UNIT, HTML = (CF['name'], CF['html']) if LN else ('أنا مؤمن', 'unit-mumin.html')
 SRC, OUT = 'tools/lesson-v2/src/' + HTML, HTML
@@ -296,9 +296,9 @@ lead, more, act = S[:i], S[i:j].strip(), S[j:]
 chips = [txt(x) for x in q1(doc, 'hero-chips')]
 CREDIT = re.search(r'<div class="gq-dev-credit">.*?</div>', open('amn-allamni-lesson1.html', encoding='utf-8').read(), re.S)[0]
 ATTR = f' data-unit="{CF["unit"]}" data-day="{CF["day"]}"' if LN else ''
-COVER = f'<div class="hp mm" data-card data-k="{CF["photo"]}" aria-hidden="true"><img src="assets/unit-photo/{CF["photo"]}.webp" alt="" fetchpriority="high"></div>' if LN else '<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>'
-CSS = f'<link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}">' if LN else f'<link rel="stylesheet" href="assets/lesson-v2/hero/hero.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}">'
-MOTION = '<script src="assets/unit-photo/unit-photo.js?v=1" defer></script>' if LN else f'<script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script>'
+COVER = f'<div class="hv mm" data-k="{CF["photo"]}-lake" aria-hidden="true"><img src="assets/unit-photo/{CF["photo"]}-lake.webp" alt="" fetchpriority="high"></div>' if LN else '<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>'
+CSS = f'<link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/lake.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}">' if LN else f'<link rel="stylesheet" href="assets/lesson-v2/hero/hero.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}">'
+MOTION = '<script src="assets/unit-photo/unit-photo.js?v=2" defer></script>' if LN else f'<script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script>'
 page = f'''<!DOCTYPE html>
 <html data-s="allamni"{ATTR} lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>وحدة {UNIT} · دليل المعلمة · غرس القيم</title><link rel="icon" href="favicon.ico">

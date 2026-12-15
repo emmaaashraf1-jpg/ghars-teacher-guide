@@ -7,7 +7,7 @@ import lxml.html as L
 sys.path.insert(0, 'tools/lesson-v2'); import palette
 # بادئة الملفّات، اسم الوحدة، صفحتها، صورة غلافها
 PX, UNIT, UPAGE, PH = ('family', 'نعمة العائلة', 'unit-family.html', 'family') if FAM else ('mk', 'نعمة المسكن', 'unit-maskan.html', 'maskan') if MK else ('ln', 'وحدة الليل والنهار', 'unit-layl-nahar.html', 'layl')
-V = 'fam1' if FAM else 'mk1' if MK else 'ln1'; SRC = 'tools/lesson-v2/src/'
+V = 'fam2' if FAM else 'mk2' if MK else 'ln2'; SRC = 'tools/lesson-v2/src/'
 PAL = {s[0]: (s[5], s[6], s[7]) for s in palette.SUB}
 q = lambda e, k: e.xpath(f'.//*[contains(concat(" ",normalize-space(@class)," ")," {k} ")]')
 q1 = lambda e, k: q(e, k)[0]
@@ -27,7 +27,7 @@ def write(f, s, gone=()):
     print(f, 'غاب:', sorted(miss), sorted(lost)); open(f, 'w', encoding='utf-8', newline='\n').write(s)
 CREDIT = re.search(r'<div class="gq-dev-credit">.*?</div>', open('amn-allamni-lesson1.html', encoding='utf-8').read(), re.S)[0]
 ARR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>'
-CSS = f'<link rel="stylesheet" href="assets/lesson-v2/subjects.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/side-ln.css?v=ln3">' + ('<link rel="stylesheet" href="assets/lesson-v2/side-fam.css?v=fam5">' if FAM or MK else '')
+CSS = f'<link rel="stylesheet" href="assets/lesson-v2/subjects.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/lake.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/side-ln.css?v=ln4">' + ('<link rel="stylesheet" href="assets/lesson-v2/side-fam.css?v=fam5">' if FAM or MK else '')
 def page(f, title, h1, lead, chips, secs, kind, foot, nav=None, gone=()):
     """secs: [(id, نمط, محتوى)] · nav: [(id أو None لعنوان مجموعة, الاسم)]"""
     body = ''.join(f'<section class="sec" id="{i}"{f" style={chr(34)}{s}{chr(34)}" if s else ""}>{b}</section>' for i, s, b in secs)
@@ -38,11 +38,11 @@ def page(f, title, h1, lead, chips, secs, kind, foot, nav=None, gone=()):
     write(f, f'''<!DOCTYPE html>
 <html data-s="allamni" lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><link rel="icon" href="favicon.ico">{CSS}</head><body class="sp {kind}">
-<header class="hero"><div class="hp mm" data-card data-k="{PH}" aria-hidden="true"><img src="assets/unit-photo/{PH}.webp" alt="" fetchpriority="high"></div>
+<header class="hero"><div class="hv mm" data-k="{PH}-lake" aria-hidden="true"><img src="assets/unit-photo/{PH}-lake.webp" alt="" fetchpriority="high"></div>
 <div class="top"><a class="logo" href="{UPAGE}"><img src="brand/logo-ghars.webp" alt="نادي غرس القيم للطفولة"><span><b>دليل المعلمة</b>العودة إلى الوحدة</span></a></div>
 <div class="hc"><h1>{h1}</h1><p>{lead}</p>{"<ul>" + "".join(f"<li>{c}</li>" for c in chips) + "</ul>" if chips else ""}</div></header>
 {main}<footer><p>{foot}</p>{CREDIT}</footer>
-<script src="assets/lesson-v2/side-ln.js?v={V}"></script><script src="assets/unit-photo/unit-photo.js?v=1" defer></script></body></html>''', gone)
+<script src="assets/lesson-v2/side-ln.js?v={V}"></script><script src="assets/unit-photo/unit-photo.js?v=2" defer></script></body></html>''', gone)
 head = lambda h, k='', ld='': f'<header class="ph">{f"<p class=ey>{k}</p>" if k else ""}<h2>{h}</h2>{f"<p class=ld>{ld}</p>" if ld else ""}</header>'
 us = lambda X, c='two': f'<div class="us {c}">' + ''.join(f'<div class="u"><h4>{h}</h4><p>{p}</p></div>' for h, p in X) + '</div>'
 nt = lambda t: f'<aside class="nt">{t}</aside>'

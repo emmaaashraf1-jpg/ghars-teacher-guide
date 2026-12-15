@@ -1,0 +1,12 @@
+/* غلاف الوحدة مشهدًا واحدًا كغلاف القارب: الصورة تلتصق بأسفل الغلاف، ولون سمائها يملأ ما فوقها، والعنوان فيها. تحرّكها unit-photo.js */
+.hv{position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--sky);container-type:size;-webkit-mask:linear-gradient(0deg,transparent,#000 13%);mask:linear-gradient(0deg,transparent,#000 13%)}
+.hv :is(img,canvas){position:absolute;bottom:calc(0px - var(--sh,0px));left:50%;translate:-50% 0;width:max(100cqw,min(177.7cqh,262cqw));max-width:none;aspect-ratio:1672/941;height:auto;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+.hv canvas{opacity:0;transition:opacity .8s}.hv.mo-on canvas{opacity:1}
+.hero:after{display:none!important}
+.hero .hc :is(p,ul){color:#3a332d}.hero .hmeta dt{color:#4d443b}
+.hv[data-k=maskan-lake]{--sky:#dcd2c2}.hv[data-k=family-lake]{--sky:#f5e3c9;--mw:300cqw;--mb:20px;--mx:54.7%}.hv[data-k=layl-lake]{--sky:#efeff0;--mw:300cqw;--mb:-6px}
+/* العنوان سطرٌ واحد ما أمكن، ليبقى في السماء فوق عنصر الغلاف */
+@media (min-width:701px){.hero .hc h1{font-size:clamp(40px,min(5vw,9.4svh),84px);max-width:1240px;margin-inline:auto}.hero .hc p{max-width:980px;margin-inline:auto}.hero .hmeta{margin-top:14px}html:not(.embed) .hero .hc:has(.hmeta){top:10.5%}html:has(.hmeta) .hv[data-k=layl-lake]{--sh:22px}}
+@media (max-width:700px){.hv :is(img,canvas){width:var(--mw,330cqw);bottom:calc(var(--mb,26px) - var(--sh,0px));left:var(--mx,50%)}}
+@media (prefers-reduced-motion:reduce){.hv canvas{display:none}}
+@media print{.hv{display:none!important}}

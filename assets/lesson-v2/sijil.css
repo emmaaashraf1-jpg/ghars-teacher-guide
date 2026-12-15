@@ -20,6 +20,8 @@
 #paper{display:none}
 @media(min-width:1001px){.side{padding-top:56px}}
 @media(max-width:1000px){.side{display:block;position:sticky;top:0;z-index:14;max-height:none;margin:14px -24px 0;padding:8px 24px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(14px)}.side nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.side button{flex:none;width:auto;display:flex;align-items:center;gap:9px;margin:0;border-radius:30px;padding:8px 16px}.side button b{display:none}.side button small{font-size:16px;color:inherit}.ob th{top:62px}.ob tr+tr th{top:118px}}
+/* غلاف السجلّ أقصر: تنزل الصورة ليبقى العنوان في السماء */
+.hv{--sh:max(8cqw,105px)}
 @media(max-width:860px){.hero{min-height:420px;height:54svh}.sh-h{display:block}.dt{margin-top:10px}
 .ob,.ob tbody{display:block}.ob{background:none;box-shadow:none}.ob thead{display:none}.ob tr{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 18px 12px;margin-bottom:14px;border-radius:26px;background:#fff}.ob td{border:0;height:auto;display:block}.ob td:first-child,.ob td:last-child{grid-column:1/-1;padding:0;text-align:start}.ob td:first-child input{font-size:20px}.ob .g1{background:none}.ob td[data-h]:before{content:attr(data-h);display:block;width:max-content;font-weight:700;color:var(--c);font-size:16px;padding-top:10px}.ob td.k:not([data-h]):before{content:"\00a0";display:block;font-size:16px;padding-top:10px}.op{height:44px;display:flex;align-items:center;gap:8px;justify-content:flex-start}.op span{display:inline;font-size:16px}.ob tr.e:not(.f){display:none}.ob tr.e.f td:not(:first-child){display:none}
 .lv>div{grid-template-columns:1fr;gap:28px}.lv{margin-top:60px}.pr{grid-template-columns:1fr;padding:34px 26px;border-radius:28px;margin-top:60px}}
