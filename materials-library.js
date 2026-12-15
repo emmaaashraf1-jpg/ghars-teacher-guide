@@ -594,7 +594,7 @@
       category: "media",
       type: "video",
       src: "assets/video_008_cfcf4810def7d59f.mp4",
-      desc: "مرجع للمعلمة للاستماع وضبط الأداء."
+      desc: "تشغّل المعلمة صوتها للأطفال أو تنشدها بصوتها، ولا تعرض الفيديو عليهم."
     },
     {
       title: "إشارة بدء لقاء كتابي المنير",
@@ -838,7 +838,7 @@
       materials.length.toLocaleString("ar-EG") +
       "</strong><span>مادة مصنفة وجاهزة</span></div>" +
       "</section>" +
-      '<div class="gq-materials-note">تنبيه: مقاطع الإشارات والأناشيد مرجع للمعلمة لتتعلم الأداء وتنفذه بنفسها، ويُتبع في عرض كل وسيط للأطفال ما نص عليه الدرس.</div>' +
+      '<div class="gq-materials-note">تنبيه: مقاطع الإشارات والأناشيد لا تُعرض على الأطفال، وإنما تشغّل المعلمة الصوت أو تنشد بصوتها، ويُتبع في عرض كل وسيط للأطفال ما نص عليه الدرس.</div>' +
       '<section class="gq-materials-controls" aria-label="البحث وتصفية المواد">' +
       '<label class="gq-materials-search"><span class="sr-only">ابحثي في مكتبة المواد</span><input id="gq-materials-search" type="search" placeholder="ابحثي: اعتقاد، القمر، العدد ١٠، ركن المسكن…"></label>' +
       '<div class="gq-materials-filters" role="group" aria-label="تصنيف المواد">' +
