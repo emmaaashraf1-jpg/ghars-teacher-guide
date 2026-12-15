@@ -116,6 +116,6 @@ for f in sorted(os.path.basename(x) for x in glob.glob(SRC + 'fam-print-*.html')
     if tip: s = re.sub(r'<p class="tip">(.*?)</p>', lambda m: f'<div class="bar"><p>{m[1]}</p><button class="go" onclick="print()">طباعة</button></div>', s, flags=re.S)
     else:
         b0 = txt(q(b, 'printbtn')[0]); s = re.sub(r'<button class="printbtn".*?</button>', '', s, flags=re.S); s = re.sub(r'(<body[^>]*>)', lambda m: m[1] + f'<div class="bar"><button class="go" onclick="print()">{b0}</button></div>', s, count=1)
-    if d5 := re.fullmatch(r'ln-print-d([1-5])\.html', f): s = s.replace('<button class="go"', f'<a class="go" style="display:inline-flex;align-items:center;text-decoration:none;background:none;color:var(--act);box-shadow:inset 0 0 0 1.5px" href="ln-arkan-ayyam.html#d{d5[1]}">شرح تنفيذ الأركان</a><button class="go" style="margin-inline-start:0"', 1)
+    if d5 := re.fullmatch(r'(?:ln|fam)-print-d([1-5])\.html', f): s = s.replace('<button class="go"', f'<a class="go" style="display:inline-flex;align-items:center;text-decoration:none;background:none;color:var(--act);box-shadow:inset 0 0 0 1.5px" href="{"family" if FAM else "ln"}-arkan-ayyam.html#d{d5[1]}">شرح تنفيذ الأركان</a><button class="go" style="margin-inline-start:0"', 1)
     write(f, s)
 print('تمّت البطاقات والأوراق')
