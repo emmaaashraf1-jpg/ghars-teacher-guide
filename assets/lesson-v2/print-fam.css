@@ -1,0 +1,15 @@
+/* بطاقات «نعمة العائلة»، فوق print.css وprint-ln.css */
+/* بطاقة عرض واحدة تملأ الورقة */
+.fc.one{grid-template-rows:1fr}.fc.one article{justify-content:center;padding:calc(14*var(--u))}.fc.one img{height:calc(168*var(--u));flex:none}.fc.one h2{font-size:calc(21*var(--u));margin-top:calc(11*var(--u))}.fc.one h2 small{display:block;font-size:calc(6.4*var(--u))}.fc.one p{font-size:calc(7.6*var(--u));text-wrap:balance}
+/* الحرف بخطّ النسخ، كما يكتبه الطفل */
+.lp{width:100%;height:calc(96*var(--u));flex:none;border-radius:calc(6*var(--u));background:var(--well);display:grid;place-items:center;font:700 calc(52*var(--u))/1 'Amiri',serif;color:var(--act);padding-top:calc(16*var(--u))}
+.grid.g5{grid-template-rows:repeat(5,1fr)}.tw .g5 h2,.tw .g4 h2:not(:has(small)){font-size:calc(21*var(--u))}.tw .g5 .br{bottom:calc(4*var(--u))}
+/* الخطوات والمشاهد المرقّمة */
+.st .c h2{margin-top:calc(26*var(--u));font-size:calc(12.6*var(--u))}.st .g2 .c .n{font-size:calc(34*var(--u))}.st .g2 .c h2{font-size:calc(14*var(--u));margin-top:calc(30*var(--u))}.st .c p{font-size:calc(6.6*var(--u));line-height:1.7;color:var(--mut);margin-top:calc(2*var(--u));text-wrap:pretty}
+.duo{display:grid;grid-template-rows:1fr 1fr}.duo article{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.duo article+article{border-top:calc(.3*var(--u)) dashed var(--cut)}.duo h2{font:700 calc(32*var(--u))/1.4 'AlAwwal';color:#2F6B45}.duo .no h2{color:#A2460C}.duo p{font-size:calc(8*var(--u));color:var(--mut)}
+/* ألفاظ السورة */
+.lf .c{align-items:center;text-align:center;padding:calc(6*var(--u))}.lf .c h2{margin:0;color:var(--ac)}.lf .c h2 span{font:700 calc(17*var(--u))/1.75 'Amiri',serif}.lf .c h2 small{color:var(--ac)}.lf .c p{font-size:calc(5*var(--u));line-height:1.7;color:var(--mut)}.lf .st{position:absolute;top:calc(6*var(--u));width:calc(18*var(--u));height:calc(2*var(--u));border-radius:calc(1*var(--u));background:var(--ac)}.lf .qv{font-family:'Amiri',serif;font-size:calc(6.4*var(--u));color:var(--ink)}
+.mt2 .xl{padding-block:0}.mt2 .xl h2{font-size:calc(6.9*var(--u));line-height:1.65}
+.mt2 .m4 h2.ay{max-width:calc(66*var(--u));font-size:calc(11.4*var(--u));line-height:1.75}.mt2 .m4 .lg h2.ay{font-size:calc(9.6*var(--u))}
+.key li em{font-style:normal;font-weight:700;color:var(--act)}
+.key .kl{font-size:calc(7*var(--u));line-height:1.8}
