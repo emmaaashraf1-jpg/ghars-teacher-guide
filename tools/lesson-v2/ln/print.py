@@ -81,9 +81,9 @@ def psub(f):
     if 'math' in f: return 'maharati'
     if 'kitabi' in f: return 'kitabi'
     k = f[9:-5]; return SUBP.get(k) or SUBP['d_' if k[:2] == 'd_' else k[0]]
-FIT = {'ln-kitabi-assessment-fajr.html': 0.82, 'ln-lugha-harakat-worksheet.html': 0.91, 'ln-math-num-worksheet.html': 0.88, 'ln-print-a2a.html': 0.94, 'ln-print-l1a.html': 0.94, 'ln-print-l3b.html': 0.73}  # ورقات تُصغَّر قليلًا لتُطبع على صفحة واحدة
+FIT = {'ln-kitabi-assessment-fajr.html': 0.82, 'ln-print-a2a.html': 0.94, 'ln-print-l1a.html': 0.94, 'ln-print-l3b.html': 0.73}  # ورقات تُصغَّر قليلًا لتُطبع على صفحة واحدة
 GI = r'\s*<i class="gi[^"]*">.*?</i>'
-for f in sorted(os.path.basename(x) for x in glob.glob(SRC + 'ln-print-*.html') + glob.glob(SRC + 'ln-*worksheet.html') + [SRC + 'ln-kitabi-assessment-fajr.html']):
+for f in sorted(os.path.basename(x) for x in glob.glob(SRC + 'ln-print-*.html') + [SRC + 'ln-kitabi-assessment-fajr.html']):
     s, b = load(f); sub = psub(f); tip = q(b, 'tip')
     for z in ('sub', 'foot', 'printbtn', 't', 'badge'): s = re.sub(rf'(<(\w+) class="{z}"[^>]*>)((?:(?!</\2>).)*?)(</\2>)', lambda m: m[1] + re.sub(GI, '', m[3], flags=re.S).strip() + m[4], s, flags=re.S)
     s = re.sub(r'(?i)#(0d6e6e|1e5631|2d7a4b|2c6a4d|1f4a39|14402e|12857f)\b', COL[sub][0], s)
