@@ -89,3 +89,62 @@ ks(im, 6)
 # ٨: بطاقة علوم السورة في الصينيّة، والمصحف على الحامل وحده
 im = kt(8); m = np.zeros(im.shape[:2], np.uint8); m[850:945, 945:1025] = 255; im = cv2.inpaint(im, m, 5, cv2.INPAINT_TELEA)   # طرف الشريط
 ks(card(im, [(1038, 494), (1338, 526), (1290, 936), (932, 896)], CRM, GRN, r=30), 8)
+
+# ───────── لساني عربي: الأدوات كما في نصّ النشاط، والكلمات والحروف فوق الصورة في unit.py
+ls = lambda n: org(f'am-lisani-lesson{n}'); lv = lambda im, n: out_(im, f'am-lisani-lesson{n}')
+def paste(im, top, m, f=1.2):
+    m = cv2.GaussianBlur(m, (0, 0), f)[..., None] / 255.; return np.clip(im * (1 - m) + top * m, 0, 255).astype(np.uint8)
+def shade(im, poly, k=.35, f=9):
+    m = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32(poly)], 255); m = cv2.GaussianBlur(m, (0, 0), f)[..., None] / 255.; return np.clip(im * (1 - k * m * np.array([.8, .95, 1.1])), 0, 255).astype(np.uint8)
+def put(im, pic, q):
+    """ينقل الشكل وحده (لا ورقته) من رسم مسطّح ٤٠٠×٥٠٠ إلى بطاقة موجودة بعد رفع شكلها"""
+    q = np.float32(q); M = cv2.getPerspectiveTransform(np.float32([(0, 0), (400, 0), (400, 500), (0, 500)]), q); c = q.mean(0); inn = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(inn, [np.int32(c + (q - c) * .88)], 255)
+    md = np.median(im[inn > 0], 0); old = ((np.abs(im - md).max(-1) > 16) & (inn > 0)).astype(np.uint8) * 255; im = paste(im, np.broadcast_to(md, im.shape), cv2.dilate(old, np.ones((9, 9))), 2)
+    d = np.abs(pic - np.median(pic[60:440, 45:355].reshape(-1, 3), 0)).max(-1); f_ = (np.clip((d - 14) / 30, 0, 1) * 255).astype(np.uint8); f_[:22] = f_[-22:] = 0; f_[:, :28] = f_[:, -28:] = 0
+    return paste(im, cv2.warpPerspective(pic, M, (1400, 1050), flags=cv2.INTER_AREA), cv2.warpPerspective(f_, M, (1400, 1050), flags=cv2.INTER_AREA), .5)
+for n in (2, 3, 4, 6, 9, '10a', 11): lv(ls(n), n)
+# ١: سيّارة الشرطة بمصباحيها
+im = ls(1)
+cv2.rectangle(im, (1222, 696), (1278, 702), (70, 74, 72), -1, cv2.LINE_AA); cv2.rectangle(im, (1226, 682), (1248, 696), (52, 92, 158), -1, cv2.LINE_AA); cv2.rectangle(im, (1252, 682), (1274, 696), (178, 58, 48), -1, cv2.LINE_AA); lv(im, 1)
+# ٥: كأس كلّ فريق بلا خيط بين الكأسين، وبطاقة الكلمة
+im = ls(5); m = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32([(896, 506), (934, 486), (938, 474), (952, 468), (966, 478), (968, 496), (956, 506), (944, 504), (902, 528)])], 255)
+im = paste(im, np.roll(im, (36, 10), (0, 1)), m, 1.5)   # قاع الكأس من جزئه السليم فوق موضع الخيط
+im = clean(im, [(478, 636), (700, 590), (850, 520), (903, 500), (913, 532), (870, 556), (705, 620), (482, 668)], tex=None, f=2); lv(im, 5)
+# ٧: أوامر النشاط بترتيبها من اليمين: نقف، نجلس، ندور، نقفز
+im = ls(7); C7 = [[(122, 618), (357, 613), (344, 861), (84, 854)], [(430, 613), (663, 609), (679, 854), (425, 856)], [(733, 609), (957, 604), (998, 851), (745, 854)], [(1038, 606), (1279, 603), (1329, 851), (1076, 854)]]
+flat = [cv2.warpPerspective(im, cv2.getPerspectiveTransform(np.float32(q), np.float32([(0, 0), (400, 0), (400, 500), (0, 500)])), (400, 500), flags=cv2.INTER_CUBIC) for q in C7]
+st, tn, si, _ = flat; bg = np.median(st[60:440, 45:80].reshape(-1, 3), 0); jp = np.empty_like(st); jp[:] = bg.astype(np.uint8); s_ = cv2.resize(st[25:475, 100:300], None, fx=.82, fy=.82, interpolation=cv2.INTER_AREA); h_, w_ = s_.shape[:2]; jp[30:30 + h_, 200 - w_ // 2:200 - w_ // 2 + w_] = s_
+cv2.line(jp, (95, 452), (305, 452), OCH, 9, cv2.LINE_AA)
+for x in (88, 312): cv2.arrowedLine(jp, (x, 395), (x, 285), OCH, 11, cv2.LINE_AA, tipLength=.38)
+for q, p in zip(C7, (jp, tn, si, st)): im = put(im, p, q)
+im = clean(im, R(360, 680, 422, 760), R(676, 676, 732, 760), [(988, 670), (1036, 684), (1046, 712), (1048, 732), (1038, 760), (988, 760)], f=2); lv(im, 7)
+# ٨: قلمان كبير وصغير بدل المكعّبين
+im = ls(8); raw = im.copy()
+def stretch(im, x0, x1, u0, u1, y0, y1):
+    w = im.copy(); w[y0:y1, x0:x1] = cv2.resize(raw[y0:y1, u0:u1], (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC); m = np.zeros(im.shape[:2], np.uint8); m[y0 + 6:y1 - 3, x0 + 8:x1 - 8] = 255; return paste(im, w, m, 9)
+im = stretch(im, 398, 660, 650, 742, 690, 938); im = stretch(im, 838, 1016, 1012, 1066, 740, 932)
+P4 = ls(4); pq = np.float32([(1111, 651), (1120, 651), (1146, 687), (1241, 894), (1236, 907), (1218, 908), (1117, 699)]); mp = np.zeros((1050, 1400), np.uint8); cv2.fillPoly(mp, [np.int32(pq)], 255, cv2.LINE_AA)
+def pencil(im, cx, cy, k):
+    a = np.degrees(np.arctan2(907 - 651, 1228 - 1115)); M = cv2.getRotationMatrix2D((1172, 780), a - 4, k); M[:, 2] += (cx - 1172, cy - 780)
+    w = cv2.warpAffine(P4, M, (1400, 1050), flags=cv2.INTER_CUBIC); m = cv2.warpAffine(mp, M, (1400, 1050)); im = paste(im, im * .62, np.roll(m, (9, 4), (0, 1)), 6); return paste(im, w, m, .8)
+im = pencil(im, 558, 838, 1.16); im = pencil(im, 925, 838, .62); lv(im, 8)
+# ١٠: حرف اللام بخطّ الأطفال على بطاقته
+lv(card(ls(10), [(614, 652), (812, 644), (826, 822), (624, 834)], CRM, GRN, r=40, b=14), 10)
+# ١٢: كأسان للفريقين بدل الحبل
+im = ls(12); im = clean(im, [(812, 470), (900, 440), (1080, 440), (1165, 520), (1160, 650), (1070, 690), (1060, 760), (900, 832), (835, 822), (840, 780), (980, 740), (820, 640)], f=5)
+cup = np.zeros((1050, 1400), np.uint8); cv2.ellipse(cup, (700, 258), (131, 57), 0, 0, 360, 255, -1, cv2.LINE_AA); cv2.fillPoly(cup, [np.int32([(574, 262), (828, 262), (783, 516), (768, 533), (700, 542), (628, 532), (611, 516)])], 255, cv2.LINE_AA)
+T_ = np.float32([[1, 0, 300], [0, 1, 160]]); im = shade(im, [(905, 660), (1085, 660), (1180, 712), (1050, 724), (920, 706)], .3, 12); im = paste(im, cv2.warpAffine(ls(12), T_, (1400, 1050)), cv2.warpAffine(cup, T_, (1400, 1050)), 1); lv(im, 12)
+# ١٣: ستّ بطاقات أسهم، وتحت كلّ سهم اسم اتّجاهه
+im = ls(13); t = np.linspace(0, 2 * np.pi, 120)
+im = plain(im, [(702 + 488 * np.cos(v), 554 + 430 * np.sin(v)) for v in t], [(480, 190), (930, 190), (225, 430), (1185, 520), (470, 880), (890, 910), (590, 440), (820, 540)], np.asarray(FELT) * 1.3)
+for i, cx in enumerate((969, 704, 439)):
+    for j, cy in enumerate((405, 700)):
+        im = card(im, R(cx - 112, cy - 132, cx + 112, cy + 132), CRM, GRN, r=34, b=12); y = cy - 34
+        if i == 0: cv2.arrowedLine(im, (cx - 62, y) if j == 0 else (cx + 62, y), (cx + 62, y) if j == 0 else (cx - 62, y), GRN, 20, cv2.LINE_AA, tipLength=.42)
+        else:
+            d = 1 if j == 0 else -1
+            if i == 1:   # أمام وخلف: سهم مبسوط على الأرض
+                f = lambda u, v: (int(cx + u * (1 - .0035 * (v + 60))), int(y + 52 - (v + 60) * .72)); A_ = [(-24, -60), (24, -60), (24, 15), (62, 15), (0, 85), (-62, 15), (-24, 15)]
+                G_ = [f(u, v) for u, v in ((-92, -70), (92, -70), (92, 95), (-92, 95))]; cv2.fillPoly(im, [np.int32(G_)], (226, 214, 190), cv2.LINE_AA); cv2.fillPoly(im, [np.int32([f(u, v if d == 1 else 25 - v) for u, v in A_])], GRN, cv2.LINE_AA)
+            else: cv2.arrowedLine(im, (cx, y + 62 * d), (cx, y - 62 * d), GRN, 20, cv2.LINE_AA, tipLength=.42)
+lv(im, 13)
