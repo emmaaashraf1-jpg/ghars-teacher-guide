@@ -60,7 +60,7 @@ for f in sorted(map(os.path.basename, CARDS)):
         S = grid(C, 4, 'lf'); extra = '<div class="legend">' + ''.join(f'<span><span class="sw" style="background:{ac[x.get("class").split()[1]]}"></span>{txt(x)}</span>' for x in q(b, 'lg')) + '</div>' + ''.join(f'<p>{inner(x)}</p>' for x in q(b, 'note'))
     elif q(b, 'dcard') or q(b, 'wcard'):
         d = bool(q(b, 'dcard')); C = [f'<article class="c"><h2>{''.join(f'<small>{txt(x)}</small>' for x in q(c, "dc-top" if d else "wc-top"))}{txt(q(c, "dc-text" if d else "wc-word")[0])}</h2><span class="br">{LOGO}{txt(q(c, "dc-brand" if d else "wc-mat")[0])}</span></article>' for c in q(b, 'dcard' if d else 'wcard')]
-        S = grid(C, 2 if len(C) == 4 else 3 if len(C) <= 6 else 5 if FAM and len(C) == 10 else 4, 'mid tw')
+        S = grid(C, 2 if len(C) == 4 else 3 if len(C) <= 6 else 5 if FAM and len(C) in (9, 10) else 4, 'mid tw')
         if q(b, 'keypage'): S.append(keypage(b))
         extra = ''.join(f'<p>{txt(x)}</p>' for x in q(b, 'sec'))
     elif q(b, 'pc'):    # كلّ اسم ومعناه متجاوران، ولهما نصفا شكلٍ واحد
