@@ -193,20 +193,20 @@ for L in LESSONS:
     # وحدة لها صورة (hero في unit.py): غلافها صورة بطاقتها في الرئيسيّة بحركتها نفسها؛ والقارب لـ«أنا مؤمن»
     if U.get('hero'):
         h,c=re.subn(r'<video autoplay.*?</video>',f'<div class="hv mm" data-k="{U["hero"]}-lake" aria-hidden="true"><img src="assets/unit-photo/{U["hero"]}-lake.webp" alt="" fetchpriority="high"></div>',h); assert c==1
-        h=sub1(h,'</head>',K('hero/lake.css')+K('hero/photo.css')+'</head>'); h=sub1(h,'</body>','<script src="assets/unit-photo/unit-photo.js?v=2" defer></script></body>')
+        h=sub1(h,'</head>',K('hero/lake.css')+K('hero/photo.css')+'</head>'); h=sub1(h,'</body>','<script src="assets/unit-photo/unit-photo.js?v='+U.get('mo','2')+'" defer></script></body>')
     else:
         h,c=re.subn(r'<video autoplay.*?</video>','<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>',h); assert c==1
         h=sub1(h,'</head>',K('hero/hero.css')+'</head>'); h=sub1(h,'</body>',f'<script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script></body>')
     FN=getattr(UM,'FILES',{}) if U['p']!='amn' else {}   # وحدة لا تبدأ أسماء صفحاتها ببادئة
-    h=re.sub(r'href="((kitabi|lisani|ohb|adab|rasuli|maharati|allamni|markaz-lugha|markaz-math)-(\d+))\.html',lambda m:'href="'+(FN[m[1]] if FN else f'{U["p"]}-{m[2]}-lesson{m[3]}.html'),h)
+    h=re.sub(r'href="((kitabi|lisani|ohb|adab|rasuli|maharati|allamni|markaz-lugha|markaz-math)-(\d+(?:\.5)?))\.html',lambda m:m[0] if m[3]=='4.5' else 'href="'+(FN[m[1]] if FN else f'{U["p"]}-{m[2]}-lesson{m[3]}.html'),h)
     h=h.replace('href="allamni-4.5.html','href="amn-allamni-midreview.html')
     h=h.replace('href="unit.html','href="'+U['page'])
     h=sub1(h,'onclick="event.preventDefault();var h=this.href;',"onclick=\"event.preventDefault();var h=this.href;try{localStorage.setItem('%s','%s')}catch(e){}"%(U['key'],re.search(re.escape(U['page'])+r'#d(\d+)',h)[1]))
     # صورة النشاط المعتمدة: إضاءة أهدأ، وأسماء الأركان نصّ فوق البطاقات لا جزء من الصورة
     if L.get('alt'):  # لقاء بلا صورة نشاط يبقى كما هو في أصله
         h=re.sub(r'(<div class="imgwrap")(>[^<]{1,12}</div><div class="cap">مواضع الحرف<)',r'\1 style="font:400 40px/1.6 Amiri,serif;word-spacing:.1em"\2',h)   # أشكال الحرف بخطّ النسخ
-        iw,ih=Image.open(f'assets/lesson-v2/act/{L["f"]}.webp').size
-        h=sub1(h,re.search(r'<img src="assets/cards/'+L.get('src',L['f'])+r'-actful\.jpg"[^>]*>',h)[0],f'<div class="actim"><img src="assets/lesson-v2/act/{L["f"]}.webp?v={V}{L.get("iv","")}" width="{iw}" height="{ih}" alt="آلية تنفيذ النشاط المصاحب: {L["alt"]}" loading="lazy"/>'+''.join(f'<span aria-hidden="true" style="left:{x}%;top:{y}%;rotate:{r}deg{f";font-size:{z[0]}cqw" if z else ""}">{t}</span>' for x,y,r,t,*z in L['at'])+'</div>')
+        iw,ih=Image.open(f'assets/lesson-v2/act/{L.get("pic",L["f"])}.webp').size
+        h=sub1(h,re.search(r'<img src="assets/cards/'+L.get('src',L['f'])+r'-actful\.jpg"[^>]*>',h)[0],f'<div class="actim"><img src="assets/lesson-v2/act/{L.get("pic",L["f"])}.webp?v={V}{L.get("iv","")}" width="{iw}" height="{ih}" alt="آلية تنفيذ النشاط المصاحب: {L["alt"]}" loading="lazy"/>'+''.join(f'<span aria-hidden="true" style="left:{x}%;top:{y}%;rotate:{r}deg{f";font-size:{z[0]}cqw" if z else ""}">{t}</span>' for x,y,r,t,*z in L['at'])+'</div>')
     # كلّ مادّة في مسار اليوم وفي السابق/التالي بلون ورقتها
     def leaf(m):
         k=palette.norm(m[4].split('·')[-1]); assert k in palette.LEAF,k
@@ -225,6 +225,8 @@ for L in LESSONS:
     h,c=re.subn(r'(<dt>موضعه</dt><dd>[^<]+</dd></div>)',lambda m:m[1]+''.join(f'<div><dt>{k}</dt><dd>{v.strip()}</dd></div>' for k,v in mt.items()),h); assert c==1
     h=sub1(h,'<b>دليل المعلمة</b>وحدة '+U['name'],'<b>دليل المعلمة</b>وحدة '+U['name']+' · '+bd[1])
     h,c=re.subn(r'(<h1[^>]*>)[^<]+(</h1>)',lambda m:m[1]+hl[2].replace(') · ',')<br>')+m[2],h,count=1); assert c==1
+    # رأس خيط التكامل: مادّة اللقاء وعنوانه هو
+    if U.get('knot'): h=re.sub(r'(<div class="tknot"><b>)[^<]*(</b><small>)[^<]*',lambda m:m[1]+bd[0]+m[2]+hl[2],h)
     n=re.search(r'(?s)<footer class="foot">.*?</footer>',h)
     h=h.replace(n[0],'''</main></div>
 <footer><div class="foot">وحدة '''+U['name']+' · '+f'{bd[0]} · {' — '.join(x for x in hl.groups()[:2] if x)}'+''' · نادي غرس القيم لضيافة الأطفال</div>

@@ -363,9 +363,9 @@ def t_parent(seg):
         c = cards(s)[0]; cc = c[2]
         inf = info_of(cc)
         d = dict(kv(x) for x in li_items(cc))
-        h = d.get('ما يفعله في البيت', ''); gk = next((k for k in d if k.startswith('استثمارها في')), ''); assert gk, list(d); g = d[gk]
+        hk = next((k for k in ('ما يفعله في البيت', 'ما يأخذه الطفل') if k in d), 'ما يفعله في البيت'); h = d.get(hk, ''); gk = next((k for k in d if k.startswith('استثمارها في')), ''); assert gk, list(d); g = d[gk]
         m = re.match(r'(.*?)<b>(.*?)</b>\s*$', h, re.S)
-        card = (f'<div class="card retc">{inf}<div class="rflow"><div class="rs">{badge("home")}<small>ما يفعله في البيت</small><p>{m.group(1) if m else h}</p>'
+        card = (f'<div class="card retc">{inf}<div class="rflow"><div class="rs">{badge("home")}<small>{hk}</small><p>{m.group(1) if m else h}</p>'
                 + (f'<div class="kidsay">«{m.group(2)}»</div>' if m else '') +
                 f'</div><span class="marr">{ic("arrow")}</span><div class="rs">{badge("sprout")}<small>{gk}</small><p>{g}</p></div></div></div>')
         bk = d.get('ما يعود به', '')
@@ -571,8 +571,9 @@ def link_map(p1, p2, title):
     if i < 0: return p1
     s = p1.rfind('<div class="card', 0, i); e = block(p1, s)
     subs = []
-    for m in re.finditer(r'<div class="sb" style="--h:(\d+)"><div class="sbh">(?:<svg.*?</svg>)?<span class="dot"></span>(?:<svg.*?</svg>)?<b>(.*?)</b>(?:<small>(.*?)</small>)?</div>(.*?)<div class="move">.*?</small><p>(.*?)</p>', p2, re.S):
-        subs.append((m.group(1), strip(m.group(2)), strip(m.group(3) or ''), strip(m.group(5))))
+    for m in re.finditer(r'<div class="sb" style="--h:(\d+)"><div class="sbh">(?:<svg.*?</svg>)?<span class="dot"></span>(?:<svg.*?</svg>)?<b>(.*?)</b>(?:<small>(.*?)</small>)?</div>((?:(?!<div class="sb").)*)', p2, re.S):
+        mv = re.search(r'<div class="move">.*?</small><p>(.*?)</p>', m.group(4), re.S) or re.search(r'<p>(.*?)</p>', m.group(4), re.S)
+        subs.append((m.group(1), strip(m.group(2)), strip(m.group(3) or ''), strip(mv.group(1))))
     if not subs: return p1
     n = len(subs); W, H = 100, 62; cx, cy = 50, 31
     lines = ''; nodes = ''
@@ -654,11 +655,11 @@ def p2_story(h):
     e = block(h, a); seg = h[a:e]
     c = re.search(r'<div class="hubc">(?:<svg.*?</svg>)?<b>(.*?)</b><small>(.*?)</small></div>', seg, re.S)
     st = ''
-    for m in re.finditer(r'<div class="sb" style="--h:\d+"><div class="sbh">(?:<svg.*?</svg>)?<span class="dot"></span>(?:<svg.*?</svg>)?<b>(.*?)</b>(?:<small>(.*?)</small>)?</div><p>(.*?)</p><div class="move">(?:<svg.*?</svg>)?<small>(.*?)</small><p>(.*?)</p></div></div>', seg, re.S):
+    for m in re.finditer(r'<div class="sb" style="--h:\d+"><div class="sbh">(?:<svg.*?</svg>)?<span class="dot"></span>(?:<svg.*?</svg>)?<b>(.*?)</b>(?:<small>(.*?)</small>)?</div><p>((?:(?!<div class="sb").)*?)</p>(?:<div class="move">(?:<svg.*?</svg>)?<small>(.*?)</small><p>(.*?)</p></div>)?</div>', seg, re.S):
         name, topic, txt, mv, say = m.groups()
-        st += (f'<article class="tst"><span class="tnode" aria-hidden="true"></span><div class="tsb">'
+        st += (f'<article class="tst"><span class="tnode" aria-hidden="true"></span><div class="tsb"' + ('>' if say else ' style="grid-template-columns:1fr">') +
                f'<header><b>{name}</b>' + (f'<small>{topic}</small>' if topic else '') + '</header>'
-               f'<p>{txt}</p><blockquote class="tsay"><small>{strip(mv)}</small><p>{say}</p></blockquote></div></article>')
+               f'<p>{txt}</p>' + (f'<blockquote class="tsay"><small>{strip(mv)}</small><p>{say}</p></blockquote>' if say else '') + '</div></article>')
     day = (f'<div class="tday"><svg class="tthread" aria-hidden="true"><path class="tt-base"/><path class="tt-live"/></svg>'
            f'<div class="tknot"><b>{c.group(1)}</b><small>{c.group(2)}</small></div>{st}</div>') if c else seg
     return h[:a] + day + h[e:]
