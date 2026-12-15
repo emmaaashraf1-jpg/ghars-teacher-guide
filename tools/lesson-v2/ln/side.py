@@ -1,5 +1,5 @@
 """الصفحات الجانبيّة لوحدة «الليل والنهار» بالتصميم المعتمد: python -X utf8 tools/lesson-v2/ln/side.py
-ونعمة العائلة: side.py fam (ومعها أدلّة الجوخ الأربعة) · ونعمة المسكن: side.py mk (أركان الأيام وحدها حتّى تُحوَّل بقيّة صفحاتها)
+ونعمة العائلة: side.py fam (ومعها أدلّة الجوخ الأربعة) · ونعمة المسكن: side.py mk
 النصوص تُقرأ من tools/lesson-v2/src (تُعدَّل هناك لا في الناتج)."""
 import re, sys, html, os
 FAM, MK = 'fam' in sys.argv[1:], 'mk' in sys.argv[1:]
@@ -47,7 +47,7 @@ head = lambda h, k='', ld='': f'<header class="ph">{f"<p class=ey>{k}</p>" if k 
 us = lambda X, c='two': f'<div class="us {c}">' + ''.join(f'<div class="u"><h4>{h}</h4><p>{p}</p></div>' for h, p in X) + '</div>'
 nt = lambda t: f'<aside class="nt">{t}</aside>'
 after = lambda e, t: re.sub(rf'^<{t}>.*?</{t}>\s*', '', inner(e), flags=re.S)
-OLD = ('brand/hadarah-logo.png', f'units-art/unit-{"family" if FAM else "layl-nahar"}.jpg?v=13')
+OLD = ('brand/hadarah-logo.png', f'units-art/unit-{"family" if FAM else "maskan" if MK else "layl-nahar"}.jpg?v=13')
 
 # ── أركان الأيام الخمسة: تبويب لكلّ يوم، تصل إليه حزم الطباعة ln-print-d1..d5 ──
 b = load(PX + '-arkan-ayyam.html'); secs = []; nav = [(None, 'أيام الوحدة')]
@@ -68,10 +68,9 @@ for d in b.xpath('./section'):
     secs.append((i, '', head(txt(q1(d, 't')), n, inner(q1(d, 'intro'))) + (f'<p class="dsay">{say}</p>' if say else '<i class="dsay"></i>') + f'<a class="btn dpr" href="{pr.pop()}" target="_blank" rel="noopener">طباعة حزمة {n}</a><div class="opts">' + ''.join(map(corner, A)) + f'</div>{nt(r)}{nt(z)}' + other(d))); nav.append((i, n))
 mr = q1(b, 'more'); nav += [(None, f'<a href="{mr.get("href")}">{txt(mr)}</a>')]
 page(PX + '-arkan-ayyam.html', f'أركان الأيام الخمسة · {UNIT} · غرس القيم', txt(b.xpath('./h1')[0]), txt(q1(b, 'name')) + '.', [txt(q1(b, 'time')), 'أعمار ٤–٦'], secs, 'tabs', f'أركان الأيام الخمسة · {UNIT} · نادي غرس القيم للطفولة', nav)
-if MK: sys.exit()
 
-# ── منظومة الوحدة ──
-if not FAM:
+# ── منظومة الوحدة ── (العائلة والمسكن منظومة واحدة «أحسن الأخلاق» بأبياتها)
+if not (FAM or MK):
     b = load('layl-manzuma.html'); C = q(b, 'card'); v = b.xpath('.//video')[0]
     poster = 'assets/lesson-v2/unit/' + re.sub(r'\W+', '-', os.path.basename(v.get('src')).split('.')[0]) + '.webp'; assert os.path.exists(poster), poster
     note = inner(q1(C[1], 'note')); cut = ' ويُضاف نصّ النشيد مكتوبًا هنا فور توفّره ليُعرَض كاملًا.'; assert cut in note  # ملاحظة عمل داخليّة لا تظهر للمعلمة
@@ -82,10 +81,10 @@ if not FAM:
         ('use', '', head(txt(C[1].xpath('.//h2')[0])) + us([(txt(x[0]), inner(x[1])) for x in q(C[1], 'use-card')], 'tri') + nt(note.replace(cut, '')))],
         '', txt(q1(b, 'foot')), gone=('ويُضاف', 'نصّ', 'مكتوبًا', 'هنا', 'النشيد', 'فور', 'توفّره', 'ليُعرَض', 'كاملًا'))
 else:
-    b = load('family-manzuma.html'); C = q(b, 'card'); v = b.xpath('.//video')[0]; poster = 'assets/lesson-v2/unit/gq_manzooma_akhlaq.webp'; assert os.path.exists(poster)
+    b = load(PX + '-manzuma.html'); C = q(b, 'card'); v = b.xpath('.//video')[0]; poster = 'assets/lesson-v2/unit/gq_manzooma_akhlaq.webp'; assert os.path.exists(poster)
     yt = C[0].xpath('.//*[@class="hint"]//a')[0]; pn = q1(C[1], 'poem-note'); pdf = pn.xpath('./a')[0]; go = lambda a: f'<a class="go" href="{a.get("href")}" target="_blank" rel="noopener">{txt(a).replace("↗", "").strip()}{ARR}</a>'
     rest = re.sub(r'^\s*—\s*', '', html.escape(pdf.tail, quote=False)).strip()
-    page('family-manzuma.html', 'منظومة الوحدة · نعمة العائلة · غرس القيم', txt(b.xpath('.//h1')[0]), txt(q1(b, 'sub')), [], [
+    page(PX + '-manzuma.html', f'منظومة الوحدة · {UNIT} · غرس القيم', txt(b.xpath('.//h1')[0]), txt(q1(b, 'sub')), [], [
         ('listen', '', f'<p class="po" aria-hidden="true">{txt(b.xpath(".//h1")[0])}<small>{UNIT}</small></p>' + head(txt(C[0].xpath('.//h2')[0]), txt(q1(b, 'badge'))) + f'<div class="hymn"><video controls preload="none" playsinline poster="{poster}" src="{v.get("src")}">{txt(v)}</video><small>{txt(yt.getparent()).split(":")[0]}: {go(yt)}</small></div>' + nt(inner(q1(b, 'usebar').xpath('./div')[0]))),
         ('abyat', '', head(txt(C[1].xpath('.//h2')[0]), txt(C[1].xpath('./div[contains(text(),"نظم:")]')[0])) + '<div class="poem">' + ''.join(f'<p><span>{txt(q1(x, "sadr"))}</span> <span>{txt(q1(x, "ajz"))}</span></p>' for x in q(C[1], 'bayt')) + f'</div>' + nt(f'{pn.text.strip()} {go(pdf)}<br>{rest}'))],
         '', txt(q1(b, 'foot')))
@@ -98,7 +97,7 @@ def opt(o, mean=''):
     g, d = txt(q1(o, 'tag')), txt(q1(o, 'dur')); im = o.xpath('.//img')[0]; a = q1(o, 'print-link'); D = list(o.xpath('.//dl')[0]); k = KOL[g.split('·', 1)[1].strip()]
     return f'<div class="op" style="--k:{k}"><img src="{im.get("src")}" alt="{im.get("alt")}" loading="lazy"><small>{g}<time>{d}</time></small><h4>{txt(q1(o, "rk"))}</h4>' + ''.join(f'<h5>{txt(D[i])}</h5>' + (inner(D[i+1]) if len(D[i+1]) and D[i+1][0].tag in ('ul', 'ol') else f'<p>{inner(D[i+1])}</p>') for i in range(0, 8, 2)) + (f'<p class="mn">{mean}</p>' if mean else '') + f'<a class="btn" href="{a.get("href")}" target="_blank" rel="noopener">{txt(a)}</a></div>'
 def lesson(a):
-    M = [inner(x) for x in q(a, 'mean')]; one = len(set(M)) == 1; assert one or FAM  # معنى كلّ خيار مع خياره إن اختلف اللفظ
+    M = [inner(x) for x in q(a, 'mean')]; one = len(set(M)) == 1; assert one or FAM or MK  # معنى كلّ خيار مع خياره إن اختلف اللفظ
     return f'<article class="lsn"><h3>{txt(q1(a, "tt"))}</h3>' + (f'<p class="mean">{M[0]}</p>' if one else '<br>') + f'<div class="opts">{"".join(opt(o, "" if one else m) for o, m in zip(q(a, "opt"), M if len(M) > 1 else M * 2))}</div>' + ''.join(nt(inner(x)) for x in q(a, 'note')) + '</article>'
 R = q1(b, 'routine'); K = q(b, 'block'); chip = [(txt(x[0]), after(x, 'strong')) for x in q(b, 'chip')]
 start = head('قبل التنفيذ', txt(q1(b, 'c-badge')), chip[0][1] + '<br>' + txt(q1(b, 'c-meta')).split(' · ')[2]) + us(chip[1:], 'tri') + f'<h3 class="h3">{txt(R[0])}</h3><p class="ld">{inner(R[1])}</p><ol class="steps">' + ''.join(f'<li><i>{txt(x[0])}</i><div><h4>{txt(x[1])}</h4><p>{inner(x[2])}</p></div></li>' for x in q(R, 'rstep')) + '</ol>' + nt('<b>أركان الأيام الخمسة:</b> لكلّ يومٍ أربعة أركانٍ تُوزَّع عليها المجموعات، بأدواتها ودور المعلمة وحزمة طباعتها. <a href="' + PX + '-arkan-ayyam.html">افتحي الصفحة</a>')
@@ -114,7 +113,7 @@ h = b.xpath('.//h1')[0]; h1, h2 = [x.strip() for x in re.split(r'<br\s*/?>', inn
 page(PX + '-arkan-tatbiqiyya.html', f'الأركان التطبيقية · {UNIT} · لكل درس ركنان', h1, h2 + '.', m[:2], secs, 'tabs', f'الأركان التطبيقية · {UNIT} · نادي غرس القيم للطفولة', nav, OLD + ('شعار', 'نموذج', 'فكرة', 'الصفحة'))
 
 # ── برنامج الوحدة ──
-if not FAM:
+if not (FAM or MK):
     b = load('ln-program.html'); H = [txt(x.xpath('.//h2')[0]) for x in q(b, 'sec-head')]; m = [x.strip() for x in txt(q1(b, 'c-meta')).split(' · ')]
     two = lambda X: [(txt(x.xpath('./b')[0]), inner((x.xpath('./span|./p'))[0])) for x in X]
     qb = q1(b, 'quran-box'); an = q1(b, 'anthem'); AL, AR = an[0][0], an[0][1]; pill = lambda e: [(txt(x.xpath('./div/b')[0]), after(x.xpath('./div')[0], 'b')) for x in q(e, 'anthem-pill')]; al = q1(an, 'anthem-link')
@@ -138,11 +137,11 @@ if not FAM:
     page('ln-program.html', 'برنامج وحدة الليل والنهار · غرس القيم', txt(b.xpath('.//h1')[0]), txt(q1(b, 'c-sub')), m, secs, 'flow', txt(q1(b, 'foot')), list(zip(S, H)), OLD + ('الختامي', 'ض'))
 
 # ── ملفّ أعمال الطفل ──
-b = load(PX + '-child-portfolio.html'); P = q1(b, 'plate'); cb = q1(b, 'club'); T = b.xpath('.//table')[0]; im = q1(b, 'scene')
+PF = PX + '-child-portfolio' + ('-maskan' if MK else '') + '.html'; b = load(PF); P = q1(b, 'plate'); cb = q1(b, 'club'); T = b.xpath('.//table')[0]; im = q1(b, 'scene')
 fd = f'<div class="nm">{txt(q(P, "lab")[0])}</div><div class="id">{txt(q(P, "lab")[1])}<span><i></i><i></i><i></i><i></i></span></div>' + ''.join(f'<div>{txt(x[0])}</div>' for x in q(b, 'mcell'))
 row = lambda r: '<tr>' + ''.join('<td class="ctr"><span class="chk"></span></td>' if q(c, 'chk') else f'<td>{txt(c)}</td>' for c in r) + '</tr>'
 f = q1(b, 'foot')
-write(PX + '-child-portfolio.html', f'''<!DOCTYPE html>
+write(PF, f'''<!DOCTYPE html>
 <html data-s="allamni" lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ملف أعمال الطفل · {UNIT} · غرس القيم</title><link rel="icon" href="favicon.ico">{CSS}<style>@page{{size:A4;margin:12mm!important}}</style></head><body class="pf">
 <div class="bar"><button type="button" class="btn" onclick="print()">{txt(q1(b, "printbtn"))}</button></div>

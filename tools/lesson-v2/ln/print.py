@@ -101,6 +101,7 @@ page(f, 'kitabi', inner(hd.xpath('.//h1')[0]), inner(hd.xpath('.//p')[0]), 'طب
 # أوراق الأركان وأوراق العمل: البناء نفسه، وتنسيق الوحدة الجديد فوقه
 SUBP = dict(a='allamni', k='kitabi', l='lisani', o='ohb', r='rasuli', m='maharati', d_='adab', p='allamni', d='allamni', aqmar='allamni', faida='allamni', shajara='kitabi', mizan='kitabi')
 def psub(f):
+    if 'assessment' in f: return 'kitabi'
     if FAM: return {'d': 'allamni', 'fb': 'kitabi', 'fd': 'adab', 'fe': 'allamni', 'fgl': 'markaz-lugha', 'fgm': 'markaz-math', 'fh': 'maharati', 'fo': 'ohb', 'fr': 'rasuli', 'fs': 'lisani'}[(MK and 'f' or '')*(not re.match(r'\w+-print-d\d', f)) + re.match(r'\w+-print-([a-z]+?)\d', f)[1]]
     if 'lugha' in f: return 'lisani'
     if 'math' in f: return 'maharati'
@@ -110,7 +111,7 @@ FIT = {'ln-kitabi-assessment-fajr.html': 0.82, 'ln-print-a2a.html': 0.94, 'ln-pr
 # أوراق العائلة: كلّ ورقة تُكبَّر حتّى تملأ A4؛ المقاسات من fit.mjs في ملفّ fit-fam.json
 ZF = f'tools/lesson-v2/ln/fit-{"mk" if MK else "fam"}.json'; ZOOM = json.load(open(ZF, encoding='utf-8')) if FAM and os.path.exists(ZF) else {}
 GI = r'\s*<i class="gi[^"]*">.*?</i>'
-for f in sorted(os.path.basename(x) for x in glob.glob(SRC + ('mk' if MK else 'fam') + '-print-*.html')) if FAM else sorted(os.path.basename(x) for x in glob.glob(SRC + 'ln-print-*.html') + [SRC + 'ln-kitabi-assessment-fajr.html']):
+for f in sorted(os.path.basename(x) for x in glob.glob(SRC + ('mk' if MK else 'fam') + '-print-*.html') + [SRC + 'mk-kitabi-assessment-infitar.html']*MK) if FAM else sorted(os.path.basename(x) for x in glob.glob(SRC + 'ln-print-*.html') + [SRC + 'ln-kitabi-assessment-fajr.html']):
     s, b = load(f); sub = psub(f); tip = q(b, 'tip')
     for z in ('sub', 'foot', 'printbtn', 't', 'badge'): s = re.sub(rf'(<(\w+) class="{z}"[^>]*>)((?:(?!</\2>).)*?)(</\2>)', lambda m: m[1] + re.sub(GI, '', m[3], flags=re.S).strip() + m[4], s, flags=re.S)
     s = re.sub(r'(?i)#(0d6e6e|1e5631|2d7a4b|2c6a4d|1f4a39|14402e|12857f)\b', COL[sub][0], s)
@@ -122,6 +123,7 @@ for f in sorted(os.path.basename(x) for x in glob.glob(SRC + ('mk' if MK else 'f
         s = s.replace('content:counter(s)', 'content:counter(s,arabic-indic)')
         z = iter(ZOOM.get(f, [])); s = re.sub(r'<div class="sheet"', lambda m: m[0] + f' style="--z:{next(z, 1)}"', s)
     s = s.replace('</head>', f'<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v={V}">{'<link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2">' if FAM else ''}{'<link rel="stylesheet" href="assets/lesson-v2/print-mk.css?v=m2">' if MK else ''}<style>@page{{size:A4;margin:12mm}}{'@media print{.sheet{zoom:%s}}' % FIT[f] if f in FIT else ""}</style></head>', 1).replace('<html', f'<html style="{root(sub)}"', 1).replace('<body', f'<body class="sk{" fs" if FAM else ""}{" let" if FAM and (sub in ("lisani", "markaz-lugha") or "fb3a" in f) else ""}"', 1)
+    if f == 'mk-kitabi-assessment-infitar.html': s = s.replace('</head>', '<style>.sheet .badge{background:none!important;color:var(--t2)!important;padding:0!important;border-radius:0!important;font-size:14px}.sheet .head{border-bottom-width:1px!important}.sheet .qbox{border:0!important}.mrow{height:60px}.mrow .mitem{height:60px;min-height:0}.act .hint{margin-inline:37px 0!important;font-size:14px}.act-h h2{font-size:19px}.sheet td,.sheet th{font-size:15px}td .chk{vertical-align:middle}.act{margin-top:16px!important}.mitem,.qbox .q{font-size:17px}.mcol.ayat .mitem{font-size:20px}</style></head>', 1)  # بلا شارة ولا شريط جانبيّ، وصفوف التوصيل متحاذية
     if tip: s = re.sub(r'<p class="tip">(.*?)</p>', lambda m: f'<div class="bar"><p>{m[1]}</p><button class="go" onclick="print()">طباعة</button></div>', s, flags=re.S)
     else:
         b0 = txt(q(b, 'printbtn')[0]); s = re.sub(r'<button class="printbtn".*?</button>', '', s, flags=re.S); s = re.sub(r'(<body[^>]*>)', lambda m: m[1] + f'<div class="bar"><button class="go" onclick="print()">{b0}</button></div>', s, count=1)
