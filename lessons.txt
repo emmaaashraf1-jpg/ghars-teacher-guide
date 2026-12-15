@@ -27,6 +27,7 @@ am-kitabi-lesson8.html
 am-kitabi-lesson9.html
 am-lisani-lesson1.html
 am-lisani-lesson10.html
+am-lisani-lesson10a.html
 am-lisani-lesson11.html
 am-lisani-lesson12.html
 am-lisani-lesson13.html

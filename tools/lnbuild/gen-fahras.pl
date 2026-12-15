@@ -100,7 +100,7 @@ sub build_tarbawi {
   # facet => { value => [ {name,link}, ... ] }
   my %F; my @order = ('حسب المؤشّر','حسب المدّة','بلا أدوات (إن تعذّرت الوسيلة)','حسب نوع الطفل','حسب موضع التنفيذ');
   for my $pg (@pages){
-    next unless $pg=~/lesson\d+\.html$/;
+    next unless $pg=~/lesson\d+[a-z]?\.html$/;
     my $h=slurp($pg)//next; my ($unit,$subj,$les,$day)=meta($h);
     my $nm = join(' · ', grep {$_ ne ''} $unit, $subj, $les);
     my $lnk = "$pg#pilaj"; my $rec = { name=>$nm, link=>$lnk };
