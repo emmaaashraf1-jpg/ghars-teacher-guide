@@ -224,7 +224,7 @@ for L in LESSONS:
     h=sub1(h,'<dt>المرحلة</dt><dd>تمهيدي</dd>',f'<dt>المرحلة</dt><dd>{mt.pop("المرحلة").strip()}</dd>')
     h,c=re.subn(r'(<dt>موضعه</dt><dd>[^<]+</dd></div>)',lambda m:m[1]+''.join(f'<div><dt>{k}</dt><dd>{v.strip()}</dd></div>' for k,v in mt.items()),h); assert c==1
     h=sub1(h,'<b>دليل المعلمة</b>وحدة '+U['name'],'<b>دليل المعلمة</b>وحدة '+U['name']+' · '+bd[1])
-    h,c=re.subn(r'(<h1[^>]*>)[^<]+(</h1>)',lambda m:m[1]+hl[2].replace(') · ',')<br>')+m[2],h,count=1); assert c==1
+    h,c=re.subn(r'(<h1[^>]*>)[^<]+(</h1>)',lambda m:m[1]+(re.sub(r'[٠-٩]+–[٠-٩]+:?',r'<span style="white-space:nowrap">\g<0></span>',hl[2]) if U.get('knot') else hl[2]).replace(') · ',')<br>')+m[2],h,count=1); assert c==1
     # رأس خيط التكامل: مادّة اللقاء وعنوانه هو
     if U.get('knot'): h=re.sub(r'(<div class="tknot"><b>)[^<]*(</b><small>)[^<]*',lambda m:m[1]+bd[0]+m[2]+hl[2],h)
     n=re.search(r'(?s)<footer class="foot">.*?</footer>',h)
