@@ -95,7 +95,7 @@
       category: "worksheets",
       type: "pdf",
       src: "assets/gq_center_lang_dad_harakat.pdf",
-      preview: "assets/worksheet_previews/gq_preview_lang_dad.webp",
+      preview: "assets/worksheet_previews/gq_preview_lang_dad.webp?v=2",
       desc: "ورقة عمل قابلة للفتح والطباعة."
     },
     {
@@ -103,7 +103,7 @@
       category: "worksheets",
       type: "pdf",
       src: "assets/gq_center_lang_ha_harakat.pdf",
-      preview: "assets/worksheet_previews/gq_preview_lang_ha.webp",
+      preview: "assets/worksheet_previews/gq_preview_lang_ha.webp?v=2",
       desc: "ورقة عمل قابلة للفتح والطباعة."
     },
     {
@@ -111,7 +111,7 @@
       category: "worksheets",
       type: "pdf",
       src: "assets/gq_center_lang_idraki_tahjiya.pdf",
-      preview: "assets/worksheet_previews/gq_preview_lang_idraki.webp",
+      preview: "assets/worksheet_previews/gq_preview_lang_idraki.webp?v=2",
       desc: "نشاط إدراك بصري وسمعي للمقاطع قبل التهجئة."
     },
     {
@@ -119,7 +119,7 @@
       category: "worksheets",
       type: "pdf",
       src: "assets/gq_center_lang_tahjiya_cards.pdf",
-      preview: "assets/worksheet_previews/gq_preview_lang_tahjiya_cards.webp",
+      preview: "assets/worksheet_previews/gq_preview_lang_tahjiya_cards.webp?v=2",
       desc: "بطاقات لقراءة الكلمات القصيرة وتحليلها."
     },
     {
@@ -127,29 +127,32 @@
       category: "worksheets",
       type: "pdf",
       src: "assets/gq_center_math_10.pdf",
-      preview: "assets/worksheet_previews/gq_preview_math10.webp",
+      preview: "assets/worksheet_previews/gq_preview_math10.webp?v=2",
       desc: "عدّ ومطابقة العدد بالمعدود."
     },
     {
       title: "حرف الهمزة بالحركات",
       category: "worksheets",
-      type: "doc",
-      src: "assets/gq_center_lang_hamza_harakat.docx",
-      desc: "ملف Word قابل للتحميل والتعديل."
+      type: "pdf",
+      src: "assets/gq_center_lang_hamza_harakat.pdf",
+      preview: "assets/worksheet_previews/gq_preview_lang_hamza.webp",
+      desc: "ورقة عمل قابلة للفتح والطباعة."
     },
     {
       title: "حرف الزاي بالحركات",
       category: "worksheets",
-      type: "doc",
-      src: "assets/gq_center_lang_zay_harakat.docx",
-      desc: "ملف Word قابل للتحميل والتعديل."
+      type: "pdf",
+      src: "assets/gq_center_lang_zay_harakat.pdf",
+      preview: "assets/worksheet_previews/gq_preview_lang_zay.webp",
+      desc: "ورقة عمل قابلة للفتح والطباعة."
     },
     {
       title: "حرف الطاء بالحركات",
       category: "worksheets",
-      type: "doc",
-      src: "assets/gq_center_lang_ta_harakat.docx",
-      desc: "ملف Word قابل للتحميل والتعديل."
+      type: "pdf",
+      src: "assets/gq_center_lang_ta_harakat.pdf",
+      preview: "assets/worksheet_previews/gq_preview_lang_ta.webp",
+      desc: "ورقة عمل قابلة للفتح والطباعة."
     },
 
     {
