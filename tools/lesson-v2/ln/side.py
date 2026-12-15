@@ -23,7 +23,7 @@ def write(f, s, gone=()):
     print(f, 'غاب:', sorted(miss), sorted(lost)); open(f, 'w', encoding='utf-8', newline='\n').write(s)
 CREDIT = re.search(r'<div class="gq-dev-credit">.*?</div>', open('amn-allamni-lesson1.html', encoding='utf-8').read(), re.S)[0]
 ARR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>'
-CSS = f'<link rel="stylesheet" href="assets/lesson-v2/subjects.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/side-ln.css?v=ln2">'
+CSS = f'<link rel="stylesheet" href="assets/lesson-v2/subjects.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/side-ln.css?v=ln3">'
 def page(f, title, h1, lead, chips, secs, kind, foot, nav=None, gone=()):
     """secs: [(id, نمط, محتوى)] · nav: [(id أو None لعنوان مجموعة, الاسم)]"""
     body = ''.join(f'<section class="sec" id="{i}"{f" style={chr(34)}{s}{chr(34)}" if s else ""}>{b}</section>' for i, s, b in secs)
