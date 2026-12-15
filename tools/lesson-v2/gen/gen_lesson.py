@@ -4,7 +4,7 @@ import os
 import sys, os, re, runpy
 SCR = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[1]; SRC = sys.argv[2]; SLUG = sys.argv[3]   # مثال: amn-allamni-lesson1.html  allamni-1
-sys.argv = ['gen_boat.py', ROOT, os.path.join(SCR, 'amn.json'), os.path.join(SCR, 'days.json')]
+sys.argv = ['gen_boat.py', ROOT, *(os.path.join(SCR, '..', os.environ[k]) if k in os.environ else os.path.join(SCR, f) for k, f in (('GH_DATA', 'amn.json'), ('GH_DAYS', 'days.json')))]
 G = runpy.run_path(os.path.join(SCR, 'gen_boat.py'))
 d = next(x for x in G['L'] if f"{x['subj']}-{x['n']}" == SLUG)
 shell = G['page'](d)

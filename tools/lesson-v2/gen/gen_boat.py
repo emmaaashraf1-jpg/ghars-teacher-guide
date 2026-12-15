@@ -44,7 +44,7 @@ AR = '٠١٢٣٤٥٦٧٨٩'
 def an(n): return ''.join(AR[int(c)] if c.isdigit() else c for c in str(n))
 def ar_digits(s): return re.sub(r'\d', lambda m: AR[int(m.group(0))], s)
 
-UNIT = dict(name='أنا مؤمن', video='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261029_082855_33e4e0ed-977a-4046-8463-3e4e2a1d12ce.mp4')
+UNIT = dict(name=os.environ.get('GH_UNIT', 'أنا مؤمن'), video='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261029_082855_33e4e0ed-977a-4046-8463-3e4e2a1d12ce.mp4')
 ORDER = ['kitabi','allamni','rasuli','ohb','adab','lisani','maharati','markaz-lugha','markaz-math']
 L.sort(key=lambda d: (ORDER.index(d['subj']), d['n']))
 BYS = {k: [d for d in L if d['subj']==k] for k in ORDER}

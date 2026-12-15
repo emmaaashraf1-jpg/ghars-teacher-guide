@@ -1,0 +1,392 @@
+[
+ {
+  "n": 1,
+  "title": "مفهوم الليل والنهار",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "ln-kitabi-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "ln-allamni-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الثانية",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أحبك ربي",
+    "kind": "lesson",
+    "src": "ln-ohb-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "لساني عربي",
+    "kind": "lesson",
+    "src": "ln-lisani-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "title": "الشمس",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "ln-kitabi-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "ln-allamni-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الثانية",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "لساني عربي",
+    "kind": "lesson",
+    "src": "ln-lisani-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "مهاراتي",
+    "kind": "lesson",
+    "src": "ln-maharati-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "title": "أعمال يحبها الله في النهار",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "ln-kitabi-lesson3.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "ln-allamni-lesson3.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الثانية",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "قال رسولي",
+    "kind": "lesson",
+    "src": "ln-rasuli-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "لساني عربي",
+    "kind": "lesson",
+    "src": "ln-lisani-lesson3.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "title": "القمر",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "ln-kitabi-lesson4.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "ln-allamni-lesson4.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الثانية",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أحبك ربي",
+    "kind": "lesson",
+    "src": "ln-ohb-lesson2.html",
+    "time": ""
+   },
+   {
+    "label": "لساني عربي",
+    "kind": "lesson",
+    "src": "ln-lisani-lesson4.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "title": "أعمال يحبها الله في الليل",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "كتابي المنير",
+    "kind": "lesson",
+    "src": "ln-kitabi-lesson5.html",
+    "time": ""
+   },
+   {
+    "label": "علّمني ربي",
+    "kind": "lesson",
+    "src": "ln-allamni-lesson5.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · الفترة الأولى",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أركان · مراجعة",
+    "kind": "corner",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "الساحة الداخلية",
+    "kind": "yard",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "أدب واقتداء",
+    "kind": "lesson",
+    "src": "ln-adab-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "title": "برنامج الوحدة",
+  "items": [
+   {
+    "label": "أذكار وتربية بدنية",
+    "kind": "dhikr",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "برنامج الوحدة",
+    "kind": "lesson",
+    "src": "ln-program.html",
+    "time": ""
+   },
+   {
+    "label": "وجبة أولى",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "وجبة ثانية",
+    "kind": "meal",
+    "src": "",
+    "time": ""
+   },
+   {
+    "label": "منظومة الوحدة",
+    "kind": "manzoom",
+    "src": "",
+    "time": ""
+   }
+  ]
+ }
+]

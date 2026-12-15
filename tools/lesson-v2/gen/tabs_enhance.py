@@ -306,13 +306,14 @@ def t_adab(seg):
         h = re.search(r'<div class="h">(.*?)</div>', c, re.S).group(1)
         n, _, t = h.partition('·')
         rows = dict(re.findall(r'<span class="tag \w+">(.*?)</span><span>('+SPI+')</span>', c, re.S))
+        rk = next((x for x in rows if x.startswith(('الرد', 'رد '))), 'الرد المقترح')
         link = re.search(r'<div class="link">(.*?)</div>', c, re.S)
         lk = link.group(1) if link else ''
         lk = re.sub(r'^(ربط[^:]*):', r'<b>\1:</b>', lk)
         vals = ''.join(f'<span class="vchip">{v.strip()}</span>' for v in re.split(r'\s+—\s+', rows.get('القيمة', '').rstrip('.')) if v.strip())
         card = (f'<div class="situ"><div class="sh"><span class="mn">{n.strip()}</span><b>{t.strip()}</b></div>'
                 f'<div class="kidb"><small>{ic("ask")} الموقف</small><p>{rows.get("الموقف", "")}</p></div>'
-                f'<div class="tchb"><small>{ic("say")} الرد المقترح</small><p>{rows.get("الرد المقترح", "")}</p></div>'
+                f'<div class="tchb"><small>{ic("say")} {rk}</small><p>{rows.get(rk, "")}</p></div>'
                 f'<div class="vals"><small>القيمة</small><div class="vchips">{vals}</div></div>'
                 f'<div class="slink">{ic("link")}<span>{lk}</span></div></div>')
         out.append((a, b, card)); i = b
@@ -509,17 +510,20 @@ def t_corners(seg):
         if tm: tools, tnote = tm.group(1), tm.group(2)
         tchips = ''.join(f'<span class="tc">{x.strip().rstrip(".")}</span>' for x in re.split(r'\s*[·،]\s*|\s+و(?=بطاقة|أرقام|لوحة)|\s*\((?!.{1,3}\))|(?<!\(.)(?<!\(..)(?<!\(...)\)', strip(tools)) if x.strip() and len(x.strip()) > 1)
         rules = ''.join(f'<li>{x.strip().rstrip(".")}</li>' for x in strip(P('قوانين الركن')).split('·') if x.strip())
-        act = f.get('النشاط التطبيقي السريع', '')
+        an_ = next((x for x in f if 'النشاط التطبيقي السريع' in x), 'النشاط التطبيقي السريع'); act = f.get(an_, '')
+        on_ = 'الناتج الملاحَظ' if 'الناتج الملاحَظ' in f else 'المخرج'
+        known = {'الأدوات والوسائل التعليمية', 'قوانين الركن', 'هدف الركن', 'اللعب الحرّ في الركن', 'دور المعلمة', 'خصوصية عقدية وتربوية', 'مناسب للفئة العمرية', 'نموذج تطبيقي للركن', an_, on_}
+        more = [x for x in f if x not in known]
         lead = re.search(r'<p>(.*?)</p>', act, re.S); ol = re.search(r'<ol>(.*?)</ol>', act, re.S)
         steps = ''.join(f'<li>{say(x)}</li>' for x in li_items(ol.group(1))) if ol else ''
         leadt = strip(lead.group(1)) if lead else ''
         lm = re.match(r'(.*?):\s*(.*)$', leadt)
         card = (f'<div class="cn2"><div class="cnh"><div><small>{k}</small><h4>{h4}</h4></div>{rec}</div>'
-                f'<div class="cntop"><div class="cng">{badge("target")}<small>هدف الركن</small><p>{P("هدف الركن")}</p></div><div class="cng out">{badge("check")}<small>المخرج</small><p>{P("المخرج")}</p></div></div>'
+                f'<div class="cntop"><div class="cng">{badge("target")}<small>هدف الركن</small><p>{P("هدف الركن")}</p></div><div class="cng out">{badge("check")}<small>{on_}</small><p>{P(on_)}</p></div></div>'
                 f'<div class="cnrow"><div class="cnb"><small>{ic("cards")} الأدوات والوسائل التعليمية</small><div class="tcs">{tchips}</div>{f"<p class=tnote>{tnote}</p>" if tnote else ""}</div>'
-                f'<div class="cnb"><small>{ic("shield")} قوانين الركن</small><ul class="rl">{rules}</ul></div></div>'
+                + (f'<div class="cnb"><small>{ic("shield")} قوانين الركن</small><ul class="rl">{rules}</ul></div>' if rules else '') + ''.join(f'<div class="cnb"><small>{ic("bulb")} {x}</small><p>{P(x)}</p></div>' for x in more) + '</div>'
                 f'<div class="cnfree">{badge("sprout")}<div><small>اللعب الحرّ في الركن</small><p>{P("اللعب الحرّ في الركن")}</p></div></div>'
-                f'<div class="cnact"><div class="cnah"><b>النشاط التطبيقي السريع</b>' + (f'<span class="pill">{ic("clock")} {re.search(r"[٠-٩]+[–-][٠-٩]+ دقائق", leadt).group(0)}</span>' if re.search(r"[٠-٩]+[–-][٠-٩]+ دقائق", leadt) else '') + '</div>'
+                f'<div class="cnact"><div class="cnah"><b>{an_}</b>' + (f'<span class="pill">{ic("clock")} {re.search(r"[٠-٩]+[–-][٠-٩]+ دقائق", leadt).group(0)}</span>' if re.search(r"[٠-٩]+[–-][٠-٩]+ دقائق", leadt) else '') + '</div>'
                 + (f'<p class="cnlead">{lm.group(1)}:</p><p class="cnfoc"><b>{lm.group(2)}</b></p>' if lm else '') + f'<ol class="stepper">{steps}</ol></div>'
                 f'<div class="cn3">' + ''.join(f'<div class="cnn">{badge(ik)}<small>{t}</small><p>{P(t)}</p></div>' for t, ik in [('دور المعلمة', 'say'), ('خصوصية عقدية وتربوية', 'shield'), ('مناسب للفئة العمرية', 'users')] if t in f) + '</div>'
                 + (f'<div class="cngal"><small class="gl">نموذج تطبيقي للركن</small>{gal.group(0)}</div>' if gal else '')
@@ -614,7 +618,7 @@ def act_rich(h):
             inner = '<ul class="ag-links">' + ''.join(f'<li><b>{x.rstrip(":")}</b><span>{y.strip()}</span></li>' for x, y in pairs) + '</ul>'
             cls = 'ag-link'
         else:
-            inner = f'<p class="ag-rep">{_ico("slow")}<span>{re.sub(r"(\S+ دقائق)", r"<b>\1</b>", lead)}</span></p>'
+            inner = '<div class="ntiles">' + ''.join(_tile(x, y) for x, y in pairs) + '</div>' if pairs else f'<p class="ag-rep">{_ico("slow")}<span>{re.sub(r"(\S+ دقائق)", r"<b>\1</b>", lead)}</span></p>'
             cls = 'ag-repeat'
         out.append(f'<section class="agb {cls}"><h4>{title}</h4>{inner}</section>')
     return h[:a] + '<div class="actgrid2">' + ''.join(out) + '</div>' + h[e:]

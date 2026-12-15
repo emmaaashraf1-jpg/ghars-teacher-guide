@@ -6,6 +6,9 @@ from PIL import Image
 import html, os, re, sys, subprocess, tempfile, shutil
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import palette
+# وحدة أخرى: python -X utf8 tools/lesson-v2/build.py ln  — تُبنى صفحاتها وحدها، ولا تُمسّ «أنا مؤمن» ولا الملفّات المشتركة
+U=dict(p='amn',name='أنا مؤمن',page='unit-mumin.html',key='gq-makhluq-day')
+if len(sys.argv)>1: import importlib; UM=importlib.import_module(sys.argv[1]+'.unit'); U=UM.U; os.environ.update(GH_DATA=sys.argv[1]+'/lessons.json',GH_DAYS=sys.argv[1]+'/days.json',GH_UNIT=U['name'])
 HERE=os.path.dirname(os.path.abspath(__file__))
 # أسماء البطاقات فوق صورة النشاط: (س٪، ص٪، ميل، نصّ)
 def grid(rows,xs=(68.5,30.4),ys=(29.4,49.2,69.2)): return [(x,y,0,t) for y,row in zip(ys,rows) for x,t in zip(xs,row)]
@@ -94,7 +97,8 @@ LESSONS=[
 ]
 # كلمات قشرة الصفحة القديمة وحدها (عناوين أعمدة ووحدات)، لا محتوى
 SKIP=set('مادة المدة ورقة للطباعة المعنى ① ② ③ د الكبيرة المؤشر بيان المصطلح وبطاقةُ'.split())
-OUT='assets/lesson-v2/'; V='45'
+if U['p']!='amn': LESSONS=UM.LESSONS
+OUT='assets/lesson-v2/' if U['p']=='amn' else tempfile.mkdtemp()+'/'; V='45'
 rd=lambda p:open(p,encoding='utf-8').read()
 def wr(p,s): open(p,'w',encoding='utf-8',newline='\n').write(s)
 def sub1(s,a,b):
@@ -102,7 +106,7 @@ def sub1(s,a,b):
 def proto(L):
     """الدرس بقالب «القارب» من أصله، بلا لمس _boat المعتمد"""
     d=tempfile.mkdtemp(); os.mkdir(d+'/_boat'); shutil.copy(f'{HERE}/src/{L["f"]}.html',d)
-    k=L.get('k') or re.sub(r'^amn-|lesson','',L['f']); subprocess.run([sys.executable,'-X','utf8',HERE+'/gen/gen_lesson.py',d,L['f']+'.html',k],check=True,stdout=subprocess.DEVNULL)
+    k=L.get('k') or re.sub(r'^'+U['p']+'-|lesson','',L['f']); subprocess.run([sys.executable,'-X','utf8',HERE+'/gen/gen_lesson.py',d,L['f']+'.html',k],check=True,stdout=subprocess.DEVNULL)
     h=rd(f'{d}/_boat/{k}.html'); shutil.rmtree(d)
     h=sub1(h,'</head>','<link rel="stylesheet" href="v2/guide.css?v=12"><link rel="stylesheet" href="v2/tabs.css?v=12"></head>')
     h,c=re.subn(r'<script src="motion\.js\?v=\d+" defer></script>','<script src="v2/guide.js?v=12"></script><script src="v2/motion.js?v=12" defer></script>',h); assert c==1
@@ -179,13 +183,14 @@ for L in LESSONS:
     # الغلاف: صورة غرس المولَّدة بدل الفيديو الخارجيّ، باختيارات المستخدمة (2026-12-14): حركة «أوضح» · حجم «وسط» · «خشب دافي»
     h,c=re.subn(r'<video autoplay.*?</video>','<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>',h); assert c==1
     h=sub1(h,'</head>',K('hero/hero.css')+'</head>'); h=sub1(h,'</body>',f'<script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script></body>')
-    h=re.sub(r'href="(kitabi|lisani|ohb|adab|rasuli|maharati|allamni|markaz-lugha|markaz-math)-(\d+)\.html',r'href="amn-\1-lesson\2.html',h)
+    h=re.sub(r'href="(kitabi|lisani|ohb|adab|rasuli|maharati|allamni|markaz-lugha|markaz-math)-(\d+)\.html',r'href="'+U['p']+r'-\1-lesson\2.html',h)
     h=h.replace('href="allamni-4.5.html','href="amn-allamni-midreview.html')
-    h=h.replace('href="unit.html','href="unit-mumin.html')
-    h=sub1(h,'onclick="event.preventDefault();var h=this.href;',"onclick=\"event.preventDefault();var h=this.href;try{localStorage.setItem('gq-makhluq-day','%s')}catch(e){}"%re.search(r'unit-mumin\.html#d(\d+)',h)[1])
+    h=h.replace('href="unit.html','href="'+U['page'])
+    h=sub1(h,'onclick="event.preventDefault();var h=this.href;',"onclick=\"event.preventDefault();var h=this.href;try{localStorage.setItem('%s','%s')}catch(e){}"%(U['key'],re.search(re.escape(U['page'])+r'#d(\d+)',h)[1]))
     # صورة النشاط المعتمدة: إضاءة أهدأ، وأسماء الأركان نصّ فوق البطاقات لا جزء من الصورة
-    iw,ih=Image.open(f'assets/lesson-v2/act/{L["f"]}.webp').size
-    h=sub1(h,re.search(r'<img src="assets/cards/'+L['f']+r'-actful\.jpg"[^>]*>',h)[0],f'<div class="actim"><img src="assets/lesson-v2/act/{L["f"]}.webp?v={V}" width="{iw}" height="{ih}" alt="آلية تنفيذ النشاط المصاحب: {L["alt"]}" loading="lazy"/>'+''.join(f'<span aria-hidden="true" style="left:{x}%;top:{y}%;rotate:{r}deg{f";font-size:{z[0]}cqw" if z else ""}">{t}</span>' for x,y,r,t,*z in L['at'])+'</div>')
+    if L.get('alt'):  # لقاء بلا صورة نشاط يبقى كما هو في أصله
+        iw,ih=Image.open(f'assets/lesson-v2/act/{L["f"]}.webp').size
+        h=sub1(h,re.search(r'<img src="assets/cards/'+L['f']+r'-actful\.jpg"[^>]*>',h)[0],f'<div class="actim"><img src="assets/lesson-v2/act/{L["f"]}.webp?v={V}" width="{iw}" height="{ih}" alt="آلية تنفيذ النشاط المصاحب: {L["alt"]}" loading="lazy"/>'+''.join(f'<span aria-hidden="true" style="left:{x}%;top:{y}%;rotate:{r}deg{f";font-size:{z[0]}cqw" if z else ""}">{t}</span>' for x,y,r,t,*z in L['at'])+'</div>')
     # كلّ مادّة في مسار اليوم وفي السابق/التالي بلون ورقتها
     def leaf(m):
         k=palette.norm(m[4].split('·')[-1]); assert k in palette.LEAF,k
@@ -193,17 +198,19 @@ for L in LESSONS:
     h,c=re.subn(r'(style="(?:--c|--pc):)()#[0-9A-Fa-f]{6}(">(?:(?!</small>).)*?<small>)([^<]+)',leaf,h); print('ألوان المسار',c)
     # بيانات الغلاف القديم كاملةً، من الأصل نفسه
     o=rd(f'{HERE}/src/{L["f"]}.html'); g=lambda p:re.search(p,o)[1].strip()
-    mt=dict(x.split(':',1) for x in g(r'class="c-meta">([^<]+)').split(' · ')); hl=re.search(r'<h1>وحدة أنا مؤمن — ([^<]+)<br/>((?:[^<(]|\([^)]*\)(?=:))+?)\s*(?:\(([^)]+)\))?</h1>',o)
-    mt.pop('اليوم',0) # «موضعه» يذكر اليوم من جدول الوحدة، والقديم كان يخالفه
     bd=g(r'class="c-badge">([^<]+)').replace('مادة: ','').split(' · ')
+    # بندٌ بلا عنوان: يسقط إن كان مذكورًا في الشارة، وإلّا أُعطي عنوانه
+    mt=dict(x.split(':',1) if ':' in x else ('الفصل' if x.startswith('الفصل') else 'ترتيبه',re.sub('^الفصل ','',x)) for x in g(r'class="c-meta">([^<]+)').split(' · ') if x not in bd)
+    hl=re.search(r'<h1>وحدة '+U['name']+r' — ([^<]+)<br/>((?:[^<(]|\([^)]*\)(?=:))+?)\s*(?:\(([^)]+)\))?</h1>',o)
+    mt.pop('اليوم',0) # «موضعه» يذكر اليوم من جدول الوحدة، والقديم كان يخالفه
     h,c=re.subn(r'(<span class="tg"><i></i>)[^<]*( · )اللقاء [^<]+</span>',lambda m:m[1]+bd[0]+m[2]+' · '.join(x for x in hl.groups()[::2] if x)+'</span>',h,count=1); assert c==1
     h=sub1(h,'<dt>المرحلة</dt><dd>تمهيدي</dd>',f'<dt>المرحلة</dt><dd>{mt.pop("المرحلة").strip()}</dd>')
     h,c=re.subn(r'(<dt>موضعه</dt><dd>[^<]+</dd></div>)',lambda m:m[1]+''.join(f'<div><dt>{k}</dt><dd>{v.strip()}</dd></div>' for k,v in mt.items()),h); assert c==1
-    h=sub1(h,'<b>دليل المعلمة</b>وحدة أنا مؤمن','<b>دليل المعلمة</b>وحدة أنا مؤمن · '+bd[1])
+    h=sub1(h,'<b>دليل المعلمة</b>وحدة '+U['name'],'<b>دليل المعلمة</b>وحدة '+U['name']+' · '+bd[1])
     h,c=re.subn(r'(<h1[^>]*>)[^<]+(</h1>)',lambda m:m[1]+hl[2]+m[2],h,count=1); assert c==1
     n=re.search(r'(?s)<footer class="foot">.*?</footer>',h)
     h=h.replace(n[0],'''</main></div>
-<footer><div class="foot">وحدة أنا مؤمن · '''+f'{bd[0]} · {hl[1]} — {hl[2]}'+''' · نادي غرس القيم لضيافة الأطفال</div>
+<footer><div class="foot">وحدة '''+U['name']+' · '+f'{bd[0]} · {hl[1]} — {hl[2]}'+''' · نادي غرس القيم لضيافة الأطفال</div>
 <div class="gq-dev-credit"><span>إعداد وتطوير وإخراج دليل المعلمة</span><a href="https://www.hadarah-consulting.com/" target="_blank" rel="noopener"><img src="brand/hadarah-logo.png" alt="شركة حضارة للاستشارات التربوية والتعليمية"></a><a href="https://www.hadarah-consulting.com/" target="_blank" rel="noopener">شركة حضارة للاستشارات التربوية والتعليمية</a><a class="w" href="https://www.hadarah-consulting.com/" target="_blank" rel="noopener">www.hadarah-consulting.com</a></div></footer>''')
     h,c=re.subn(r'</footer>\s*</main>\s*</div>','</footer>',h); assert c==1,c
     assert '_boat' not in h and 'نموذج تجريب' not in h and '"v2/' not in h
@@ -214,4 +221,4 @@ for L in LESSONS:
     wr(L['f']+'.html',h); print(L['f'],len(h))
 assert not LOST,LOST
 # ٣) لقاءات المركزين: صفحة واحدة لكلّ لقاء، بلا تبويبات
-import markaz; markaz.build(V,wr)
+if U['p']=='amn': import markaz; markaz.build(V,wr)
