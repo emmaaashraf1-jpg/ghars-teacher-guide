@@ -1,16 +1,18 @@
 """سجلّ ملاحظة الوحدة «أنا مؤمن» بتصميم صفحة الوحدة.
 يقرأ الأوراق من src/sijil-amn.html (النصّ يُعدَّل هناك لا في الناتج) ويكتب sijil-amn.html؛ يُشغَّل بعد unit.py.
-وحدة الليل والنهار: python -X utf8 tools/lesson-v2/sijil.py ln (لكلّ لقاء فيها مؤشّراته، فالوصف يتبدّل مع الورقة)، ونعمة العائلة: sijil.py fam (دروس «علّمني ربي» الخمسة وحدها لها مؤشّرات)
+وحدة الليل والنهار: python -X utf8 tools/lesson-v2/sijil.py ln (لكلّ لقاء فيها مؤشّراته، فالوصف يتبدّل مع الورقة)، ونعمة العائلة: sijil.py fam (دروس «علّمني ربي» الخمسة وحدها لها مؤشّرات)، ونعمة المسكن: sijil.py mk
 التشغيل من جذر الموقع: python -X utf8 tools/lesson-v2/sijil.py"""
 import re, json, collections, sys
 import lxml.html as L
 V = 's5'  # بادئة خاصّة لأنّ sw.js يحفظ الأصول برقمها
 FAM = 'fam' in sys.argv[1:]
-LN = FAM or 'ln' in sys.argv[1:]
-PX, UNIT, UPAGE, OUT, ROWS = ('ln', 'الليل والنهار', 'unit-layl-nahar.html', 'sijil-layl-nahar.html', 16) if LN and not FAM else ('family', 'نعمة العائلة', 'unit-family.html', 'sijil-family.html', 16) if FAM else ('amn', 'أنا مؤمن', 'unit-mumin.html', 'sijil-amn.html', 15)
+MK = 'mk' in sys.argv[1:]
+LN = FAM or MK or 'ln' in sys.argv[1:]
+PX, UNIT, UPAGE, OUT, ROWS = ('mk', 'نعمة المسكن', 'unit-maskan.html', 'sijil-maskan.html', 16) if MK else ('ln', 'الليل والنهار', 'unit-layl-nahar.html', 'sijil-layl-nahar.html', 16) if LN and not FAM else ('family', 'نعمة العائلة', 'unit-family.html', 'sijil-family.html', 16) if FAM else ('amn', 'أنا مؤمن', 'unit-mumin.html', 'sijil-amn.html', 15)
 SRC = 'tools/lesson-v2/src/' + OUT
-if LN: V = 'fam2' if FAM else 'ln2'
-PH = 'family' if FAM else 'layl'
+if LN: V = 'mk3' if MK else 'fam2' if FAM else 'ln2'
+PH = 'maskan' if MK else 'family' if FAM else 'layl'
+SLUG = 'maskan' if MK else 'family' if FAM else 'layl-nahar'; P3 = 'mk' if MK else 'fam' if FAM else 'ln'
 d = L.parse(SRC, L.HTMLParser(encoding='utf-8')).getroot()
 T = lambda e: re.sub(r'\s+', ' ', e.text_content()).strip()
 q = lambda e, k: e.xpath(f'.//*[contains(concat(" ",normalize-space(@class)," ")," {k} ")]')
@@ -19,14 +21,14 @@ PAL = {m[0]: m[1:] for m in re.findall(r':root\[data-s="([\w-]+)"\]\{--gi-ln:(#\
 ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر']
 ar = lambda n: str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 NAME = {**SUB, 'أحبك ربي': 'ohb'}
-days = json.load(open(f'tools/lesson-v2/{"fam" if FAM else "ln"}/days.json' if LN else 'tools/lesson-v2/gen/days.json', encoding='utf-8'))
+days = json.load(open(f'tools/lesson-v2/{P3}/days.json' if LN else 'tools/lesson-v2/gen/days.json', encoding='utf-8'))
 # ملفّ كلّ لقاء: ترتيب اللقاء داخل مادّته في جدول الأيّام
 F = collections.defaultdict(list)
 for x in days:
     for i in x['items']:
         if FAM:
             if i['src'].startswith('family-'): F['allamni'].append((x['n'], i['src'][:-5]))
-        elif i['src'] and not (LN and 'lesson' not in i['src']): F[re.match(PX + r'-(markaz-\w+|\w+)-', i['src'])[1]].append((x['n'], i['src'][:-5]))
+        elif i['src'] and not (LN and 'lesson' not in i['src']) and not (MK and 'markaz' in i['src']): F[re.match(PX + r'-(markaz-\w+|\w+)-', i['src'])[1]].append((x['n'], i['src'][:-5]))
 sheets, lev = [], None
 for s in d.xpath('//section[@class="sheet"]'):
     a, b = [T(x).split(': ', 1)[1] for x in q(s, 'sh-meta')[0]]
@@ -37,7 +39,7 @@ for s in d.xpath('//section[@class="sheet"]'):
     l = [[T(q(x, 'lvind')[0]), [[T(q(r, 'lvt')[0]), T(q(r, 'lvd')[0])] for r in q(x, 'lvrow')]] for x in q(s, 'lvblock')]
     assert LN or lev in (None, l); lev = lev or l; assert len(s.xpath('.//tbody/tr')) == ROWS and len(l) == 4
     sheets.append({'f': f, 'd': dn, 's': a, 't': t, 'c': PAL[k], **({'lev': l} if LN else {})})
-assert not any(F.values()) and len(sheets) == (5 if FAM else 19 if LN else 52)
+assert not any(F.values()) and len(sheets) == (17 if MK else 5 if FAM else 19 if LN else 52)
 order = {i['src'][:-5]: n for n, i in enumerate(i for x in days for i in x['items'] if i['src'])}
 sheets.sort(key=lambda x: order[x['f']])
 s0 = d.xpath('//section[@class="sheet"]')[0]; foot = [T(x) for x in q(s0, 'sh-foot')[0]]
@@ -47,7 +49,7 @@ elif LN: P = re.sub(r'\((\d+) ', lambda m: f'({ar(m[1])} ', P)
 i = P.index('اطبعي الأوراقَ')
 unit = L.parse(UPAGE, L.HTMLParser(encoding='utf-8')).getroot()
 rail = ''.join(L.tostring(x, encoding='unicode', with_tail=False) for x in q(unit, 'dy') if int(x.get('data-d')) in {y['d'] for y in sheets})
-data = {'sheets': sheets, 'lev': lev, 'club': T(q(s0, 'bclub')[0]), 'eye': T(q(s0, 'beyebrow')[0]), 'foot': foot, 'ord': ORD, **({'key': f'ghars-sijil-{"family" if FAM else "layl-nahar"}:v1', 'day': f'gq-{"family" if FAM else "layl-nahar"}-day', 'rows': ROWS} if LN else {})}
+data = {'sheets': sheets, 'lev': lev, 'club': T(q(s0, 'bclub')[0]), 'eye': T(q(s0, 'beyebrow')[0]), 'foot': foot, 'ord': ORD, **({'key': f'ghars-sijil-{SLUG}:v1', 'day': f'gq-{SLUG}-day', 'rows': ROWS} if LN else {})}
 h1a, h1b = H1.split(' — ')
 COVER = f'<div class="hv mm" data-k="{PH}-lake" aria-hidden="true"><img src="assets/unit-photo/{PH}-lake.webp" alt="" fetchpriority="high"></div>' if LN else '<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>'
 HCSS, PCSS = ('', f'<link rel="stylesheet" href="assets/lesson-v2/hero/lake.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}">') if LN else (f'<link rel="stylesheet" href="assets/lesson-v2/hero/hero.css?v={V}">', '')
