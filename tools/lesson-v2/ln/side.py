@@ -23,7 +23,7 @@ def write(f, s, gone=()):
     print(f, 'غاب:', sorted(miss), sorted(lost)); open(f, 'w', encoding='utf-8', newline='\n').write(s)
 CREDIT = re.search(r'<div class="gq-dev-credit">.*?</div>', open('amn-allamni-lesson1.html', encoding='utf-8').read(), re.S)[0]
 ARR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>'
-CSS = f'<link rel="stylesheet" href="assets/lesson-v2/subjects.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/side-ln.css?v={V}">'
+CSS = f'<link rel="stylesheet" href="assets/lesson-v2/subjects.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/side-ln.css?v=ln2">'
 def page(f, title, h1, lead, chips, secs, kind, foot, nav=None, gone=()):
     """secs: [(id, نمط, محتوى)] · nav: [(id أو None لعنوان مجموعة, الاسم)]"""
     body = ''.join(f'<section class="sec" id="{i}"{f" style={chr(34)}{s}{chr(34)}" if s else ""}>{b}</section>' for i, s, b in secs)
@@ -67,7 +67,7 @@ def lesson(a):
     M = {inner(x) for x in q(a, 'mean')}; assert len(M) == 1
     return f'<article class="lsn"><h3>{txt(q1(a, "tt"))}</h3><p class="mean">{M.pop()}</p><div class="opts">{"".join(opt(o) for o in q(a, "opt"))}</div>' + ''.join(nt(inner(x)) for x in q(a, 'note')) + '</article>'
 R = q1(b, 'routine'); K = q(b, 'block'); chip = [(txt(x[0]), after(x, 'strong')) for x in q(b, 'chip')]
-start = head('قبل التنفيذ', txt(q1(b, 'c-badge')), chip[0][1] + '<br>' + txt(q1(b, 'c-meta')).split(' · ')[2]) + us(chip[1:], 'tri') + f'<h3 class="h3">{txt(R[0])}</h3><p class="ld">{inner(R[1])}</p><ol class="steps">' + ''.join(f'<li><i>{txt(x[0])}</i><div><h4>{txt(x[1])}</h4><p>{inner(x[2])}</p></div></li>' for x in q(R, 'rstep')) + '</ol>'
+start = head('قبل التنفيذ', txt(q1(b, 'c-badge')), chip[0][1] + '<br>' + txt(q1(b, 'c-meta')).split(' · ')[2]) + us(chip[1:], 'tri') + f'<h3 class="h3">{txt(R[0])}</h3><p class="ld">{inner(R[1])}</p><ol class="steps">' + ''.join(f'<li><i>{txt(x[0])}</i><div><h4>{txt(x[1])}</h4><p>{inner(x[2])}</p></div></li>' for x in q(R, 'rstep')) + '</ol>' + nt('<b>أركان الأيام الخمسة:</b> لكلّ يومٍ أربعة أركانٍ تُوزَّع عليها المجموعات، بأدواتها ودور المعلمة وحزمة طباعتها. <a href="ln-arkan-ayyam.html">افتحي الصفحة</a>')
 board = head(txt(K[0].xpath('./h2')[0])) + '<div class="crn">' + ''.join(f'<div class="bx" style="--k:{KOL[txt(x[0])]}"><small></small><h4>{txt(x[0])}</h4><p>{inner(x[1])}</p><h5>{txt(q1(x, "rules")[0])}</h5>{L.tostring(q1(x, "rules")[1], encoding="unicode", with_tail=False)}</div>' for x in q(K[0], 'lg')) + '</div>'
 secs = [('start', '', start), ('board', '', board)]; nav = [(None, 'ابدئي هنا'), ('start', 'قبل التنفيذ'), ('board', 'لوحة الأركان الثمانية'), (None, txt(K[1].xpath('./h2')[0]))]
 for s in q(b, 'subj'):
@@ -78,6 +78,18 @@ fin = b.xpath('.//*[@id="note-fin"]')[0]; t = txt(fin[0]).rstrip(':')
 secs.append(('note-fin', '', head(t, '', after(fin, 'strong').split('<ul')[0].strip()) + '<div class="nt"><ul>' + ''.join(f'<li>{inner(x)}</li>' for x in fin.xpath('./ul/li')) + '</ul></div>')); nav += [(None, 'راجعي قبل العرض'), ('note-fin', 'الملاءمة العقدية')]
 h = b.xpath('.//h1')[0]; h1, h2 = [x.strip() for x in re.split(r'<br\s*/?>', inner(h))]; m = [x.strip() for x in txt(q1(b, 'c-meta')).split(' · ')]
 page('ln-arkan-tatbiqiyya.html', 'الأركان التطبيقية · وحدة الليل والنهار · لكل درس ركنان', h1, h2 + '.', m[:2], secs, 'tabs', 'الأركان التطبيقية · وحدة الليل والنهار · نادي غرس القيم للطفولة', nav, OLD + ('شعار', 'نموذج', 'فكرة', 'الصفحة'))
+
+# ── أركان الأيام الخمسة: تبويب لكلّ يوم، تصل إليه حزم الطباعة ln-print-d1..d5 ──
+b = load('ln-arkan-ayyam.html'); secs = []; nav = [(None, 'أيام الوحدة')]
+def corner(a):
+    D = [(txt(x[0]).rstrip(':'), after(x, 'b')) for x in a.xpath('./div')]; im = a.xpath('./img')[0]
+    return f'<div class="op" style="--k:{a.get("data-k")}"><img src="{im.get("src")}" alt="{im.get("alt")}" loading="lazy"><small>{txt(a.xpath("./small")[0])}</small><h4>{txt(a.xpath("./h3")[0])}</h4><p>{inner(q1(a, "desc"))}</p>' + ''.join(f'<h5>{h}</h5><p>{p}</p>' for h, p in D) + '</div>'
+for d in b.xpath('./section'):
+    i, n = d.get('id'), txt(d.xpath('./h2')[0]); A = d.xpath('./article'); pr = {a.xpath('./a')[0].get('href') for a in A}; assert len(pr) == 1
+    say, r, z = (re.sub(r'^([^:·]+?)\s*[:·]\s*', r'<b>\1:</b> ', txt(q1(d, k))) for k in ('say', 'rules', 'sum'))
+    secs.append((i, '', head(txt(q1(d, 't')), n, inner(q1(d, 'intro'))) + f'<p class="dsay">{say}</p><a class="btn dpr" href="{pr.pop()}" target="_blank" rel="noopener">طباعة حزمة {n}</a><div class="opts">' + ''.join(map(corner, A)) + f'</div>{nt(r)}{nt(z)}')); nav.append((i, n))
+mr = q1(b, 'more'); nav += [(None, f'<a href="{mr.get("href")}">{txt(mr)}</a>')]
+page('ln-arkan-ayyam.html', 'أركان الأيام الخمسة · وحدة الليل والنهار · غرس القيم', txt(b.xpath('./h1')[0]), txt(q1(b, 'name')) + '.', [txt(q1(b, 'time')), 'أعمار ٤–٦'], secs, 'tabs', 'أركان الأيام الخمسة · وحدة الليل والنهار · نادي غرس القيم للطفولة', nav)
 
 # ── برنامج الوحدة ──
 b = load('ln-program.html'); H = [txt(x.xpath('.//h2')[0]) for x in q(b, 'sec-head')]; m = [x.strip() for x in txt(q1(b, 'c-meta')).split(' · ')]

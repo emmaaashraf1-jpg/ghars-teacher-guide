@@ -55,7 +55,7 @@ def l_week():
     return o + '</div>' + note(q1(p, 'mpv-foot').xpath('./div')[0])
 def l_corners():
     p = panel('corners'); o = head(p); L2 = [txt(x) for x in q(p, 'mpv-leslbl')]; a = q1(p, 'mpv-btn')
-    o += ''.join(note(x.xpath('./div')[0]) for x in q(p, 'mpv-call')) + f'<a class="go" href="{a.get("href")}" target="_blank" rel="noopener">{txt(a)}{ARR}</a>' + h3(L2[0]) + '<div class="crn">'
+    o += ''.join(note(x.xpath('./div')[0]) for x in q(p, 'mpv-call')) + ''.join(f'<a class="go" href="{a.get("href")}" target="_blank" rel="noopener">{txt(a)}{ARR}</a>' for a in q(p, 'mpv-btn')) + h3(L2[0]) + '<div class="crn">'
     for x in q(p, 'mpv-gcard'): Q = x.xpath('.//p'); o += f'<div><h4>{txt(q1(x,"mpv-gh"))}</h4><p>{inner(Q[0])}</p><p class="tch">{inner(Q[1])}</p></div>'
     o += '</div>' + h3(L2[1]) + '<ol class="steps">'
     for r in q(p, 'mpv-tbl')[0].xpath('.//tr')[1:]: n, t = txt(r[0]).split('·', 1); o += f'<li><i>{n.strip()}</i><div><h4>{t.strip()}</h4><p>{inner(r[1])}</p></div></li>'

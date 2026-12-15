@@ -38,3 +38,6 @@
 @media print{.pf{padding:0;background:#fff;font-size:12pt}.pf .bar{display:none}.pf .sh{box-shadow:none;max-width:none;padding:0}.pf .nt{background:var(--sand);padding:14px 20px}.pf .ft{display:flex!important}}
 @media print{.pf .sh{zoom:.84}.pf .sc{height:180px}.pf .k{margin-top:10px}.pf .ft{margin-top:10px}.sp .us.tri{grid-template-columns:repeat(3,1fr);gap:6mm 8mm}.sp .us.two,.sp .crn{grid-template-columns:1fr 1fr}.sp :is(h2,h3,h4,h5,.ey){break-after:avoid}.sp .op ol li{padding-top:0}.sp .op ol li:before{top:0;width:5mm;height:5mm;font-size:9pt}.sp .op ul li:before{top:2mm}}
 .hero .hp{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+/* أركان الأيام الخمسة */
+.dsay{font:400 22px/1.9 'AlAwwal';color:var(--ink);max-width:40em}.dsay b{color:var(--d)}.dpr{margin:22px 0 56px;background:var(--d)}.dsay~.nt{margin-top:56px}.dsay~.nt+.nt{margin-top:20px}.sp .side nav>p>a{padding:0;color:var(--d);font-weight:700}
+@media print{.dpr{display:none}.dsay{font-size:12pt;margin-bottom:5mm}.dsay~.nt{margin-top:5mm;break-inside:avoid}}
