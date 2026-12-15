@@ -4,17 +4,20 @@
 import re, html, json, os, collections, sys
 import lxml.html as L
 V = 'u9'  # بادئة خاصّة: sw.js يحفظ الأصول برقمها، وأرقام الدروس (1–45) محفوظة بمحتوى أقدم
-# وحدة أخرى: python -X utf8 tools/lesson-v2/unit.py ln — خصائصها في ln/unitpage.py
-LN = 'ln' in sys.argv[1:]
-PX, UNIT, HTML = ('ln', 'الليل والنهار', 'unit-layl-nahar.html') if LN else ('amn', 'أنا مؤمن', 'unit-mumin.html')
+# وحدة أخرى: python -X utf8 tools/lesson-v2/unit.py ln (أو fam) — ما تختلف به في ln/unitpage.py
+UNITS = {'ln': dict(name='الليل والنهار', html='unit-layl-nahar.html', unit='layl-nahar', day='gq-layl-nahar-day', photo='layl', v='ln1'),
+         'fam': dict(name='نعمة العائلة', html='unit-family.html', unit='family', day='gq-family-day', photo='family', v='fam1')}
+PX = next((a for a in sys.argv[1:] if a in UNITS), 'amn'); CF = UNITS.get(PX); LN = CF is not None
+UNIT, HTML = (CF['name'], CF['html']) if LN else ('أنا مؤمن', 'unit-mumin.html')
 SRC, OUT = 'tools/lesson-v2/src/' + HTML, HTML
-if LN: V = 'ln1'
+if LN: V = CF['v']
 EMO = re.compile('[\U0001F000-\U0001FAFF\u25B6\u2197\u2600-\u2712\u2716-\u27BF\uFE0F]\\s*')
 def read():
     s = re.sub(r'\\x\{[0-9A-F]+\}', '', open(SRC, encoding='utf-8').read())
     return EMO.sub('', re.sub(r'&#(x?)([0-9A-Fa-f]+);', lambda m: chr(int(m[2], 16 if m[1] else 10)) if int(m[2], 16 if m[1] else 10) > 0x2000 else m[0], s)) if LN else s
 doc = L.fromstring(read())
 for x in doc.xpath('//body//style|//body//script|//comment()'): x.drop_tree()
+for x in doc.xpath('//span[normalize-space(.)="←" and not(contains(@class,"mn"))]'): x.drop_tree()  # سهم زخرفيّ قبل الجملة
 cls = lambda e: (e.get('class') or '').split()
 def q(e, c, tag='*'): return e.xpath(f'.//{tag}[contains(concat(" ",normalize-space(@class)," ")," {c} ")]')
 def q1(e, c): r = q(e, c); return r[0] if r else None
@@ -36,7 +39,9 @@ def inner(e):
     return re.sub(r'^\s*←\s*', '', re.sub(r'[▶↗]', '', s)).strip()
 
 PAL = {m[0]: (m[1], m[2], m[3]) for m in re.findall(r':root\[data-s="([\w-]+)"\]\{--gi-ln:(#\w+);.*?--leaf:(#\w+);.*?--on:(#\w+)', open('assets/lesson-v2/subjects.css', encoding='utf-8').read())}
-subj = lambda href: (re.match(PX + r'-(markaz-\w+|\w+)-', href) or [0, None])[1]
+SUBJ = {}  # وحدة لا تبدأ أسماء صفحاتها ببادئة: الملفّ ← المادّة
+if PX == 'fam': SUBJ = {x['file']: x['subj'] for x in json.load(open('tools/lesson-v2/fam/lessons.json', encoding='utf-8'))}
+subj = lambda href: SUBJ.get(href.split('#')[0]) if SUBJ else (re.match(PX + r'-(markaz-\w+|\w+)-', href) or [0, None])[1]
 NAMES = {'علّمني': 'allamni', 'كتابي': 'kitabi', 'أحبّك': 'ohb', 'أحبك': 'ohb', 'قال رسولي': 'rasuli', 'رسولي': 'rasuli', 'أدب': 'adab', 'لساني': 'lisani', 'مهاراتي': 'maharati', 'مركز اللغة': 'markaz-lugha', 'مركز الرياضيات': 'markaz-math'}
 def by_name(t):
     for k in sorted(NAMES, key=len, reverse=True):
@@ -209,7 +214,7 @@ def p_unit():
         elif 'u-grid' in c:
             gi += 1
             if gi == 1: o += '<div class="acc">' + ''.join(f'<details><summary><h4>{txt(x[0])}</h4></summary><p>{inner(x[1])}</p></details>' for x in e) + '</div>'
-            elif gi == 2: o += grid(e)
+            elif gi == 2 or not all(by_name(txt(x[0]).partition('·')[0]) for x in e): o += grid(e)
             else:
                 o += '<div class="sbs mat">'
                 for x in e: t, _, n = txt(x[0]).partition('·'); o += f'<div style="{col(by_name(t))}">{f"<i>{n.strip()}</i>" if n else ""}<h4>{t.strip()}</h4><p>{inner(x[1])}</p></div>'
@@ -289,8 +294,8 @@ hs = q1(doc, 'hero-sub'); clean(hs); S = inner(hs); i = S.index('. ' if LN else 
 lead, more, act = S[:i], S[i:j].strip(), S[j:]
 chips = [txt(x) for x in q1(doc, 'hero-chips')]
 CREDIT = re.search(r'<div class="gq-dev-credit">.*?</div>', open('amn-allamni-lesson1.html', encoding='utf-8').read(), re.S)[0]
-ATTR = ' data-unit="layl-nahar" data-day="gq-layl-nahar-day"' if LN else ''
-COVER = '<div class="hp mm" data-card data-k="layl" aria-hidden="true"><img src="assets/unit-photo/layl.webp" alt="" fetchpriority="high"></div>' if LN else '<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>'
+ATTR = f' data-unit="{CF["unit"]}" data-day="{CF["day"]}"' if LN else ''
+COVER = f'<div class="hp mm" data-card data-k="{CF["photo"]}" aria-hidden="true"><img src="assets/unit-photo/{CF["photo"]}.webp" alt="" fetchpriority="high"></div>' if LN else '<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>'
 CSS = f'<link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}">' if LN else f'<link rel="stylesheet" href="assets/lesson-v2/hero/hero.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}">'
 MOTION = '<script src="assets/unit-photo/unit-photo.js?v=1" defer></script>' if LN else f'<script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script>'
 page = f'''<!DOCTYPE html>

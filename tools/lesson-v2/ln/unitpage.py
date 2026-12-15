@@ -1,4 +1,4 @@
-"""ما تختلف به صفحة وحدة الليل والنهار عن «أنا مؤمن»؛ يُنفَّذ داخل unit.py: python -X utf8 tools/lesson-v2/unit.py ln"""
+"""ما تختلف به صفحتا وحدة الليل والنهار ونعمة العائلة عن «أنا مؤمن»؛ يُنفَّذ داخل unit.py: python -X utf8 tools/lesson-v2/unit.py ln|fam"""
 def part(c):
     """مقطع من بطاقة نشاط الركن؛ ما لا يُعرف يوقف البناء"""
     k = cls(c); ch = q1(c, 'chip'); t = f'<h4>{txt(ch)}</h4>' if ch is not None else ''
@@ -14,7 +14,13 @@ def part(c):
         P = [(i, txt(i.getnext()) if i.getnext() is not None and i.getnext().tag == 'span' else '') for i in c.xpath('.//img')]
         return t + f'<div class="tls n{len(P)}">' + ''.join(f'<figure><img src="{i.get("src")}" alt="{i.get("alt") or n}" loading="lazy">{f"<figcaption>{n}</figcaption>" if n else ""}</figure>' for i, n in P) + f'</div><p class="tn">{inner(nt)}</p>'
     raise SystemExit(f'مقطع ركن غير معروف: {k} {txt(c)[:60]}')
+def review(c):
+    """بطاقة ركن المراجعة (اليوم الخامس من العائلة): أركان بلا آية ولا خطوات"""
+    im, r, pr = q1(c, 'hero'), q1(c, 'rules'), q1(c, 'print'); rl = re.sub(r'^\W+', '', txt(q1(c, 'rlabel')))
+    return f'''<article class="cor"><img src="{im.get('src')}" alt="{im.get('alt')}" loading="lazy"><small>{txt(q1(c, 'corner'))}</small><h3>{txt(q1(c, 'ttl'))}</h3><p class="ld">{inner(clean(q1(c, 'desc')))}</p>
+<a class="go" href="{r.get('href')}" target="_blank" rel="noopener">{rl}{ARR}</a><div class="its">{''.join(f'<div class="it">{inner(clean(x))}</div>' for x in q1(c, 'meta'))}</div><a class="btn" href="{pr.get('href')}" target="_blank" rel="noopener">{txt(pr)}</a></article>'''
 def corner(c):
+    if 'amc2' in cls(c): return review(c)
     clean(c); h = q1(c, 'gact-title')
     return f'<article class="cor"><small>{txt(q1(c, "gact-eye"))}</small><h3>{txt(h)}</h3><p class="sb">{txt(q1(c, "gact-sub"))} · {txt(q1(c, "gact-time"))}</p>' + ''.join(part(x) for x in q1(c, 'gact-body')) + ''.join(part(x) for x in q(c, 'gact-foot') if x.getparent() is c) + '</article>'
 def dialog(name, time, o):
@@ -33,13 +39,16 @@ def sheet(p):
         return seen[key]
     return sheet0(p)
 def is_lesson(p): return bool(q(p, 'subj')) and 'manzuma' not in q1(p, 'open').get('href')
-def pic_of(k): return f'assets/lesson-v2/act/{k}.webp' if os.path.exists(f'assets/lesson-v2/act/{k}.webp') else 'assets/unit-photo/layl.webp'
+def pic_of(k): return f'assets/lesson-v2/act/{k}.webp' if os.path.exists(f'assets/lesson-v2/act/{k}.webp') else f'assets/unit-photo/{CF["photo"]}.webp'
 
 def l_usage():
     p = panel('usage'); o = head(p) + note(q1(p, 'u-note')) + h3(txt(p.xpath('.//h3')[0])) + '<ol class="steps">'
-    for x in q(p, 'u-card'):
+    for x in q(p, 'u-card', 'div'):
         n, t = txt(x[0]).split(' ', 1); o += f'<li><i>{ar("①②③④".index(n) + 1)}</i><div><h4>{t}</h4><p>{inner(x[1])}</p></div></li>'
-    return o + '</ol>'
+    o += '</ol>'; G = q(p, 'u-card', 'a')
+    if G:  # أدلّة لوحات الجوخ
+        h = p.xpath('./h3')[1]; o += h3(txt(h)) + f'<p class="ld">{inner(h.getnext())}</p><div class="lks">' + ''.join(f'<a href="{a.get("href")}" target="_blank" rel="noopener"><span><b>{re.sub("↗", "", txt(a[0])).strip()}</b><small>{txt(a[1])}</small></span>{ARR}</a>' for a in G) + '</div>'
+    return o
 def l_manzooma():
     p = panel('manzooma'); a = q1(p, 'mpv-btn'); v = p.xpath('.//video')[0]
     o = head(p) + f'<div class="hymn">{L.tostring(v, encoding="unicode", with_tail=False)}<a class="btn" href="{a.get("href")}" target="_blank" rel="noopener">{txt(a).replace("↗", "").strip()}</a></div>' + note(q1(p, 'mpv-call').xpath('./div')[0])
