@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#5F6610;--leaf:#BFCB2E" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -9,7 +9,7 @@
 @font-face{font-family:'AlAwwal';src:url('assets/fonts/AlAwwal-Bold.woff2') format('woff2');font-weight:700}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
-:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;--t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;--t1:#5F6610;--t2:#5F6610;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -36,9 +36,9 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:14px 0 10px;paddi
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;page-break-after:always}.sheet:last-child{page-break-after:auto}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. يُخرَم/يُقصّ «تاجُ الضمة» ويُلصَق فوق الحرف.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. يُخرَم/يُقصّ «تاجُ الضمة» ويُلصَق فوق الحرف.</p><button class="go" onclick="print()">طباعة</button></div>
 
 <div class="sheet">
   <div class="hd"><div><h1>تاجُ الضمة</h1><div class="sub">وحدة الليل والنهار · لساني عربي — الضمة والتهجئة · ركن فنوني الجميلة</div></div><img class="logo" src="brand/logo-ghars.webp" alt="شعار غرس القيم"/></div>
@@ -63,7 +63,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:14px 0 10px;paddi
   <h2>كلماتٌ بالضمة — اقرأها ولوّنِ الحرفَ المضموم</h2>
   <div class="wgrid">
     <div class="wcard"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#C79A3B"/><g stroke="#C79A3B" stroke-width="2.5" stroke-linecap="round"><line x1="20" y1="4" x2="20" y2="9"/><line x1="20" y1="31" x2="20" y2="36"/><line x1="4" y1="20" x2="9" y2="20"/><line x1="31" y1="20" x2="36" y2="20"/></g></svg><div class="w">نُور</div></div>
-    <div class="wcard"><svg viewBox="0 0 40 40"><path d="M20 12 l-13 4 v16 l13 -3 z" fill="#0d6e6e"/><path d="M20 12 l13 4 v16 l-13 -3 z" fill="#12857f"/></svg><div class="w">كُتُب</div></div>
+    <div class="wcard"><svg viewBox="0 0 40 40"><path d="M20 12 l-13 4 v16 l13 -3 z" fill="#5F6610"/><path d="M20 12 l13 4 v16 l-13 -3 z" fill="#5F6610"/></svg><div class="w">كُتُب</div></div>
     <div class="wcard"><svg viewBox="0 0 40 40"><g fill="#a86a3a"><ellipse cx="16" cy="22" rx="5" ry="7"/><ellipse cx="24" cy="24" rx="5" ry="7"/><ellipse cx="20" cy="30" rx="5" ry="7"/></g><path d="M20 8 v10" stroke="#6a9c78" stroke-width="3"/></svg><div class="w">رُطَب</div></div>
     <div class="wcard"><svg viewBox="0 0 40 40"><path d="M20 33 C6 22 9 12 16 13 c2 .4 3 2 4 3 c1 -1 2 -2.6 4 -3 c7 -1 10 9 -4 20z" fill="#cf6f5f"/></svg><div class="w">حُبّ</div></div>
     <div class="wcard"><svg viewBox="0 0 40 40"><g fill="#C79A3B"><path d="M20 6 l3 7 7 .5 -5.5 4.5 2 7 -6.5 -4 -6.5 4 2 -7 -5.5 -4.5 7 -.5z"/></g><circle cx="9" cy="30" r="2" fill="#C79A3B"/><circle cx="31" cy="30" r="2" fill="#C79A3B"/></svg><div class="w">نُجُوم</div></div>
@@ -73,7 +73,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:14px 0 10px;paddi
   <h2>مقاطعُ الضمة — تُقصّ وتُركَّب كلماتٍ</h2>
   <div class="maqati"><div class="mq">بُ</div><div class="mq">تُ</div><div class="mq">نُ</div><div class="mq">مُ</div><div class="mq">رُ</div><div class="mq">لُ</div></div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> الضمة علامةٌ فوق الحرف صوتها مضموم؛ لا تغيّر الحرف بل صوته، لنقرأ بها كلامَ الله قراءةً سليمة. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#5F6610,#5F6610);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> الضمة علامةٌ فوق الحرف صوتها مضموم؛ لا تغيّر الحرف بل صوته، لنقرأ بها كلامَ الله قراءةً سليمة. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ركن فنوني الجميلة</div>
 </div>
 </body>

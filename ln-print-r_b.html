@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#723B19;--leaf:#A8672F" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -9,7 +9,7 @@
 @font-face{font-family:'AlAwwal';src:url('assets/fonts/AlAwwal-Bold.woff2') format('woff2');font-weight:700}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
-:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;--t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;--t1:#723B19;--t2:#723B19;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -29,9 +29,9 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:14px 0 10px;paddi
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُقصّ البطاقات وتُطابَق: الحاسّةُ بما تُدرِكه.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُقصّ البطاقات وتُطابَق: الحاسّةُ بما تُدرِكه.</p><button class="go" onclick="print()">طباعة</button></div>
 <div class="sheet">
   <div class="hd"><div><h1>نعمةُ حواسّي وجَسَدي</h1><div class="sub">وحدة الليل والنهار · قال رسولي — النعمة والشكر · ركن أكتشف ما حولي</div></div><img class="logo" src="brand/logo-ghars.webp" alt="شعار غرس القيم"/></div>
   <div class="prompt"><b>طريقة العمل:</b> يطابق الطفل كلَّ حاسّةٍ بما تُدرِكه (البصرَ بالنور، السمعَ بالصوت، اللمسَ بالملمس، الشمَّ بالزهرة، الذوقَ بالثمرة)، ويذكر: «الحمدُ لله على نعمة …». نتفكّر في بديع صنعِ الله في جسدنا.</div>
@@ -39,7 +39,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:14px 0 10px;paddi
   <h2>بطاقاتُ الحواسّ</h2>
   <div class="cards">
     <div class="card"><svg viewBox="0 0 36 36"><circle cx="18" cy="10" r="7" fill="#C79A3B"/><g stroke="#C79A3B" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="24" x2="18" y2="30"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="30" y1="12" x2="34" y2="12"/></g></svg><div class="t">البَصَر</div></div>
-    <div class="card"><svg viewBox="0 0 36 36"><g fill="none" stroke="#0d6e6e" stroke-width="3" stroke-linecap="round"><path d="M12 18 a6 8 0 0 1 12 0"/><path d="M8 18 a10 12 0 0 1 20 0"/><path d="M4 18 a14 16 0 0 1 28 0"/></g></svg><div class="t">السَّمع</div></div>
+    <div class="card"><svg viewBox="0 0 36 36"><g fill="none" stroke="#723B19" stroke-width="3" stroke-linecap="round"><path d="M12 18 a6 8 0 0 1 12 0"/><path d="M8 18 a10 12 0 0 1 20 0"/><path d="M4 18 a14 16 0 0 1 28 0"/></g></svg><div class="t">السَّمع</div></div>
     <div class="card"><svg viewBox="0 0 36 36"><g fill="#e0b98f"><rect x="12" y="16" width="14" height="14" rx="5"/><rect x="13" y="6" width="4" height="12" rx="2"/><rect x="18" y="4" width="4" height="14" rx="2"/><rect x="23" y="7" width="4" height="12" rx="2"/></g></svg><div class="t">اللَّمس</div></div>
     <div class="card"><svg viewBox="0 0 36 36"><g transform="translate(18,16)"><g fill="#cf6f5f"><circle cx="0" cy="-9" r="6"/><circle cx="9" cy="0" r="6"/><circle cx="0" cy="9" r="6"/><circle cx="-9" cy="0" r="6"/></g><circle r="5" fill="#C79A3B"/></g></svg><div class="t">الشَّمّ</div></div>
     <div class="card"><svg viewBox="0 0 36 36"><circle cx="18" cy="20" r="11" fill="#6a9c78"/><rect x="16" y="5" width="4" height="8" fill="#8a6a4a"/></svg><div class="t">الذَّوق</div></div>

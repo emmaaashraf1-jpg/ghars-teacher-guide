@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ورقة طباعة · تتابعُ الليل والنهار · بطاقات ترتيب الدورة · وحدة الليل والنهار</title>
+<style>
+@font-face{font-family:'AlAwwal';src:url('assets/fonts/AlAwwal-Regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'AlAwwal';src:url('assets/fonts/AlAwwal-Bold.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
+:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
+  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+@page{size:A4;margin:12mm}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
+.tip{max-width:820px;margin:0 auto 14px;font-size:13px;color:var(--muted);text-align:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px}
+.sheet{background:#fff;max-width:820px;margin:0 auto 18px;padding:28px;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--gold);padding-bottom:12px;margin-bottom:14px}
+.hd h1{font-family:var(--fd);color:var(--t1);font-size:23px;line-height:1.4}
+.hd .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.hd .logo{width:60px;height:60px;object-fit:contain;flex:0 0 auto}
+.prompt{background:var(--cream);border:1px solid #ecd9a8;border-inline-start:5px solid var(--gold);border-radius:12px;padding:11px 15px;font-size:13.5px;line-height:1.9;color:var(--gold-d);margin-bottom:16px}
+h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
+.seqrow{display:flex;align-items:stretch;gap:6px;margin-top:8px}
+.slot{flex:1;border:2px dashed #9ab0b6;border-radius:14px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:#fdfcf8;padding:10px 6px}
+.slot .num{width:32px;height:32px;border-radius:50%;background:#0d6e6e;color:#fff;font-family:var(--fd);font-weight:700;display:grid;place-items:center;font-size:16px}
+.slot .lbl{font-family:var(--fd);font-weight:700;color:var(--t1);font-size:15px}
+.slot .hint{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.4}
+.arr{display:flex;align-items:center;color:#0d6e6e;font-size:28px;font-weight:700;flex:0 0 auto}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px;margin-bottom:18px}
+.card{border:2px dashed #9ab0b6;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:9px;min-height:150px;justify-content:center}
+.card .t{font-family:var(--fd);font-weight:700;font-size:15px;color:var(--t1);line-height:1.5}
+.ph{width:fit-content;max-width:100%;margin:0 auto;border-radius:10px;overflow:hidden;line-height:0;background:#fff;border:1px solid #e2d7bf}
+.ph .ph-lbl{display:none}
+.ph.noimg{width:100%;height:112px;background:#f5f1e8}
+.ph.noimg .ph-lbl{display:grid;place-items:center;height:100%;font-size:10px;color:#b9ab8c;text-align:center;padding:3px;line-height:1.3}
+.ph img{display:block;height:112px;width:auto;max-width:100%;object-fit:cover;background:#fff}
+.sumbar{background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px}
+.foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
+@media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;page-break-after:always}.sheet:last-child{page-break-after:auto}.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. صفحةُ لوحة الترتيب تُطبع مرّة، وصفحةُ البطاقات تُقصّ على الخطّ المتقطّع ثمّ تُخلط لِيُعيد الطفلُ ترتيبها.</p>
+
+<!-- ===== الصفحة 1: لوحة الترتيب ===== -->
+<div class="sheet">
+  <div class="hd">
+    <div>
+      <h1>تتابعُ الليل والنهار — رتّبِ اليوم</h1>
+      <div class="sub">وحدة الليل والنهار · علّمني ربي — تعاقب الليل والنهار · ركن أدرك وأستمتع / ركن أقرأ لأتعلّم</div>
+    </div>
+    <img class="logo" src="brand/logo-ghars.webp" alt="شعار غرس القيم"/>
+  </div>
+  <div class="prompt"><b>طريقة العمل:</b> يضع الطفلُ بطاقاتِ اليوم في مواضعها على اللوحة بالترتيب الصحيح: <b>صباحٌ ← نهارٌ ← غروبٌ ← ليل</b>، فيكتشف أنّ الليلَ والنهارَ يتعاقبان بنظامٍ لا يختلّ، سخّره اللهُ آيةً لمن تذكّر. اقرئي بعدها: ﴿وَهُوَ الَّذِي جَعَلَ اللَّيْلَ وَالنَّهَارَ خِلْفَةً لِمَنْ أَرَادَ أَنْ يَذَّكَّرَ﴾ [الفرقان ٦٢].</div>
+  <div class="seqrow">
+    <div class="slot"><div class="num">١</div><div class="lbl">الصباح</div><div class="hint">تُشرقُ الشمسُ ويبدأ النهار</div></div>
+    <div class="arr">←</div>
+    <div class="slot"><div class="num">٢</div><div class="lbl">النهار</div><div class="hint">نعملُ ونسعى ونتعلّم</div></div>
+    <div class="arr">←</div>
+    <div class="slot"><div class="num">٣</div><div class="lbl">الغروب</div><div class="hint">تغيبُ الشمسُ ويُقبلُ المساء</div></div>
+    <div class="arr">←</div>
+    <div class="slot"><div class="num">٤</div><div class="lbl">الليل</div><div class="hint">يُظلمُ الكونُ فنسكنُ ونرتاح</div></div>
+  </div>
+  <div class="foot">دليل معلمة غرس القيم · لوحةُ ترتيبِ تتابعِ اليوم — صباحٌ ونهارٌ وغروبٌ وليل</div>
+</div>
+
+<!-- ===== الصفحة 2: بطاقات تتابع اليوم ===== -->
+<div class="sheet">
+  <h2>بطاقاتُ تتابع اليوم — تُقصّ وتُخلط ثمّ يُعيدُ الطفلُ ترتيبها</h2>
+  <div class="cards">
+    <div class="card"><div class="ph"><img src="units-art/ws-am/sabah.jpg" alt="الصباح — تشرق الشمس" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: الصباح</span></div><div class="t">الصباح</div></div>
+    <div class="card"><div class="ph"><img src="units-art/ws-am/nahar.jpg" alt="النهار — الشمس في كبد السماء" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: النهار</span></div><div class="t">النهار</div></div>
+    <div class="card"><div class="ph"><img src="units-art/ws-am/masaa.jpg" alt="الغروب — تغيب الشمس" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: الغروب</span></div><div class="t">الغروب</div></div>
+    <div class="card"><div class="ph"><img src="units-art/ws-am/layl.jpg" alt="الليل — القمر والنجوم" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: الليل</span></div><div class="t">الليل</div></div>
+  </div>
+  <div class="sumbar"><b>الخلاصة:</b> تعاقبُ الليل والنهار آيةٌ جعلها اللهُ بنظامٍ لا يختلّ؛ التفكّرُ فيها عبادة. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ لمجموعةٍ صغيرة (٤–٦)؛ اخلطي البطاقات ودعِي الطفلَ يُعيد الترتيب، ووثّقي استقلالَه دون تحويله إلى اختبار.</div>
+  <div class="foot">دليل معلمة غرس القيم · بطاقات تتابع اليوم — وحدة الليل والنهار</div>
+</div>
+</body>
+</html>

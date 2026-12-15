@@ -1,0 +1,20 @@
+/* غلاف صفحة الوحدة وسجلّها بصورة الوحدة: الكلام على ورق الصفحة والصورة تحته. تحرّكها unit-photo.js */
+.hero{display:flex;flex-direction:column;height:auto;max-height:none;min-height:max(86svh,600px);background:var(--paper)}
+.hero:after{display:none}
+.hero .hc{position:relative;top:auto;inset-inline:auto;padding:clamp(84px,11svh,120px) 5% 0;order:1}
+.hero .hp{order:2;position:relative;flex:1 0 clamp(340px,50svh,520px);overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+.hp :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hp canvas{opacity:0;transition:opacity .8s}.hp.mo-on canvas{opacity:1}
+/* بطاقة نشاط الركن في النافذة */
+.cor .sb{font-size:17px;color:var(--mut)}.cor h4{font-size:21px;line-height:1.6;margin:34px 0 10px}.cor .ay h4{margin:0}
+.mzn{padding:14px 20px;border-radius:18px;background:var(--sand);font-size:17px;margin:20px 0 4px}
+.fl{counter-reset:f;list-style:none;padding:0}.fl li{counter-increment:f;position:relative;padding:12px 46px 12px 0;font-size:18px;line-height:1.95;border-bottom:1px solid var(--hair)}.fl li:last-child{border:0}
+.fl li:before{content:counter(f,arabic-indic);position:absolute;right:0;top:15px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--d);color:#fff;font:700 16px/1 'AlAwwal'}
+.tls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.tls figure{margin:0}.tls img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}.tls.n1 img{aspect-ratio:auto;max-height:420px;object-fit:contain}.tls figcaption{font-size:16px;text-align:center;margin-top:8px;color:var(--ink2)}.tn{font-size:17px;line-height:1.95;color:var(--ink2);margin-top:12px}
+/* خريطة الأسبوع: المقصد تحت عنوان اليوم، وعنوان اللقاء تحت مادّته */
+.wk2 em{display:block;font-style:normal;font-size:16.5px;line-height:1.85;color:var(--ink2);margin-top:4px}.wk2 li small{font-size:15px;font-weight:400;color:var(--mut);margin-inline-start:7px}
+.hymn video{display:block;width:min(100%,640px);margin:0 auto 22px;border-radius:24px;background:#000}
+/* اللياقة */
+.fit article{display:grid;grid-template-columns:300px 1fr;gap:34px;padding:30px 0;border-top:1px solid var(--hair);align-items:start}.fit img{width:100%;border-radius:24px}.fit h4{font-size:23px;line-height:1.5}.fit small{font-size:16px;color:var(--mut)}.fit p{margin:6px 0 10px}.fit :is(p,li){font-size:17.5px;line-height:1.9;color:var(--ink2)}.fit ol{list-style:arabic-indic;padding-right:26px}.fit li{display:list-item}
+@media(max-width:700px){.hero .hc{padding-top:100px}.hero .hp{flex-basis:380px}.hp :is(img,canvas){object-position:62% 46%}.fit article{grid-template-columns:1fr;gap:16px}}
+@media (prefers-reduced-motion:reduce){.hp canvas{display:none}}

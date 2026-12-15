@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#B02A17;--leaf:#E23F22" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -9,7 +9,7 @@
 @font-face{font-family:'AlAwwal';src:url('assets/fonts/AlAwwal-Bold.woff2') format('woff2');font-weight:700}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
-:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;--t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;--t1:#B02A17;--t2:#B02A17;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -29,9 +29,9 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:14px 0 10px;paddi
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;page-break-after:always}.sheet:last-child{page-break-after:auto}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُقصّ البطاقات وتُطابَق: العددُ بالكمية.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُقصّ البطاقات وتُطابَق: العددُ بالكمية.</p><button class="go" onclick="print()">طباعة</button></div>
 <div class="sheet">
   <div class="hd"><div><h1>المِعدادُ والبالونات (١٠ · ١١ · ١٢)</h1><div class="sub">وحدة الليل والنهار · مهاراتي — الأعداد ١٠–١٢ · ركن أدرك وأستمتع</div></div><img class="logo" src="brand/logo-ghars.webp" alt="شعار غرس القيم"/></div>
   <div class="prompt"><b>طريقة العمل:</b> يعدّ الطفل على المعداد حتى ١٢، ثم يطابق كلَّ بطاقةِ عددٍ ببطاقةِ الكمّية (البالونات) المساوية لها، ويقارن أيّ الكميتين أكبر وأيّهما أقلّ.</div>
@@ -46,11 +46,11 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:14px 0 10px;paddi
 <div class="sheet">
   <h2>بطاقاتُ الكمّيات — بالونات</h2>
   <div class="cards">
-    <div class="card"><svg viewBox="0 0 150 70"><g><circle cx="15" cy="20" r="8" fill="#cf6f5f"/><circle cx="35" cy="18" r="8" fill="#C79A3B"/><circle cx="55" cy="20" r="8" fill="#0d6e6e"/><circle cx="75" cy="18" r="8" fill="#6a9c78"/><circle cx="95" cy="20" r="8" fill="#5b86a8"/><circle cx="115" cy="18" r="8" fill="#8a7bb0"/><circle cx="25" cy="42" r="8" fill="#6a9c78"/><circle cx="45" cy="44" r="8" fill="#cf6f5f"/><circle cx="65" cy="42" r="8" fill="#C79A3B"/><circle cx="85" cy="44" r="8" fill="#5b86a8"/></g></svg><div class="nm">١٠</div></div>
-    <div class="card"><svg viewBox="0 0 150 70"><g><circle cx="15" cy="20" r="8" fill="#cf6f5f"/><circle cx="35" cy="18" r="8" fill="#C79A3B"/><circle cx="55" cy="20" r="8" fill="#0d6e6e"/><circle cx="75" cy="18" r="8" fill="#6a9c78"/><circle cx="95" cy="20" r="8" fill="#5b86a8"/><circle cx="115" cy="18" r="8" fill="#8a7bb0"/><circle cx="25" cy="42" r="8" fill="#6a9c78"/><circle cx="45" cy="44" r="8" fill="#cf6f5f"/><circle cx="65" cy="42" r="8" fill="#C79A3B"/><circle cx="85" cy="44" r="8" fill="#5b86a8"/><circle cx="105" cy="42" r="8" fill="#cf6f5f"/></g></svg><div class="nm">١١</div></div>
-    <div class="card"><svg viewBox="0 0 150 70"><g><circle cx="15" cy="20" r="8" fill="#cf6f5f"/><circle cx="35" cy="18" r="8" fill="#C79A3B"/><circle cx="55" cy="20" r="8" fill="#0d6e6e"/><circle cx="75" cy="18" r="8" fill="#6a9c78"/><circle cx="95" cy="20" r="8" fill="#5b86a8"/><circle cx="115" cy="18" r="8" fill="#8a7bb0"/><circle cx="25" cy="42" r="8" fill="#6a9c78"/><circle cx="45" cy="44" r="8" fill="#cf6f5f"/><circle cx="65" cy="42" r="8" fill="#C79A3B"/><circle cx="85" cy="44" r="8" fill="#5b86a8"/><circle cx="105" cy="42" r="8" fill="#cf6f5f"/><circle cx="125" cy="44" r="8" fill="#6a9c78"/></g></svg><div class="nm">١٢</div></div>
+    <div class="card"><svg viewBox="0 0 150 70"><g><circle cx="15" cy="20" r="8" fill="#cf6f5f"/><circle cx="35" cy="18" r="8" fill="#C79A3B"/><circle cx="55" cy="20" r="8" fill="#B02A17"/><circle cx="75" cy="18" r="8" fill="#6a9c78"/><circle cx="95" cy="20" r="8" fill="#5b86a8"/><circle cx="115" cy="18" r="8" fill="#8a7bb0"/><circle cx="25" cy="42" r="8" fill="#6a9c78"/><circle cx="45" cy="44" r="8" fill="#cf6f5f"/><circle cx="65" cy="42" r="8" fill="#C79A3B"/><circle cx="85" cy="44" r="8" fill="#5b86a8"/></g></svg><div class="nm">١٠</div></div>
+    <div class="card"><svg viewBox="0 0 150 70"><g><circle cx="15" cy="20" r="8" fill="#cf6f5f"/><circle cx="35" cy="18" r="8" fill="#C79A3B"/><circle cx="55" cy="20" r="8" fill="#B02A17"/><circle cx="75" cy="18" r="8" fill="#6a9c78"/><circle cx="95" cy="20" r="8" fill="#5b86a8"/><circle cx="115" cy="18" r="8" fill="#8a7bb0"/><circle cx="25" cy="42" r="8" fill="#6a9c78"/><circle cx="45" cy="44" r="8" fill="#cf6f5f"/><circle cx="65" cy="42" r="8" fill="#C79A3B"/><circle cx="85" cy="44" r="8" fill="#5b86a8"/><circle cx="105" cy="42" r="8" fill="#cf6f5f"/></g></svg><div class="nm">١١</div></div>
+    <div class="card"><svg viewBox="0 0 150 70"><g><circle cx="15" cy="20" r="8" fill="#cf6f5f"/><circle cx="35" cy="18" r="8" fill="#C79A3B"/><circle cx="55" cy="20" r="8" fill="#B02A17"/><circle cx="75" cy="18" r="8" fill="#6a9c78"/><circle cx="95" cy="20" r="8" fill="#5b86a8"/><circle cx="115" cy="18" r="8" fill="#8a7bb0"/><circle cx="25" cy="42" r="8" fill="#6a9c78"/><circle cx="45" cy="44" r="8" fill="#cf6f5f"/><circle cx="65" cy="42" r="8" fill="#C79A3B"/><circle cx="85" cy="44" r="8" fill="#5b86a8"/><circle cx="105" cy="42" r="8" fill="#cf6f5f"/><circle cx="125" cy="44" r="8" fill="#6a9c78"/></g></svg><div class="nm">١٢</div></div>
   </div>
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px"><b>الخلاصة:</b> العدد رمزٌ لكمية؛ نربط الرمز بالكمية ونقارن. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#B02A17,#B02A17);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px"><b>الخلاصة:</b> العدد رمزٌ لكمية؛ نربط الرمز بالكمية ونقارن. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ركن أدرك وأستمتع</div>
 </div>
 </body>

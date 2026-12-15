@@ -1,11 +1,19 @@
 """صفحة الوحدة «أنا مؤمن» بتصميم الدروس الجديد.
 يقرأ المحتوى من src/unit-mumin.html كما هو (النصّ يُعدَّل هناك لا هنا ولا في الناتج) ويكتب unit-mumin.html.
 التشغيل من جذر الموقع: python -X utf8 tools/lesson-v2/unit.py"""
-import re, html, json, os, collections
+import re, html, json, os, collections, sys
 import lxml.html as L
 V = 'u9'  # بادئة خاصّة: sw.js يحفظ الأصول برقمها، وأرقام الدروس (1–45) محفوظة بمحتوى أقدم
-SRC, OUT = 'tools/lesson-v2/src/unit-mumin.html', 'unit-mumin.html'
-doc = L.fromstring(re.sub(r'\\x\{[0-9A-F]+\}', '', open(SRC, encoding='utf-8').read()))
+# وحدة أخرى: python -X utf8 tools/lesson-v2/unit.py ln — خصائصها في ln/unitpage.py
+LN = 'ln' in sys.argv[1:]
+PX, UNIT, HTML = ('ln', 'الليل والنهار', 'unit-layl-nahar.html') if LN else ('amn', 'أنا مؤمن', 'unit-mumin.html')
+SRC, OUT = 'tools/lesson-v2/src/' + HTML, HTML
+if LN: V = 'ln1'
+EMO = re.compile('[\U0001F000-\U0001FAFF\u25B6\u2197\u2600-\u2712\u2716-\u27BF\uFE0F]\\s*')
+def read():
+    s = re.sub(r'\\x\{[0-9A-F]+\}', '', open(SRC, encoding='utf-8').read())
+    return EMO.sub('', re.sub(r'&#(x?)([0-9A-Fa-f]+);', lambda m: chr(int(m[2], 16 if m[1] else 10)) if int(m[2], 16 if m[1] else 10) > 0x2000 else m[0], s)) if LN else s
+doc = L.fromstring(read())
 for x in doc.xpath('//body//style|//body//script|//comment()'): x.drop_tree()
 cls = lambda e: (e.get('class') or '').split()
 def q(e, c, tag='*'): return e.xpath(f'.//{tag}[contains(concat(" ",normalize-space(@class)," ")," {c} ")]')
@@ -28,8 +36,8 @@ def inner(e):
     return re.sub(r'^\s*←\s*', '', re.sub(r'[▶↗]', '', s)).strip()
 
 PAL = {m[0]: (m[1], m[2], m[3]) for m in re.findall(r':root\[data-s="([\w-]+)"\]\{--gi-ln:(#\w+);.*?--leaf:(#\w+);.*?--on:(#\w+)', open('assets/lesson-v2/subjects.css', encoding='utf-8').read())}
-subj = lambda href: re.match(r'amn-(markaz-\w+|\w+)-', href)[1]
-NAMES = {'علّمني': 'allamni', 'كتابي': 'kitabi', 'أحبّك': 'ohb', 'قال رسولي': 'rasuli', 'رسولي': 'rasuli', 'أدب': 'adab', 'لساني': 'lisani', 'مهاراتي': 'maharati', 'مركز اللغة': 'markaz-lugha', 'مركز الرياضيات': 'markaz-math'}
+subj = lambda href: (re.match(PX + r'-(markaz-\w+|\w+)-', href) or [0, None])[1]
+NAMES = {'علّمني': 'allamni', 'كتابي': 'kitabi', 'أحبّك': 'ohb', 'أحبك': 'ohb', 'قال رسولي': 'rasuli', 'رسولي': 'rasuli', 'أدب': 'adab', 'لساني': 'lisani', 'مهاراتي': 'maharati', 'مركز اللغة': 'markaz-lugha', 'مركز الرياضيات': 'markaz-math'}
 def by_name(t):
     for k in sorted(NAMES, key=len, reverse=True):
         if t.strip().startswith(k): return NAMES[k]
@@ -91,22 +99,26 @@ def sheet(p):
     first = txt(r.xpath('./p')[0]) if r.xpath('./p') else ''
     seen[key] = (i, name, time, pics, first); return seen[key]
 
+is_lesson = lambda p: bool(q(p, 'subj'))
+pic_of = lambda k: f'assets/lesson-v2/act/{k}.webp'
+PANX = {}
+if LN: exec(open('tools/lesson-v2/ln/unitpage.py', encoding='utf-8').read())
 # ── الأيام ──
-themes = [(txt(q1(a, 'mpv-medday')), txt(q1(a, 'mpv-theme')), inner(clean(q1(a, 'mpv-aim')))) for a in q(doc, 'mpv-day')]
-src = {re.sub(r'\.html$', '', x['src']): x for d in json.load(open('tools/lesson-v2/gen/days.json', encoding='utf-8')) for x in d['items'] if x['src']}
+ND = len(doc.xpath('//button[@data-d]'))
+themes = [(txt(q1(a, 'mpv-medday')), txt(q1(a, 'mpv-theme')), inner(clean(q1(a, 'mpv-aim')))) for a in q(doc.get_element_by_id('u-theme'), 'mpv-day')]
 rail, days, total = '', '', 0
 split = lambda t: (re.sub(r'\s*\((الركن [^)]*)\)\s*$', '', t), (re.search(r'\((الركن [^)]*)\)\s*$', t) or ['', ''])[1])
-for d in range(1, 11):
-    tab = doc.xpath(f'//button[@data-d="{d}"]')[0]; t, rk = split(txt(tab)); nm, _, aim = themes[d-1]
+for d in range(1, ND + 1):
+    tab = doc.xpath(f'//button[@data-d="{d}"]')[0]; t, rk = split(txt(q1(tab, 'd-t')) if q1(tab, 'd-t') is not None else txt(tab)); nm, _, aim = themes[d-1]
     rail += f'<button type="button" class="dy" data-d="{d}"><i>{ar(d)}</i><small>{nm}</small><b>{t}</b></button>'
     P = doc.get_element_by_id(f'd{d}'); li = ''; n = 0
     for b in P.xpath('.//button[@data-s]'):
         p = P.xpath(f'.//div[@data-s="{b.get("data-s")}"]')[0]
-        if q(p, 'subj'):
+        if is_lesson(p):
           for dh in q(p, 'day-head'):
-            total += 1; n += 1; a = q1(dh, 'open'); h = a.get('href'); k = h[:-5]; s = subj(h); act = f'assets/lesson-v2/act/{k}.webp'
+            total += bool(subj(q1(dh, 'open').get('href'))); n += 1; a = q1(dh, 'open'); h = a.get('href'); k = h[:-5]; s = subj(h); act = pic_of(k)
             pic = f'<img src="{act}" alt="" loading="lazy">' if os.path.exists(act) else '<b class="glyph" aria-hidden="true">ن ر ف</b>'
-            li += f'''<li class="les" style="{col(s)}" data-k="{h}"><i class="no">{ar(n)}</i><a href="{h}" target="_blank" rel="noopener"><span class="pic">{pic}</span><span class="tx"><small>{txt(q1(dh,'subj'))}</small><b>{txt(dh.xpath('.//h2')[0])}</b></span>{ARR}</a><button type="button" class="dn" aria-pressed="false" aria-label="وسم اللقاء كمُنجَز">{CHK}</button></li>'''
+            li += f'''<li class="les" style="{col(s or 'maharati')}"{f' data-k="{h}"' if s else ''}><i class="no">{ar(n)}</i><a href="{h}" target="_blank" rel="noopener"><span class="pic">{pic}</span><span class="tx"><small>{txt(q1(dh,'subj'))}</small><b>{txt(dh.xpath('.//h2')[0])}</b></span>{ARR}</a>{f'<button type="button" class="dn" aria-pressed="false" aria-label="وسم اللقاء كمُنجَز">{CHK}</button>' if s else ''}</li>'''
         else:
             i, name, time, pics, first = sheet(p)
             ph = ''.join(f'<span class="cp"><img src="{a}" alt="" loading="lazy"><small>{b2}</small><b>{c2}</b></span>' for a, b2, c2 in pics)
@@ -114,7 +126,7 @@ for d in range(1, 11):
         c = b.getnext()
         if c is not None and 'mnz' in cls(c) and True: li += f'<li class="mz"><em>المنظومة عند الانتقال إلى الأركان والعودة</em></li>'
     pv = f'<button type="button" class="dgo" data-d="{d-1}">{ARR}<span><small>{themes[d-2][0]}</small><b>{split(themes[d-2][1])[0]}</b></span></button>' if d > 1 else '<span></span>'
-    nx = f'<button type="button" class="dgo nx" data-d="{d+1}"><span><small>{themes[d][0]}</small><b>{split(themes[d][1])[0]}</b></span>{ARR}</button>' if d < 10 else ''
+    nx = f'<button type="button" class="dgo nx" data-d="{d+1}"><span><small>{themes[d][0]}</small><b>{split(themes[d][1])[0]}</b></span>{ARR}</button>' if d < ND else ''
     days += f'<section class="day" id="d{d}" hidden><header><p class="ey">{nm}{" · "+rk if rk else ""}</p><h2>{t}</h2><p class="aim">{aim}</p></header><ol class="seq">{li}</ol><nav class="dnav">{pv}{nx}</nav></section>'
 
 # ── بقيّة التبويبات ──
@@ -177,7 +189,8 @@ def p_theme():
         o += f'<div style="{col(s)}"><h4>{t}</h4><p>{inner(x.xpath(".//p")[0])}</p></div>'
     return o + f'</div><blockquote class="big">{inner(q1(p,"mpv-foot").xpath("./div")[0])}</blockquote>'
 def p_unit():
-    p = panel('unit'); w = q1(p, 'wtable'); o = head(p); K = list(p); st = 0
+    p = panel('unit'); w = q1(p, 'wtable'); o = head(p); K = list(p)
+    if LN: K.remove(q1(p, 'u-hero')); K.insert(0, None)  # العنوان أوّلًا، ثمّ الأساس الفلسفيّ
     def wt():
         a, b = q1(w, 'wsys-ours'), q1(w, 'wsys-other'); two = lambda x: f'<small>{txt(x[0])}</small><b>{txt(x[1])}</b>'
         m = q(w, 'wm')
@@ -199,7 +212,7 @@ def p_unit():
             elif gi == 2: o += grid(e)
             else:
                 o += '<div class="sbs mat">'
-                for x in e: t, n = txt(x[0]).rsplit('·', 1); o += f'<div style="{col(by_name(t))}"><i>{n.strip()}</i><h4>{t.strip()}</h4><p>{inner(x[1])}</p></div>'
+                for x in e: t, _, n = txt(x[0]).partition('·'); o += f'<div style="{col(by_name(t))}">{f"<i>{n.strip()}</i>" if n else ""}<h4>{t.strip()}</h4><p>{inner(x[1])}</p></div>'
                 o += '</div>'
         elif 'u-note' in c and txt(e).startswith('كلمةٌ إلى'): b = e.xpath('./b')[0]; o += f'<blockquote class="big wd"><small>{txt(b)}</small>{(b.tail or "").strip()}</blockquote>'
         else: o += flow([e])
@@ -261,8 +274,8 @@ def p_report():
     o = head(s) + f'<form class="rep" onsubmit="return false"><div class="rf">{cell(a.xpath(".//tr")[0])}</div><table><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in hd) + '</tr></thead><tbody>'
     for i, r in enumerate(rows): o += f'<tr><th scope="row">{txt(r[0])}</th>' + ''.join(f'<td><input type="radio" name="r{i}" aria-label="{txt(r[0])}: {h}"></td>' for h in hd[1:]) + '</tr>'
     return o + f'</tbody></table><p class="lv">{inner(k)}</p><label class="fam"><span>{txt(c.xpath(".//td")[0])}</span><textarea rows="4"></textarea></label></form><button type="button" class="btn" data-print>طباعة التقرير</button>' + note(s.xpath('./p[contains(@class,"u-note")]')[0])
-TITLES = {subj(a.get('href')): txt(q1(a.getparent().getparent(), 'subj')) for a in q(doc, 'open')}
-PAN = {'usage': p_usage, 'before': p_before, 'forms': p_forms, 'unit': p_unit, 'theme': p_theme, 'manzooma': p_manzooma, 'week': p_week, 'values': lambda: flow(panel('values')), 'report': p_report, 'corners': p_corners, 'lang': p_lang, 'songs': lambda: flow(panel('songs')), 'fitness': p_fitness}
+TITLES = {subj(a.get('href')): txt(q1(a.getparent().getparent(), 'subj')) for a in q(doc, 'open') if subj(a.get('href'))}
+PAN = {'usage': p_usage, 'before': p_before, 'forms': p_forms, 'unit': p_unit, 'theme': p_theme, 'manzooma': p_manzooma, 'week': p_week, 'values': lambda: flow(panel('values')), 'report': p_report, 'corners': p_corners, 'lang': p_lang, 'songs': lambda: flow(panel('songs')), 'fitness': p_fitness, **PANX}
 
 TOOLS = '''<div class="tools"><div class="sb"><input type="search" id="q" placeholder="ابحثي عن درس أو موضوع…" aria-label="بحث" autocomplete="off"><div id="sr" hidden></div></div><span class="pt"></span><button type="button" data-reset>تصفير</button><button type="button" class="btn" data-teach>وضع التدريس</button></div>'''
 TEACH = '''<dialog class="sheet teach" aria-label="وضع التدريس"><div class="sh-top"><h2>وضع التدريس</h2><button type="button" class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sh-b"><ol class="phs"><li data-m="9"><b>تهيئة وبداية اللقاء</b><time></time></li><li data-m="13"><b>بناء وسير اللقاء</b><time></time></li><li data-m="8"><b>إغلاق وتقويم</b><time></time></li></ol><p class="sr-only" aria-live="polite"></p><div class="tc"><button type="button" class="btn" data-t="go">ابدئي المؤقّت</button><button type="button" data-t="next">المرحلة التالية</button></div></div></dialog>'''
@@ -272,25 +285,29 @@ for r in q(doc, 'unitnav-row'):
     for b in r.xpath('./button'):
         u = b.get('data-u'); t = txt(b); bt = f'<button type="button" data-u="{u}">{t}</button>'; side += bt; mob += bt
         body += f'<section class="pan" id="u-{u}" hidden>{TOOLS+days if u=="days" else PAN[u]()}</section>'
-hs = q1(doc, 'hero-sub'); clean(hs); S = inner(hs); i = S.index(' (الإيمانُ بالله'); j = S.index('اختاري اليوم')
+hs = q1(doc, 'hero-sub'); clean(hs); S = inner(hs); i = S.index('. ' if LN else ' (الإيمانُ بالله'); j = S.index('اختاري اليوم')
 lead, more, act = S[:i], S[i:j].strip(), S[j:]
 chips = [txt(x) for x in q1(doc, 'hero-chips')]
 CREDIT = re.search(r'<div class="gq-dev-credit">.*?</div>', open('amn-allamni-lesson1.html', encoding='utf-8').read(), re.S)[0]
+ATTR = ' data-unit="layl-nahar" data-day="gq-layl-nahar-day"' if LN else ''
+COVER = '<div class="hp mm" data-card data-k="layl" aria-hidden="true"><img src="assets/unit-photo/layl.webp" alt="" fetchpriority="high"></div>' if LN else '<div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>'
+CSS = f'<link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}">' if LN else f'<link rel="stylesheet" href="assets/lesson-v2/hero/hero.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}">'
+MOTION = '<script src="assets/unit-photo/unit-photo.js?v=1" defer></script>' if LN else f'<script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script>'
 page = f'''<!DOCTYPE html>
-<html data-s="allamni" lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>وحدة أنا مؤمن · دليل المعلمة · غرس القيم</title><link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="assets/lesson-v2/subjects.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/hero.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"></head><body>
-<header class="hero"><div class="hv" data-motion="2.4" data-scale=".84" data-tone="warm" aria-hidden="true"><img src="assets/lesson-v2/hero/boat.webp" alt="" fetchpriority="high"></div>
-<div class="top"><a class="logo" href="index.html"><img src="brand/logo-ghars.webp" alt="نادي غرس القيم للطفولة"><span><b>دليل المعلمة</b>{txt(q1(doc,'hero-kicker'))}</span></a></div>
+<html data-s="allamni"{ATTR} lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وحدة {UNIT} · دليل المعلمة · غرس القيم</title><link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/lesson-v2/subjects.css?v={V}">{CSS}</head><body>
+<header class="hero">{COVER}
+<div class="top"><a class="logo" href="index.html"><img src="brand/logo-ghars.webp" alt="نادي غرس القيم للطفولة"><span><b>دليل المعلمة</b>{txt(q1(doc,'hero-kicker')) or 'نادي غرس القيم للطفولة'}</span></a></div>
 <div class="hc"><h1>{txt(q1(doc,'hero-title'))}</h1><p>{lead}.</p><ul>{''.join(f'<li>{c}</li>' for c in chips)}</ul></div></header>
 <nav class="rail" aria-label="أيّام الوحدة"><div class="ri">{rail}</div></nav>
 <nav class="mob" aria-label="تبويبات الوحدة"><div>{mob}</div></nav>
 <div class="shell"><aside class="side"><nav aria-label="تبويبات الوحدة">{side}</nav><div class="pg"><span></span><small></small></div></aside><main id="main">{body}</main></div>
 <section class="about"><p><b>{lead}</b> {more}</p><small>{act}</small></section>
-<footer><p>وحدة أنا مؤمن · نادي غرس القيم للطفولة</p>{CREDIT}</footer>
+<footer><p>وحدة {UNIT} · نادي غرس القيم للطفولة</p>{CREDIT}</footer>
 {''.join(sheets)}{TEACH}
 <button class="up" type="button" aria-label="العودة للأعلى"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-<script src="assets/lesson-v2/unit.js?v={V}"></script><script src="assets/lesson-v2/hero/hero.js?v={V}" defer></script></body></html>'''
+<script src="assets/lesson-v2/unit.js?v={V}"></script>{MOTION}</body></html>'''
 # صورة أولى لكلّ مقطع من المقطع نفسه (assets/lesson-v2/unit/*.webp) بدل الشاشة السوداء
 def poster(m):
     s = re.search(r'src="([^"]+)"', m[0])[1]; f = 'assets/lesson-v2/unit/' + re.sub(r'\W+', '-', s.rsplit('/', 1)[1].split('.')[0]) + '.webp'
@@ -301,7 +318,7 @@ open(OUT, 'w', encoding='utf-8', newline='\n').write(page)
 
 # ── لا تسقط كلمة من الأصل ──
 W = lambda e: set(re.findall(r'[\u0621-\u065F\u0670-\u06D3٠-٩]+', ' '.join(e.itertext())))
-o = L.fromstring(re.sub(r'\\x\{[0-9A-F]+\}', '', open(SRC, encoding='utf-8').read()))
+o = L.fromstring(read())
 for x in o.xpath('//body//style|//body//script'): x.drop_tree()
 n = L.fromstring(page)
 print('لقاءات', total, '· نوافذ', len(sheets), '· كلمات غابت:', sorted(W(o.body) - W(n.body)))

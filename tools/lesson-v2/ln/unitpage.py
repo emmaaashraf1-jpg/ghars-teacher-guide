@@ -1,0 +1,75 @@
+"""ما تختلف به صفحة وحدة الليل والنهار عن «أنا مؤمن»؛ يُنفَّذ داخل unit.py: python -X utf8 tools/lesson-v2/unit.py ln"""
+def part(c):
+    """مقطع من بطاقة نشاط الركن؛ ما لا يُعرف يوقف البناء"""
+    k = cls(c); ch = q1(c, 'chip'); t = f'<h4>{txt(ch)}</h4>' if ch is not None else ''
+    if 'gmanz' in k: return f'<p class="mzn">{inner(q1(c, "mn").getnext())}</p>'
+    if 'rtop' in k: return f'<a class="go" href="{q1(c, "rules-th").get("href")}" target="_blank" rel="noopener">{txt(q1(c, "rlabel"))}{ARR}</a>'
+    if 'idea' in k: return f'<p class="ld">{inner(c)}</p>'
+    if 'ayah' in k: return f'<div class="ay"><small>{txt(q1(c, "lbl"))}</small><p>{txt(q1(c, "txt"))}</p></div>'
+    if 'gact-foot' in k: return ''.join(f'<a class="btn" href="{a.get("href")}" target="_blank" rel="noopener">{txt(a)}</a>' for a in c.xpath('.//a'))
+    fl, nt, sf = q1(c, 'flow'), q1(c, 'tools-note'), q1(c, 'soft')
+    if fl is not None: return t + '<ol class="fl">' + ''.join(f'<li>{inner(x).replace("<span class=" + chr(34) + "ph" + chr(34) + ">", "<b>").replace("</span>", "</b>")}</li>' for x in fl) + '</ol>'
+    if sf is not None: return t + '<div class="its">' + ''.join(f'<div class="it">{inner(x)}</div>' for x in sf) + '</div>'
+    if nt is not None:
+        P = [(i, txt(i.getnext()) if i.getnext() is not None and i.getnext().tag == 'span' else '') for i in c.xpath('.//img')]
+        return t + f'<div class="tls n{len(P)}">' + ''.join(f'<figure><img src="{i.get("src")}" alt="{i.get("alt") or n}" loading="lazy">{f"<figcaption>{n}</figcaption>" if n else ""}</figure>' for i, n in P) + f'</div><p class="tn">{inner(nt)}</p>'
+    raise SystemExit(f'مقطع ركن غير معروف: {k} {txt(c)[:60]}')
+def corner(c):
+    clean(c); h = q1(c, 'gact-title')
+    return f'<article class="cor"><small>{txt(q1(c, "gact-eye"))}</small><h3>{txt(h)}</h3><p class="sb">{txt(q1(c, "gact-sub"))} · {txt(q1(c, "gact-time"))}</p>' + ''.join(part(x) for x in q1(c, 'gact-body')) + ''.join(part(x) for x in q(c, 'gact-foot') if x.getparent() is c) + '</article>'
+def dialog(name, time, o):
+    i = len(sheets); sheets.append(f'<dialog class="sheet" id="s{i}" aria-label="{name}"><div class="sh-top"><div><h2>{name}</h2><small>{time}</small></div><button type="button" class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sh-b">{o}</div></dialog>'); return i
+sheet0 = sheet
+def sheet(p):
+    b = P.xpath(f'.//button[@data-s="{p.get("data-s")}"]')[0]
+    if q(p, 'gact'):
+        G = q(p, 'gact'); pics = [(x.xpath('.//img[contains(@src,"assets/cards/")]')[0].get('src'), re.sub(r' · .*', '', txt(q1(x, 'gact-eye'))), txt(q1(x, 'gact-title'))) for x in G]
+        i = dialog(txt(b), f'{nm} · {t}', f'<div class="cors">{"".join(corner(x) for x in G)}</div>'); return i, txt(b), '', pics, ''
+    if q(p, 'day-head'):  # منظومة الوحدة: صفحتها المستقلّة
+        key = 'mnz'
+        if key not in seen:
+            h = q1(p, 'day-head'); n, s, a = txt(q1(h, 'subj')), txt(h.xpath('.//h2')[0]), q1(h, 'open').get('href')
+            seen[key] = (dialog(n, s, f'<p class="ld">{s}</p><a class="go" href="{a}" target="_blank" rel="noopener">{n}{ARR}</a>'), n, s, [], '')
+        return seen[key]
+    return sheet0(p)
+def is_lesson(p): return bool(q(p, 'subj')) and 'manzuma' not in q1(p, 'open').get('href')
+def pic_of(k): return f'assets/lesson-v2/act/{k}.webp' if os.path.exists(f'assets/lesson-v2/act/{k}.webp') else 'assets/unit-photo/layl.webp'
+
+def l_usage():
+    p = panel('usage'); o = head(p) + note(q1(p, 'u-note')) + h3(txt(p.xpath('.//h3')[0])) + '<ol class="steps">'
+    for x in q(p, 'u-card'):
+        n, t = txt(x[0]).split(' ', 1); o += f'<li><i>{ar("①②③④".index(n) + 1)}</i><div><h4>{t}</h4><p>{inner(x[1])}</p></div></li>'
+    return o + '</ol>'
+def l_manzooma():
+    p = panel('manzooma'); a = q1(p, 'mpv-btn'); v = p.xpath('.//video')[0]
+    o = head(p) + f'<div class="hymn">{L.tostring(v, encoding="unicode", with_tail=False)}<a class="btn" href="{a.get("href")}" target="_blank" rel="noopener">{txt(a).replace("↗", "").strip()}</a></div>' + note(q1(p, 'mpv-call').xpath('./div')[0])
+    o += h3(txt(q1(p, 'mpv-leslbl'))) + '<div class="us two">' + ''.join(f'<div class="u"><h4>{txt(q1(x,"mpv-gh"))}</h4><p>{inner(x.xpath(".//p")[0])}</p></div>' for x in q(p, 'mpv-gcard'))
+    return o + f'</div><blockquote class="big">{inner(q1(p,"mpv-foot").xpath("./div")[0])}</blockquote>'
+def l_week():
+    p = panel('week'); o = head(p) + '<div class="wk wk2" role="list">'
+    for d, a in enumerate(q(p, 'mpv-day'), 1):
+        it = ''
+        for x in q(a, 'mpv-tag'):
+            s = txt(x[-1]); n = txt(x)[:-len(s)].strip(); it += f'<li style="{col(by_name(n) or "maharati")}">{n}<small>{s}</small></li>'
+        o += f'<button type="button" role="listitem" data-d="{d}"><i>{ar(d)}</i><span class="wt2"><small>{txt(q1(a,"mpv-medday"))}</small><b>{txt(q1(a,"mpv-theme"))}</b><em>{txt(q1(a,"mpv-aim"))}</em></span><ul>{it}</ul>{ARR}</button>'
+    return o + '</div>' + note(q1(p, 'mpv-foot').xpath('./div')[0])
+def l_corners():
+    p = panel('corners'); o = head(p); L2 = [txt(x) for x in q(p, 'mpv-leslbl')]; a = q1(p, 'mpv-btn')
+    o += ''.join(note(x.xpath('./div')[0]) for x in q(p, 'mpv-call')) + f'<a class="go" href="{a.get("href")}" target="_blank" rel="noopener">{txt(a)}{ARR}</a>' + h3(L2[0]) + '<div class="crn">'
+    for x in q(p, 'mpv-gcard'): Q = x.xpath('.//p'); o += f'<div><h4>{txt(q1(x,"mpv-gh"))}</h4><p>{inner(Q[0])}</p><p class="tch">{inner(Q[1])}</p></div>'
+    o += '</div>' + h3(L2[1]) + '<ol class="steps">'
+    for r in q(p, 'mpv-tbl')[0].xpath('.//tr')[1:]: n, t = txt(r[0]).split('·', 1); o += f'<li><i>{n.strip()}</i><div><h4>{t.strip()}</h4><p>{inner(r[1])}</p></div></li>'
+    return o + '</ol>'
+def l_fitness():
+    p = panel('fitness'); o = head(p)
+    for e in list(p)[1:]:
+        if 'u-grid' in cls(e): o += '<div class="us two">' + ''.join(f'<div class="u"><h4>{txt(x[0]).rstrip(":")}</h4><p>{(x[0].tail or "").strip()}</p></div>' for x in e) + '</div>'
+        elif 'fitness-grid' in cls(e):
+            o += '<div class="fit">'
+            for x in e:
+                im = q1(x, 'fitness-image'); b = q1(x, 'fitness-body')
+                o += f'<article><img src="{im.get("src")}" alt="{im.get("alt") or ""}" loading="lazy"><div><h4>{txt(b.xpath(".//h3")[0])}</h4><small>{txt(q1(b,"fitness-duration"))}</small><p>{inner(b.xpath("./p")[0])}</p><ol>' + ''.join(f'<li>{inner(y)}</li>' for y in q1(b, 'fitness-steps')) + '</ol></div></article>'
+            o += '</div>'
+        else: o += flow([e])
+    return o
+PANX = {'usage': l_usage, 'manzooma': l_manzooma, 'week': l_week, 'corners': l_corners, 'fitness': l_fitness}

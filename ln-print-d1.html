@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#0B6F69;--leaf:#20A596" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -9,7 +9,7 @@
 @font-face{font-family:'AlAwwal';src:url('assets/fonts/AlAwwal-Bold.woff2') format('woff2');font-weight:700}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
-:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;--t1:#1F4A39;--t2:#0d6e6e;--grn:#1E5631;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;--t1:#0B6F69;--t2:#0B6F69;--grn:#0B6F69;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -32,7 +32,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:12px 0 9px;padd
 .bk.day{background:#fffdf5;color:var(--gold-d)}
 .bk.night{background:#f2f6f7;color:var(--t2)}
 .foot{margin-top:12px;text-align:center;font-size:12px;color:var(--muted)}
-.sum{background:linear-gradient(135deg,#1F4A39,#1E5631);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px}
+.sum{background:linear-gradient(135deg,#0B6F69,#0B6F69);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;page-break-after:always}.sheet:last-child{page-break-after:auto}}
 .ph{width:fit-content;max-width:100%;margin:0 auto;border-radius:9px;overflow:hidden;line-height:0;background:#fff;border:1px solid #e2d7bf}
 .ph .ph-lbl{display:none}
@@ -42,9 +42,9 @@ h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:12px 0 9px;padd
 @media print{.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. ٤ أقسام لأركان اليوم الأول. نشاطٌ لأعمار ٤–٦: تلوينٌ وقصٌّ وفرزٌ وتشكيل — بلا كتابة.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. ٤ أقسام لأركان اليوم الأول. نشاطٌ لأعمار ٤–٦: تلوينٌ وقصٌّ وفرزٌ وتشكيل — بلا كتابة.</p><button class="go" onclick="print()">طباعة</button></div>
 
 <!-- 1) أكتشف -->
 <div class="sheet">
@@ -53,12 +53,12 @@ h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:12px 0 9px;padd
   <h2>بطاقاتُ مخلوقاتِ السماء — تُقصّ وتُفرَز</h2>
   <div class="cutrow">
     <div class="pc"><div class="ph"><img src="units-art/ws-am/shams.jpg" alt="الشمس (نهار)" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: الشمس</span></div><div class="t">الشمس (نهار)</div></div>
-    <div class="pc"><svg viewBox="0 0 64 64"><path d="M42 12 a22 22 0 1 0 10 40 a17 17 0 1 1 -10 -40z" fill="none" stroke="#0d6e6e" stroke-width="3"/></svg><div class="t">القمر (ليل)</div></div>
+    <div class="pc"><svg viewBox="0 0 64 64"><path d="M42 12 a22 22 0 1 0 10 40 a17 17 0 1 1 -10 -40z" fill="none" stroke="#0B6F69" stroke-width="3"/></svg><div class="t">القمر (ليل)</div></div>
     <div class="pc"><svg viewBox="0 0 64 64"><path d="M32 12 l4 10 11 1 -8 7 3 11 -10 -6 -10 6 3 -11 -8 -7 11 -1z" fill="none" stroke="#C79A3B" stroke-width="2.5" stroke-linejoin="round"/></svg><div class="t">النجوم (ليل)</div></div>
   </div>
   <div class="cutrow" style="margin-top:12px">
     <div class="pc"><div class="ph"><img src="units-art/ws-am/taer.jpg" alt="طيرٌ نهارًا (بلا ملامح)" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: طائر</span></div><div class="t">طيرٌ نهارًا (بلا ملامح)</div></div>
-    <div class="pc"><svg viewBox="0 0 64 64"><path d="M10 42 h44 v8 h-44z" fill="none" stroke="#2C6A4D" stroke-width="3"/><path d="M12 42 v-7 a5 5 0 0 1 5 -5 h30 a5 5 0 0 1 5 5 v7" fill="none" stroke="#0d6e6e" stroke-width="3"/></svg><div class="t">نومٌ في الليل</div></div>
+    <div class="pc"><svg viewBox="0 0 64 64"><path d="M10 42 h44 v8 h-44z" fill="none" stroke="#0B6F69" stroke-width="3"/><path d="M12 42 v-7 a5 5 0 0 1 5 -5 h30 a5 5 0 0 1 5 5 v7" fill="none" stroke="#0B6F69" stroke-width="3"/></svg><div class="t">نومٌ في الليل</div></div>
     <div class="pc"><div class="ph"><img src="units-art/ws-am/mukabbir.jpg" alt="أتفكّرُ بالعدسة" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: عدسة</span></div><div class="t">أتفكّرُ بالعدسة</div></div>
   </div>
   <div class="baskets"><div class="bk day"><i class="gi gi-ready"><svg class="gi-svg" viewBox="0 0 32 32" width="1em" height="1em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="--ic-t:#DBA43E30;vertical-align:-.16em;flex:none"><path d="M20.8 16C20.8 18.65 18.65 20.8 16 20.8C13.35 20.8 11.2 18.65 11.2 16C11.2 13.35 13.35 11.2 16 11.2C18.65 11.2 20.8 13.35 20.8 16Z" fill="none" stroke="var(--gi-ln,#00575C)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16 6.4V8.64M16 23.36V25.6M6.4 16H8.64M23.36 16H25.6M9.21 9.21L10.8 10.8M21.2 21.2L22.79 22.79M9.21 22.79L10.8 21.2M21.2 10.8L22.79 9.21" fill="none" stroke="var(--gi-ln,#00575C)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i> سلّةُ النهار</div><div class="bk night"><i class="gi gi-ready"><svg class="gi-svg" viewBox="0 0 32 32" width="1em" height="1em" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="--ic-t:#4E93AE30;vertical-align:-.16em;flex:none"><path d="M23.2 6.88C16.48 3.84 8.8 8.64 8.8 16C8.8 23.36 16.48 28.16 23.2 25.12C18.08 24.16 14.56 20.48 14.56 16C14.56 11.52 18.08 7.84 23.2 6.88Z" fill="none" stroke="var(--gi-ln,#00575C)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i> سلّةُ الليل</div></div>
@@ -72,14 +72,14 @@ h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:12px 0 9px;padd
   <h2>١) مشهدُ النهار والليل — ألوّنه</h2>
   <div class="scene">
     <svg viewBox="0 0 420 200" role="img" aria-label="رسمٌ خطّيٌّ لمشهدٍ نصفُه نهار ونصفُه ليل جاهزٍ للتلوين">
-      <rect x="4" y="4" width="412" height="192" rx="8" fill="#fff" stroke="#2C6A4D" stroke-width="3"/>
+      <rect x="4" y="4" width="412" height="192" rx="8" fill="#fff" stroke="#0B6F69" stroke-width="3"/>
       <line x1="210" y1="8" x2="210" y2="150" stroke="#b7a98a" stroke-width="2" stroke-dasharray="6 6"/>
-      <path d="M8 150 h404" stroke="#1E5631" stroke-width="3"/>
-      <path d="M8 150 q40 -22 80 0 q40 -22 80 0" fill="none" stroke="#2C6A4D" stroke-width="2.5"/>
-      <path d="M250 150 q40 -18 80 0 q40 -18 78 0" fill="none" stroke="#2C6A4D" stroke-width="2.5"/>
+      <path d="M8 150 h404" stroke="#0B6F69" stroke-width="3"/>
+      <path d="M8 150 q40 -22 80 0 q40 -22 80 0" fill="none" stroke="#0B6F69" stroke-width="2.5"/>
+      <path d="M250 150 q40 -18 80 0 q40 -18 78 0" fill="none" stroke="#0B6F69" stroke-width="2.5"/>
       <circle cx="70" cy="46" r="16" fill="#fff" stroke="#C79A3B" stroke-width="3"/>
       <g stroke="#C79A3B" stroke-width="2.5" stroke-linecap="round"><line x1="70" y1="16" x2="70" y2="24"/><line x1="70" y1="68" x2="70" y2="76"/><line x1="40" y1="46" x2="48" y2="46"/><line x1="92" y1="46" x2="100" y2="46"/></g>
-      <path d="M330 34 a18 18 0 1 0 8 33 a14 14 0 1 1 -8 -33z" fill="#fff" stroke="#0d6e6e" stroke-width="3"/>
+      <path d="M330 34 a18 18 0 1 0 8 33 a14 14 0 1 1 -8 -33z" fill="#fff" stroke="#0B6F69" stroke-width="3"/>
       <path d="M285 40 l2 5 5 .5 -4 3.5 1.5 5 -4.5 -2.5 -4.5 2.5 1.5 -5 -4 -3.5 5 -.5z" fill="#fff" stroke="#C79A3B" stroke-width="2" stroke-linejoin="round"/>
       <path d="M370 78 l1.5 4 4 .4 -3 2.6 1 4 -3.5 -2 -3.5 2 1 -4 -3 -2.6 4 -.4z" fill="#fff" stroke="#C79A3B" stroke-width="1.8" stroke-linejoin="round"/>
     </svg>
@@ -116,7 +116,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:12px 0 9px;padd
   <h2>قوالبُ التشكيل — تُقصّ وتُستعمل في الرمل</h2>
   <div class="cutrow">
     <div class="pc"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="16" fill="none" stroke="#C79A3B" stroke-width="3" stroke-dasharray="4 3"/><g stroke="#C79A3B" stroke-width="2.5" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="58"/><line x1="6" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="58" y2="32"/></g></svg><div class="t">قالبُ الشمس</div></div>
-    <div class="pc"><svg viewBox="0 0 64 64"><path d="M42 10 a24 24 0 1 0 10 44 a18 18 0 1 1 -10 -44z" fill="none" stroke="#0d6e6e" stroke-width="3" stroke-dasharray="4 3"/></svg><div class="t">قالبُ الهلال</div></div>
+    <div class="pc"><svg viewBox="0 0 64 64"><path d="M42 10 a24 24 0 1 0 10 44 a18 18 0 1 1 -10 -44z" fill="none" stroke="#0B6F69" stroke-width="3" stroke-dasharray="4 3"/></svg><div class="t">قالبُ الهلال</div></div>
     <div class="pc"><svg viewBox="0 0 64 64"><path d="M32 8 l6 14 15 1 -11 10 4 15 -14 -8 -14 8 4 -15 -11 -10 15 -1z" fill="none" stroke="#C79A3B" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="4 3"/></svg><div class="t">قالبُ النجمة</div></div>
   </div>
   <div class="sum"><b>المعنى المركزي المتكامل لليوم:</b> تعاقبُ الليل والنهار عطاءٌ من الوهّاب الغنيّ؛ أتفكّرُ في آياته، وأشكرُ في السرّاء، وأصبرُ في الضرّاء. — <b>للمعلمة:</b> أنشطةٌ حسّية بروح اللعب لا الاختبار؛ نغرس التفكّر والشكر والصبر تذكيرًا لا تجسيدًا لهيبة الغيب.</div>
