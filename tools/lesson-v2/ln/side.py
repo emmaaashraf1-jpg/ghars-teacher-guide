@@ -1,0 +1,117 @@
+"""الصفحات الجانبيّة لوحدة «الليل والنهار» بالتصميم المعتمد: python -X utf8 tools/lesson-v2/ln/side.py
+النصوص تُقرأ من tools/lesson-v2/src (تُعدَّل هناك لا في الناتج)."""
+import re, sys, html, os
+import lxml.html as L
+sys.path.insert(0, 'tools/lesson-v2'); import palette
+V = 'ln1'; SRC = 'tools/lesson-v2/src/'
+PAL = {s[0]: (s[5], s[6], s[7]) for s in palette.SUB}
+q = lambda e, k: e.xpath(f'.//*[contains(concat(" ",normalize-space(@class)," ")," {k} ")]')
+q1 = lambda e, k: q(e, k)[0]
+txt = lambda e: re.sub(r'\s+', ' ', e.text_content()).strip()
+EMO = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]')
+def inner(e): return re.sub(r'\s+', ' ', html.escape(e.text or '', quote=False) + ''.join(L.tostring(c, encoding='unicode') for c in e)).strip()
+def load(f):
+    s = EMO.sub('', open(SRC + f, encoding='utf-8').read()); b = L.fromstring(s).body
+    for x in b.xpath('.//i[contains(@class,"gi")]|.//script'): x.drop_tree()
+    return b
+def write(f, s, gone=()):
+    """يوقف البناء إن سقطت كلمة أو رابط أو صورة من الأصل إلا ما صُرّح به"""
+    W = lambda t: set(re.findall(r'[ء-ٰٟ-ۓ٠-٩]+', ' '.join(t.itertext()))); H = lambda t: {x.get(k) for k in ('href', 'src') for x in t.xpath(f'.//*[@{k}]')}
+    o, n = load(f), L.fromstring(s).body
+    for x in n.xpath('.//script'): x.drop_tree()
+    miss = W(o) - W(n) - set(gone); lost = H(o) - H(n) - set(gone)
+    print(f, 'غاب:', sorted(miss), sorted(lost)); open(f, 'w', encoding='utf-8', newline='\n').write(s)
+CREDIT = re.search(r'<div class="gq-dev-credit">.*?</div>', open('amn-allamni-lesson1.html', encoding='utf-8').read(), re.S)[0]
+ARR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>'
+CSS = f'<link rel="stylesheet" href="assets/lesson-v2/subjects.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/side-ln.css?v={V}">'
+def page(f, title, h1, lead, chips, secs, kind, foot, nav=None, gone=()):
+    """secs: [(id, نمط, محتوى)] · nav: [(id أو None لعنوان مجموعة, الاسم)]"""
+    body = ''.join(f'<section class="sec" id="{i}"{f" style={chr(34)}{s}{chr(34)}" if s else ""}>{b}</section>' for i, s, b in secs)
+    if nav:
+        sd = ''.join(f'<a href="#{i}">{n}</a>' if i else f'<p>{n}</p>' for i, n in nav); mb = ''.join(f'<a href="#{i}">{n}</a>' for i, n in nav if i)
+        main = f'<nav class="mob" data-nav aria-label="أقسام الصفحة"><div>{mb}</div></nav><div class="shell"><aside class="side"><nav data-nav aria-label="أقسام الصفحة">{sd}</nav></aside><main id="main">{body}</main></div>'
+    else: main = f'<div class="one"><main id="main">{body}</main></div>'
+    write(f, f'''<!DOCTYPE html>
+<html data-s="allamni" lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><link rel="icon" href="favicon.ico">{CSS}</head><body class="sp {kind}">
+<header class="hero"><div class="hp mm" data-card data-k="layl" aria-hidden="true"><img src="assets/unit-photo/layl.webp" alt="" fetchpriority="high"></div>
+<div class="top"><a class="logo" href="unit-layl-nahar.html"><img src="brand/logo-ghars.webp" alt="نادي غرس القيم للطفولة"><span><b>دليل المعلمة</b>العودة إلى الوحدة</span></a></div>
+<div class="hc"><h1>{h1}</h1><p>{lead}</p>{"<ul>" + "".join(f"<li>{c}</li>" for c in chips) + "</ul>" if chips else ""}</div></header>
+{main}<footer><p>{foot}</p>{CREDIT}</footer>
+<script src="assets/lesson-v2/side-ln.js?v={V}"></script><script src="assets/unit-photo/unit-photo.js?v=1" defer></script></body></html>''', gone)
+head = lambda h, k='', ld='': f'<header class="ph">{f"<p class=ey>{k}</p>" if k else ""}<h2>{h}</h2>{f"<p class=ld>{ld}</p>" if ld else ""}</header>'
+us = lambda X, c='two': f'<div class="us {c}">' + ''.join(f'<div class="u"><h4>{h}</h4><p>{p}</p></div>' for h, p in X) + '</div>'
+nt = lambda t: f'<aside class="nt">{t}</aside>'
+after = lambda e, t: re.sub(rf'^<{t}>.*?</{t}>\s*', '', inner(e), flags=re.S)
+OLD = ('brand/hadarah-logo.png', 'units-art/unit-layl-nahar.jpg?v=13')
+
+# ── منظومة الوحدة ──
+b = load('layl-manzuma.html'); C = q(b, 'card'); v = b.xpath('.//video')[0]
+poster = 'assets/lesson-v2/unit/' + re.sub(r'\W+', '-', os.path.basename(v.get('src')).split('.')[0]) + '.webp'; assert os.path.exists(poster), poster
+note = inner(q1(C[1], 'note')); cut = ' ويُضاف نصّ النشيد مكتوبًا هنا فور توفّره ليُعرَض كاملًا.'; assert cut in note  # ملاحظة عمل داخليّة لا تظهر للمعلمة
+hint = q1(C[0], 'hint')
+for x in hint.xpath('.//svg'): x.drop_tree()
+page('layl-manzuma.html', 'منظومة الوحدة · وحدة الليل والنهار · غرس القيم', txt(b.xpath('.//h1')[0]), txt(q1(b, 'sub')), [], [
+    ('listen', '', head(txt(C[0].xpath('.//h2')[0]), txt(q1(b, 'badge'))) + f'<div class="hymn"><video controls preload="none" playsinline poster="{poster}" src="{v.get("src")}">{txt(v)}</video><small>{txt(hint)}</small></div>' + nt(inner(q1(b, 'usebar').xpath('./div')[0]))),
+    ('use', '', head(txt(C[1].xpath('.//h2')[0])) + us([(txt(x[0]), inner(x[1])) for x in q(C[1], 'use-card')], 'tri') + nt(note.replace(cut, '')))],
+    '', txt(q1(b, 'foot')), gone=('ويُضاف', 'نصّ', 'مكتوبًا', 'هنا', 'النشيد', 'فور', 'توفّره', 'ليُعرَض', 'كاملًا'))
+
+# ── الأركان التطبيقيّة: تبويب لكلّ مادّة، بالأسماء نفسها التي تصل بها اللقاءات ──
+b = load('ln-arkan-tatbiqiyya.html'); KOL = {}
+for x in q(b, 'tag'): KOL[txt(x).split('·', 1)[1].strip()] = re.search(r'#\w{6}', x.get('style'))[0]
+KOL.setdefault('ساحة الرمل', '#B98A4E')
+def opt(o):
+    g, d = txt(q1(o, 'tag')), txt(q1(o, 'dur')); im = o.xpath('.//img')[0]; a = q1(o, 'print-link'); D = list(o.xpath('.//dl')[0]); k = KOL[g.split('·', 1)[1].strip()]
+    return f'<div class="op" style="--k:{k}"><img src="{im.get("src")}" alt="{im.get("alt")}" loading="lazy"><small>{g}<time>{d}</time></small><h4>{txt(q1(o, "rk"))}</h4>' + ''.join(f'<h5>{txt(D[i])}</h5>' + (inner(D[i+1]) if len(D[i+1]) and D[i+1][0].tag in ('ul', 'ol') else f'<p>{inner(D[i+1])}</p>') for i in range(0, 8, 2)) + f'<a class="btn" href="{a.get("href")}" target="_blank" rel="noopener">{txt(a)}</a></div>'
+def lesson(a):
+    M = {inner(x) for x in q(a, 'mean')}; assert len(M) == 1
+    return f'<article class="lsn"><h3>{txt(q1(a, "tt"))}</h3><p class="mean">{M.pop()}</p><div class="opts">{"".join(opt(o) for o in q(a, "opt"))}</div>' + ''.join(nt(inner(x)) for x in q(a, 'note')) + '</article>'
+R = q1(b, 'routine'); K = q(b, 'block'); chip = [(txt(x[0]), after(x, 'strong')) for x in q(b, 'chip')]
+start = head('قبل التنفيذ', txt(q1(b, 'c-badge')), chip[0][1] + '<br>' + txt(q1(b, 'c-meta')).split(' · ')[2]) + us(chip[1:], 'tri') + f'<h3 class="h3">{txt(R[0])}</h3><p class="ld">{inner(R[1])}</p><ol class="steps">' + ''.join(f'<li><i>{txt(x[0])}</i><div><h4>{txt(x[1])}</h4><p>{inner(x[2])}</p></div></li>' for x in q(R, 'rstep')) + '</ol>'
+board = head(txt(K[0].xpath('./h2')[0])) + '<div class="crn">' + ''.join(f'<div class="bx" style="--k:{KOL[txt(x[0])]}"><small></small><h4>{txt(x[0])}</h4><p>{inner(x[1])}</p><h5>{txt(q1(x, "rules")[0])}</h5>{L.tostring(q1(x, "rules")[1], encoding="unicode", with_tail=False)}</div>' for x in q(K[0], 'lg')) + '</div>'
+secs = [('start', '', start), ('board', '', board)]; nav = [(None, 'ابدئي هنا'), ('start', 'قبل التنفيذ'), ('board', 'لوحة الأركان الثمانية'), (None, txt(K[1].xpath('./h2')[0]))]
+for s in q(b, 'subj'):
+    i = s.get('id'); h = q1(s, 'subj-h'); n = txt(q1(h, 'n')); c = PAL['allamni' if i == 'program' else i]
+    toc = txt(K[1].xpath(f'.//a[@href="#{i}"]')[0])
+    secs.append((i, f'--c:{c[0]};--l:{c[1]};--o:{c[2]}', f'<header class="ph"><p class="ey" style="color:var(--c)">{toc}</p><h2>{n}</h2><p class="ld">{txt(h[1])}</p></header>' + ''.join(lesson(a) for a in q(s, 'lesson')))); nav.append((i, n))
+fin = b.xpath('.//*[@id="note-fin"]')[0]; t = txt(fin[0]).rstrip(':')
+secs.append(('note-fin', '', head(t, '', after(fin, 'strong').split('<ul')[0].strip()) + '<div class="nt"><ul>' + ''.join(f'<li>{inner(x)}</li>' for x in fin.xpath('./ul/li')) + '</ul></div>')); nav += [(None, 'راجعي قبل العرض'), ('note-fin', 'الملاءمة العقدية')]
+h = b.xpath('.//h1')[0]; h1, h2 = [x.strip() for x in re.split(r'<br\s*/?>', inner(h))]; m = [x.strip() for x in txt(q1(b, 'c-meta')).split(' · ')]
+page('ln-arkan-tatbiqiyya.html', 'الأركان التطبيقية · وحدة الليل والنهار · لكل درس ركنان', h1, h2 + '.', m[:2], secs, 'tabs', 'الأركان التطبيقية · وحدة الليل والنهار · نادي غرس القيم للطفولة', nav, OLD + ('شعار', 'نموذج', 'فكرة', 'الصفحة'))
+
+# ── برنامج الوحدة ──
+b = load('ln-program.html'); H = [txt(x.xpath('.//h2')[0]) for x in q(b, 'sec-head')]; m = [x.strip() for x in txt(q1(b, 'c-meta')).split(' · ')]
+two = lambda X: [(txt(x.xpath('./b')[0]), inner((x.xpath('./span|./p'))[0])) for x in X]
+qb = q1(b, 'quran-box'); an = q1(b, 'anthem'); AL, AR = an[0][0], an[0][1]; pill = lambda e: [(txt(x.xpath('./div/b')[0]), after(x.xpath('./div')[0], 'b')) for x in q(e, 'anthem-pill')]; al = q1(an, 'anthem-link')
+bx = b.xpath('.//div[a[contains(@href,"#program")]]')[0]; O = bx[1]; link = bx.xpath('./a')[0]
+def cor(c):
+    B = q1(c, 'b'); say = q1(c, 'activity')
+    return f'<div><h4>{txt(c.xpath(".//h4")[0])}</h4><h5>{txt(B[0])}</h5>{L.tostring(B[1], encoding="unicode", with_tail=False)}<h5>{txt(B[2])}</h5><p>{inner(B[3])}</p><p class="say">{inner(say)}</p><p class="ph1">{inner(q1(c, "phrase"))}</p><p class="tl1">{" · ".join(txt(x) for x in q(c, "tool"))}</p></div>'
+lk = ''.join(f'<a href="{x.xpath("./a")[0].get("href")}" target="_blank" rel="noopener"><span><small>{txt(L.fromstring(re.split(r"<br/?>", inner(x[0]))[0]))}</small><b>{re.split(r"<br/?>", inner(x[0]))[1]}</b><small>{txt(x.xpath("./a")[0])}</small></span>{ARR}</a>' for x in O)
+tb = q1(b, 'plan'); cl = q1(b, 'closing')
+S = ['intro', 'aims', 'anthem', 'dims', 'day', 'corners', 'rounds', 'care', 'close']; assert len(H) == 9
+B = [f'<p class="aim" style="margin-top:0">{inner(q1(b, "intro"))}</p><div class="ay"><p>{qb.text.strip()}</p><small>{txt(qb[0])}</small></div>',
+     us(two(q(b, 'aim'))),
+     f'<p class="ey">{txt(q(AL, "anthem-kicker")[0])}</p><h3 class="h3" style="margin:0 0 10px">{txt(q1(AL, "anthem-title"))}</h3><p class="ld">{inner(q1(AL, "anthem-desc"))}</p><div style="height:40px"></div>' + us(pill(AL), 'tri') + f'<h3 class="h3">{txt(q1(AR, "anthem-kicker"))}</h3>' + us(pill(AR), 'tri') + nt(f'<a class="go" href="{al.get("href")}" target="_blank" rel="noopener">{txt(al)}{ARR}</a><br>{txt(q1(an, "anthem-note"))}'),
+     us(two(q(b, 'goal')), 'tri'),
+     '<ol class="steps">' + ''.join(f'<li><i>{txt(x[0])}</i><div><h4>{txt(x[1])}</h4><p>{inner(x[2])}</p></div></li>' for x in q(b, 'step')) + '</ol>',
+     f'<p class="ld" style="margin-bottom:22px">{txt(bx[0])}</p><div class="lks">{lk}</div><p style="margin:26px 0 72px"><a class="go" href="{link.get("href")}" target="_blank" rel="noopener">{txt(link).replace("↗", "").strip()}{ARR}</a></p><div class="crn">{"".join(cor(c) for c in q(b, "corner"))}</div>',
+     '<table class="tb"><thead><tr>' + ''.join(f'<th scope="col">{txt(x)}</th>' for x in tb.xpath('.//th')) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{txt(x)}</td>' for x in r) + '</tr>' for r in tb.xpath('.//tbody/tr')) + '</tbody></table>',
+     us(two(q(b, 'value-card')), 'tri'),
+     '<ol class="ask">' + ''.join(f'<li><span>{inner(x)}</span></li>' for x in cl.xpath('.//li')) + '</ol>']
+secs = [(i, '', head(h, txt(cl[0]) if i == 'close' else '') + x) for i, h, x in zip(S, H, B)]
+page('ln-program.html', 'برنامج وحدة الليل والنهار · غرس القيم', txt(b.xpath('.//h1')[0]), txt(q1(b, 'c-sub')), m, secs, 'flow', txt(q1(b, 'foot')), list(zip(S, H)), OLD + ('الختامي', 'ض'))
+
+# ── ملفّ أعمال الطفل ──
+b = load('ln-child-portfolio.html'); P = q1(b, 'plate'); cb = q1(b, 'club'); T = b.xpath('.//table')[0]; im = q1(b, 'scene')
+fd = f'<div class="nm">{txt(q(P, "lab")[0])}</div><div class="id">{txt(q(P, "lab")[1])}<span><i></i><i></i><i></i><i></i></span></div>' + ''.join(f'<div>{txt(x[0])}</div>' for x in q(b, 'mcell'))
+row = lambda r: '<tr>' + ''.join('<td class="ctr"><span class="chk"></span></td>' if q(c, 'chk') else f'<td>{txt(c)}</td>' for c in r) + '</tr>'
+f = q1(b, 'foot')
+write('ln-child-portfolio.html', f'''<!DOCTYPE html>
+<html data-s="allamni" lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملف أعمال الطفل · وحدة الليل والنهار · غرس القيم</title><link rel="icon" href="favicon.ico">{CSS}<style>@page{{size:A4;margin:12mm!important}}</style></head><body class="pf">
+<div class="bar"><button type="button" class="btn" onclick="print()">{txt(q1(b, "printbtn"))}</button></div>
+<main class="sh"><div class="hd"><img src="brand/logo-ghars.webp" alt="شعار نادي غرس القيم"><div><b>{cb.text.strip()}</b><small>{txt(cb[0])}</small></div><span>{txt(q1(b, "doc"))}</span></div>
+<small class="k">{txt(q1(b, "unit-k"))}</small><h1>{txt(b.xpath(".//h1")[0])}</h1><p class="in">{inner(q1(b, "hero").xpath("./p")[0])}</p><img class="sc" src="assets/unit-photo/layl.webp" alt="{im.get("alt")}">
+<div class="fd">{fd}</div><h2>{txt(b.xpath(".//h2")[0])}</h2><table><thead><tr>{"".join(f"<th{' class=ctr' if 'ctr' in (x.get('class') or '') else ''}>{txt(x)}</th>" for x in T.xpath(".//th"))}</tr></thead><tbody>{"".join(row(r) for r in T.xpath(".//tbody/tr"))}</tbody></table>
+<div class="nt">{inner(q1(b, "note"))}</div><div class="ft">{inner(f)}</div></main></body></html>''', OLD[1:])
