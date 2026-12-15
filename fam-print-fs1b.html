@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#5F6610;--leaf:#BFCB2E" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE;--sand:#e8d3a6}
+  --t1:#5F6610;--t2:#5F6610;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE;--sand:#e8d3a6}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -27,17 +27,17 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:10px 0 12px;paddi
 .model{border:2px dashed #c9a95e;border-radius:18px;background:linear-gradient(#fdf6e6,#f6ead0);padding:16px;display:grid;place-items:center}
 .model svg{width:100%;max-width:520px;height:auto}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.step{border:2px dashed #9ab0b6;border-radius:14px;padding:12px 12px;background:#fff;text-align:center}
-.step .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--gold);color:#3a2a06;font-weight:700;font-family:var(--fd);margin-bottom:7px}
+.step{border:2px dashed #B9ADA3;border-radius:14px;padding:12px 12px;background:#fff;text-align:center}
+.step .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--gold);color:#ffffff;font-weight:700;font-family:var(--fd);margin-bottom:7px}
 .step p{font-size:12.5px;color:var(--ink);line-height:1.7}
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُوضع الورقة قربَ حوض الرمل نموذجًا يُحاكيه الطفل.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs let">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُوضع الورقة قربَ حوض الرمل نموذجًا يُحاكيه الطفل.</p><button class="go" onclick="print()">طباعة</button></div>
 
-<div class="sheet">
+<div class="sheet" style="--z:1.22">
   <div class="hd">
     <div>
       <h1>نموذجُ الثاء في الرمل</h1>
@@ -55,19 +55,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:10px 0 12px;paddi
 
   <h2>النموذج — تتبّعِ المسار وضعِ النقاط</h2>
   <div class="model">
-    <svg viewBox="0 0 520 260" role="img" aria-label="نموذج حرف الثاء للتتبّع بمساره المنقّط ونقاطه الثلاث">
-      <rect x="8" y="8" width="504" height="244" rx="16" fill="#f2e6c8"/>
-      <!-- letter body (baa-like bowl) -->
-      <path d="M120 150 q10 66 140 66 q130 0 140 -66" fill="none" stroke="#c9a95e" stroke-width="26" stroke-linecap="round"/>
-      <path d="M120 150 q10 66 140 66 q130 0 140 -66" fill="none" stroke="#8a6a4a" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
-      <!-- three dots above -->
-      <circle cx="228" cy="96" r="13" fill="#0d6e6e"/>
-      <circle cx="260" cy="86" r="13" fill="#0d6e6e"/>
-      <circle cx="292" cy="96" r="13" fill="#0d6e6e"/>
-      <circle cx="228" cy="96" r="13" fill="none" stroke="#eae0c4" stroke-width="2"/>
-      <circle cx="260" cy="86" r="13" fill="none" stroke="#eae0c4" stroke-width="2"/>
-      <circle cx="292" cy="96" r="13" fill="none" stroke="#eae0c4" stroke-width="2"/>
-    </svg>
+    <svg viewBox="0 0 520 280" role="img" aria-label="نموذج حرف الثاء للتتبّع بمساره المنقّط ونقاطه الثلاث"><rect x="8" y="8" width="504" height="264" rx="16" fill="#f2e6c8"/><g transform="translate(106 62) scale(1.25)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M240 40 C247 98 214 118 124 118 C36 118 2 98 8 44" stroke="#CBB27A" stroke-width="26"/><path d="M240 40 C247 98 214 118 124 118 C36 118 2 98 8 44" stroke="#6B4E2A" stroke-width="4" stroke-dasharray=".1 11"/><circle cx="98" cy="8" r="11" fill="#5F6610"/><circle cx="124" cy="-12" r="11" fill="#5F6610"/><circle cx="150" cy="8" r="11" fill="#5F6610"/><circle cx="240" cy="40" r="6" fill="#A2460C"/></g></svg>
   </div>
 
   <div class="steps">
@@ -76,7 +64,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:10px 0 12px;paddi
     <div class="step"><span class="num">٣</span><p>أنطقها <b>«ثَ»</b> ثم أمسحُ وأعيد.</p></div>
   </div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> تعتني الأسرة بالثياب وتحفظها نظيفة، ونتعلّم أسماء ما حولنا بالعربية. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#5F6610,#5F6610);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> تعتني الأسرة بالثياب وتحفظها نظيفة، ونتعلّم أسماء ما حولنا بالعربية. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ساحة الرمل</div>
 </div>
 </body>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#5F6610;--leaf:#BFCB2E" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+  --t1:#5F6610;--t2:#5F6610;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -27,18 +27,18 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:10px 0 12px;paddi
 .model{border:2px dashed #c9a95e;border-radius:18px;background:linear-gradient(#fdf6e6,#f6ead0);padding:16px;display:grid;place-items:center}
 .model svg{width:100%;max-width:480px;height:auto}
 .words{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.card{border:2px dashed #9ab0b6;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:126px;justify-content:center}
+.card{border:2px dashed #B9ADA3;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:126px;justify-content:center}
 .card svg{width:54px;height:54px}
 .card .th{font-family:var(--fd);font-weight:700;font-size:19px;color:var(--t1)}
 .card .th u{color:var(--gold-d);text-decoration:none}
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. يُوضع النموذج قربَ حوض الرمل، وتُقصّ بطاقات الكلمات.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs let">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. يُوضع النموذج قربَ حوض الرمل، وتُقصّ بطاقات الكلمات.</p><button class="go" onclick="print()">طباعة</button></div>
 
-<div class="sheet">
+<div class="sheet" style="--z:1.2">
   <div class="hd">
     <div>
       <h1>نموذجُ الواو في الرمل</h1>
@@ -56,14 +56,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:10px 0 12px;paddi
 
   <h2>النموذج — تتبّعِ المسار المستدير</h2>
   <div class="model">
-    <svg viewBox="0 0 480 250" role="img" aria-label="نموذج حرف الواو المستدير للتتبّع بلا نقطة">
-      <rect x="8" y="8" width="464" height="234" rx="16" fill="#f2e6c8"/>
-      <!-- waw: rounded head + descending tail -->
-      <path d="M232 78 a40 40 0 1 0 8 40 q6 26 34 40" fill="none" stroke="#c9a95e" stroke-width="26" stroke-linecap="round"/>
-      <path d="M232 78 a40 40 0 1 0 8 40 q6 26 34 40" fill="none" stroke="#8a6a4a" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
-      <!-- start marker -->
-      <circle cx="232" cy="78" r="9" fill="#0d6e6e"/>
-    </svg>
+    <svg viewBox="0 0 480 250" role="img" aria-label="نموذج حرف الواو المستدير للتتبّع بلا نقطة"><rect x="8" y="8" width="464" height="234" rx="16" fill="#f2e6c8"/><g transform="translate(160 22) scale(1.4)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M90 78 C97 36 30 20 26 60 C24 94 62 94 90 78 C95 116 64 141 4 138" stroke="#CBB27A" stroke-width="22"/><path d="M90 78 C97 36 30 20 26 60 C24 94 62 94 90 78 C95 116 64 141 4 138" stroke="#6B4E2A" stroke-width="4" stroke-dasharray=".1 11"/><circle cx="90" cy="78" r="6" fill="#5F6610"/></g></svg>
   </div>
 
   <h2>بطاقاتُ كلماتِ الواو — نتفكّر في بديع الخلق</h2>
@@ -82,7 +75,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:10px 0 12px;paddi
     </div>
   </div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> نتفكّر مع عائلتنا في خلق الله، ونسمّي ما نراه بكلمات عربية واضحة. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#5F6610,#5F6610);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> نتفكّر مع عائلتنا في خلق الله، ونسمّي ما نراه بكلمات عربية واضحة. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ساحة الرمل</div>
 </div>
 </body>

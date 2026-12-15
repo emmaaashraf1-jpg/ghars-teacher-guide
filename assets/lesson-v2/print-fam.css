@@ -13,3 +13,24 @@
 .mt2 .m4 h2.ay{max-width:calc(66*var(--u));font-size:calc(11.4*var(--u));line-height:1.75}.mt2 .m4 .lg h2.ay{font-size:calc(9.6*var(--u))}
 .key li em{font-style:normal;font-weight:700;color:var(--act)}
 .key .kl{font-size:calc(7*var(--u));line-height:1.8}
+/* أوراق أركان العائلة: كلّ ورقة تُكبَّر بمقدار --z حتّى تملأ صفحة A4، وعلى الشاشة بالنسبة نفسها */
+@font-face{font-family:'Amiri';src:url('Amiri-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+.fs .sheet{max-width:none;width:calc(820px/var(--z,1));zoom:var(--z,1);padding:calc(34px/var(--z,1))}
+.fs .hd{margin-bottom:12px}.fs .hd h1{font-size:calc(30px/var(--z,1))}.fs .hd .sub{font-size:calc(15px/var(--z,1))}.fs .hd .logo{width:calc(66px/var(--z,1));height:calc(66px/var(--z,1))}.fs .hd .badge{font-size:calc(17px/var(--z,1));color:var(--act)}
+.fs .prompt{font-size:calc(16px/var(--z,1));border-radius:calc(18px/var(--z,1));padding:calc(14px/var(--z,1)) calc(20px/var(--z,1))}.fs .foot{font-size:calc(13px/var(--z,1))}
+.fs .sheet>h2{font-size:calc(21px/var(--z,1));margin:14px 0 9px}.fs .fields{color:var(--ink)}
+.fs :is(.summary,.sumbar,.khulasa){background:var(--act);border-radius:calc(18px/var(--z,1));font-size:calc(15px/var(--z,1));padding:calc(14px/var(--z,1)) calc(22px/var(--z,1));line-height:1.8}.fs :is(.summary,.sumbar,.khulasa) :is(b,strong){color:#fff}
+.fs :is(.nc,.dcard){border-width:1.5px;border-color:var(--cut);border-radius:16px}.fs .nc .w{color:var(--ink)}
+.fs thead th{background:var(--act);border-color:var(--act)}
+/* ما يقرؤه الطفل من حروف وكلمات: نسخ بصورته المدرسيّة */
+.let :is(.glyph,.w,.g,.lg,.ltr,.hl,.w3){font-family:'Amiri','AlAwwal',serif}
+.let .glyph,.let .lg{line-height:1.55}.let svg text[font-family^="AlAwwal"]{font-family:'Amiri','AlAwwal',serif}
+/* شرائط الترتيب في سطر واحد */
+.fs :is(.strip,.chain,.build,.combine){flex-wrap:nowrap}.fs .strip .box,.fs .strip .sbox,.fs .chain .link{flex:1 1 0;min-width:0;width:auto}.fs .strip .box,.fs .strip .sbox{height:auto;aspect-ratio:1;max-width:110px}
+.fs .legend{display:block}.fs :is(.kiel,.lab) thead th,.fs :is(.kiel,.lab) tr:first-child th{background:var(--act)}
+.fs .ph img:is([src*='felt-ab.'],[src*='felt-um.'],[src*='felt-akh.'],[src*='felt-ukht.'],[src*='felt-jadd.'],[src*='felt-jadda.']){object-fit:contain;background:#fff}
+/* حزمة اليوم: أربع بطاقات كبيرة، بطاقتان في الصفّ */
+.fs .cards.c2{grid-template-columns:1fr 1fr;gap:14px}.fs .c2 .nc{min-height:190px;padding:14px}.fs .c2 .nc .ph{max-width:210px}.fs .c2 .nc .ph img{height:150px}.fs .c2 .nc svg{width:96px;height:96px}.fs .c2 .nc .w{font-size:19px}.fs .c2 .nc .s{font-size:13px}
+.let .col .hint b{font:700 34px/1.6 'Amiri',serif;color:var(--act)}
+@media(max-width:859px){.let .row{flex-wrap:wrap;justify-content:center;min-width:0}.let :has(>.row){min-width:0}.fs :is(.build,.combine){flex-wrap:wrap}.fs .hd .badge{font-size:13px}.fs .sheet{width:auto;zoom:1;padding:18px}.fs .hd h1{font-size:24px}.fs .hd .logo{width:56px;height:56px}.fs :is(.prompt,.summary,.sumbar,.khulasa){font-size:15px;padding:12px 16px}.fs .sheet>h2{font-size:19px}.fs .hd .sub,.fs .foot{font-size:13.5px}}
+@media print{.fs .sheet{width:auto;zoom:var(--z,1);padding:0}.fs .sheet:not(:last-child){break-after:page}}

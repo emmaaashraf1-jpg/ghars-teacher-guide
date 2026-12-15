@@ -2,14 +2,14 @@
 وبطاقات «نعمة العائلة» بالبناء نفسه: python -X utf8 tools/lesson-v2/ln/print.py fam
 النصوص تُقرأ من src/cards (تُعدَّل هناك لا في الناتج). البطاقات تُبنى على ورقة A4 كبطاقات «أنا مؤمن»،
 وأوراق الأركان تبقى ببنائها ومقاساتها، وتُلبَس print-ln.css فوق تنسيقها."""
-import re, sys, glob, html, os
+import re, sys, glob, html, os, json
 import lxml.html as L
 sys.path.insert(0, 'tools/lesson-v2'); import palette
 V = 'n1'; SRC = 'tools/lesson-v2/src/cards/'
 NAME = {s[0]: s[1] for s in palette.SUB}; NAME['ohb'] = 'أحبك ربي'
 COL = {s[0]: (s[5], s[6]) for s in palette.SUB}
 FAM = sys.argv[1:] == ['fam']; UNIT = 'نعمة العائلة' if FAM else 'الليل والنهار'
-CSS = ''.join(f'<link rel="stylesheet" href="assets/lesson-v2/{c}.css?v={v}">' for c, v in [('print', V), ('print-ln', V)] + [('print-fam', 'f1')]*FAM)
+CSS = ''.join(f'<link rel="stylesheet" href="assets/lesson-v2/{c}.css?v={v}">' for c, v in [('print', V), ('print-ln', V)] + [('print-fam', 'f2')]*FAM)
 root = lambda s: f'--act:{COL[s][0]};--leaf:{COL[s][1]}'
 LOGO = '<img src="brand/logo-ghars.webp" alt="">'
 q = lambda e, k: e.xpath(f'.//*[contains(concat(" ",normalize-space(@class)," ")," {k} ")]')
@@ -91,25 +91,31 @@ T, A = [[(txt(q(x, 'b')[0]), txt(q(x, 'cap')[0])) for x in q(b, 'mcard') if c in
 card = lambda i, c, x: f'<div class="a4"><div class="p ls q q{i} {c}"><h2{" class=num" if x[0].isdigit() else " class=w2" if " " in x[0] else ""}><small>{x[1]}</small>{x[0]}</h2></div></div>'
 hd = q(b, 'head')[0]
 page(f, 'kitabi', inner(hd.xpath('.//h1')[0]), inner(hd.xpath('.//p')[0]), 'طباعة البطاقات', [('ls bd', board + '</div></div><div class="two"><div>' + ''.join(card(i, 'tt', T[i]) + card(i, 'an', A[i]) for i in range(4)))], f'<p>{inner(q(b, "hint")[0])}</p><style>@page{{size:A4 landscape!important}}</style>')
-if FAM: print('تمّت بطاقات العائلة'); sys.exit()
 # أوراق الأركان وأوراق العمل: البناء نفسه، وتنسيق الوحدة الجديد فوقه
 SUBP = dict(a='allamni', k='kitabi', l='lisani', o='ohb', r='rasuli', m='maharati', d_='adab', p='allamni', d='allamni', aqmar='allamni', faida='allamni', shajara='kitabi', mizan='kitabi')
 def psub(f):
+    if FAM: return {'d': 'allamni', 'fb': 'kitabi', 'fd': 'adab', 'fe': 'allamni', 'fgl': 'markaz-lugha', 'fgm': 'markaz-math', 'fh': 'maharati', 'fo': 'ohb', 'fr': 'rasuli', 'fs': 'lisani'}[re.match(r'fam-print-([a-z]+?)\d', f)[1]]
     if 'lugha' in f: return 'lisani'
     if 'math' in f: return 'maharati'
     if 'kitabi' in f: return 'kitabi'
     k = f[9:-5]; return SUBP.get(k) or SUBP['d_' if k[:2] == 'd_' else k[0]]
 FIT = {'ln-kitabi-assessment-fajr.html': 0.82, 'ln-print-a2a.html': 0.94, 'ln-print-l1a.html': 0.94, 'ln-print-l3b.html': 0.73}  # ورقات تُصغَّر قليلًا لتُطبع على صفحة واحدة
+# أوراق العائلة: كلّ ورقة تُكبَّر حتّى تملأ A4؛ المقاسات من fit.mjs في ملفّ fit-fam.json
+ZF = 'tools/lesson-v2/ln/fit-fam.json'; ZOOM = json.load(open(ZF, encoding='utf-8')) if FAM and os.path.exists(ZF) else {}
 GI = r'\s*<i class="gi[^"]*">.*?</i>'
-for f in sorted(os.path.basename(x) for x in glob.glob(SRC + 'ln-print-*.html') + [SRC + 'ln-kitabi-assessment-fajr.html']):
+for f in sorted(os.path.basename(x) for x in glob.glob(SRC + 'fam-print-*.html') if FAM) if FAM else sorted(os.path.basename(x) for x in glob.glob(SRC + 'ln-print-*.html') + [SRC + 'ln-kitabi-assessment-fajr.html']):
     s, b = load(f); sub = psub(f); tip = q(b, 'tip')
     for z in ('sub', 'foot', 'printbtn', 't', 'badge'): s = re.sub(rf'(<(\w+) class="{z}"[^>]*>)((?:(?!</\2>).)*?)(</\2>)', lambda m: m[1] + re.sub(GI, '', m[3], flags=re.S).strip() + m[4], s, flags=re.S)
     s = re.sub(r'(?i)#(0d6e6e|1e5631|2d7a4b|2c6a4d|1f4a39|14402e|12857f)\b', COL[sub][0], s)
-    title = re.search(r'<title>(.*?)</title>', s)[1].split(' · ')
-    s = s.replace('</head>', f'<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v={V}"><style>@page{{size:A4;margin:12mm}}{'@media print{.sheet{zoom:%s}}' % FIT[f] if f in FIT else ""}</style></head>', 1).replace('<html', f'<html style="{root(sub)}"', 1).replace('<body', '<body class="sk"', 1)
+    if FAM:
+        for a, c in (('9ab0b6', 'B9ADA3'), ('b9c9c6', 'B9ADA3'), ('cdbf9f', 'B9ADA3'), ('f7fbfa', 'F7F3EE'), ('fbfdfc', 'FBF9F6'), ('eaf4f2', 'F1ECE5'), ('f2faf9', 'F7F3EE'), ('cfe7e4', 'E3DBD2'), ('dfe6e5', 'E3DBD2'), ('0b5c5c', COL[sub][0][1:]), ('0b5057', COL[sub][0][1:]), ('3a2a06', 'ffffff')): s = re.sub(f'(?i)#{a}\\b', '#' + c, s)
+        if re.match(r'fam-print-d\d', f): s = ''.join(x.replace('<div class="cards">', '<div class="cards c2">') if x.count('<div class="cards') == 1 else x for x in re.split(r'(?=<div class="sheet")', s))
+        s = s.replace('content:counter(s)', 'content:counter(s,arabic-indic)')
+        z = iter(ZOOM.get(f, [])); s = re.sub(r'<div class="sheet"', lambda m: m[0] + f' style="--z:{next(z, 1)}"', s)
+    s = s.replace('</head>', f'<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v={V}">{'<link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2">' if FAM else ''}<style>@page{{size:A4;margin:12mm}}{'@media print{.sheet{zoom:%s}}' % FIT[f] if f in FIT else ""}</style></head>', 1).replace('<html', f'<html style="{root(sub)}"', 1).replace('<body', f'<body class="sk{" fs" if FAM else ""}{" let" if FAM and (sub in ("lisani", "markaz-lugha") or "fb3a" in f) else ""}"', 1)
     if tip: s = re.sub(r'<p class="tip">(.*?)</p>', lambda m: f'<div class="bar"><p>{m[1]}</p><button class="go" onclick="print()">طباعة</button></div>', s, flags=re.S)
     else:
         b0 = txt(q(b, 'printbtn')[0]); s = re.sub(r'<button class="printbtn".*?</button>', '', s, flags=re.S); s = re.sub(r'(<body[^>]*>)', lambda m: m[1] + f'<div class="bar"><button class="go" onclick="print()">{b0}</button></div>', s, count=1)
     if d5 := re.fullmatch(r'ln-print-d([1-5])\.html', f): s = s.replace('<button class="go"', f'<a class="go" style="display:inline-flex;align-items:center;text-decoration:none;background:none;color:var(--act);box-shadow:inset 0 0 0 1.5px" href="ln-arkan-ayyam.html#d{d5[1]}">شرح تنفيذ الأركان</a><button class="go" style="margin-inline-start:0"', 1)
     write(f, s)
-print('تمّت بطاقات الوحدة وأوراقها')
+print('تمّت البطاقات والأوراق')

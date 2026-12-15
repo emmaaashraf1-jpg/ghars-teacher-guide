@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#A23A22;--leaf:#F08A6C" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+  --t1:#A23A22;--t2:#A23A22;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -23,11 +23,11 @@ body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
 .prompt{background:var(--cream);border:1px solid #ecd9a8;border-inline-start:5px solid var(--gold);border-radius:12px;padding:11px 15px;font-size:13.5px;line-height:1.9;color:var(--gold-d);margin-bottom:16px}
 h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
-.vessel{border:2px solid var(--line);border-radius:16px;padding:14px;background:#f7fbfa;text-align:center}
+.vessel{border:2px solid var(--line);border-radius:16px;padding:14px;background:#F7F3EE;text-align:center}
 .vessel h3{font-family:var(--fd);font-size:18px;color:var(--t1);margin-bottom:8px}
 .vessel svg{width:110px;height:120px}
 .count{margin-top:10px;font-size:13.5px;color:var(--ink)}
-.count .cbox{display:inline-flex;align-items:center;justify-content:center;width:56px;height:44px;border:2px dashed #9ab0b6;border-radius:10px;background:#fff;margin-inline-start:6px;vertical-align:middle}
+.count .cbox{display:inline-flex;align-items:center;justify-content:center;width:56px;height:44px;border:2px dashed #B9ADA3;border-radius:10px;background:#fff;margin-inline-start:6px;vertical-align:middle}
 .cups{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-top:10px}
 .cups svg{width:26px;height:30px}
 .compare{border:2px solid var(--gold);border-radius:16px;background:var(--cream);padding:14px 16px;font-size:14px;line-height:2;color:var(--gold-d);text-align:center}
@@ -35,11 +35,11 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُطبع نسخة لكل طفل.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُطبع نسخة لكل طفل.</p><button class="go" onclick="print()">طباعة</button></div>
 
-<div class="sheet">
+<div class="sheet" style="--z:1.38">
   <div class="hd">
     <div>
       <h1>كِلْ وقارِن السعة</h1>
@@ -53,21 +53,21 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
   <div class="two">
     <div class="vessel">
       <h3>الوعاء الأول</h3>
-      <svg viewBox="0 0 110 120" role="img" aria-label="وعاء واسع"><ellipse cx="55" cy="112" rx="40" ry="6" fill="#1F4A39" opacity=".1"/><path d="M18 40 h74 l-8 66 a8 8 0 0 1 -8 7 h-42 a8 8 0 0 1 -8 -7 z" fill="#eaf4f2" stroke="#0d6e6e" stroke-width="3"/><ellipse cx="55" cy="40" rx="37" ry="8" fill="#cfe7e4" stroke="#0d6e6e" stroke-width="3"/></svg>
+      <svg viewBox="0 0 110 120" role="img" aria-label="وعاء واسع"><ellipse cx="55" cy="112" rx="40" ry="6" fill="#A23A22" opacity=".1"/><path d="M18 40 h74 l-8 66 a8 8 0 0 1 -8 7 h-42 a8 8 0 0 1 -8 -7 z" fill="#F1ECE5" stroke="#A23A22" stroke-width="3"/><ellipse cx="55" cy="40" rx="37" ry="8" fill="#E3DBD2" stroke="#A23A22" stroke-width="3"/></svg>
       <div class="count">عددُ الأكواب: <span class="cbox"></span></div>
-      <div class="cups"><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#0d6e6e" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#0d6e6e" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#0d6e6e" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#0d6e6e" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#0d6e6e" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#0d6e6e" stroke-width="2"/></svg></div>
+      <div class="cups"><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#A23A22" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#A23A22" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#A23A22" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#A23A22" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#A23A22" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#A23A22" stroke-width="2"/></svg></div>
     </div>
     <div class="vessel">
       <h3>الوعاء الثاني</h3>
-      <svg viewBox="0 0 110 120" role="img" aria-label="وعاء ضيّق وطويل"><ellipse cx="55" cy="112" rx="30" ry="6" fill="#1F4A39" opacity=".1"/><path d="M36 18 h38 l-4 88 a8 8 0 0 1 -8 7 h-14 a8 8 0 0 1 -8 -7 z" fill="#eaf4f2" stroke="#0d6e6e" stroke-width="3"/><ellipse cx="55" cy="18" rx="19" ry="6" fill="#cfe7e4" stroke="#0d6e6e" stroke-width="3"/></svg>
+      <svg viewBox="0 0 110 120" role="img" aria-label="وعاء ضيّق وطويل"><ellipse cx="55" cy="112" rx="30" ry="6" fill="#A23A22" opacity=".1"/><path d="M36 18 h38 l-4 88 a8 8 0 0 1 -8 7 h-14 a8 8 0 0 1 -8 -7 z" fill="#F1ECE5" stroke="#A23A22" stroke-width="3"/><ellipse cx="55" cy="18" rx="19" ry="6" fill="#E3DBD2" stroke="#A23A22" stroke-width="3"/></svg>
       <div class="count">عددُ الأكواب: <span class="cbox"></span></div>
-      <div class="cups"><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#0d6e6e" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#0d6e6e" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#0d6e6e" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#0d6e6e" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#0d6e6e" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#0d6e6e" stroke-width="2"/></svg></div>
+      <div class="cups"><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#A23A22" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#A23A22" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#A23A22" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#A23A22" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#A23A22" stroke-width="2"/></svg><svg viewBox="0 0 26 30"><path d="M4 4 h18 l-2 22 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#A23A22" stroke-width="2"/></svg></div>
     </div>
   </div>
 
   <div class="compare">الأكبرُ سعةً هو <span class="blank"></span> لأنه احتاج <span class="blank"></span> أكوابٍ أكثر.</div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px"><b>الخلاصة:</b> السعةُ تُقاس بالوحدة نفسها؛ الأكبرُ ما احتاج أكوابًا أكثر لا ما بدا أطول. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#A23A22,#A23A22);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px"><b>الخلاصة:</b> السعةُ تُقاس بالوحدة نفسها؛ الأكبرُ ما احتاج أكوابًا أكثر لا ما بدا أطول. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ساحة الرمل</div>
 </div>
 </body>

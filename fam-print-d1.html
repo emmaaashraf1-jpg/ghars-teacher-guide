@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#0B6F69;--leaf:#20A596" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -9,7 +9,7 @@
 @font-face{font-family:'AlAwwal';src:url('assets/fonts/AlAwwal-Bold.woff2') format('woff2');font-weight:700}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
-:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;--t1:#1F4A39;--t2:#0d6e6e;--grn:#1E5631;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;--t1:#0B6F69;--t2:#0B6F69;--grn:#0B6F69;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -24,7 +24,7 @@ body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
 h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:12px 0 9px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.nc{border:2px dashed #9ab0b6;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:130px;justify-content:center}
+.nc{border:2px dashed #B9ADA3;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:130px;justify-content:center}
 .nc svg{width:56px;height:56px}
 .nc .w{font-family:var(--fd);font-weight:700;font-size:16px;color:var(--grn)}
 .nc .s{font-size:11px;color:var(--gold-d);line-height:1.5}
@@ -33,19 +33,19 @@ h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:12px 0 9px;padd
 .house{display:grid;place-items:center;padding:4px 0}
 .house svg{width:100%;max-width:330px;height:auto}
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
-.sumbar{background:linear-gradient(135deg,#1F4A39,#1E5631);color:#fff;border-radius:12px;padding:13px 16px;font-size:12.5px;line-height:1.85;text-align:center;margin:14px 0 6px}
+.sumbar{background:linear-gradient(135deg,#0B6F69,#0B6F69);color:#fff;border-radius:12px;padding:13px 16px;font-size:12.5px;line-height:1.85;text-align:center;margin:14px 0 6px}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;page-break-after:always}.sheet:last-child{page-break-after:auto}.nc .ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. حزمةُ اليوم الأول = ٤ أقسام (ركنٌ لكلِّ صفحة): المسكن · فنوني · المكتبة · البناء. الأشكالُ والدُّمى بلا وجوه.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. حزمةُ اليوم الأول = ٤ أقسام (ركنٌ لكلِّ صفحة): المسكن · فنوني · المكتبة · البناء. الأشكالُ والدُّمى بلا وجوه.</p><button class="go" onclick="print()">طباعة</button></div>
 
 <!-- ركن ١: المسكن -->
-<div class="sheet">
+<div class="sheet" style="--z:1.3">
   <div class="hd"><div><h1><i class="gi" data-i="ركن المسكن" data-size="16" style="--ic-t:#4A3B34"></i> المسكن · أتعرّفُ على أفراد عائلتي</h1><div class="sub">نعمة العائلة · اليوم الأول — مفهوم العائلة وتقسيم الأدوار والاستئذان (علّمني · أدب)</div><div class="badge">تُقصّ مسبقًا وتُوزَّع أدوارًا في المسكن — دُمًى بلا ملامح</div></div><img class="logo" src="brand/logo-ghars.webp" alt="شعار غرس القيم"/></div>
   <div class="prompt"><b>طريقة العمل:</b> تُقصُّ بطاقاتُ الأفراد مسبقًا، ويتعرّف الأطفالُ على أفراد العائلة بدُمى البيوت الخشبية (بلا ملامح) و<b>يتقاسمون الأدوارَ</b> بينهم (أمّ · أب · جدّ · إخوة)، ثم يمثّلون <b>الاستئذانَ</b>: يطرقُ، يُسلّم، يستأذن، يدخل. الوجوهُ محذوفةٌ في كلِّ الأشكال؛ واللهُ يرى أدبنا مع أهلنا <b>(تذكيرًا لا تجسيدًا)</b>.</div>
   <h2>أفرادُ العائلة — تُقصّ وتُوزَّع أدوارًا (دُمًى بلا ملامح)</h2>
-  <div class="cards">
+  <div class="cards c2">
     <div class="nc"><div class="ph"><img src="units-art/ws-am/felt-ab.jpg" alt="الوالد — دمية بلا ملامح" onerror="this.closest('.nc').style.display='none'"/></div><div class="w">الوالد</div><div class="s">أُطيعه وأبرُّه</div></div>
     <div class="nc"><div class="ph"><img src="units-art/ws-am/felt-um.jpg" alt="الوالدة — دمية بلا ملامح" onerror="this.closest('.nc').style.display='none'"/></div><div class="w">الوالدة</div><div class="s">أبرُّها وأُحسن إليها</div></div>
     <div class="nc"><div class="ph"><img src="units-art/ws-am/felt-jadd.jpg" alt="الجدّ — دمية بلا ملامح" onerror="this.closest('.nc').style.display='none'"/></div><div class="w">الجدّ</div><div class="s">أُوقّره وأخدمه</div></div>
@@ -54,36 +54,36 @@ h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:12px 0 9px;padd
 </div>
 
 <!-- ركن ٢: فنوني (تلوين — يبقى خطّيًّا) -->
-<div class="sheet">
+<div class="sheet" style="--z:1.16">
   <div class="hd"><div><h1><i class="gi" data-i="ركن فنوني الجميلة" data-size="16" style="--ic-t:#8A6BA8"></i> فنوني · ألوّنُ عائلتي وألصقُ نِعمتها</h1><div class="sub">نعمة العائلة · اليوم الأول — عائلتي نعمةٌ من الله (علّمني · أحبك ربي)</div><div class="badge">تلوينٌ وقصٌّ ولصق — بلا كتابة</div></div><img class="logo" src="brand/logo-ghars.webp" alt="شعار غرس القيم"/></div>
   <div class="prompt"><b>طريقة العمل:</b> يلوّن الطفل <b>البيتَ الجاهز</b>، ثم يقصّ بطاقاتِ أفراد العائلة ويلصقها حول البيت، ويردّد «عائلتي نعمةٌ أشكرُ اللهَ عليها».</div>
   <h2>١) بيتُ عائلتي — ألوّنه</h2>
   <div class="house">
     <svg viewBox="0 0 360 200" role="img" aria-label="رسمٌ خطّيٌّ لبيتٍ جاهزٍ للتلوين">
-      <rect x="60" y="88" width="240" height="100" rx="4" fill="#fff" stroke="#2C6A4D" stroke-width="3"/>
-      <path d="M45 90 L180 30 L315 90 Z" fill="#fff" stroke="#1E5631" stroke-width="3" stroke-linejoin="round"/>
-      <rect x="150" y="130" width="60" height="58" rx="3" fill="#fff" stroke="#0d6e6e" stroke-width="3"/>
-      <line x1="180" y1="130" x2="180" y2="188" stroke="#0d6e6e" stroke-width="2"/>
+      <rect x="60" y="88" width="240" height="100" rx="4" fill="#fff" stroke="#0B6F69" stroke-width="3"/>
+      <path d="M45 90 L180 30 L315 90 Z" fill="#fff" stroke="#0B6F69" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="150" y="130" width="60" height="58" rx="3" fill="#fff" stroke="#0B6F69" stroke-width="3"/>
+      <line x1="180" y1="130" x2="180" y2="188" stroke="#0B6F69" stroke-width="2"/>
       <rect x="85" y="112" width="42" height="36" rx="3" fill="#fff" stroke="#C79A3B" stroke-width="3"/>
       <rect x="233" y="112" width="42" height="36" rx="3" fill="#fff" stroke="#C79A3B" stroke-width="3"/>
       <path d="M300 52 a16 16 0 1 1 -0.1 0" fill="#fff" stroke="#C79A3B" stroke-width="3"/>
     </svg>
   </div>
   <h2>٢) أفرادُ عائلتي — تُلوَّن وتُقصّ وتُلصق حول البيت</h2>
-  <div class="cards">
-    <div class="nc"><svg viewBox="0 0 64 64"><circle cx="32" cy="18" r="9" fill="none" stroke="#2C6A4D" stroke-width="3"/><path d="M18 52 v-8 a14 14 0 0 1 28 0 v8z" fill="none" stroke="#0d6e6e" stroke-width="3"/></svg><div class="w">الوالد</div></div>
-    <div class="nc"><svg viewBox="0 0 64 64"><circle cx="32" cy="18" r="9" fill="none" stroke="#C79A3B" stroke-width="3"/><path d="M16 52 l6 -12 a12 12 0 0 1 20 0 l6 12z" fill="none" stroke="#0d6e6e" stroke-width="3" stroke-linejoin="round"/></svg><div class="w">الوالدة</div></div>
-    <div class="nc"><svg viewBox="0 0 64 64"><circle cx="32" cy="20" r="8" fill="none" stroke="#2C6A4D" stroke-width="3"/><path d="M20 52 v-7 a12 12 0 0 1 24 0 v7z" fill="none" stroke="#1E5631" stroke-width="3"/></svg><div class="w">الأخ</div></div>
-    <div class="nc"><svg viewBox="0 0 64 64"><circle cx="32" cy="20" r="8" fill="none" stroke="#C79A3B" stroke-width="3"/><path d="M19 52 l4 -10 a10 10 0 0 1 18 0 l4 10z" fill="none" stroke="#1E5631" stroke-width="3" stroke-linejoin="round"/></svg><div class="w">الأخت</div></div>
+  <div class="cards c2">
+    <div class="nc"><svg viewBox="0 0 64 64"><circle cx="32" cy="18" r="9" fill="none" stroke="#0B6F69" stroke-width="3"/><path d="M18 52 v-8 a14 14 0 0 1 28 0 v8z" fill="none" stroke="#0B6F69" stroke-width="3"/></svg><div class="w">الوالد</div></div>
+    <div class="nc"><svg viewBox="0 0 64 64"><circle cx="32" cy="18" r="9" fill="none" stroke="#C79A3B" stroke-width="3"/><path d="M16 52 l6 -12 a12 12 0 0 1 20 0 l6 12z" fill="none" stroke="#0B6F69" stroke-width="3" stroke-linejoin="round"/></svg><div class="w">الوالدة</div></div>
+    <div class="nc"><svg viewBox="0 0 64 64"><circle cx="32" cy="20" r="8" fill="none" stroke="#0B6F69" stroke-width="3"/><path d="M20 52 v-7 a12 12 0 0 1 24 0 v7z" fill="none" stroke="#0B6F69" stroke-width="3"/></svg><div class="w">الأخ</div></div>
+    <div class="nc"><svg viewBox="0 0 64 64"><circle cx="32" cy="20" r="8" fill="none" stroke="#C79A3B" stroke-width="3"/><path d="M19 52 l4 -10 a10 10 0 0 1 18 0 l4 10z" fill="none" stroke="#0B6F69" stroke-width="3" stroke-linejoin="round"/></svg><div class="w">الأخت</div></div>
   </div>
 </div>
 
 <!-- ركن ٣: المكتبة -->
-<div class="sheet">
+<div class="sheet" style="--z:1.42">
   <div class="hd"><div><h1><i class="gi" data-i="ركن أقرأ لأتعلم" data-size="16" style="--ic-t:#5C8A34"></i> المكتبة · كلُّ البيوت مختلفة والعائلاتُ الكبيرة</h1><div class="sub">نعمة العائلة · اليوم الأول — مفهوم العائلة وتنوّعها (علّمني)</div><div class="badge">بطاقاتُ صورٍ تُرتَّب وتُحكى — أشخاصٌ بلا ملامح</div></div><img class="logo" src="brand/logo-ghars.webp" alt="شعار غرس القيم"/></div>
   <div class="prompt"><b>طريقة العمل:</b> يتصفّح الطفلُ صورَ قصّتَي «كلُّ البيوت مختلفة» و«العائلاتُ الكبيرة»، ثم <b>يرتّب البطاقاتِ</b> ويحكيها: لكلِّ عائلةٍ بيتٌ يختلف، وأفرادٌ قد يكثرون؛ وكلُّها نعمةٌ من الله. الأشخاصُ في كلِّ الصور <b>بلا وجوه</b>.</div>
   <h2>بطاقاتُ القصة — رتّبها واحكِها</h2>
-  <div class="cards">
+  <div class="cards c2">
     <div class="nc"><div class="ph"><img src="units-art/ws-am/bayt-shaar.jpg" alt="بيتٌ من شعر" onerror="this.closest('.nc').style.display='none'"/></div><div class="w">بيتٌ من شعر</div></div>
     <div class="nc"><div class="ph"><img src="units-art/ws-am/bayt-teeni.jpg" alt="بيتٌ صغير" onerror="this.closest('.nc').style.display='none'"/></div><div class="w">بيتٌ صغير</div></div>
     <div class="nc"><div class="ph"><img src="units-art/ws-am/bayt.jpg" alt="بيتٌ كبير" onerror="this.closest('.nc').style.display='none'"/></div><div class="w">بيتٌ كبير</div></div>
@@ -92,11 +92,11 @@ h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:12px 0 9px;padd
 </div>
 
 <!-- ركن ٤: البناء -->
-<div class="sheet">
+<div class="sheet" style="--z:1.16">
   <div class="hd"><div><h1><i class="gi" data-i="ساحة البناء" data-size="16" style="--ic-t:#C25A38"></i> البناء · بطاقاتٌ أضعها على بنائي</h1><div class="sub">نعمة العائلة · اليوم الأول — أبني بيتَ عائلتي وأتعاون (لا تلوين هنا)</div><div class="badge">تُقصّ وتُوضع على البناء بالمكعّبات</div></div><img class="logo" src="brand/logo-ghars.webp" alt="شعار غرس القيم"/></div>
   <div class="prompt"><b>طريقة العمل:</b> يبني الأطفالُ بيتَ العائلة بالمكعبات بأدوارٍ متعاونة (بنّاء · ناقل · منظّم)، و<b>يضعون هذه البطاقاتِ الجاهزة</b> في غرف البناء. <b>لا تلوين هنا — التلوينُ في ركن فنوني.</b> واللهُ يرى تعاونَنا والملائكةُ تكتبه (تذكيرًا لا تجسيدًا).</div>
   <h2>بطاقاتُ غرف البيت وأدوار التعاون — تُقصّ وتُوضع</h2>
-  <div class="cards">
+  <div class="cards c2">
     <div class="nc"><div class="ph"><img src="units-art/ws-am/majlis.jpg" alt="غرفةُ الأسرة" onerror="this.closest('.nc').style.display='none'"/></div><div class="w">غرفةُ الأسرة</div></div>
     <div class="nc"><div class="ph"><img src="units-art/ws-am/matbakh.jpg" alt="المطبخ" onerror="this.closest('.nc').style.display='none'"/></div><div class="w">المطبخ</div></div>
     <div class="nc"><div class="ph"><img src="units-art/ws-am/felt-bina.jpg" alt="بنّاءٌ وناقل — بلا ملامح" onerror="this.closest('.nc').style.display='none'"/></div><div class="w">بنّاءٌ · ناقل</div></div>

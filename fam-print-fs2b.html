@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#5F6610;--leaf:#BFCB2E" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+  --t1:#5F6610;--t2:#5F6610;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -24,21 +24,21 @@ body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
 .fields .f{flex:1;border-bottom:2px dotted var(--line);padding-bottom:4px}
 .prompt{background:var(--cream);border:1px solid #ecd9a8;border-inline-start:5px solid var(--gold);border-radius:12px;padding:11px 15px;font-size:13.5px;line-height:1.9;color:var(--gold-d);margin:8px 0 14px}
 h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:10px 0 12px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
-.mould{border:2px dashed #9ab0b6;border-radius:18px;background:#f7fbfa;padding:16px;display:grid;place-items:center}
+.mould{border:2px dashed #B9ADA3;border-radius:18px;background:#F7F3EE;padding:16px;display:grid;place-items:center}
 .mould svg{width:100%;max-width:520px;height:auto}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.tool{border:2px dashed #9ab0b6;border-radius:14px;padding:12px;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tool{border:2px dashed #B9ADA3;border-radius:14px;padding:12px;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .tool svg{width:46px;height:46px}
 .tool p{font-size:12.5px;color:var(--ink);line-height:1.7}
 .tool b{color:var(--t2);font-family:var(--fd)}
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. يُوضع القالب تحت الخامة نموذجًا يُشكّل الطفل فوقه.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs let">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. يُوضع القالب تحت الخامة نموذجًا يُشكّل الطفل فوقه.</p><button class="go" onclick="print()">طباعة</button></div>
 
-<div class="sheet">
+<div class="sheet" style="--z:1.24">
   <div class="hd">
     <div>
       <h1>قالبُ تشكيل الثاء</h1>
@@ -56,25 +56,17 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:10px 0 12px;paddi
 
   <h2>القالب — شكّلِ الحرف وضعِ نقاطه</h2>
   <div class="mould">
-    <svg viewBox="0 0 520 250" role="img" aria-label="قالب حرف الثاء لتشكيله بالخامة مع مواضع النقاط الثلاث">
-      <!-- letter body outline -->
-      <path d="M120 140 q10 68 140 68 q130 0 140 -68" fill="none" stroke="#c7d6d3" stroke-width="30" stroke-linecap="round"/>
-      <path d="M120 140 q10 68 140 68 q130 0 140 -68" fill="none" stroke="#9ab0b6" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/>
-      <!-- dot placeholders -->
-      <circle cx="226" cy="86" r="15" fill="none" stroke="#C79A3B" stroke-width="2.5" stroke-dasharray="3 5"/>
-      <circle cx="260" cy="76" r="15" fill="none" stroke="#C79A3B" stroke-width="2.5" stroke-dasharray="3 5"/>
-      <circle cx="294" cy="86" r="15" fill="none" stroke="#C79A3B" stroke-width="2.5" stroke-dasharray="3 5"/>
-    </svg>
+    <svg viewBox="0 0 520 230" role="img" aria-label="قالب حرف الثاء لتشكيله بالخامة مع مواضع النقاط الثلاث"><g transform="translate(112 46) scale(1.2)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M240 40 C247 98 214 118 124 118 C36 118 2 98 8 44" stroke="#E3DBD2" stroke-width="28"/><path d="M240 40 C247 98 214 118 124 118 C36 118 2 98 8 44" stroke="#6A5D55" stroke-width="4" stroke-dasharray=".1 11"/><circle cx="98" cy="8" r="13" stroke="#C79A3B" stroke-width="2.4" stroke-dasharray="3 5"/><circle cx="124" cy="-12" r="13" stroke="#C79A3B" stroke-width="2.4" stroke-dasharray="3 5"/><circle cx="150" cy="8" r="13" stroke="#C79A3B" stroke-width="2.4" stroke-dasharray="3 5"/><circle cx="240" cy="40" r="6" fill="#A2460C"/></g></svg>
   </div>
 
   <h2>خاماتُ التشكيل</h2>
   <div class="tools">
     <div class="tool"><svg viewBox="0 0 46 46" role="img" aria-label="منظّف أنابيب"><path d="M8 30 q10 -22 30 -14 q-8 20 -30 14z" fill="none" stroke="#cf6f5f" stroke-width="5" stroke-linecap="round"/><path d="M8 30 q10 -22 30 -14" fill="none" stroke="#e0b354" stroke-width="2" stroke-dasharray="1 5"/></svg><p><b>منظّفات الأنابيب</b><br/>للجسم المستدير</p></div>
     <div class="tool"><svg viewBox="0 0 46 46" role="img" aria-label="عجين"><circle cx="16" cy="26" r="9" fill="#6a9c78"/><circle cx="30" cy="22" r="8" fill="#C79A3B"/><circle cx="26" cy="32" r="7" fill="#cf6f5f"/></svg><p><b>العجين</b><br/>للكرات والنقاط</p></div>
-    <div class="tool"><svg viewBox="0 0 46 46" role="img" aria-label="نموذج كلمة ثوب"><rect x="8" y="14" width="30" height="18" rx="4" fill="#fff" stroke="#0d6e6e" stroke-width="2.5"/><text x="23" y="28" font-family="AlAwwal,serif" font-size="13" font-weight="700" fill="#0d6e6e" text-anchor="middle">ثَوب</text></svg><p><b>بطاقة «ثوب»</b><br/>للمطابقة بعد التشكيل</p></div>
+    <div class="tool"><svg viewBox="0 0 46 46" role="img" aria-label="نموذج كلمة ثوب"><rect x="8" y="14" width="30" height="18" rx="4" fill="#fff" stroke="#5F6610" stroke-width="2.5"/><text x="23" y="28" font-family="AlAwwal,serif" font-size="13" font-weight="700" fill="#5F6610" text-anchor="middle">ثَوب</text></svg><p><b>بطاقة «ثوب»</b><br/>للمطابقة بعد التشكيل</p></div>
   </div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> نرتّب الثياب والكلمات، ونعرف موضع كل شيء وموضع كل حرف. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#5F6610,#5F6610);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> نرتّب الثياب والكلمات، ونعرف موضع كل شيء وموضع كل حرف. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ركن فنوني الجميلة</div>
 </div>
 </body>

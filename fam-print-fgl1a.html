@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#585E18;--leaf:#CBD55A" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE;--soft:#f2faf9}
+  --t1:#585E18;--t2:#585E18;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE;--soft:#F7F3EE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -23,26 +23,26 @@ body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
 .prompt{background:var(--cream);border:1px solid #ecd9a8;border-inline-start:5px solid var(--gold);border-radius:12px;padding:11px 15px;font-size:13.5px;line-height:1.9;color:var(--gold-d);margin-bottom:16px}
 h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:14px 0 10px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{border:2px dashed #9ab0b6;border-radius:14px;padding:14px 10px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:150px;justify-content:center}
+.card{border:2px dashed #B9ADA3;border-radius:14px;padding:14px 10px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:150px;justify-content:center}
 .card .glyph{font-family:var(--fd);font-size:74px;font-weight:700;line-height:1;color:var(--t1)}
 .card.pick{background:var(--soft);border-color:var(--gold)}
 .card.pick .glyph{color:var(--gold-d)}
 .card .lbl{font-size:13px;color:var(--muted)}
-.build{border:2px dashed #cdbf9f;border-radius:16px;background:var(--soft);padding:16px;display:grid;place-items:center}
+.build{border:2px dashed #B9ADA3;border-radius:16px;background:var(--soft);padding:16px;display:grid;place-items:center}
 .build svg{width:100%;max-width:360px;height:auto}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
-.match .word{border:2px dashed #9ab0b6;border-radius:14px;background:#fff;text-align:center;padding:14px}
+.match .word{border:2px dashed #B9ADA3;border-radius:14px;background:#fff;text-align:center;padding:14px}
 .match .word .w{font-family:var(--fd);font-size:40px;font-weight:700;color:var(--t1)}
-.match .pic{border:2px dashed #9ab0b6;border-radius:14px;background:#fff;display:grid;place-items:center;padding:10px}
+.match .pic{border:2px dashed #B9ADA3;border-radius:14px;background:#fff;display:grid;place-items:center;padding:10px}
 .match .pic svg{width:96px;height:96px}
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُطبع نسخة لكل طفل.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs let">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُطبع نسخة لكل طفل.</p><button class="go" onclick="print()">طباعة</button></div>
 
-<div class="sheet">
+<div class="sheet" style="--z:1.04">
   <div class="hd">
     <div>
       <h1>تمييزُ وبناءُ الثاء</h1>
@@ -62,15 +62,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:14px 0 10px;paddi
 
   <h2>٢) ابنِ الثاءَ وضَعْ نقاطَه الثلاث</h2>
   <div class="build">
-    <svg viewBox="0 0 360 190" role="img" aria-label="جسم حرف الثاء بلا نقاط وثلاث دوائر لوضع النقاط">
-      <g fill="none" stroke="#cdbf9f" stroke-width="2.5" stroke-dasharray="4 6">
-        <circle cx="150" cy="42" r="17"/><circle cx="180" cy="34" r="17"/><circle cx="210" cy="42" r="17"/>
-      </g>
-      <text x="180" y="24" font-family="Saudi,sans-serif" font-size="12" fill="#7a5a12" text-anchor="middle">ضَعْ ثلاثَ نقاطٍ هنا</text>
-      <path d="M96 118 q0 40 84 40 q84 0 84 -40" fill="none" stroke="#0d6e6e" stroke-width="12" stroke-linecap="round"/>
-      <path d="M96 118 q0 40 84 40 q84 0 84 -40" fill="none" stroke="#e0b354" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
-      <line x1="264" y1="118" x2="264" y2="86" stroke="#0d6e6e" stroke-width="12" stroke-linecap="round"/>
-    </svg>
+    <svg viewBox="0 0 360 190" role="img" aria-label="جسم حرف الثاء بلا نقاط وثلاث دوائر لوضع النقاط"><g transform="translate(78 52) scale(0.85)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M240 40 C247 98 214 118 124 118 C36 118 2 98 8 44" stroke="#D9E2C0" stroke-width="22"/><path d="M240 40 C247 98 214 118 124 118 C36 118 2 98 8 44" stroke="#585E18" stroke-width="4" stroke-dasharray=".1 11"/><circle cx="98" cy="8" r="15" stroke="#A2460C" stroke-width="2.4" stroke-dasharray="3 5"/><circle cx="124" cy="-12" r="15" stroke="#A2460C" stroke-width="2.4" stroke-dasharray="3 5"/><circle cx="150" cy="8" r="15" stroke="#A2460C" stroke-width="2.4" stroke-dasharray="3 5"/><circle cx="240" cy="40" r="6" fill="#A2460C"/></g><text x="180" y="20" font-family="Saudi,sans-serif" font-size="12" fill="#7a5a12" text-anchor="middle">ضَعْ ثلاثَ نقاطٍ هنا</text></svg>
   </div>
 
   <h2>٣) طابِقْهُ بكلمة «ثَوْب»</h2>
@@ -78,14 +70,14 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:14px 0 10px;paddi
     <div class="word"><div class="w">ثَوْب</div></div>
     <div class="pic">
       <svg viewBox="0 0 96 96" role="img" aria-label="رسم ثوب">
-        <path d="M30 20 h36 l14 14 -10 10 -6 -5 v42 a3 3 0 0 1 -3 3 h-30 a3 3 0 0 1 -3 -3 v-42 l-6 5 -10 -10 z" fill="#0d6e6e"/>
-        <path d="M30 20 q18 14 36 0" fill="none" stroke="#1F4A39" stroke-width="3"/>
-        <line x1="48" y1="30" x2="48" y2="82" stroke="#12857f" stroke-width="2"/>
+        <path d="M30 20 h36 l14 14 -10 10 -6 -5 v42 a3 3 0 0 1 -3 3 h-30 a3 3 0 0 1 -3 -3 v-42 l-6 5 -10 -10 z" fill="#585E18"/>
+        <path d="M30 20 q18 14 36 0" fill="none" stroke="#585E18" stroke-width="3"/>
+        <line x1="48" y1="30" x2="48" y2="82" stroke="#585E18" stroke-width="2"/>
       </svg>
     </div>
   </div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> اللغة بابٌ لفهم القرآن؛ نميّز الثاء بنقاطه الثلاث ونبنيه ونطابقه بكلمة «ثَوْب». — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#585E18,#585E18);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> اللغة بابٌ لفهم القرآن؛ نميّز الثاء بنقاطه الثلاث ونبنيه ونطابقه بكلمة «ثَوْب». — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — مركز اللغة · ركن أدرك وأستمتع</div>
 </div>
 </body>

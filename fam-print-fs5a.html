@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#5F6610;--leaf:#BFCB2E" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE;--sand:#e8d3a6}
+  --t1:#5F6610;--t2:#5F6610;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE;--sand:#e8d3a6}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -22,21 +22,21 @@ body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
 .hd .logo{width:60px;height:60px;object-fit:contain;flex:0 0 auto}
 .prompt{background:var(--cream);border:1px solid #ecd9a8;border-inline-start:5px solid var(--gold);border-radius:12px;padding:11px 15px;font-size:13.5px;line-height:1.9;color:var(--gold-d);margin-bottom:16px}
 h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:2px 0 12px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
-.trace{border:2px dashed #9ab0b6;border-radius:16px;padding:8px;background:#fff;margin-bottom:16px}
+.trace{border:2px dashed #B9ADA3;border-radius:16px;padding:8px;background:#fff;margin-bottom:16px}
 .trace svg{display:block;width:100%;height:auto}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{border:2px dashed #9ab0b6;border-radius:14px;padding:12px;text-align:center;background:#fff}
+.card{border:2px dashed #B9ADA3;border-radius:14px;padding:12px;text-align:center;background:#fff}
 .card svg{width:100%;height:120px}
 .card .nm{font-family:var(--fd);color:var(--t1);font-weight:700;font-size:17px;margin-top:6px}
 .card .nm b{color:var(--gold-d)}
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. اقصصي البطاقات على الخطّ المتقطّع.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs let">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. اقصصي البطاقات على الخطّ المتقطّع.</p><button class="go" onclick="print()">طباعة</button></div>
 
-<div class="sheet">
+<div class="sheet" style="--z:1.3">
   <div class="hd">
     <div>
       <h1>نماذجُ الشين — بطاقاتُ الكتابة في الرمل</h1>
@@ -49,28 +49,14 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:2px 0 12px;paddin
 
   <h2>نموذجُ التتبّع — جسمُ الشين ونقاطُها الثلاث</h2>
   <div class="trace">
-    <svg viewBox="0 0 700 210" role="img" aria-label="نموذج تتبّع حرف الشين بالفتح">
-      <rect x="6" y="6" width="688" height="198" rx="14" fill="#faf5e8"/>
-      <line x1="30" y1="150" x2="670" y2="150" stroke="#e0cfa0" stroke-width="2" stroke-dasharray="6 8"/>
-      <!-- شين body: three teeth then a tail -->
-      <path d="M150 150 q0 -46 34 0 q0 -46 34 0 q0 -46 34 0 q20 40 96 40 q60 0 96 -46"
-            fill="none" stroke="#C79A3B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M150 150 q0 -46 34 0 q0 -46 34 0 q0 -46 34 0 q20 40 96 40 q60 0 96 -46"
-            fill="none" stroke="#8a6a4a" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
-      <!-- three dots -->
-      <g fill="#cf6f5f"><circle cx="190" cy="72" r="10"/><circle cx="224" cy="72" r="10"/><circle cx="258" cy="72" r="10"/></g>
-      <!-- start marker -->
-      <circle cx="150" cy="150" r="9" fill="#0d6e6e"/>
-      <text x="150" y="184" font-family="AlAwwal,serif" font-size="18" fill="#0d6e6e" text-anchor="middle">ابدأ من هنا</text>
-      <text x="610" y="118" font-family="AlAwwal,serif" font-size="60" font-weight="700" fill="#1F4A39" text-anchor="middle">شَ</text>
-    </svg>
+    <svg viewBox="0 0 700 260" role="img" aria-label="نموذج تتبّع حرف الشين بالفتح"><rect x="6" y="6" width="688" height="248" rx="14" fill="#faf5e8"/><g transform="translate(90 60) scale(1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M330 40 C334 94 286 94 284 48 C284 94 238 94 236 48 C238 112 232 160 124 160 C34 160 6 122 14 70" stroke="#CBB27A" stroke-width="22"/><path d="M330 40 C334 94 286 94 284 48 C284 94 238 94 236 48 C238 112 232 160 124 160 C34 160 6 122 14 70" stroke="#6B4E2A" stroke-width="4" stroke-dasharray=".1 11"/><circle cx="258" cy="4" r="11" fill="#cf6f5f"/><circle cx="284" cy="-16" r="11" fill="#cf6f5f"/><circle cx="310" cy="4" r="11" fill="#cf6f5f"/><circle cx="330" cy="40" r="6" fill="#5F6610"/></g><text x="486" y="106" font-family="AlAwwal,serif" font-size="18" fill="#5F6610" text-anchor="middle">ابدأ من هنا</text><text x="610" y="206" font-family="AlAwwal,serif" font-size="60" font-weight="700" fill="#5F6610" text-anchor="middle">شَ</text></svg>
   </div>
 
   <div class="cards">
     <div class="card">
       <svg viewBox="0 0 240 120" role="img" aria-label="حرف الشين">
-        <rect width="240" height="120" rx="12" fill="#f7fbfa"/>
-        <text x="120" y="86" font-family="AlAwwal,serif" font-size="66" font-weight="700" fill="#0d6e6e" text-anchor="middle">شَ</text>
+        <rect width="240" height="120" rx="12" fill="#F7F3EE"/>
+        <text x="120" y="86" font-family="AlAwwal,serif" font-size="66" font-weight="700" fill="#5F6610" text-anchor="middle">شَ</text>
       </svg>
       <div class="nm">أنطقُ: <b>شَ</b></div>
     </div>
@@ -84,7 +70,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:2px 0 12px;paddin
     </div>
   </div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> ترى العائلة ضياءَ النهار فتذكر نعمةَ الله وآياته، وتسمّي ما تراه بالعربية. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#5F6610,#5F6610);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> ترى العائلة ضياءَ النهار فتذكر نعمةَ الله وآياته، وتسمّي ما تراه بالعربية. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ساحة الرمل</div>
 </div>
 </body>

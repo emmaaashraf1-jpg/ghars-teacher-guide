@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#585E18;--leaf:#CBD55A" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+  --t1:#585E18;--t2:#585E18;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -23,15 +23,15 @@ body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
 .prompt{background:var(--cream);border:1px solid #ecd9a8;border-inline-start:5px solid var(--gold);border-radius:12px;padding:11px 15px;font-size:13.5px;line-height:1.9;color:var(--gold-d);margin-bottom:16px}
 h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:10px 0 12px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
 .disc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
-.dcard{border:2px dashed #9ab0b6;border-radius:16px;padding:14px 8px;text-align:center;background:#fff}
+.dcard{border:2px dashed #B9ADA3;border-radius:16px;padding:14px 8px;text-align:center;background:#fff}
 .dcard .ltr{font-family:var(--fd);font-size:64px;font-weight:700;line-height:1.1}
 .dcard.pick .ltr{color:#cf6f5f}
 .dcard .nm{font-size:13px;color:var(--muted);margin-top:4px}
 .dcard .dots{font-size:12px;color:var(--t2);font-weight:700}
 .build{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
-.buildbox{border:2px dashed #9ab0b6;border-radius:16px;padding:14px;background:#fbfdfc;display:grid;place-items:center}
+.buildbox{border:2px dashed #B9ADA3;border-radius:16px;padding:14px;background:#FBF9F6;display:grid;place-items:center}
 .buildbox svg{width:100%;max-width:280px;height:auto}
-.pieces{border:2px solid var(--line);border-radius:16px;padding:14px;background:#f7fbfa}
+.pieces{border:2px solid var(--line);border-radius:16px;padding:14px;background:#F7F3EE}
 .pieces h3{font-family:var(--fd);font-size:15px;color:var(--t2);margin-bottom:8px;text-align:center}
 .pieces .list{font-size:13.5px;line-height:2;color:var(--ink)}
 .pieces .list b{color:var(--gold-d)}
@@ -43,11 +43,11 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:10px 0 12px;paddi
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُطبع نسخة لكل طفل، وتُقصّ بطاقات التمييز.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs let">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُطبع نسخة لكل طفل، وتُقصّ بطاقات التمييز.</p><button class="go" onclick="print()">طباعة</button></div>
 
-<div class="sheet">
+<div class="sheet" style="--z:1.34">
   <div class="hd">
     <div>
       <h1>بطاقاتُ تمييزِ وبناءِ الشين</h1>
@@ -67,11 +67,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:10px 0 12px;paddi
   <h2>٢) بناءُ الشين ونقاطها</h2>
   <div class="build">
     <div class="buildbox">
-      <svg viewBox="0 0 280 150" role="img" aria-label="جسم الشين بنقاطه الثلاث">
-        <text x="140" y="118" font-family="AlAwwal,'Noto Naskh Arabic',serif" font-size="120" font-weight="700"
-          text-anchor="middle" fill="none" stroke="#9ab0b6" stroke-width="2.5" stroke-dasharray="4 6">ش</text>
-        <g fill="#cf6f5f"><circle cx="120" cy="34" r="7"/><circle cx="140" cy="26" r="7"/><circle cx="160" cy="34" r="7"/></g>
-      </svg>
+      <svg viewBox="0 0 280 160" role="img" aria-label="جسم الشين بنقاطه الثلاث"><g transform="translate(30 34) scale(0.66)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M330 40 C334 94 286 94 284 48 C284 94 238 94 236 48 C238 112 232 160 124 160 C34 160 6 122 14 70" stroke="#F1ECE5" stroke-width="22"/><path d="M330 40 C334 94 286 94 284 48 C284 94 238 94 236 48 C238 112 232 160 124 160 C34 160 6 122 14 70" stroke="#585E18" stroke-width="4" stroke-dasharray=".1 11"/><circle cx="258" cy="4" r="11" fill="#cf6f5f"/><circle cx="284" cy="-16" r="11" fill="#cf6f5f"/><circle cx="310" cy="4" r="11" fill="#cf6f5f"/><circle cx="330" cy="40" r="6" fill="#A2460C"/></g></svg>
     </div>
     <div class="pieces">
       <h3>ما نبنيه</h3>
@@ -95,7 +91,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:10px 0 12px;paddi
     </div>
   </div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> يميّز ش من س وث ويبني جسمه ونقاطه ويتتبّعه ويطابقه بكلمة «شَمْس». — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#585E18,#585E18);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> يميّز ش من س وث ويبني جسمه ونقاطه ويتتبّعه ويطابقه بكلمة «شَمْس». — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ركن أدرك وأستمتع</div>
 </div>
 </body>
