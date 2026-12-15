@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#B02A17;--leaf:#E23F22" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+  --t1:#B02A17;--t2:#B02A17;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -25,11 +25,11 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 .clock-wrap{display:grid;place-items:center;padding:4px 0}
 .clock-wrap svg{width:100%;max-width:340px;height:auto}
 .hands{display:flex;gap:26px;justify-content:center;align-items:center;margin-top:8px;flex-wrap:wrap}
-.hands .hbox{border:2px dashed #9ab0b6;border-radius:12px;padding:10px 16px;text-align:center}
+.hands .hbox{border:2px dashed #B9ADA3;border-radius:12px;padding:10px 16px;text-align:center}
 .hands .hbox .cap{font-size:12px;color:var(--muted);margin-top:5px;font-weight:700}
 .hands svg{height:64px;width:auto}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{border:2px dashed #9ab0b6;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:150px;justify-content:flex-start}
+.card{border:2px dashed #B9ADA3;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:150px;justify-content:flex-start}
 .card .obj{width:46px;height:46px}
 .card .t{font-weight:700;font-size:13.5px;color:var(--ink);line-height:1.5}
 .card .mini{width:58px;height:58px;margin-top:2px}
@@ -43,12 +43,12 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 @media print{.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُطبع نسخة لكل طفل؛ يُلوَّن القرص وتُقصّ العقارب والبطاقات على الخطّ المتقطّع.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><link rel="stylesheet" href="assets/lesson-v2/print-mk.css?v=m2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُطبع نسخة لكل طفل؛ يُلوَّن القرص وتُقصّ العقارب والبطاقات على الخطّ المتقطّع.</p><button class="go" onclick="print()">طباعة</button></div>
 
 <!-- ===== الصفحة 1: قرص الساعة ===== -->
-<div class="sheet">
+<div class="sheet" style="--z:1.28">
   <div class="hd">
     <div>
       <h1>ساعةُ بيتي وروتينه</h1>
@@ -103,47 +103,47 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
     </div>
   </div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px"><b>الخلاصة:</b> ننظّم أوقاتنا في المسكن بمعرفة الوقت، والوقتُ نعمةٌ سُخّرت للخير. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#B02A17,#B02A17);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px"><b>الخلاصة:</b> ننظّم أوقاتنا في المسكن بمعرفة الوقت، والوقتُ نعمةٌ سُخّرت للخير. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ركن المسكن</div>
 </div>
 
 <!-- ===== الصفحة 2: بطاقات أوقات اليوم في البيت ===== -->
-<div class="sheet">
+<div class="sheet" style="--z:1.64">
   <h2>بطاقاتُ أوقات اليوم في البيت — يرسم الطفل عقارب الساعة الصغيرة</h2>
   <div class="cards">
     <div class="card">
       <div class="ph"><img src="units-art/ws-am/felt-istiqadh.jpg" alt="الاستيقاظ صباحًا" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: الاستيقاظ</span></div>
       <div class="t">الاستيقاظ صباحًا</div>
-      <svg class="mini" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#0d6e6e" stroke-width="2.5"/><g fill="#1F4A39"><circle cx="30" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><circle cx="30" cy="51" r="2"/><circle cx="9" cy="30" r="2"/></g><circle cx="30" cy="30" r="2.5" fill="#C79A3B"/></svg>
+      <svg class="mini" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#B02A17" stroke-width="2.5"/><g fill="#B02A17"><circle cx="30" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><circle cx="30" cy="51" r="2"/><circle cx="9" cy="30" r="2"/></g><circle cx="30" cy="30" r="2.5" fill="#C79A3B"/></svg>
     </div>
     <div class="card">
       <div class="ph"><img src="units-art/ws-am/fatoor.jpg" alt="الفطور" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: فطور</span></div>
       <div class="t">الفطور</div>
-      <svg class="mini" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#0d6e6e" stroke-width="2.5"/><g fill="#1F4A39"><circle cx="30" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><circle cx="30" cy="51" r="2"/><circle cx="9" cy="30" r="2"/></g><circle cx="30" cy="30" r="2.5" fill="#C79A3B"/></svg>
+      <svg class="mini" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#B02A17" stroke-width="2.5"/><g fill="#B02A17"><circle cx="30" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><circle cx="30" cy="51" r="2"/><circle cx="9" cy="30" r="2"/></g><circle cx="30" cy="30" r="2.5" fill="#C79A3B"/></svg>
     </div>
     <div class="card">
       <div class="ph"><img src="units-art/ws-am/felt-laab-taallum.jpg" alt="اللعب والتعلّم" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: تعلّم ولعب</span></div>
       <div class="t">اللعب والتعلّم</div>
-      <svg class="mini" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#0d6e6e" stroke-width="2.5"/><g fill="#1F4A39"><circle cx="30" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><circle cx="30" cy="51" r="2"/><circle cx="9" cy="30" r="2"/></g><circle cx="30" cy="30" r="2.5" fill="#C79A3B"/></svg>
+      <svg class="mini" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#B02A17" stroke-width="2.5"/><g fill="#B02A17"><circle cx="30" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><circle cx="30" cy="51" r="2"/><circle cx="9" cy="30" r="2"/></g><circle cx="30" cy="30" r="2.5" fill="#C79A3B"/></svg>
     </div>
     <div class="card">
       <div class="ph"><img src="units-art/ws-am/ghadaa.jpg" alt="الغداء" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: غداء</span></div>
       <div class="t">الغداء</div>
-      <svg class="mini" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#0d6e6e" stroke-width="2.5"/><g fill="#1F4A39"><circle cx="30" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><circle cx="30" cy="51" r="2"/><circle cx="9" cy="30" r="2"/></g><circle cx="30" cy="30" r="2.5" fill="#C79A3B"/></svg>
+      <svg class="mini" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#B02A17" stroke-width="2.5"/><g fill="#B02A17"><circle cx="30" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><circle cx="30" cy="51" r="2"/><circle cx="9" cy="30" r="2"/></g><circle cx="30" cy="30" r="2.5" fill="#C79A3B"/></svg>
     </div>
     <div class="card">
       <div class="ph"><img src="units-art/ws-am/felt-family.jpg" alt="وقت العائلة" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: الأهل</span></div>
       <div class="t">وقت العائلة</div>
-      <svg class="mini" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#0d6e6e" stroke-width="2.5"/><g fill="#1F4A39"><circle cx="30" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><circle cx="30" cy="51" r="2"/><circle cx="9" cy="30" r="2"/></g><circle cx="30" cy="30" r="2.5" fill="#C79A3B"/></svg>
+      <svg class="mini" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#B02A17" stroke-width="2.5"/><g fill="#B02A17"><circle cx="30" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><circle cx="30" cy="51" r="2"/><circle cx="9" cy="30" r="2"/></g><circle cx="30" cy="30" r="2.5" fill="#C79A3B"/></svg>
     </div>
     <div class="card">
       <div class="ph"><img src="units-art/ws-am/felt-nawm.jpg" alt="النوم" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: النوم</span></div>
       <div class="t">النوم</div>
-      <svg class="mini" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#0d6e6e" stroke-width="2.5"/><g fill="#1F4A39"><circle cx="30" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><circle cx="30" cy="51" r="2"/><circle cx="9" cy="30" r="2"/></g><circle cx="30" cy="30" r="2.5" fill="#C79A3B"/></svg>
+      <svg class="mini" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#B02A17" stroke-width="2.5"/><g fill="#B02A17"><circle cx="30" cy="9" r="2"/><circle cx="51" cy="30" r="2"/><circle cx="30" cy="51" r="2"/><circle cx="9" cy="30" r="2"/></g><circle cx="30" cy="30" r="2.5" fill="#C79A3B"/></svg>
     </div>
   </div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> لكلِّ وقتٍ في البيت عملُه؛ نعرف الساعة لننظّم يومنا في الخير. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#B02A17,#B02A17);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> لكلِّ وقتٍ في البيت عملُه؛ نعرف الساعة لننظّم يومنا في الخير. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · بطاقات أوقات اليوم — ركن المسكن</div>
 </div>
 </body>

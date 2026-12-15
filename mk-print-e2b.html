@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#0B6F69;--leaf:#20A596" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE;
+  --t1:#0B6F69;--t2:#0B6F69;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE;
   --sand:#b98a52;--sand-bg:#faf3e6;--city:#4d7d93;--city-bg:#eef4f7}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -34,7 +34,7 @@ body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
 .pan .say{text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:6px;line-height:1.7}
 h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:2px 0 12px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{border:2px dashed #9ab0b6;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:118px;justify-content:center}
+.card{border:2px dashed #B9ADA3;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:118px;justify-content:center}
 .card svg{width:56px;height:44px}
 .card .t{font-weight:700;font-size:13.5px;color:var(--ink);line-height:1.5}
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
@@ -47,12 +47,12 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:2px 0 12px;paddin
 @media print{.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. صفحة «لوحة التصنيف» تُطبع مرّة، وصفحة البطاقات تُقصّ على الخطّ المتقطّع.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><link rel="stylesheet" href="assets/lesson-v2/print-mk.css?v=m2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. صفحة «لوحة التصنيف» تُطبع مرّة، وصفحة البطاقات تُقصّ على الخطّ المتقطّع.</p><button class="go" onclick="print()">طباعة</button></div>
 
 <!-- ===== الصفحة 1: لوحة التصنيف ===== -->
-<div class="sheet">
+<div class="sheet" style="--z:1.7">
   <div class="hd">
     <div>
       <h1>تصنيفُ المساكن — باديةٌ وحَضَر</h1>
@@ -78,7 +78,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:2px 0 12px;paddin
 </div>
 
 <!-- ===== الصفحة 2: بطاقات المساكن ===== -->
-<div class="sheet">
+<div class="sheet" style="--z:1.7">
   <h2>بطاقاتُ المساكن — تُقصّ وتُصنَّف</h2>
   <div class="cards">
     <div class="card"><div class="ph"><img src="units-art/ws-am/khayma.jpg" alt="خيمة" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: خيمة</span></div><div class="t">خيمة</div></div>
@@ -89,7 +89,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:2px 0 12px;paddin
     <div class="card"><div class="ph"><img src="units-art/ws-am/shiqqa.jpg" alt="شقّة" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: شقّة</span></div><div class="t">شقّة</div></div>
   </div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> المسكن نعمةٌ من الله على اختلاف أنواعه، تستوجب الشكر. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#0B6F69,#0B6F69);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> المسكن نعمةٌ من الله على اختلاف أنواعه، تستوجب الشكر. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · بطاقات تصنيف — مساكن البادية والحَضَر</div>
 </div>
 </body>

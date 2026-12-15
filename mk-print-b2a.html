@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#1F4D33;--leaf:#3F8A5A" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+  --t1:#1F4D33;--t2:#1F4D33;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -25,7 +25,7 @@ body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
 .house-wrap svg{width:100%;max-width:420px;height:auto}
 h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:2px 0 12px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{border:2px dashed #9ab0b6;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:112px;justify-content:center}
+.card{border:2px dashed #B9ADA3;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:112px;justify-content:center}
 .card svg{width:44px;height:44px}
 .card .t{font-weight:700;font-size:13.5px;color:var(--ink);line-height:1.5}
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
@@ -38,12 +38,12 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:2px 0 12px;paddin
 @media print{.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. صفحة «بيت البرّ» تُطبع مرّة، وصفحة البطاقات تُقصّ على الخطّ المتقطّع.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><link rel="stylesheet" href="assets/lesson-v2/print-mk.css?v=m2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. صفحة «بيت البرّ» تُطبع مرّة، وصفحة البطاقات تُقصّ على الخطّ المتقطّع.</p><button class="go" onclick="print()">طباعة</button></div>
 
 <!-- ===== الصفحة 1: بيت البرّ ===== -->
-<div class="sheet">
+<div class="sheet" style="--z:1.7">
   <div class="hd">
     <div>
       <h1>أعمالُ برٍّ في بيتي</h1>
@@ -55,12 +55,12 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:2px 0 12px;paddin
 
   <div class="house-wrap">
     <svg viewBox="0 0 420 190" role="img" aria-label="بيتٌ بغرفٍ يُوضع فيها بطاقات البرّ">
-      <ellipse cx="210" cy="178" rx="150" ry="8" fill="#1F4A39" opacity=".08"/>
+      <ellipse cx="210" cy="178" rx="150" ry="8" fill="#1F4D33" opacity=".08"/>
       <path d="M70 70 l140 -46 140 46 z" fill="#C79A3B"/>
-      <rect x="86" y="70" width="248" height="100" fill="#0d6e6e"/>
-      <rect x="86" y="70" width="248" height="10" fill="#12857f"/>
+      <rect x="86" y="70" width="248" height="100" fill="#1F4D33"/>
+      <rect x="86" y="70" width="248" height="10" fill="#1F4D33"/>
       <!-- غرف فارغة لوضع البطاقات -->
-      <g fill="#eaf6f3" stroke="#1F4A39" stroke-width="2">
+      <g fill="#eaf6f3" stroke="#1F4D33" stroke-width="2">
         <rect x="100" y="90" width="66" height="34" rx="4"/>
         <rect x="177" y="90" width="66" height="34" rx="4"/>
         <rect x="254" y="90" width="66" height="34" rx="4"/>
@@ -76,7 +76,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:2px 0 12px;paddin
 </div>
 
 <!-- ===== الصفحة 2: بطاقات البرّ ===== -->
-<div class="sheet">
+<div class="sheet" style="--z:1.44">
   <h2>بطاقاتُ أعمالِ البرّ — تُقصّ وتُخلط</h2>
   <div class="cards">
     <div class="card"><div class="ph"><img src="units-art/ws-am/felt-birr.jpg" alt="أطيعُ والديّ وأبرُّهما" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: برّ الوالدين</span></div><div class="t">أطيعُ والديّ وأبرُّهما</div></div>
@@ -89,7 +89,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:2px 0 12px;paddin
     <div class="card"><div class="ph"><img src="units-art/ws-am/felt-salam.jpg" alt="أُلقي السلامَ بوجهٍ طلق" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: السلام</span></div><div class="t">أُلقي السلامَ بوجهٍ طلق</div></div>
     <div class="card"><div class="ph"><img src="units-art/ws-am/felt-muwasat.jpg" alt="أواسي المحزونَ وأُسكِته برفق" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: المواساة</span></div><div class="t">أواسي المحزونَ وأُسكِته برفق</div></div>
   </div>
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px"><b>الخلاصة:</b> نجعل المسكن موطنًا للبرّ والطاعة بفضل الله؛ فالأبرارُ في نعيم. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#1F4D33,#1F4D33);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px"><b>الخلاصة:</b> نجعل المسكن موطنًا للبرّ والطاعة بفضل الله؛ فالأبرارُ في نعيم. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · بطاقات أعمال البرّ في البيت</div>
 </div>
 </body>

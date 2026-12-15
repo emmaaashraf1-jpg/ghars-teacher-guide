@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#8F5A06;--leaf:#F7AE32" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+  --t1:#8F5A06;--t2:#8F5A06;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -23,18 +23,18 @@ body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
 .prompt{background:var(--cream);border:1px solid #ecd9a8;border-inline-start:5px solid var(--gold);border-radius:12px;padding:11px 15px;font-size:13.5px;line-height:1.9;color:var(--gold-d);margin-bottom:16px}
 h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.card{border:2px dashed #9ab0b6;border-radius:16px;padding:16px 10px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:9px;min-height:132px;justify-content:center}
+.card{border:2px dashed #B9ADA3;border-radius:16px;padding:16px 10px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:9px;min-height:132px;justify-content:center}
 .card svg{width:40px;height:40px}
 .card .w{font-family:var(--fd);font-weight:700;font-size:26px;color:var(--t1)}
 .card .s{font-size:11px;color:var(--gold-d);line-height:1.5}
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُقصّ بطاقاتُ الكلمة الطيّبة على الخطّ المتقطّع.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><link rel="stylesheet" href="assets/lesson-v2/print-mk.css?v=m2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُقصّ بطاقاتُ الكلمة الطيّبة على الخطّ المتقطّع.</p><button class="go" onclick="print()">طباعة</button></div>
 
-<div class="sheet">
+<div class="sheet" style="--z:1.5">
   <div class="hd">
     <div>
       <h1>الكلمةُ الطيّبة يسمعها السميع</h1>
@@ -47,7 +47,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 
   <h2>بطاقاتُ الكلمة الطيّبة</h2>
   <div class="cards">
-    <div class="card"><svg viewBox="0 0 48 48"><path d="M8 14 h32 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-20 l-8 6 v-6 h-4 a3 3 0 0 1 -3 -3 v-14 a3 3 0 0 1 3 -3z" fill="#dff0ec" stroke="#0d6e6e" stroke-width="2"/></svg><div class="w">شكرًا</div><div class="s">يسمعها السميع</div></div>
+    <div class="card"><svg viewBox="0 0 48 48"><path d="M8 14 h32 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-20 l-8 6 v-6 h-4 a3 3 0 0 1 -3 -3 v-14 a3 3 0 0 1 3 -3z" fill="#dff0ec" stroke="#8F5A06" stroke-width="2"/></svg><div class="w">شكرًا</div><div class="s">يسمعها السميع</div></div>
     <div class="card"><svg viewBox="0 0 48 48"><path d="M24 38 c-8 -6 -14 -11 -14 -18 a7 7 0 0 1 14 -2 a7 7 0 0 1 14 2 c0 7 -6 12 -14 18z" fill="#cf6f5f"/></svg><div class="w">أُحبّك</div><div class="s">يسمعها السميع</div></div>
     <div class="card"><svg viewBox="0 0 48 48"><path d="M8 14 h32 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-20 l-8 6 v-6 h-4 a3 3 0 0 1 -3 -3 v-14 a3 3 0 0 1 3 -3z" fill="#fbeecb" stroke="#C79A3B" stroke-width="2"/></svg><div class="w">مِن فضلك</div><div class="s">يسمعها السميع</div></div>
     <div class="card"><svg viewBox="0 0 48 48"><path d="M8 14 h32 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-20 l-8 6 v-6 h-4 a3 3 0 0 1 -3 -3 v-14 a3 3 0 0 1 3 -3z" fill="#e4eaf0" stroke="#4d7d93" stroke-width="2"/></svg><div class="w">عفوًا</div><div class="s">يسمعها السميع</div></div>
@@ -55,7 +55,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
     <div class="card"><svg viewBox="0 0 48 48"><g fill="none" stroke="#6a9c78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 26 l6 6 14 -16"/></g><circle cx="24" cy="24" r="20" fill="none" stroke="#6a9c78" stroke-width="2"/></svg><div class="w">سامحتُك</div><div class="s">يسمعها السميع</div></div>
   </div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px"><b>الخلاصة:</b> السميعُ يسمعُ كلَّ قولٍ؛ فلا أقولُ في بيتي إلا كلامًا طيّبًا. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#8F5A06,#8F5A06);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px"><b>الخلاصة:</b> السميعُ يسمعُ كلَّ قولٍ؛ فلا أقولُ في بيتي إلا كلامًا طيّبًا. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ركن المسكن</div>
 </div>
 </body>

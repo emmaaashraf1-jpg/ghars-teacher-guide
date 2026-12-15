@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#A23A22;--leaf:#F08A6C" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE;--night:#0e2a3a}
+  --t1:#A23A22;--t2:#A23A22;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE;--night:#0e2a3a}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -25,10 +25,10 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 .disc-wrap{display:grid;place-items:center;padding:4px 0 12px}
 .disc-wrap svg{width:100%;max-width:340px;height:auto}
 .tiles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:8px}
-.tile{width:78px;height:78px;border:2px dashed #9ab0b6;border-radius:12px;display:grid;place-items:center;background:#fff}
+.tile{width:78px;height:78px;border:2px dashed #B9ADA3;border-radius:12px;display:grid;place-items:center;background:#fff}
 .tile span{font-family:var(--fd);color:var(--t1);font-weight:700;font-size:30px}
 .cards{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:14px}
-.card{width:174px;border:2px dashed #9ab0b6;border-radius:14px;padding:12px 10px;text-align:center;background:#fff}
+.card{width:174px;border:2px dashed #B9ADA3;border-radius:14px;padding:12px 10px;text-align:center;background:#fff}
 .card .m{width:100%;height:110px}
 .card .nm{font-family:var(--fd);color:var(--t1);font-weight:700;font-size:16px;margin-top:6px}
 .card .ds{font-size:12px;color:var(--muted);margin-top:2px}
@@ -42,12 +42,12 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 @media print{.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. اقصصي الأرقام والبطاقات على الخطّ المتقطّع، ويركّبها الطفل في مواضعها.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><link rel="stylesheet" href="assets/lesson-v2/print-mk.css?v=m2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. اقصصي الأرقام والبطاقات على الخطّ المتقطّع، ويركّبها الطفل في مواضعها.</p><button class="go" onclick="print()">طباعة</button></div>
 
 <!-- ===== الصفحة 1: قرص الساعة القابل للتركيب ===== -->
-<div class="sheet">
+<div class="sheet" style="--z:1.24">
   <div class="hd">
     <div>
       <h1>قرصُ الساعة القابل للتركيب</h1>
@@ -59,7 +59,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 
   <div class="disc-wrap">
     <svg viewBox="0 0 300 300" role="img" aria-label="قرص ساعة بمواضع فارغة للأرقام والعقارب">
-      <circle cx="150" cy="150" r="140" fill="#f7fbfa" stroke="#0d6e6e" stroke-width="4"/>
+      <circle cx="150" cy="150" r="140" fill="#F7F3EE" stroke="#A23A22" stroke-width="4"/>
       <circle cx="150" cy="150" r="140" fill="none" stroke="#C79A3B" stroke-width="2"/>
       <!-- علامات الدقائق -->
       <g stroke="#c7d3d1" stroke-width="2">
@@ -67,17 +67,17 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
         <line x1="14" y1="150" x2="26" y2="150"/><line x1="274" y1="150" x2="286" y2="150"/>
       </g>
       <!-- مواضع الأرقام الفارغة (خط متقطّع) -->
-      <g fill="none" stroke="#9ab0b6" stroke-width="2" stroke-dasharray="3 4">
+      <g fill="none" stroke="#B9ADA3" stroke-width="2" stroke-dasharray="3 4">
         <circle cx="150" cy="40" r="17"/><circle cx="205" cy="55" r="17"/><circle cx="245" cy="95" r="17"/>
         <circle cx="260" cy="150" r="17"/><circle cx="245" cy="205" r="17"/><circle cx="205" cy="245" r="17"/>
         <circle cx="150" cy="260" r="17"/><circle cx="95" cy="245" r="17"/><circle cx="55" cy="205" r="17"/>
         <circle cx="40" cy="150" r="17"/><circle cx="55" cy="95" r="17"/><circle cx="95" cy="55" r="17"/>
       </g>
       <!-- عقربان مرجعيّان -->
-      <line x1="150" y1="150" x2="150" y2="88" stroke="#1F4A39" stroke-width="7" stroke-linecap="round"/>
+      <line x1="150" y1="150" x2="150" y2="88" stroke="#A23A22" stroke-width="7" stroke-linecap="round"/>
       <line x1="150" y1="150" x2="205" y2="178" stroke="#C79A3B" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="150" cy="150" r="9" fill="#0d6e6e"/>
-      <circle cx="150" cy="150" r="4" fill="#1F4A39"/>
+      <circle cx="150" cy="150" r="9" fill="#A23A22"/>
+      <circle cx="150" cy="150" r="4" fill="#A23A22"/>
     </svg>
   </div>
 
@@ -92,7 +92,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 </div>
 
 <!-- ===== الصفحة 2: بطاقات أوقات اليوم ===== -->
-<div class="sheet">
+<div class="sheet" style="--z:1.7">
   <h2>بطاقاتُ أوقات اليوم — يربط الطفل كلَّ وقتٍ بعملٍ في بيته</h2>
   <div class="cards">
     <div class="card">
@@ -113,7 +113,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
     </div>
   </div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px"><b>الخلاصة:</b> الوقت نعمةٌ ننظّم بها يومنا في المسكن ونعمره بعملٍ نافع؛ نعرف الساعة ونرتّب أوقات اليوم. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#A23A22,#A23A22);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:14px 0 6px"><b>الخلاصة:</b> الوقت نعمةٌ ننظّم بها يومنا في المسكن ونعمره بعملٍ نافع؛ نعرف الساعة ونرتّب أوقات اليوم. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · بطاقات أوقات اليوم — مركز الرياضيات · ركن المسكن</div>
 </div>
 </body>

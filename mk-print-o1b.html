@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#8F5A06;--leaf:#F7AE32" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+  --t1:#8F5A06;--t2:#8F5A06;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -27,18 +27,18 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 .pz .piece{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 16px}
 .pz .name{flex:0 0 34%;border-radius:16px 0 0 16px;color:#fff;font-family:var(--fd);font-weight:700;font-size:26px;position:relative}
 .pz .name::after{content:"";position:absolute;inset-inline-start:-13px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:inherit}
-.pz .mean{flex:1;border:2px dashed #9ab0b6;border-inline-start:0;border-radius:0 16px 16px 0;background:#fff;font-size:14px;line-height:1.8;color:var(--ink);position:relative}
-.pz .mean::before{content:"";position:absolute;inset-inline-end:calc(66% - 13px);top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:#fff;border:2px dashed #9ab0b6;border-inline-start:0;clip-path:inset(0 50% 0 0)}
+.pz .mean{flex:1;border:2px dashed #B9ADA3;border-inline-start:0;border-radius:0 16px 16px 0;background:#fff;font-size:14px;line-height:1.8;color:var(--ink);position:relative}
+.pz .mean::before{content:"";position:absolute;inset-inline-end:calc(66% - 13px);top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:#fff;border:2px dashed #B9ADA3;border-inline-start:0;clip-path:inset(0 50% 0 0)}
 .pz .mean b{color:var(--t1)}
-.rob{background:#4f8060}.som{background:#C79A3B}.mal{background:#0d6e6e}
+.rob{background:#4f8060}.som{background:#C79A3B}.mal{background:#8F5A06}
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُقصّ كلُّ بطاقةٍ نصفين (الاسم + معناه) ليطابقها الطفل باللون.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><link rel="stylesheet" href="assets/lesson-v2/print-mk.css?v=m2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُقصّ كلُّ بطاقةٍ نصفين (الاسم + معناه) ليطابقها الطفل باللون.</p><button class="go" onclick="print()">طباعة</button></div>
 
-<div class="sheet">
+<div class="sheet" style="--z:1.48">
   <div class="hd">
     <div>
       <h1>بِزلُ الأسماء الملوّن</h1>
@@ -65,7 +65,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
     </div>
   </div>
 
-<div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> أعرفُ ربي بأسمائه: الرّبُّ ربّاني، والصمدُ أقصده، والملكُ أعظّمه. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+<div style="background:linear-gradient(135deg,#8F5A06,#8F5A06);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> أعرفُ ربي بأسمائه: الرّبُّ ربّاني، والصمدُ أقصده، والملكُ أعظّمه. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ركن أدرك وأستمتع</div>
 </div>
 </body>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#585E18;--leaf:#CBD55A" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE;--soft:#f7fbfa}
+  --t1:#585E18;--t2:#585E18;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE;--soft:#F7F3EE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -24,11 +24,11 @@ body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
 h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:16px 0 11px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
 h2:first-of-type{margin-top:2px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.gl{border:2px dashed #9ab0b6;border-radius:12px;background:var(--soft);display:grid;place-items:center;height:80px;font-family:var(--fd);font-size:38px;color:var(--t1)}
+.gl{border:2px dashed #B9ADA3;border-radius:12px;background:var(--soft);display:grid;place-items:center;height:80px;font-family:var(--fd);font-size:38px;color:var(--t1)}
 .gl.hit{border-color:var(--gold);background:#fdf6e6;color:var(--gold-d)}
 .gl .circ{width:36px;height:36px;border:2px dashed #b9c6cc;border-radius:50%}
 .build{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.bcard{border:2px dashed #9ab0b6;border-radius:14px;padding:12px;text-align:center;background:#fff}
+.bcard{border:2px dashed #B9ADA3;border-radius:14px;padding:12px;text-align:center;background:#fff}
 .bcard .bt{font-family:var(--fd);font-weight:700;font-size:13.5px;color:var(--t2);margin-bottom:8px}
 .bcard svg{width:100%;height:96px}
 .match{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
@@ -37,15 +37,15 @@ h2:first-of-type{margin-top:2px}
 .mword .lbl{font-size:12px;color:var(--muted);margin-top:2px}
 .mword .pic{width:64px;height:64px;margin:2px auto 0}
 .mlink{font-size:26px;color:var(--gold);font-weight:700}
-.mbox{width:150px;height:118px;border:2px dashed #9ab0b6;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:13px;color:var(--muted);text-align:center;padding:8px}
+.mbox{width:150px;height:118px;border:2px dashed #B9ADA3;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:13px;color:var(--muted);text-align:center;padding:8px}
 .foot{margin-top:16px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُطبع نسخة لكل طفل.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><link rel="stylesheet" href="assets/lesson-v2/print-mk.css?v=m2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs let">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. تُطبع نسخة لكل طفل.</p><button class="go" onclick="print()">طباعة</button></div>
 
-<div class="sheet">
+<div class="sheet" style="--z:1.06">
   <div class="hd">
     <div>
       <h1>حرفُ الشِّين — تمييزٌ وبناءٌ ومطابقة</h1>
@@ -71,20 +71,20 @@ h2:first-of-type{margin-top:2px}
   <h2>٢) ابْنِ الشين وأضِفْ نقاطها الثلاث</h2>
   <div class="build">
     <div class="bcard"><div class="bt">جسمُ الشين</div>
-      <svg viewBox="0 0 150 96" role="img" aria-label="جسم حرف الشين بلا نقاط"><path transform="translate(18 32) scale(0.34)" d="M330 40 C334 94 286 94 284 48 C284 94 238 94 236 48 C238 112 232 160 124 160 C34 160 6 122 14 70" fill="none" stroke="#0d6e6e" stroke-width="23.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 150 96" role="img" aria-label="جسم حرف الشين بلا نقاط"><path transform="translate(18 32) scale(0.34)" d="M330 40 C334 94 286 94 284 48 C284 94 238 94 236 48 C238 112 232 160 124 160 C34 160 6 122 14 70" fill="none" stroke="#585E18" stroke-width="23.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <div class="bcard"><div class="bt">النقاطُ الثلاث</div>
       <svg viewBox="0 0 150 96" role="img" aria-label="ثلاث نقاط للشين"><circle cx="55" cy="30" r="8" fill="#C79A3B"/><circle cx="75" cy="20" r="8" fill="#C79A3B"/><circle cx="95" cy="30" r="8" fill="#C79A3B"/></svg>
     </div>
     <div class="bcard"><div class="bt">الشينُ كاملةً</div>
-      <svg viewBox="0 0 150 96" role="img" aria-label="حرف الشين كاملًا بنقاطه"><path transform="translate(18 32) scale(0.34)" d="M330 40 C334 94 286 94 284 48 C284 94 238 94 236 48 C238 112 232 160 124 160 C34 160 6 122 14 70" fill="none" stroke="#0d6e6e" stroke-width="23.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="103" cy="29" r="5.5" fill="#C79A3B"/><circle cx="115" cy="20" r="5.5" fill="#C79A3B"/><circle cx="127" cy="29" r="5.5" fill="#C79A3B"/></svg>
+      <svg viewBox="0 0 150 96" role="img" aria-label="حرف الشين كاملًا بنقاطه"><path transform="translate(18 32) scale(0.34)" d="M330 40 C334 94 286 94 284 48 C284 94 238 94 236 48 C238 112 232 160 124 160 C34 160 6 122 14 70" fill="none" stroke="#585E18" stroke-width="23.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="103" cy="29" r="5.5" fill="#C79A3B"/><circle cx="115" cy="20" r="5.5" fill="#C79A3B"/><circle cx="127" cy="29" r="5.5" fill="#C79A3B"/></svg>
     </div>
   </div>
 
   <h2>٣) طابِقِ الشين بكلمةٍ من المسكن</h2>
   <div class="match">
     <div class="mword">
-      <div class="pic"><svg viewBox="0 0 64 64" role="img" aria-label="شبّاك"><rect x="10" y="10" width="44" height="44" rx="3" fill="#0d6e6e"/><rect x="14" y="14" width="36" height="36" fill="#cfe7e4"/><line x1="32" y1="14" x2="32" y2="50" stroke="#0d6e6e" stroke-width="3"/><line x1="14" y1="32" x2="50" y2="32" stroke="#0d6e6e" stroke-width="3"/><rect x="8" y="52" width="48" height="5" rx="2" fill="#C79A3B"/></svg></div>
+      <div class="pic"><svg viewBox="0 0 64 64" role="img" aria-label="شبّاك"><rect x="10" y="10" width="44" height="44" rx="3" fill="#585E18"/><rect x="14" y="14" width="36" height="36" fill="#E3DBD2"/><line x1="32" y1="14" x2="32" y2="50" stroke="#585E18" stroke-width="3"/><line x1="14" y1="32" x2="50" y2="32" stroke="#585E18" stroke-width="3"/><rect x="8" y="52" width="48" height="5" rx="2" fill="#C79A3B"/></svg></div>
       <div class="w">شُبّاك</div>
       <div class="lbl">تبدأ بحرف…</div>
     </div>
@@ -92,7 +92,7 @@ h2:first-of-type{margin-top:2px}
     <div class="mbox">ألصِقْ حرفَ الشين هنا</div>
   </div>
 
-  <div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:18px 0 6px"><b>الخلاصة:</b> العربيةُ بابٌ لفهم القرآن؛ يميّز الطفل الشين ويبنيها بنقاطها الثلاث ويطابقها بكلمةٍ من المسكن. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+  <div style="background:linear-gradient(135deg,#585E18,#585E18);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:18px 0 6px"><b>الخلاصة:</b> العربيةُ بابٌ لفهم القرآن؛ يميّز الطفل الشين ويبنيها بنقاطها الثلاث ويطابقها بكلمةٍ من المسكن. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ركن أدرك وأستمتع</div>
 </div>
 </body>

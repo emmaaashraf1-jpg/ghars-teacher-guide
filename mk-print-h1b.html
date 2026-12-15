@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#B02A17;--leaf:#E23F22" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -10,7 +10,7 @@
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
 :root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;
-  --t1:#1F4A39;--t2:#0d6e6e;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+  --t1:#B02A17;--t2:#B02A17;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -22,7 +22,7 @@ body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
 .hd .logo{width:60px;height:60px;object-fit:contain;flex:0 0 auto}
 .prompt{background:var(--cream);border:1px solid #ecd9a8;border-inline-start:5px solid var(--gold);border-radius:12px;padding:11px 15px;font-size:13.5px;line-height:1.9;color:var(--gold-d);margin-bottom:16px}
 h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:16px 0 12px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
-.decomp{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;border:2px dashed #9ab0b6;border-radius:16px;padding:16px;background:#fff}
+.decomp{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;border:2px dashed #B9ADA3;border-radius:16px;padding:16px;background:#fff}
 .big15{font-family:var(--fd);font-weight:700;font-size:56px;color:var(--gold-d);line-height:1;background:var(--cream);border:2px solid #ecd9a8;border-radius:16px;padding:10px 22px}
 .eq{font-family:var(--fd);font-weight:700;font-size:22px;color:var(--t2)}
 .frame{display:grid;gap:5px}
@@ -36,7 +36,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:16px 0 12px;paddi
 .grp .cap{font-family:var(--fd);font-weight:700;font-size:14px;margin-top:7px}
 .grp.a .cap{color:var(--t2)}.grp.b .cap{color:var(--gold-d)}
 .qcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.q{border:2px dashed #9ab0b6;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:8px}
+.q{border:2px dashed #B9ADA3;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:8px}
 .q .qd{font-family:var(--fd);font-weight:700;font-size:30px;color:var(--t1);line-height:1}
 .q .qdots{display:grid;grid-template-columns:repeat(5,9px);gap:4px;justify-content:center}
 .q .qdots i{width:9px;height:9px;border-radius:50%;background:var(--t2);display:block}
@@ -44,11 +44,11 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:16px 0 12px;paddi
 .foot{margin-top:16px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0}}
 </style>
-</head>
-<body>
-<p class="tip">للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. لوحةُ التركيب تُطبع مرّة، وبطاقاتُ الكمية تُقصّ على الخطّ المتقطّع.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><link rel="stylesheet" href="assets/lesson-v2/print-mk.css?v=m2"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs">
+<div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. لوحةُ التركيب تُطبع مرّة، وبطاقاتُ الكمية تُقصّ على الخطّ المتقطّع.</p><button class="go" onclick="print()">طباعة</button></div>
 
-<div class="sheet">
+<div class="sheet" style="--z:1.44">
   <div class="hd">
     <div>
       <h1>العددُ ١٥ = عشرةٌ وخمسة</h1>
@@ -86,7 +86,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:16px 0 12px;paddi
     <div class="q"><div class="qd">١٦</div><div class="qdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cmp">بعد ١٥</div></div>
   </div>
 
-  <div style="background:linear-gradient(135deg,#1F4A39,#0d6e6e);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> نبني العدد ١٥ على أنه عشرةٌ وخمسة، ونستخدم الأعداد لتنظيم المسكن وعدّ أدواته دون عبثٍ أو إسراف. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
+  <div style="background:linear-gradient(135deg,#B02A17,#B02A17);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px"><b>الخلاصة:</b> نبني العدد ١٥ على أنه عشرةٌ وخمسة، ونستخدم الأعداد لتنظيم المسكن وعدّ أدواته دون عبثٍ أو إسراف. — <b>للمعلمة:</b> نشاطٌ تطبيقيٌّ بعد الدرس لمجموعةٍ صغيرة (٤–٦)، وثّقي استقلال الطفل دون تحويله إلى اختبار.</div>
   <div class="foot">دليل معلمة غرس القيم · نشاط تطبيقي — ركن أدرك وأستمتع · العدد خمسة عشر</div>
 </div>
 </body>
