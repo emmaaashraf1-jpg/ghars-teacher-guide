@@ -200,8 +200,8 @@ def t_takamul(seg):
                 p = re.search(r'<p class="mini">(.*?)</p>', c, re.S)
                 tip = f'<div class="tip">{badge("bulb")}<div><b>فكرة للربط السريع</b><p>{p.group(1) if p else ""}</p></div></div>'
             elif lbl(c) and 'class="ci"' not in c:  # «شريط اليوم» / «التكامل اليومي · اليوم…» بعد فكرة الربط
-                p = re.search(r'<div class="info">(.*?)</div>', c, re.S)
-                if p: day += f'<div class="tip">{badge("link")}<div><b>{strip(lbl(c))}</b><p>{p.group(1).strip()}</p></div></div>'
+                p = re.search(r'<div class="info">(.*?)</div>|<p class="mini">(.*?)</p>', c, re.S)
+                if p: day += f'<div class="tip">{badge("link")}<div><b>{strip(lbl(c))}</b><p>{(p[1] or p[2]).strip()}</p></div></div>'
         ib = ''
         if intro:
             x = intro.group(1); k, _, v = x.partition('=')

@@ -105,7 +105,7 @@ LESSONS=[
  *lisani(), *maharati(), *kitabi(),
 ]
 # كلمات قشرة الصفحة القديمة وحدها (عناوين أعمدة ووحدات)، لا محتوى
-SKIP=set('مادة المدة ورقة للطباعة المعنى ① ② ③ د الكبيرة المؤشر بيان المصطلح وبطاقةُ قولها'.split())
+SKIP=set('مادة المدة ورقة للطباعة المعنى ① ② ③ د الكبيرة المؤشر بيان المصطلح وبطاقةُ وبطاقة قولها'.split())
 if U['p']!='amn': LESSONS=UM.LESSONS
 OUT='assets/lesson-v2/' if U['p']=='amn' else tempfile.mkdtemp()+'/'; V='45' if U['p']=='amn' else U.get('v','46')
 rd=lambda p:open(p,encoding='utf-8').read()
@@ -119,7 +119,7 @@ def proto(L):
     h=rd(f'{d}/_boat/{k}.html'); shutil.rmtree(d)
     h=sub1(h,'</head>','<link rel="stylesheet" href="v2/guide.css?v=12"><link rel="stylesheet" href="v2/tabs.css?v=12"></head>')
     h,c=re.subn(r'<script src="motion\.js\?v=\d+" defer></script>','<script src="v2/guide.js?v=12"></script><script src="v2/motion.js?v=12" defer></script>',h); assert c==1
-    h,c=re.subn(r'(<section[^>]*class=")panel\b',r'\1panel v2',h); assert c==11,c
+    h,c=re.subn(r'(<section[^>]*class=")panel\b',r'\1panel v2',h); assert c==(11 if U['p']!='fam' else len(re.findall(r'class="panel[^"]*" id="p',rd(f'{HERE}/src/{L["f"]}.html')))),c
     return h
 h=rd('_boat/guide-v2.html')
 
@@ -206,7 +206,7 @@ for L in LESSONS:
     if L.get('alt'):  # لقاء بلا صورة نشاط يبقى كما هو في أصله
         h=re.sub(r'(<div class="imgwrap")(>[^<]{1,12}</div><div class="cap">مواضع الحرف<)',r'\1 style="font:400 40px/1.6 Amiri,serif;word-spacing:.1em"\2',h)   # أشكال الحرف بخطّ النسخ
         iw,ih=Image.open(f'assets/lesson-v2/act/{L["f"]}.webp').size
-        h=sub1(h,re.search(r'<img src="assets/cards/'+L['f']+r'-actful\.jpg"[^>]*>',h)[0],f'<div class="actim"><img src="assets/lesson-v2/act/{L["f"]}.webp?v={V}{L.get("iv","")}" width="{iw}" height="{ih}" alt="آلية تنفيذ النشاط المصاحب: {L["alt"]}" loading="lazy"/>'+''.join(f'<span aria-hidden="true" style="left:{x}%;top:{y}%;rotate:{r}deg{f";font-size:{z[0]}cqw" if z else ""}">{t}</span>' for x,y,r,t,*z in L['at'])+'</div>')
+        h=sub1(h,re.search(r'<img src="assets/cards/'+L.get('src',L['f'])+r'-actful\.jpg"[^>]*>',h)[0],f'<div class="actim"><img src="assets/lesson-v2/act/{L["f"]}.webp?v={V}{L.get("iv","")}" width="{iw}" height="{ih}" alt="آلية تنفيذ النشاط المصاحب: {L["alt"]}" loading="lazy"/>'+''.join(f'<span aria-hidden="true" style="left:{x}%;top:{y}%;rotate:{r}deg{f";font-size:{z[0]}cqw" if z else ""}">{t}</span>' for x,y,r,t,*z in L['at'])+'</div>')
     # كلّ مادّة في مسار اليوم وفي السابق/التالي بلون ورقتها
     def leaf(m):
         k=palette.norm(m[4].split('·')[-1]); assert k in palette.LEAF,k
@@ -239,3 +239,4 @@ for L in LESSONS:
 assert not LOST,LOST
 # ٣) لقاءات المركزين: صفحة واحدة لكلّ لقاء، بلا تبويبات
 if U['p']=='amn': import markaz; markaz.build(V,wr)
+elif hasattr(UM,'MARKAZ_PIC'): import markaz; markaz.build(V,wr,UM)
