@@ -6,6 +6,7 @@ def part(c):
     if 'rtop' in k: return f'<a class="go" href="{q1(c, "rules-th").get("href")}" target="_blank" rel="noopener">{txt(q1(c, "rlabel"))}{ARR}</a>'
     if 'idea' in k: return f'<p class="ld">{inner(c)}</p>'
     if 'ayah' in k: return f'<div class="ay"><small>{txt(q1(c, "lbl"))}</small><p>{txt(q1(c, "txt"))}</p></div>'
+    if 'sort' in k: return '<div class="us two srt">' + ''.join(f'<div class="u"><h4>{txt(x[0])}</h4><p>{txt(x[1])}</p></div>' for x in c) + '</div>'
     if 'gact-foot' in k: return ''.join(f'<a class="btn" href="{a.get("href")}" target="_blank" rel="noopener">{txt(a)}</a>' for a in c.xpath('.//a'))
     fl, nt, sf = q1(c, 'flow'), q1(c, 'tools-note'), q1(c, 'soft')
     if fl is not None: return t + '<ol class="fl">' + ''.join(f'<li>{inner(x).replace("<span class=" + chr(34) + "ph" + chr(34) + ">", "<b>").replace("</span>", "</b>")}</li>' for x in fl) + '</ol>'
@@ -45,7 +46,7 @@ def l_usage():
     p = panel('usage'); o = head(p) + note(q1(p, 'u-note')) + h3(txt(p.xpath('.//h3')[0])) + '<ol class="steps">'
     for x in q(p, 'u-card', 'div'):
         n, t = txt(x[0]).split(' ', 1); o += f'<li><i>{ar("①②③④".index(n) + 1)}</i><div><h4>{t}</h4><p>{inner(x[1])}</p></div></li>'
-    o += '</ol>'; G = q(p, 'u-card', 'a')
+    o += '</ol>' + ''.join(note(x) for x in q(p, 'u-note')[1:]); G = q(p, 'u-card', 'a')
     if G:  # أدلّة لوحات الجوخ
         h = p.xpath('./h3')[1]; o += h3(txt(h)) + f'<p class="ld">{inner(h.getnext())}</p><div class="lks">' + ''.join(f'<a href="{a.get("href")}" target="_blank" rel="noopener"><span><b>{re.sub("↗", "", txt(a[0])).strip()}</b><small>{txt(a[1])}</small></span>{ARR}</a>' for a in G) + '</div>'
     return o
@@ -59,14 +60,18 @@ def l_week():
     for d, a in enumerate(q(p, 'mpv-day'), 1):
         it = ''
         for x in q(a, 'mpv-tag'):
-            s = txt(x[-1]); n = txt(x)[:-len(s)].strip(); it += f'<li style="{col(by_name(n) or "maharati")}">{n}<small>{s}</small></li>'
+            s = txt(x[-1]) if len(x) and x[-1].tag == 'small' else ''; n = txt(x)[:len(txt(x)) - len(s)].strip(); it += f'<li style="{col(by_name(n) or "maharati")}">{n}{f"<small>{s}</small>" if s else ""}</li>'
         o += f'<button type="button" role="listitem" data-d="{d}"><i>{ar(d)}</i><span class="wt2"><small>{txt(q1(a,"mpv-medday"))}</small><b>{txt(q1(a,"mpv-theme"))}</b><em>{txt(q1(a,"mpv-aim"))}</em></span><ul>{it}</ul>{ARR}</button>'
     return o + '</div>' + note(q1(p, 'mpv-foot').xpath('./div')[0])
 def l_corners():
     p = panel('corners'); o = head(p); L2 = [txt(x) for x in q(p, 'mpv-leslbl')]; a = q1(p, 'mpv-btn')
-    o += ''.join(note(x.xpath('./div')[0]) for x in q(p, 'mpv-call')) + ''.join(f'<a class="go" href="{a.get("href")}" target="_blank" rel="noopener">{txt(a)}{ARR}</a>' for a in q(p, 'mpv-btn')) + h3(L2[0]) + '<div class="crn">'
+    o += ''.join(note(x.xpath('./div')[0]) for x in q(p, 'mpv-call')) + ''.join(f'<a class="go" href="{a.get("href")}" target="_blank" rel="noopener">{txt(a)}{ARR}</a>' for a in q(p, 'mpv-btn')) + h3(L2[0])
+    W = q(p, 'ark-day')
+    if W:  # المسكن: توزيع الأركان على الأيّام، وبعده أنواع الأركان
+        o += '<div class="wk wk2" role="list">' + ''.join(f'<button type="button" role="listitem" data-d="{d}"><i>{ar(d)}</i><span class="wt2"><small>{txt(q1(a, "ark-dn"))}</small><b>{txt(q1(a, "ark-dt"))}</b><em>{txt(q1(a, "ark-act"))}</em></span><ul>' + ''.join(f'<li>{txt(x)}</li>' for x in q(a, 'ark-chip')) + f'</ul>{ARR}</button>' for d, a in enumerate(W, 1)) + '</div>' + h3(L2[1])
+    o += '<div class="crn">'
     for x in q(p, 'mpv-gcard'): Q = x.xpath('.//p'); o += f'<div><h4>{txt(q1(x,"mpv-gh"))}</h4><p>{inner(Q[0])}</p><p class="tch">{inner(Q[1])}</p></div>'
-    o += '</div>' + h3(L2[1]) + '<ol class="steps">'
+    o += '</div>' + h3(L2[-1]) + '<ol class="steps">'
     for r in q(p, 'mpv-tbl')[0].xpath('.//tr')[1:]: n, t = txt(r[0]).split('·', 1); o += f'<li><i>{n.strip()}</i><div><h4>{t.strip()}</h4><p>{inner(r[1])}</p></div></li>'
     return o + '</ol>'
 def l_fitness():
@@ -82,3 +87,4 @@ def l_fitness():
         else: o += flow([e])
     return o
 PANX = {'usage': l_usage, 'manzooma': l_manzooma, 'week': l_week, 'corners': l_corners, 'fitness': l_fitness}
+if PX == 'mk': PANX.pop('fitness')  # بطاقات التمارين بصيغة «أنا مؤمن»

@@ -6,7 +6,8 @@ import lxml.html as L
 V = 'u9'  # بادئة خاصّة: sw.js يحفظ الأصول برقمها، وأرقام الدروس (1–45) محفوظة بمحتوى أقدم
 # وحدة أخرى: python -X utf8 tools/lesson-v2/unit.py ln (أو fam) — ما تختلف به في ln/unitpage.py
 UNITS = {'ln': dict(name='الليل والنهار', html='unit-layl-nahar.html', unit='layl-nahar', day='gq-layl-nahar-day', photo='layl', v='ln1'),
-         'fam': dict(name='نعمة العائلة', html='unit-family.html', unit='family', day='gq-family-day', photo='family', v='fam1')}
+         'fam': dict(name='نعمة العائلة', html='unit-family.html', unit='family', day='gq-family-day', photo='family', v='fam1'),
+         'mk': dict(name='نعمة المسكن', html='unit-maskan.html', unit='maskan', day='gq-maskan-day', photo='maskan', v='mk1')}
 PX = next((a for a in sys.argv[1:] if a in UNITS), 'amn'); CF = UNITS.get(PX); LN = CF is not None
 UNIT, HTML = (CF['name'], CF['html']) if LN else ('أنا مؤمن', 'unit-mumin.html')
 SRC, OUT = 'tools/lesson-v2/src/' + HTML, HTML
@@ -246,7 +247,7 @@ def p_lang():
         if 'u-grid' in cls(e):
             o += f'<div class="let" style="{col("lisani")}">'
             for x in e:
-                s = txt(x[0]); g = re.search(r'\((.)\)', s)[1]; o += f'<div><i lang="ar" aria-hidden="true">{g}</i><small>{s}</small><h4>{txt(x[1])}</h4><p>{inner(x[2])}</p></div>'
+                s = txt(x[0]); g = (re.search(r'\((.)\)', s) or re.search(r'\((..?)\)', txt(x[1])))[1]; o += f'<div><i lang="ar" aria-hidden="true">{g}</i><small>{s}</small><h4>{txt(x[1])}</h4><p>{inner(x[2])}</p>' + ''.join(L.tostring(y, encoding='unicode', with_tail=False) for y in x[3:]) + '</div>'
             o += '</div>'
         else: o += flow([e])
     return o
@@ -308,7 +309,7 @@ page = f'''<!DOCTYPE html>
 <nav class="rail" aria-label="أيّام الوحدة"><div class="ri">{rail}</div></nav>
 <nav class="mob" aria-label="تبويبات الوحدة"><div>{mob}</div></nav>
 <div class="shell"><aside class="side"><nav aria-label="تبويبات الوحدة">{side}</nav><div class="pg"><span></span><small></small></div></aside><main id="main">{body}</main></div>
-<section class="about"><p><b>{lead}</b> {more}</p><small>{act}</small></section>
+<section class="about"><p><b>{lead}</b>{'' if more.startswith('.') else ' '}{more}</p><small>{act}</small></section>
 <footer><p>وحدة {UNIT} · نادي غرس القيم للطفولة</p>{CREDIT}</footer>
 {''.join(sheets)}{TEACH}
 <button class="up" type="button" aria-label="العودة للأعلى"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
