@@ -217,7 +217,7 @@ for L in LESSONS:
     bd=g(r'class="c-badge">([^<]+)').replace('مادة: ','').split(' · ')
     # بندٌ بلا عنوان: يسقط إن كان مذكورًا في الشارة، وإلّا أُعطي عنوانه
     mt=dict(x.split(':',1) if ':' in x else ('التوقيت' if x.startswith('الفصل') else 'المجلس' if x.startswith('مجلس') else 'ترتيبه',x) for x in g(r'class="c-meta">([^<]+)').split(' · ') if x not in bd)
-    hl=re.search(r'<h1>(?:وحدة )?'+U['name']+r'(?: — ([^<]+?):?)?<br/>((?:[^<(]|\([^)]*\)(?=:| ·| و))+?)\s*(?:\(([^)]+)\))?</h1>',o)
+    hl=re.search(r'<h1>(?:وحدة )?'+U['name']+r'(?: — ([^<]+?):?)?<br/>((?:[^<(]|\([٠-٩]+\)|\([^)]*\)(?=:| ·| و| —))+?)\s*(?:\(((?![٠-٩]+\))[^)]+)\))?</h1>',o)
     for k in list(mt):
         if k.split()[0]=='اليوم' or (k+mt[k]).startswith(('المدة','ترتيبهالمدة')): mt.pop(k) # «موضعه» يذكر اليوم من جدول الوحدة، والقديم كان يخالفه
     h,c=re.subn(r'(<span class="tg"><i></i>)[^<]*( · )اللقاء [^<]+</span>',lambda m:m[1]+bd[0]+m[2]+' · '.join(x for x in hl.groups()[::2] if x and bd[0] not in x)+'</span>',h,count=1); assert c==1
