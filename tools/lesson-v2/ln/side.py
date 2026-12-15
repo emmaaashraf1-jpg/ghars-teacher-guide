@@ -1,13 +1,13 @@
 """الصفحات الجانبيّة لوحدة «الليل والنهار» بالتصميم المعتمد: python -X utf8 tools/lesson-v2/ln/side.py
-ونعمة العائلة: side.py fam (ومعها أدلّة الجوخ الأربعة)
+ونعمة العائلة: side.py fam (ومعها أدلّة الجوخ الأربعة) · ونعمة المسكن: side.py mk (أركان الأيام وحدها حتّى تُحوَّل بقيّة صفحاتها)
 النصوص تُقرأ من tools/lesson-v2/src (تُعدَّل هناك لا في الناتج)."""
 import re, sys, html, os
-FAM = 'fam' in sys.argv[1:]
+FAM, MK = 'fam' in sys.argv[1:], 'mk' in sys.argv[1:]
 import lxml.html as L
 sys.path.insert(0, 'tools/lesson-v2'); import palette
 # بادئة الملفّات، اسم الوحدة، صفحتها، صورة غلافها
-PX, UNIT, UPAGE, PH = ('family', 'نعمة العائلة', 'unit-family.html', 'family') if FAM else ('ln', 'وحدة الليل والنهار', 'unit-layl-nahar.html', 'layl')
-V = 'fam1' if FAM else 'ln1'; SRC = 'tools/lesson-v2/src/'
+PX, UNIT, UPAGE, PH = ('family', 'نعمة العائلة', 'unit-family.html', 'family') if FAM else ('mk', 'نعمة المسكن', 'unit-maskan.html', 'maskan') if MK else ('ln', 'وحدة الليل والنهار', 'unit-layl-nahar.html', 'layl')
+V = 'fam1' if FAM else 'mk1' if MK else 'ln1'; SRC = 'tools/lesson-v2/src/'
 PAL = {s[0]: (s[5], s[6], s[7]) for s in palette.SUB}
 q = lambda e, k: e.xpath(f'.//*[contains(concat(" ",normalize-space(@class)," ")," {k} ")]')
 q1 = lambda e, k: q(e, k)[0]
@@ -27,7 +27,7 @@ def write(f, s, gone=()):
     print(f, 'غاب:', sorted(miss), sorted(lost)); open(f, 'w', encoding='utf-8', newline='\n').write(s)
 CREDIT = re.search(r'<div class="gq-dev-credit">.*?</div>', open('amn-allamni-lesson1.html', encoding='utf-8').read(), re.S)[0]
 ARR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>'
-CSS = f'<link rel="stylesheet" href="assets/lesson-v2/subjects.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/side-ln.css?v=ln3">' + ('<link rel="stylesheet" href="assets/lesson-v2/side-fam.css?v=fam5">' if FAM else '')
+CSS = f'<link rel="stylesheet" href="assets/lesson-v2/subjects.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/hero/photo-unit.css?v={V}"><link rel="stylesheet" href="assets/lesson-v2/side-ln.css?v=ln3">' + ('<link rel="stylesheet" href="assets/lesson-v2/side-fam.css?v=fam5">' if FAM or MK else '')
 def page(f, title, h1, lead, chips, secs, kind, foot, nav=None, gone=()):
     """secs: [(id, نمط, محتوى)] · nav: [(id أو None لعنوان مجموعة, الاسم)]"""
     body = ''.join(f'<section class="sec" id="{i}"{f" style={chr(34)}{s}{chr(34)}" if s else ""}>{b}</section>' for i, s, b in secs)
@@ -48,6 +48,27 @@ us = lambda X, c='two': f'<div class="us {c}">' + ''.join(f'<div class="u"><h4>{
 nt = lambda t: f'<aside class="nt">{t}</aside>'
 after = lambda e, t: re.sub(rf'^<{t}>.*?</{t}>\s*', '', inner(e), flags=re.S)
 OLD = ('brand/hadarah-logo.png', f'units-art/unit-{"family" if FAM else "layl-nahar"}.jpg?v=13')
+
+# ── أركان الأيام الخمسة: تبويب لكلّ يوم، تصل إليه حزم الطباعة ln-print-d1..d5 ──
+b = load(PX + '-arkan-ayyam.html'); secs = []; nav = [(None, 'أيام الوحدة')]
+def corner(a):
+    D = [(txt(x[0]).rstrip(':'), after(x, 'b')) for x in a.xpath('./div')]; im = a.xpath('./img')[0]
+    return f'<div class="op" style="--k:{a.get("data-k")}"><img src="{im.get("src")}" alt="{im.get("alt")}" loading="lazy"><small>{txt(a.xpath("./small")[0])}</small><h4>{txt(a.xpath("./h3")[0])}</h4><p>{inner(q1(a, "desc"))}</p>' + ''.join(f'<h5>{h}</h5><p>{p}</p>' for h, p in D) + '</div>'
+def other(d):  # أنشطة اليوم المفصّلة التي لا أوراق طباعة لها، كلّ نشاط يُفتح وحده
+    if not q(d, 'other'): return ''
+    o = ''
+    for c in q1(d, 'other'):
+        e, h, sb = c.xpath('./small')[0], c.xpath('./h3')[0], q1(c, 'sb'); s3 = f'<summary><small>{txt(e)}</small><b>{txt(h)}</b><span>{txt(sb)}</span></summary>'
+        for x in (e, h, sb): x.drop_tree()
+        o += f'<details class="oth">{s3}<div class="cor">{inner(c)}</div></details>'
+    return f'<h3 class="h3">أنشطة أخرى لليوم</h3>{o}'
+for d in b.xpath('./section'):
+    i, n = d.get('id'), txt(d.xpath('./h2')[0]); A = d.xpath('./article'); pr = {a.xpath('./a')[0].get('href') for a in A}; assert len(pr) == 1
+    say, r, z = (re.sub(r'^([^:·]+?)\s*[:·]\s*', r'<b>\1:</b> ', txt(q1(d, k))) if q(d, k) else '' for k in ('say', 'rules', 'sum'))
+    secs.append((i, '', head(txt(q1(d, 't')), n, inner(q1(d, 'intro'))) + (f'<p class="dsay">{say}</p>' if say else '<i class="dsay"></i>') + f'<a class="btn dpr" href="{pr.pop()}" target="_blank" rel="noopener">طباعة حزمة {n}</a><div class="opts">' + ''.join(map(corner, A)) + f'</div>{nt(r)}{nt(z)}' + other(d))); nav.append((i, n))
+mr = q1(b, 'more'); nav += [(None, f'<a href="{mr.get("href")}">{txt(mr)}</a>')]
+page(PX + '-arkan-ayyam.html', f'أركان الأيام الخمسة · {UNIT} · غرس القيم', txt(b.xpath('./h1')[0]), txt(q1(b, 'name')) + '.', [txt(q1(b, 'time')), 'أعمار ٤–٦'], secs, 'tabs', f'أركان الأيام الخمسة · {UNIT} · نادي غرس القيم للطفولة', nav)
+if MK: sys.exit()
 
 # ── منظومة الوحدة ──
 if not FAM:
@@ -91,26 +112,6 @@ fin = b.xpath('.//*[@id="note-fin"]')[0]; t = txt(fin[0]).rstrip(':')
 secs.append(('note-fin', '', head(t, '', after(fin, 'strong').split('<ul')[0].strip()) + '<div class="nt"><ul>' + ''.join(f'<li>{inner(x)}</li>' for x in fin.xpath('./ul/li')) + '</ul></div>')); nav += [(None, 'راجعي قبل العرض'), ('note-fin', 'الملاءمة العقدية')]
 h = b.xpath('.//h1')[0]; h1, h2 = [x.strip() for x in re.split(r'<br\s*/?>', inner(h))]; m = [x.strip() for x in txt(q1(b, 'c-meta')).split(' · ')]
 page(PX + '-arkan-tatbiqiyya.html', f'الأركان التطبيقية · {UNIT} · لكل درس ركنان', h1, h2 + '.', m[:2], secs, 'tabs', f'الأركان التطبيقية · {UNIT} · نادي غرس القيم للطفولة', nav, OLD + ('شعار', 'نموذج', 'فكرة', 'الصفحة'))
-
-# ── أركان الأيام الخمسة: تبويب لكلّ يوم، تصل إليه حزم الطباعة ln-print-d1..d5 ──
-b = load(PX + '-arkan-ayyam.html'); secs = []; nav = [(None, 'أيام الوحدة')]
-def corner(a):
-    D = [(txt(x[0]).rstrip(':'), after(x, 'b')) for x in a.xpath('./div')]; im = a.xpath('./img')[0]
-    return f'<div class="op" style="--k:{a.get("data-k")}"><img src="{im.get("src")}" alt="{im.get("alt")}" loading="lazy"><small>{txt(a.xpath("./small")[0])}</small><h4>{txt(a.xpath("./h3")[0])}</h4><p>{inner(q1(a, "desc"))}</p>' + ''.join(f'<h5>{h}</h5><p>{p}</p>' for h, p in D) + '</div>'
-def other(d):  # أنشطة اليوم المفصّلة التي لا أوراق طباعة لها، كلّ نشاط يُفتح وحده
-    if not q(d, 'other'): return ''
-    o = ''
-    for c in q1(d, 'other'):
-        e, h, sb = c.xpath('./small')[0], c.xpath('./h3')[0], q1(c, 'sb'); s3 = f'<summary><small>{txt(e)}</small><b>{txt(h)}</b><span>{txt(sb)}</span></summary>'
-        for x in (e, h, sb): x.drop_tree()
-        o += f'<details class="oth">{s3}<div class="cor">{inner(c)}</div></details>'
-    return f'<h3 class="h3">أنشطة أخرى لليوم</h3>{o}'
-for d in b.xpath('./section'):
-    i, n = d.get('id'), txt(d.xpath('./h2')[0]); A = d.xpath('./article'); pr = {a.xpath('./a')[0].get('href') for a in A}; assert len(pr) == 1
-    say, r, z = (re.sub(r'^([^:·]+?)\s*[:·]\s*', r'<b>\1:</b> ', txt(q1(d, k))) if q(d, k) else '' for k in ('say', 'rules', 'sum'))
-    secs.append((i, '', head(txt(q1(d, 't')), n, inner(q1(d, 'intro'))) + (f'<p class="dsay">{say}</p>' if say else '<i class="dsay"></i>') + f'<a class="btn dpr" href="{pr.pop()}" target="_blank" rel="noopener">طباعة حزمة {n}</a><div class="opts">' + ''.join(map(corner, A)) + f'</div>{nt(r)}{nt(z)}' + other(d))); nav.append((i, n))
-mr = q1(b, 'more'); nav += [(None, f'<a href="{mr.get("href")}">{txt(mr)}</a>')]
-page(PX + '-arkan-ayyam.html', f'أركان الأيام الخمسة · {UNIT} · غرس القيم', txt(b.xpath('./h1')[0]), txt(q1(b, 'name')) + '.', [txt(q1(b, 'time')), 'أعمار ٤–٦'], secs, 'tabs', f'أركان الأيام الخمسة · {UNIT} · نادي غرس القيم للطفولة', nav)
 
 # ── برنامج الوحدة ──
 if not FAM:
