@@ -15,14 +15,23 @@ def grid(rows,xs=(68.5,30.4),ys=(29.4,49.2,69.2)): return [(x,y,0,t) for y,row i
 P6=('الله','الملائكة','الكتب','الرسل','اليوم<br>الآخر','القدر')
 # خانات لوحة الأركان المائلة في صورة «قال رسولي»، من اليمين
 PIL6=[(78.6-11.45*i,32.4+2.87*i,t) for i,t in enumerate(P6)]
-# «لساني عربي»: سلّة الحرف (فرديّ) وكراسي الأوامر (زوجيّ). الكلمات التي لا صورة لها بعد تظهر مكتوبة على بطاقتها
+# «لساني عربي»: سلّة الحرف (فرديّ) وقطار المواضع (زوجيّ). الكلمات التي لا صورة لها بعد تظهر مكتوبة على بطاقتها
 LET=[('النون','ن',()),('الراء','ر',()),('الفاء','ف',()),('الصاد','ص',()),('الحاء','ح',()),('الذال','ذ',())]
 px=lambda x,y,t,z:(x/14.48,y/10.86,0,t,z)
 NS=lambda t:f'<i class="ns">{t}</i>'   # حرف وكلمات للتعليم: خطّ نسخ بصورته المدرسيّة لا خطّ العناوين
+WAG=('البداية','الوسط','النهاية')
+# كلمات القطار وشكل الحرف كما يُكتب في كلمته: أوّلًا · وسطًا · آخرًا
+POS={'ن':('نَصَحَ قَنَعَ عَجَنَ','نـ ـنـ ـن'),'ر':('رَفَعَ عَرَضَ أَمَرَ','ر ـر ـر'),'ف':('فَتَحَ قَفَزَ وَقَفَ','فـ ـفـ ـف'),'ص':('صَعِدَ حَصَدَ نَقَصَ','صـ ـصـ ـص'),'ح':('حَضَرَ بَحَثَ نَجَحَ','حـ ـحـ ـح'),'ذ':('ذَهَبَ نَذَرَ أَخَذَ','ذ ـذ ـذ')}
+POS={c:(w.split(),x.split()) for c,(w,x) in POS.items()}
+def mark(w,k):
+    i=[m.start() for m in re.finditer('[ء-ي]',w)][k]; j=i+1
+    while j<len(w) and '\u064b'<=w[j]<='\u0652': j+=1
+    return w[:i]+'<b style="color:#B8401F">'+w[i:j]+'</b>'+w[j:]
 def lisani():
     for i,(n,c,ws) in enumerate(LET):
         yield dict(f=f'amn-lisani-lesson{2*i+1}',s='lisani',iv='.2' if c in 'رذ' else '',alt=f'سلّة حرف {n} وفي داخلها بطاقات كلماته، وخارجها صورتان لا تبدآن به',at=[px(970,{'ن':896,'ر':876,'ف':894,'ص':886,'ح':856,'ذ':898}[c],NS(c),6)]+[px(x,y-4,NS(w),4.2) for x,y,w in zip((1098,857,1098,857),(393,393,638,638),ws) if w])
-        yield dict(f=f'amn-lisani-lesson{2*i+2}',s='lisani',alt='أربعة كراسي، وأمامها بطاقتا أمرين متتاليين بينهما سهم',at=[px(1084,858,'نقف' if i%2 else 'نجلس',4.2),px(362,858,'نضع يدنا<br>'+('فوق رأسنا' if i%2 else 'على الأرض'),4)])
+        trio,sh=POS[c]
+        yield dict(f=f'amn-lisani-lesson{2*i+2}',s='lisani',iv='.3',alt='قطار المواضع: '+'، و'.join(f'{w} في عربة {p}' for w,p in zip(trio,WAG)),at=[o for k,(x,xl) in enumerate(((871,880),(543,542),(203,199))) for o in (px(x,424,NS(mark(trio[k],k)),5.6),px(x,536,WAG[k],2.5),px(xl,(617 if sh[k]=='ـح' else 636),NS(sh[k]),3.6))])
 # «مهاراتي»: تحت الكرات أرقامها من ٠، والعدّ من اليمين
 DG='٠١٢٣٤٥٦٧٨٩'
 def maharati():
@@ -194,6 +203,7 @@ for L in LESSONS:
     h=sub1(h,'onclick="event.preventDefault();var h=this.href;',"onclick=\"event.preventDefault();var h=this.href;try{localStorage.setItem('%s','%s')}catch(e){}"%(U['key'],re.search(re.escape(U['page'])+r'#d(\d+)',h)[1]))
     # صورة النشاط المعتمدة: إضاءة أهدأ، وأسماء الأركان نصّ فوق البطاقات لا جزء من الصورة
     if L.get('alt'):  # لقاء بلا صورة نشاط يبقى كما هو في أصله
+        h=re.sub(r'(<div class="imgwrap")(>[^<]{1,12}</div><div class="cap">مواضع الحرف<)',r'\1 style="font:400 40px/1.6 Amiri,serif;word-spacing:.1em"\2',h)   # أشكال الحرف بخطّ النسخ
         iw,ih=Image.open(f'assets/lesson-v2/act/{L["f"]}.webp').size
         h=sub1(h,re.search(r'<img src="assets/cards/'+L['f']+r'-actful\.jpg"[^>]*>',h)[0],f'<div class="actim"><img src="assets/lesson-v2/act/{L["f"]}.webp?v={V}{L.get("iv","")}" width="{iw}" height="{ih}" alt="آلية تنفيذ النشاط المصاحب: {L["alt"]}" loading="lazy"/>'+''.join(f'<span aria-hidden="true" style="left:{x}%;top:{y}%;rotate:{r}deg{f";font-size:{z[0]}cqw" if z else ""}">{t}</span>' for x,y,r,t,*z in L['at'])+'</div>')
     # كلّ مادّة في مسار اليوم وفي السابق/التالي بلون ورقتها

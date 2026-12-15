@@ -1,7 +1,7 @@
 """صور أنشطة «لساني عربي» (١٢ لقاءً كانت تتشارك صورتين لا صلة لهما بالحرف):
 - الفرديّة «التعرّف على الحرف»: سلّة الحرف، وفي داخلها صور كلماته الأربع، وخارجها صورتان لا تبدآن به.
-- الزوجيّة «مواضع الحرف»: الكراسي وبطاقتا الأمرين المتتاليين (نشاطها واحد).
-الحرف والأوامر نصّ فوق الصورة في build.py. «-» = لا صورة للكلمة بعد، وتظهر مكتوبة."""
+- الزوجيّة «مواضع الحرف»: قطار المواضع بثلاث عربات، في كلّ عربة بطاقة كلمة ولوحة شكل الحرف (صورة واحدة للستّة).
+الحرف والكلمات نصّ فوق الصورة في build.py. «-» = لا صورة للكلمة بعد، وتظهر مكتوبة."""
 import numpy as np
 from PIL import Image
 A='assets/lesson-v2/act/'; W='assets/lesson-v2/words/'
@@ -18,4 +18,4 @@ for i,(ins,out) in enumerate(B):
     im=Image.open(A+'base/letter-basket.webp').convert('RGB')
     for x,y,n,w in [*zip((1098,857,1098,857),(393,393,638,638),ins.split(),(196,)*4),*zip((436,194),(553,553),out.split(),(188,188))]:
         if n!='-': im.paste(word(n,w),(x-w//2,y-w//2))
-    save(im,2*i+1); save(Image.open(A+'base/command-chairs.webp').convert('RGB'),2*i+2)
+    save(im,2*i+1); save(Image.open(A+'base/letter-train.webp').convert('RGB'),2*i+2)
