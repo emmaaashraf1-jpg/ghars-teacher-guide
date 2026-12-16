@@ -94,4 +94,4 @@ if PX == 'am':  # صياغتها كـ«أنا مؤمن» إلّا خريطة ا�
     def sheet(p): return sheet0(p)
     def pic_of(k):
         k = k[3:]; D = 'assets/lesson-v2/unit/am/'; s = re.sub(r'-lesson\w+$', '', k)
-        return next(D + n + '.webp' for n in (k, s, 'unit') if os.path.exists(D + n + '.webp'))
+        return next(D + n + '.webp' + '?v=2' * (n == 'adab-lesson3') for n in (k, s, 'unit') if os.path.exists(D + n + '.webp'))

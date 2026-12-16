@@ -108,7 +108,7 @@ LESSONS=[
 SKIP=set('مادة المدة ورقة للطباعة المعنى ① ② ③ د الكبيرة المؤشر بيان المصطلح وبطاقةُ وبطاقة قولها'.split())
 if U['p']!='amn': LESSONS=UM.LESSONS
 # صور رُفعت فيها النصوص الشرعيّة على حامل (acts_raise.py): لاحقة تُجدّد الصورة في المتصفّح
-RAISED={'kitabi-lesson3','am-ohb-lesson4','am-ohb-lesson6','am-ohb-lesson8','amn-allamni-lesson5','amn-rasuli-lesson2','amn-rasuli-lesson4','ln-ohb-lesson1','ln-ohb-lesson2','ln-rasuli-lesson1','ln-adab-lesson1','mk-kitabi-lesson3','mk-kitabi-lesson4','mk-ohb-lesson1','mk-ohb-lesson2',*(f'am-rasuli-lesson{i}' for i in(1,2,3)),*(f'amn-kitabi-lesson{i}' for i in(4,5,6,7,8,10))}
+RAISED={'kitabi-lesson3','qal-rasuli-lesson2','am-ohb-lesson4','am-ohb-lesson6','am-ohb-lesson8','amn-allamni-lesson5','amn-rasuli-lesson2','amn-rasuli-lesson4','ln-ohb-lesson1','ln-ohb-lesson2','ln-rasuli-lesson1','ln-adab-lesson1','mk-kitabi-lesson3','mk-kitabi-lesson4','mk-ohb-lesson1','mk-ohb-lesson2',*(f'am-rasuli-lesson{i}' for i in(1,2,3)),*(f'amn-kitabi-lesson{i}' for i in(4,5,6,7,8,10))}
 for l in LESSONS:
     if l['f'] in RAISED: l['iv']='d'
 OUT='assets/lesson-v2/' if U['p']=='amn' else tempfile.mkdtemp()+'/'; V='45' if U['p']=='amn' else U.get('v','46b')
