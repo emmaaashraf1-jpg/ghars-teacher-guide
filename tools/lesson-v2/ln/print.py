@@ -1,6 +1,7 @@
 """بطاقات وحدة «الليل والنهار» وأوراق طباعتها بالتصميم المعتمد: python -X utf8 tools/lesson-v2/ln/print.py
 وبطاقات «نعمة العائلة» بالبناء نفسه: python -X utf8 tools/lesson-v2/ln/print.py fam
 وبطاقات «نعمة المسكن» كالعائلة: python -X utf8 tools/lesson-v2/ln/print.py mk [بادئة الناتج للمعاينة]
+وبطاقات «أنا مخلوق»: python -X utf8 tools/lesson-v2/ln/print.py am
 النصوص تُقرأ من src/cards (تُعدَّل هناك لا في الناتج). البطاقات تُبنى على ورقة A4 كبطاقات «أنا مؤمن»،
 وأوراق الأركان تبقى ببنائها ومقاساتها، وتُلبَس print-ln.css فوق تنسيقها."""
 import re, sys, glob, html, os, json
@@ -9,7 +10,7 @@ sys.path.insert(0, 'tools/lesson-v2'); import palette
 V = 'n1'; SRC = 'tools/lesson-v2/src/cards/'
 NAME = {s[0]: s[1] for s in palette.SUB}; NAME['ohb'] = 'أحبك ربي'
 COL = {s[0]: (s[5], s[6]) for s in palette.SUB}
-MK = sys.argv[1:2] == ['mk']; FAM = MK or sys.argv[1:2] == ['fam']; UNIT = 'نعمة المسكن' if MK else 'نعمة العائلة' if FAM else 'الليل والنهار'; OUT = (sys.argv[2:] + [''])[0]  # المسكن يلبس تنسيق العائلة نفسه
+MK = sys.argv[1:2] == ['mk']; AM = sys.argv[1:2] == ['am']; FAM = MK or AM or sys.argv[1:2] == ['fam']; UNIT = 'نعمة المسكن' if MK else 'أنا مخلوق كرّمني الله' if AM else 'نعمة العائلة' if FAM else 'الليل والنهار'; OUT = (sys.argv[2:] + [''])[0]  # المسكن يلبس تنسيق العائلة نفسه
 CSS = ''.join(f'<link rel="stylesheet" href="assets/lesson-v2/{c}.css?v={v}">' for c, v in [('print', V), ('print-ln', V)] + [('print-fam', 'f2')]*FAM + [('print-mk', 'm2')]*MK)
 root = lambda s: f'--act:{COL[s][0]};--leaf:{COL[s][1]}'
 LOGO = '<img src="brand/logo-ghars.webp" alt="">'
@@ -39,19 +40,21 @@ def grid(cells, rows, cls=''):
         g = cells[k:k+n]; r = -(-len(g)//2) if len(cells) > n and k else rows
         g += [f'<div class="c e">{LOGO}</div>']*(r*2-len(g)); o.append((cls, f'<div class="grid g{r}" style="--r:{r}">{"".join(g)}</div>'))
     return o
-sub_of = lambda f: {'family': 'allamni', 'qal': 'rasuli'}.get(k := re.match(r'(?:ln-|mk-)?(\w+)-', f)[1].split('-')[0], k)
+sub_of = lambda f: {'family': 'allamni', 'qal': 'rasuli'}.get(k := re.match(r'(?:ln-|mk-|am-)?(\w+)-', f)[1].split('-')[0], k)
 two = lambda b, k: ('duo', ''.join(f'<article class="{"no" if "no" in c.get("class") or "bad" in c.get("class") else ""}"><h2>{c.text.strip()}</h2><p>{txt(c[0])}</p></article>' for c in q(b, k)))
 def keypage(b):
     k = q(b, 'keypage')[0]; return ('key', f'<h2>{txt(k.xpath("./h2")[0])}</h2><p class="ld">{txt(k.xpath("./p")[0])}</p>' + ''.join(f'<h3>{txt(q(c, "kcat")[0])}</h3><p class="kl">{txt(q(c, "klist")[0])}</p>' for c in q(k, 'kcol')))
-CARDS = glob.glob(SRC + 'mk-*cards.html') if MK else [x for x in glob.glob(SRC + '*cards.html') if not re.match(r'(ln|amn|mk|am|surah)-', os.path.basename(x))] if FAM else glob.glob(SRC + 'ln-*cards.html')
+CARDS = glob.glob(SRC + 'mk-*cards.html') if MK else glob.glob(SRC + 'am-*cards.html') if AM else [x for x in glob.glob(SRC + '*cards.html') if not re.match(r'(ln|amn|mk|am|surah)-', os.path.basename(x))] if FAM else glob.glob(SRC + 'ln-*cards.html')
 for f in sorted(map(os.path.basename, CARDS)):
     s, b = load(f); sub = sub_of(f); hd = q(b, 'head')[0]; h1, p = inner(hd.xpath('.//h1')[0]), inner(hd.xpath('.//p')[0]); btn = txt(q(b, 'printbtn')[0]); extra = ''
     if q(b, 'fcard'):   # بطاقات العرض: صورة كبيرة، بطاقتان في الورقة
         C = []
         for c in q(b, 'fcard'):
-            i = q(c, 'pic')[0].xpath('.//img'); i = f'<img src="{i[0].get("src")}" alt="{i[0].get("alt")}">' if i else f'<div class="lp">{txt(q(c, "letterpic")[0])}</div>'; g, t = txt(q(c, 'corner-badge')[0]), txt(q(c, 'lbl')[0])
-            C.append(f'<article>{i}<h2>{"" if bare(g) == bare(t) else f"<small>{g}</small>"}{t}</h2><p>{inner(q(c, "sub")[0])}</p></article>')
-        S = [('', f'<div class="fc n{len(C[k:k+2])}{" one" if FAM and len(C) == 1 or MK and len(C[k:k+2]) == 1 else ""}">{"".join(C[k:k+2])}</div>') for k in range(0, len(C), 2)]
+            i = q(c, 'pic')[0].xpath('.//img'); i = f'<img src="{i[0].get("src")}" alt="{i[0].get("alt")}"{' style="object-fit:contain"' if AM and re.search(r"sura-qalb|ws-am/(nabat|zahra|thamra|raghif|qamh)", i[0].get("src")) else ""}>' if i else f'<div class="lp">{txt(q(c, "letterpic")[0])}</div>'; g, p0 = ' '.join(map(txt, q(c, 'corner-badge') + q(c, 'num'))), inner(q(c, 'sub')[0])
+            if q(c, 'lbl'): t = txt(q(c, 'lbl')[0])
+            else: t, p0 = p0.split(' — ', 1)  # بطاقات مراحل الخلق: الاسم أوّل الجملة
+            C.append(f'<article>{i}<h2>{"" if bare(g) in (bare(t), "") else f"<small>{g}</small>"}{t}</h2><p>{p0}</p></article>')
+        S = [('', f'<div class="fc n{len(C[k:k+2])}{" one" if FAM and len(C) == 1 or (MK or AM) and len(C[k:k+2]) == 1 else ""}">{"".join(C[k:k+2])}</div>') for k in range(0, len(C), 2)]; extra = ''.join(f'<p>{inner(x)}</p>' for x in q(b, 'note'))
     elif q(b, 'pc-num') or q(b, 's-num'):   # خطوات مرقّمة، ثمّ بطاقتان كبيرتان
         d = bool(q(b, 'pc-num')); C = [f'<article class="c"><span class="n">{txt(q(c, "pc-num" if d else "s-num")[0])}</span><h2>{txt(q(c, "dc-text" if d else "s-t")[0])}</h2>' + ('' if d else f'<p>{txt(q(c, "s-d")[0])}</p>') + '</article>' for c in q(b, 'dcard' if d else 'scard')]
         S = grid(C, len(C)//2, 'st') + [two(b, 'rcard' if d else 'ccard')]; extra = ''.join(f'<p>{txt(x)}</p>' for x in q(b, 'sec'))
@@ -92,12 +95,13 @@ for f in sorted(map(os.path.basename, CARDS)):
     page(f, sub, h1, p, btn, S, extra)
 # علوم السورة: كبطاقات سورة النازعات المعتمدة
 if MK: page = lambda *a: None  # علوم الانفطار بُنيت مع العائلة
-f = f'surah-ulum-{"infitar" if FAM else "fajr"}-cards.html'; s, b = load(f); s = s[s.index('<body>'):]
+f = f'surah-ulum-{"naba" if AM else "infitar" if FAM else "fajr"}-cards.html'; s, b = load(f); s = s[s.index('<body>'):]
 board = s[s.index('<div class="bc-top">'):s.index('<div class="sec"><b>٢)')].rstrip().removesuffix('</div>').replace('<div class="bc-quote">”</div>', '').replace('class="t"', 'class="vt"').replace('class="a"', 'class="va"')
 T, A = [[(txt(q(x, 'b')[0]), txt(q(x, 'cap')[0])) for x in q(b, 'mcard') if c in x.get('class')] for c in ('title', 'ans')]; assert len(T) == len(A) == 4
 card = lambda i, c, x: f'<div class="a4"><div class="p ls q q{i} {c}"><h2{" class=num" if x[0].isdigit() else " class=w2" if " " in x[0] else ""}><small>{x[1]}</small>{x[0]}</h2></div></div>'
 hd = q(b, 'head')[0]
 page(f, 'kitabi', inner(hd.xpath('.//h1')[0]), inner(hd.xpath('.//p')[0]), 'طباعة البطاقات', [('ls bd', board + '</div></div><div class="two"><div>' + ''.join(card(i, 'tt', T[i]) + card(i, 'an', A[i]) for i in range(4)))], f'<p>{inner(q(b, "hint")[0])}</p><style>@page{{size:A4 landscape!important}}</style>')
+if AM: sys.exit('تمّت بطاقات «أنا مخلوق»')  # أوراق الأركان تُضاف في خطوتها
 # أوراق الأركان وأوراق العمل: البناء نفسه، وتنسيق الوحدة الجديد فوقه
 SUBP = dict(a='allamni', k='kitabi', l='lisani', o='ohb', r='rasuli', m='maharati', d_='adab', p='allamni', d='allamni', aqmar='allamni', faida='allamni', shajara='kitabi', mizan='kitabi')
 def psub(f):
