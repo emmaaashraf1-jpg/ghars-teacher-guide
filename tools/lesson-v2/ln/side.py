@@ -65,7 +65,7 @@ def other(d):  # أنشطة اليوم المفصّلة التي لا أوراق
 for d in b.xpath('./section'):
     i, n = d.get('id'), txt(d.xpath('./h2')[0]); A = d.xpath('./article'); pr = {a.xpath('./a')[0].get('href') for a in A}; assert len(pr) == 1
     say, r, z = (re.sub(r'^([^:·]+?)\s*[:·]\s*', r'<b>\1:</b> ', txt(q1(d, k))) if q(d, k) else '' for k in ('say', 'rules', 'sum'))
-    secs.append((i, '', head(txt(q1(d, 't')), n, inner(q1(d, 'intro'))) + (f'<p class="dsay">{say}</p>' if say else '<i class="dsay"></i>') + f'<a class="btn dpr" href="{pr.pop()}" target="_blank" rel="noopener">طباعة حزمة {n}</a><div class="opts">' + ''.join(map(corner, A)) + f'</div>{nt(r)}{nt(z)}' + other(d))); nav.append((i, n))
+    secs.append((i, '', head(txt(q1(d, 't')), n, inner(q1(d, 'intro'))) + (f'<p class="dsay">{say}</p>' if say else '<i class="dsay"></i>') + f'<a class="btn dpr" href="{pr.pop()}" target="_blank" rel="noopener">طباعة حزمة {n}</a><div class="opts">' + ''.join(map(corner, A)) + f'</div>{nt(r)}{nt(z)}' + ''.join(nt(inner(x)) for x in q(d, 'warn')) + other(d))); nav.append((i, n))
 mr = q1(b, 'more'); nav += [(None, f'<a href="{mr.get("href")}">{txt(mr)}</a>')]
 page(PX + '-arkan-ayyam.html', f'أركان الأيام الخمسة · {UNIT} · غرس القيم', txt(b.xpath('./h1')[0]), txt(q1(b, 'name')) + '.', [txt(q1(b, 'time')), 'أعمار ٤–٦'], secs, 'tabs', f'أركان الأيام الخمسة · {UNIT} · نادي غرس القيم للطفولة', nav)
 
