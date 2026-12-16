@@ -94,17 +94,17 @@ def body(o,L,V):
     act='' if old and 'at' not in L else head('النشاط بلمحة','النشاط المصاحب')+f'<figure class="actful-impl{"" if "at" in L else " tr"}"><figcaption>آليّةُ التنفيذ بلمحة — هكذا يُهيَّأ النشاط</figcaption>{fig}</figure>'
     bk=next((k for k in cards if k.startswith('لوحةُ')),None)
     if bk:
-        b=cards[bk]; hint=re.search(r'<div[^>]*>([^<]+)</div>',b)[1]; rows=re.findall(r'(?s)<div style="border:1px.*?(?=<div style="border:1px|$)',b); assert len(rows)==6
-        cell=[]
-        for r in rows:
+        b=cards[bk]; snd=re.findall(r'(?s)<div[^>]*>([^<>]+)</div><audio[^>]*>(.*?)</audio>',b); hint=re.search(r'<div[^>]*>([^<]+)</div>',b)[1]; rows=re.findall(r'(?s)<div style="border:1px.*?(?=<div style="border:1px|$)',b); assert len(rows)==6
+        cell=[f'<li><b>{t}</b><audio controls preload="none" aria-label="{t}" style="flex:1;min-width:0;height:44px">{q}</audio></li>' for t,q in snd]; assert len(cell) in (0,6)
+        for r in rows if not snd else ():
             t=[x.strip() for x in re.findall(r'>([^<>]+)<',r) if x.strip()]
             cell.append(f'<li><span class="ns big">{t[0]}</span><b>{t[1]}</b><span class="ns">{t[2]}</span></li>' if len(t)==3 else f'<li><b>{t[0]}</b><span class="ns shp">'+' · '.join(f'<i>{x}</i>' for x in t[1].split(' · '))+'</span></li>')
         act+=f'<div class="mk-board"><h3>{bk}</h3><p>{hint}</p><ul>{"".join(cell)}</ul></div>'
     # ٥) التقويم بأنواعه، ثمّ الرصد ومعياره
     ev=re.findall(r'(?s)<strong>([^<]+)</strong>\s*(.*?)(?=<br>|$)',chips['التقويم']); assert old or len(ev)==4
     dl=lambda rows,c:f'<dl class="mk-dl {c}">'+''.join(f'<div><dt>{a}</dt><dd>{say(b)}</dd></div>' for a,b in rows)+'</dl>'
-    ind=lis(cards['المؤشّرات والتوثيق']); crit=[re.fullmatch(r'(?s)<b>(.*?)</b>\s*(.*)',x).groups() for x in ind if x.startswith('<b>')]; assert len(crit)==1
-    evs=head('التقويم','مؤشر النجاح والتقويم')+(f'<p class="mk-ev">{chips["التقويم"]}</p>' if len(ev)!=4 else dl(ev,'q4'))+'<div class="mk-ind"><h3>المؤشّرات والتوثيق</h3><ul>'+''.join(f'<li>{x}</li>' for x in ind if not x.startswith('<b>'))+f'</ul><p class="mk-crit"><b>{crit[0][0]}</b> {crit[0][1]}</p></div>'
+    ind=lis(cards['المؤشّرات والتوثيق']); crit=[re.fullmatch(r'(?s)<b>(.*?)</b>\s*(.*)',x).groups() for x in ind if x.startswith('<b>')][-1:]; assert len(crit)==1 and ind[-1].startswith('<b>')   # المعيار آخر سطر
+    evs=head('التقويم','مؤشر النجاح والتقويم')+(f'<p class="mk-ev">{chips["التقويم"]}</p>' if len(ev)!=4 else dl(ev,'q4'))+'<div class="mk-ind"><h3>المؤشّرات والتوثيق</h3><ul>'+''.join(f'<li>{x}</li>' for x in ind[:-1])+f'</ul><p class="mk-crit"><b>{crit[0][0]}</b> {crit[0][1]}</p></div>'
     # ٦) التمايز والتنبيه
     df=[re.fullmatch(r'(?s)<b>(.*?)</b>\s*(.*)',x).groups() for x in lis(cards['التمايز حسب حاجة الطفل'])]; assert len(df)==(4 if old else 5)
     note=re.search(r'(?s)</section>\s*<div class="mc-note"><strong>([^<]+)</strong>\s*(.*?)</div>',o).groups()
@@ -146,7 +146,7 @@ def build(V,wr,UM=None):
         hero=h[h.index('<header class="hero">'):h.index('<nav class="tabs-m"')]
         hero=re.sub(r'(?s)<video.*?</video>',hv,hero)
         hero=re.sub(r'(<span class="tg"><i></i>)[^<]*',lambda m:m[1]+bd[0]+' · '+(ttl[1] or bd[1]),hero,count=1)
-        hero=re.sub(r'(?s)(<h1>).*?(</h1>)\s*<p>.*?</p>',lambda m:m[1]+ttl[2]+m[2]+'\n  <p'+(' class="ns"' if L['n']=='1' and 'lugha' in L['f'] else '')+f'>{ttl[3]}</p>' if ttl[3] else m[1]+ttl[2]+m[2],hero,count=1)
+        hero=re.sub(r'(?s)(<h1>).*?(</h1>)\s*<p>.*?</p>',lambda m:m[1]+ttl[2]+m[2]+'\n  <p'+(' class="ns"' if L['n']=='1' and 'lugha' in L['f'] and (not UM or OLD) else '')+f'>{ttl[3]}</p>' if ttl[3] else m[1]+ttl[2]+m[2],hero,count=1)
         mt=[q.split(':',1) for q in g(r'class="c-meta">([^<]+)').split(' · ')]; loc=re.search(r'<dt>موضعه</dt><dd>([^<]+)',hero)[1]
         rows=[(a.strip(),b.strip()) for a,b in (q for q in mt if len(q)==2)]; rows.insert(1,('المدّة',g(r'class="c-dur">المدة: ([^<]+)'))); rows.insert(2,('موضعه',loc)); rows+=[tuple(q[0].split(' ',1)) for q in mt if UM and not OLD and len(q)==1 and q[0].startswith('الأسبوع ')]
         hero=re.sub(r'(?s)<dl class="hmeta">.*?</dl>','<dl class="hmeta">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in rows)+'</dl>',hero)

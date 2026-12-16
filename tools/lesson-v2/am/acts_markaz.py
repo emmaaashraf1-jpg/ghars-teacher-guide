@@ -9,6 +9,12 @@ def num(v, cx, cy, h):
     if v < 10: return strokes(v, cx, cy, h)
     u = v - 10; return strokes(1, cx - h * (.17 if u == 0 else .3), cy, h) + strokes(u, cx + h * (.2 if u == 0 else .26), cy, h)
 def digit(im, v, cx, cy, h, t, c=GRN): return flat(im, mask(num(v, cx, cy, h), t), c)
+def lpath(k, cx, cy, w):
+    """مسار الخطّ من اليمين: مستقيم، متعرّج، متموّج، حلزونيّ"""
+    t = np.linspace(0, 1, 240)
+    if k == 'حلزوني': a = t * 2.6 * 2 * np.pi; return np.stack([cx + w * .4 * t * np.cos(a), cy + w * .4 * t * np.sin(a)], 1)
+    x = cx + w / 2 - w * t; return np.stack([x, {'مستقيم': np.full_like(t, cy), 'متعرّج': cy + w * .17 * (2 * np.abs((t * 4) % 2 - 1) - 1), 'متموّج': cy + w * .13 * np.sin(t * 4 * np.pi)}[k]], 1)
+def line(im, k, cx, cy, w, t, c=GRN): return flat(im, mask([lpath(k, cx, cy, w)], t), c)
 def ell(im, cx, cy, rx, ry, c, **k): return poly(im, cs(cx, cy, rx, ry, 0, 360, 120), c, **k)
 def balloon(im, x, y, c, rx=66, ry=80):
     yy_, xx_ = np.mgrid[:1050, :1400].astype(np.float32); d = ((xx_ - x) / rx) ** 2 + ((yy_ - y) / ry) ** 2; m = np.clip((1 - d) * 34, 0, 1); z = np.sqrt(np.clip(1 - d, 0, 1)); l = .66 + .42 * z - .2 * ((yy_ - y) / ry) - .14 * ((xx_ - x) / rx)
@@ -24,7 +30,7 @@ def cube(im, cx, cy, s, top, l, r, c=(244, 238, 226)):
     h, o, t = s * .78, s * .5, s * .42; A_, B_, C__, D_ = (cx - h, cy - h), (cx + h, cy - h), (cx + h, cy + h), (cx - h, cy + h); up = lambda p: (p[0] + o, p[1] - t); Q = [(A_, B_, C__, D_), (up(A_), up(B_), B_, A_), (B_, up(B_), up(C__), C__)]
     g = np.zeros((1050, 1400), np.float32); cv2.fillPoly(g, [np.int32([D_, C__, up(C__), (cx + h + o + 34, cy + h - t + 40), (cx + h + 20, cy + h + 30), (cx - h + 24, cy + h + 30)])], 1); im = np.clip(im * (1 - .34 * cv2.GaussianBlur(g, (0, 0), 12)[..., None]), 0, 255).astype(np.uint8)
     for q, v_, k in zip(Q, (top, l, r), (1., 1.04, .82)):
-        f = np.full((1050, 1400, 3), c, np.uint8); f = digit(f, v_, 700, 525, 520, 74); f = f[125:925, 300:1100].astype(np.float32) * k; e = np.ones((800, 800), np.float32); im = warp(im, f, e, q, k=0)
+        f = np.full((1050, 1400, 3), c, np.uint8); f = line(f, v_, 700, 525, 560, 44) if isinstance(v_, str) else digit(f, v_, 700, 525, 520, 74); f = f[125:925, 300:1100].astype(np.float32) * k; e = np.ones((800, 800), np.float32); im = warp(im, f, e, q, k=0)
     return im
 if __name__ == '__main__':
     # ١: بالونات ٧–١٥، وصورة من ستّ بطاقات مرقّمة ١–٦ ينتظر آخرها موضعه
@@ -80,3 +86,57 @@ if __name__ == '__main__':
         im = poly(im, [(x - 60, 345), (x + 60, 345), (x + 48, 560), (x - 48, 560)], (OLV, (214, 178, 120), (150, 176, 190), (206, 140, 108))[i % 4], k=.34, d=(5, 9), f=7); im = sheet(im, x, 349, 128, 16, WHT, e=7, k=.18, d=(1, 3), f=3); im = sheet(im, x, 455, 88, 96, WHT, e=14, k=.12, d=(2, 3), f=3); im = digit(im, v, x, 455, 58, 10)
     for v, x, y, r, c in ((8, 1010, 700, -4, GRN), (9, 1030, 800, 3, BLU), (10, 1000, 905, -2, TER)): im = stick(im, x, y, 420, v, r, c)
     im = cube(im, 370, 830, 130, 8, 2, 5); sv(im, 5)
+    # مركز اللغة ١: بطاقات الأصوات نفسها من «لساني عربي ١»، ثلاث على السبورة وثلاث تنتظر مع السمّاعة
+    sl = lambda im, n: Image.fromarray(im).save(f'{A}am-markaz-lugha-lesson{n}.webp', quality=88, method=6)
+    src = rd(A + 'am-lisani-lesson1.webp', (1400, 1050)); Q = [((67, 630), (272, 630), (243, 860), (25, 860)), ((288, 631), (485, 631), (472, 860), (257, 860)), ((497, 631), (697, 631), (697, 860), (483, 860)), ((707, 631), (908, 631), (921, 860), (708, 860)), ((919, 631), (1121, 631), (1144, 860), (930, 860)), ((1131, 631), (1336, 631), (1370, 860), (1153, 860))]
+    C = [cv2.warpPerspective(src, cv2.getPerspectiveTransform(np.float32(q), np.float32([(-14, -16), (614, -16), (614, 712), (-14, 712)])), (600, 690), flags=cv2.INTER_CUBIC) for q in Q]
+    def card(im, i, cx, cy, w, r=0):
+        h = int(w * 1.15); return warp(im, cv2.resize(C[i], (w, h), interpolation=cv2.INTER_AREA).astype(np.float32), rr(w, h, int(w * .06)), quad(cx, cy, w, h, r), k=.34, d=(5, 9), f=7)
+    im = LIN.copy(); im = sheet(im, 700, 330, 1240, 560, (186, 144, 98), e=24, k=.4, d=(8, 14), f=12); im = sheet(im, 700, 330, 1180, 500, (62, 98, 84), e=12, k=0)
+    for j, (i, r) in enumerate(((0, -1.5), (1, 1.5), (2, -1))):
+        x = 1070 - 370 * j; im = card(im, i, x, 345, 300, r); im = sheet(im, x, 168, 26, 84, (214, 176, 124), r, e=6, k=.4, d=(3, 5), f=4); im = sheet(im, x, 172, 30, 7, (150, 152, 150), r, e=3, k=0)
+    for j, (i, r) in enumerate(((3, 3), (4, -3), (5, 2))): im = card(im, i, 1235 - 262 * j, 825, 228, r)
+    im = sheet(im, 290, 830, 330, 270, (240, 237, 230), e=56, k=.4, d=(8, 14), f=10); im = sheet(im, 290, 830, 280, 220, (150, 152, 148), e=36, k=0); g = np.zeros((1050, 1400), np.float32)
+    for yy in range(742, 922, 15):
+        for xx in range(172, 412, 15): cv2.circle(g, (xx, yy), 4, 1, -1, cv2.LINE_AA)
+    im = flat(im, g, (84, 88, 86)); sl(im, 1)
+    # ٢: ورق المشاريع وعليه خطّان مستقيمان ومتعرّجان، والأدوات موضوعة عليها من اليمين، وأطباقها
+    im = LIN.copy(); im = sheet(im, 700, 345, 1330, 630, (236, 226, 206), e=10, k=.36, d=(6, 12), f=10); rg = np.random.default_rng(9)
+    FZ = cv2.GaussianBlur(rg.normal(0, 1, (1050, 1400)).astype(np.float32), (0, 0), 2.2) * 34
+    def cotton(im, x, y, r):
+        yy_, xx_ = np.mgrid[:1050, :1400].astype(np.float32); t = np.arctan2(yy_ - y, xx_ - x); d = np.hypot(xx_ - x, yy_ - y) / (r * (1 + .04 * np.sin(t * 5 + x) + .03 * np.sin(t * 8 + y)))
+        l = 250 - 46 * np.clip(d, 0, 1) ** 2 * (.6 + .4 * np.sin(t - .5)) + FZ; return lay(im, np.clip(np.stack([l, l - 2, l - 7], -1), 0, 255), np.clip((1.08 - d + FZ * .012) * 7, 0, 1), k=.34, d=(4, 7), f=6)
+    bead = lambda im, x, y, r, c: ell(ball(im, x, y, r, c), x, y, r * .28, r * .28, tuple(int(v * .45) for v in c), k=0)
+    def button(im, x, y, r, c):
+        im = ell(im, x, y, r, r, c, k=.34, d=(3, 5), f=4); im = ell(im, x, y, r * .76, r * .76, tuple(min(255, int(v * 1.1)) for v in c), k=0)
+        for a in (45, 135, 225, 315): im = ell(im, x + r * .3 * np.cos(np.radians(a)), y + r * .3 * np.sin(np.radians(a)), r * .12, r * .12, tuple(int(v * .4) for v in c), k=0)
+        return im
+    def cap(im, x, y, r, c=BLU):
+        a = np.linspace(0, 2 * np.pi, 240); w = r * (1 + .035 * np.sign(np.sin(a * 24))); im = poly(im, np.stack([x + w * np.cos(a), y + w * np.sin(a)], 1), tuple(int(v * .84) for v in c), k=.34, d=(3, 6), f=5); return ell(im, x, y, r * .84, r * .84, c, k=0)
+    Y = (115, 265, 425, 575); zig = lambda y, n, a: np.float64([(1310 - 1220 * i / n, y + (a if i % 2 else -a)) for i in range(n + 1)])
+    Z = {1: zig(Y[1], 8, 46), 3: zig(Y[3], 8, 46)}
+    for i, y in enumerate(Y): im = flat(im, mask([Z[i] if i in Z else np.float64([(1310, y), (90, y)])], 13), INK, .9)
+    def along(P, d):
+        s_ = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; q = np.arange(d / 2, s_[-1], d); return list(zip(np.interp(q, s_, P[:, 0]), np.interp(q, s_, P[:, 1])))
+    for x in (1232, 1066, 900, 734): im = sheet(im, x, Y[0] + rg.uniform(-3, 3), 156, 30, (226, 196, 152), rg.uniform(-2, 2), e=14, k=.32, d=(3, 6), f=5)
+    for x, y in along(Z[1], 62)[:14]: im = cotton(im, x, y, 27)
+    for j in range(9): im = cap(im, 1280 - 78 * j, Y[2] + rg.uniform(-3, 3), 33, (BLU, (226, 232, 236))[j % 2])
+    for j, (x, y) in enumerate(along(Z[3], 50)[:15]): im = button(im, x, y, 21, (TER, OLV, YEL)[j // 2 % 3]) if j % 2 else bead(im, x, y, 19, (YEL, BLU, TER)[j // 2 % 3])
+    for j, x in enumerate((1250, 975, 700, 425, 150)):
+        im = ell(im, x, 860, 124, 124, (206, 172, 128), k=.38, d=(6, 12), f=9); im = ell(im, x, 860, 106, 106, (190, 152, 106), k=0)
+        if j == 0:
+            for d, a in ((-42, 84), (-14, 93), (14, 88), (42, 96)): im = sheet(im, x + d, 860, 150, 24, (226, 196, 152), a, e=11, k=.3, d=(2, 4), f=4)
+        else:
+            for m, (dx, dy) in enumerate(((0, 0), (58, 8), (-57, -10), (22, 56), (-30, 54), (28, -55), (-28, -58))):
+                u, v = x + dx, 860 + dy; im = (None, lambda: cotton(im, u, v, 29), lambda: cap(im, u, v, 28, (BLU, (226, 232, 236))[m % 2]), lambda: bead(im, u, v, 22, (YEL, BLU, TER, OLV)[m % 4]), lambda: button(im, u, v, 25, (TER, OLV, YEL)[m % 3]))[j]()
+    sl(im, 2)
+    # ٣: مكعّب الخطوط وعليه المتموّج، وورقة من أربع مساحات يُرسم فيها ما يظهر، وقلم رصاص وممحاة
+    im = LIN.copy(); im = cube(im, 1120, 300, 150, 'متموّج', 'مستقيم', 'متعرّج', (238, 214, 160)); im = sheet(im, 480, 540, 650, 910, WHT, 0, e=8, k=.34, d=(7, 12), f=10); PC = (84, 88, 92)
+    def hand(im, k, cx, cy, w, u=1):
+        p = lpath(k, cx, cy, w); p = p[:int(len(p) * u)]; n = np.linspace(0, 9, len(p)); p = p + np.stack([2.2 * np.sin(n * 1.7 + cx), 3.2 * np.sin(n * 1.1 + cy)], 1); return flat(im, mask([p], 8), PC, .88), p[-1]
+    for a, b in (((480, 120), (480, 960)), ((185, 540), (775, 540))): im = dots(im, [np.float64([a, b])], 16, 3, (170, 170, 164))
+    for k, x, y in (('مستقيم', 637, 320), ('متعرّج', 323, 320)): im, _ = hand(im, k, x, y, 250)
+    im, T = hand(im, 'متموّج', 637, 720, 250, .82); im = put_pencil(im, T[0], T[1], 330, 128)
+    im = sheet(im, 1150, 640, 190, 100, (232, 150, 140), -9, e=20, k=.36, d=(5, 9), f=7); im = sheet(im, 1150, 640, 104, 101, (74, 122, 176), -9, e=3, k=0)
+    for i, k in enumerate(('مستقيم', 'متعرّج', 'متموّج', 'حلزوني')): x = 1275 - (i % 2) * 190; y = 800 + (i // 2) * 160; im = sheet(im, x - 10, y, 176, 146, (238, 214, 160), e=14, k=.28, d=(4, 7), f=6); im = line(im, k, x - 10, y, 118, 11)
+    sl(im, 3)
