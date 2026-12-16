@@ -25,5 +25,7 @@ if __name__ == '__main__':
     p = cv2.cvtColor(s0[bx[1]:bx[3], bx[0]:bx[2]], cv2.COLOR_RGB2HSV); am = cv2.GaussianBlur(np.float32(cv2.morphologyEx(np.uint8(gold(p, None)), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))), (0, 0), .8); ap = s0[bx[1]:bx[3], bx[0]:bx[2]]
     x0, y0, x1, y1 = 128, 430, 738, 984; im = cv2.seamlessClone(np.ascontiguousarray(im[y0:y1, x0:x1][::-1, ::-1]), im, np.full((y1 - y0, x1 - x0), 255, np.uint8), ((x0 + x1) // 2, (y0 + y1) // 2), cv2.NORMAL_CLONE)
     T = np.zeros((1050, 1400, 3), np.float32); M = np.zeros((1050, 1400), np.float32); dx, dy = 62, -20; T[bx[1] + dy:bx[3] + dy, bx[0] + dx:bx[2] + dx] = ap; M[bx[1] + dy:bx[3] + dy, bx[0] + dx:bx[2] + dx] = am; im = lay(im, T, M, k=.25, d=(3, 5), f=4); sv(im, 2)
-    # ٣: بطاقة الدعاء بيضاء ليُقرأ نصّها
-    im = src(3); Q = np.float32([(826, 828), (1068, 806), (1147, 907), (886, 940)]); c = Q.mean(0); im = warp(im, paper(520, 300, CRM), rr(520, 300, 16), c + (Q - c) * 1.04, k=0); sv(im, 3)
+    # ٣: بطاقة الدعاء معلّقة عاليًا على الحاجز، لا على الأرض ولا بجانب الحذاء (تعظيم النصّ الشرعيّ)
+    im = clean(src(3), (800, 775, 1175, 965), lambda h, p: cv2.fillPoly(np.zeros(h.shape[:2], np.uint8), [np.int32([(808, 822), (1076, 788), (1170, 910), (880, 960)]) - (800, 775)], 1) > 0, 9, (430, 975, 590, 1030))
+    R = lambda e: np.float32([(1192 + e, 122 + e), (1394 - e, 116 + e), (1394 - e, 288 - e), (1192 + e, 290 - e)])
+    im = warp(im, paper(720, 600, (178, 128, 78)), rr(720, 600, 16), R(0)); im = warp(im, paper(720, 600, CRM), rr(720, 600, 8), R(9), k=.15); sv(im, 3)
