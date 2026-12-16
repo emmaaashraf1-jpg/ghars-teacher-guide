@@ -162,11 +162,20 @@ for f in order(LES):
         r = (q(h, 'cref') + q(h, 'ref'))
         if not r: continue
         t = ref(txt(r[0])) if not re.search('[0-9]', txt(r[0])) else txt(r[0]).translate(AR); r[0].drop_tree(); m = re.sub(r'\s+([.،])', r'\1', txt(h)); HD.setdefault(key(m), []).append((m, t, f))
-SRC = [('mtfq', 'متّفقٌ عليه'), ('bkh', 'صحيح البخاريّ'), ('mslm', 'صحيح مسلم'), ('trm', 'سنن الترمذيّ')]
+from hadith_extra import ADD, MORE
+BODY = {f: plain(re.sub(r'\s+', ' ', ' '.join(l['d'].body.itertext()))) for f, l in LES.items()}
+def where(p): p = re.compile(p); return [f for f in order(LES) if p.search(BODY[f])]
+for k, p in MORE.items():
+    assert k in HD, (k, list(HD)); m, t, _ = HD[k][0]; have = {v[2] for v in HD[k]}
+    HD[k] += [('', t, f) for f in where(p) if f not in have]
+for s, m, t, p in ADD:
+    F = where(p); assert F, p; HD[p] = [(m, t, f) for f in F]
+FIX = {p: s for s, _, _, p in ADD}
+SRC = [('mtfq', 'متّفقٌ عليه'), ('bkh', 'صحيح البخاريّ'), ('mslm', 'صحيح مسلم'), ('trm', 'سنن الترمذيّ'), ('snn', 'كتب السنّة الأخرى')]
 def src(t): return 'mtfq' if 'البخاري' in t and 'مسلم' in t else 'bkh' if 'البخاري' in t else 'mslm' if 'مسلم' in t else 'trm' if 'الترمذي' in t else None
 G = collections.defaultdict(list)
 for k, V in HD.items():
-    m, t, _ = max(V, key=lambda v: (bool(src(v[1]) == 'mtfq'), len(v[0]))); s = src(t); assert s, t
+    m, t, _ = max(V, key=lambda v: (bool(src(v[1]) == 'mtfq'), len(v[0]))); s = FIX.get(k) or src(t); assert s, t
     a, _, c = t.replace('عليه — ', 'عليه: ').partition(' — '); F = {v[2] for v in V}; ctx = plain(m) + ' ' + t
     li = links(F, ctx=ctx); few = len(F) <= 3
     G[s].append((len(G[s]), f'<article class="hd g"><p class="mt">{esc(m)}</p><p class="tk"><b>{esc(a)}</b>{f"<span>{esc(c)}</span>" if c else ""}</p>' + (f'<div class="few">{li}</div>' if few else f'<details class="v"><summary><b>اللقاءات التي ورد فيها</b><small>{cnt(len(F), "", "", "لقاءات", "لقاءً")}</small></summary>{li}</details>') + '</article>'))
