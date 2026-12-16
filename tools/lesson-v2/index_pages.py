@@ -184,7 +184,7 @@ for f, l in LES.items():
             if re.search('دقائق|دقيقة', p): T['dur'][ref(re.sub(r'^نحو ', '', p))].add(f)
             else: T['loc'][re.sub('[«»]', '', p).strip(' ·').replace('في موقفٍ', 'عند موقفٍ')].add(f)
     if P and 'إن تعذّرت' in txt(P[0]): T['non']['نشاطٌ بلا أدوات'].add(f)
-    for k in ('الخجول', 'البطيء', 'النشيط'):
+    for k in ('الخجول', 'مَن يحتاج وقتًا أطول', 'النشيط'):
         for x in l['d'].body.iter():
             if isinstance(x.tag, str) and k in (x.text or ''):
                 p = [y.get('id') for y in x.iterancestors() if 'panel' in (y.get('class') or '').split()]

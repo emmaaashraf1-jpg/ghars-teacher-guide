@@ -598,7 +598,7 @@ NEED_ICO = {
  'home': '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
  'art': '<path d="M14 4l6 6-8 8H6v-6z"/><path d="M12 6l6 6"/>',
 }
-NEED_KIND = [('البطيء', 'slow', 235), ('السريع', 'fast', 150), ('الخجول', 'shy', 15), ('النشيط', 'act', 70), ('بيتي', 'home', 45), ('فنّي', 'art', 300)]
+NEED_KIND = [('وقتًا أطول', 'slow', 235), ('البطيء', 'slow', 235), ('السريع', 'fast', 150), ('الخجول', 'shy', 15), ('النشيط', 'act', 70), ('بيتي', 'home', 45), ('فنّي', 'art', 300)]
 
 def _ico(k):
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{NEED_ICO[k]}</svg>'
