@@ -1,0 +1,17 @@
+/* أوراق أركان «أنا مخلوق»، فوق print-fam.css وprint-mk.css */
+/* بطاقة تحمل اسم الله: خطّ النسخ بلا رسم */
+.fs .pc.nm{justify-content:center}.fs .pc.nm .t{font:700 26px/1.8 'Amiri',serif;color:var(--act);text-wrap:balance}
+.fs .solo .pc.nm{justify-content:center;text-align:center}
+.fs .ph{border:0;border-radius:12px;background:none}
+/* رسمة التلوين بارتفاعٍ يترك للبطاقات مكانها */
+.fs .scene img[src*="col-"]{display:block;height:370px;width:auto;max-width:100%;object-fit:contain;margin:auto}.fs .scene.sm img[src*="col-"]{height:250px}.fs .scene img[src*="numuww"]{height:auto;width:100%}
+/* رقم الترتيب */
+.fs .pc .s.no{font:700 26px/1.2 'AlAwwal';color:var(--act)}
+.fs .mc .ph img[src*="silsila"]{height:auto;width:190px}.fs .mc{min-width:0}
+@media screen and (max-width:859px){.fs .scene img[src*="col-"]{height:auto!important;width:100%}.fs .mc .ph img[src*="silsila"]{width:120px}}
+/* عرض الورقة المطبوعة أقلّ من 859px فتصيبها قواعد الجوّال؛ هنا تعود الترويسة إلى حجمٍ واحد في كلّ الورقات */
+@media print{.fs .hd h1{font-size:calc(30px/var(--z,1))}.fs .hd .tag,.fs .hd .badge{font-size:calc(17px/var(--z,1))}.fs .hd .sub{font-size:calc(15px/var(--z,1))}.fs .hd .logo{width:calc(70px/var(--z,1));height:calc(70px/var(--z,1))}.fs .prompt{font-size:calc(17px/var(--z,1));padding:calc(13px/var(--z,1)) calc(20px/var(--z,1))}.fs .summary{font-size:calc(16px/var(--z,1));padding:calc(13px/var(--z,1)) calc(22px/var(--z,1))}.fs .sheet>h2{font-size:calc(22px/var(--z,1))}.fs .foot{font-size:calc(13px/var(--z,1))}}
+/* الآية بخطّ النسخ وأقواسها المزهرة */
+.fs .ay{font-family:'Amiri',serif;font-weight:700;font-size:1.25em}
+@media screen and (max-width:859px){.fs :is(.pc,.mc,.ph){min-width:0;max-width:100%}.fs .cutrow{grid-template-columns:repeat(3,minmax(0,1fr))}.fs .pc.nm .t{font-size:20px}.fs .cutrow.four{grid-template-columns:repeat(2,minmax(0,1fr))}.fs .ph img{max-width:100%;height:auto;max-height:120px}}
+@media screen and (max-width:859px){.fs .match{grid-template-columns:repeat(2,minmax(0,1fr))}.fs .match .mc{flex-direction:column;text-align:center;justify-content:center;padding:10px 6px}}

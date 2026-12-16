@@ -101,7 +101,6 @@ T, A = [[(txt(q(x, 'b')[0]), txt(q(x, 'cap')[0])) for x in q(b, 'mcard') if c in
 card = lambda i, c, x: f'<div class="a4"><div class="p ls q q{i} {c}"><h2{" class=num" if x[0].isdigit() else " class=w2" if " " in x[0] else ""}><small>{x[1]}</small>{x[0]}</h2></div></div>'
 hd = q(b, 'head')[0]
 page(f, 'kitabi', inner(hd.xpath('.//h1')[0]), inner(hd.xpath('.//p')[0]), 'طباعة البطاقات', [('ls bd', board + '</div></div><div class="two"><div>' + ''.join(card(i, 'tt', T[i]) + card(i, 'an', A[i]) for i in range(4)))], f'<p>{inner(q(b, "hint")[0])}</p><style>@page{{size:A4 landscape!important}}</style>')
-if AM: sys.exit('تمّت بطاقات «أنا مخلوق»')  # أوراق الأركان تُضاف في خطوتها
 # أوراق الأركان وأوراق العمل: البناء نفسه، وتنسيق الوحدة الجديد فوقه
 SUBP = dict(a='allamni', k='kitabi', l='lisani', o='ohb', r='rasuli', m='maharati', d_='adab', p='allamni', d='allamni', aqmar='allamni', faida='allamni', shajara='kitabi', mizan='kitabi')
 def psub(f):
@@ -112,21 +111,22 @@ def psub(f):
     if 'kitabi' in f: return 'kitabi'
     k = f[9:-5]; return SUBP.get(k) or SUBP['d_' if k[:2] == 'd_' else k[0]]
 FIT = {'ln-kitabi-assessment-fajr.html': 0.82, 'ln-print-a2a.html': 0.94, 'ln-print-l1a.html': 0.94, 'ln-print-l3b.html': 0.73}  # ورقات تُصغَّر قليلًا لتُطبع على صفحة واحدة
+U = 'mk' if MK else 'am' if AM else 'fam'
 # أوراق العائلة: كلّ ورقة تُكبَّر حتّى تملأ A4؛ المقاسات من fit.mjs في ملفّ fit-fam.json
-ZF = f'tools/lesson-v2/ln/fit-{"mk" if MK else "fam"}.json'; ZOOM = json.load(open(ZF, encoding='utf-8')) if FAM and os.path.exists(ZF) else {}
+ZF = f'tools/lesson-v2/ln/fit-{U}.json'; ZOOM = json.load(open(ZF, encoding='utf-8')) if FAM and os.path.exists(ZF) else {}
 GI = r'\s*<i class="gi[^"]*">.*?</i>'
-for f in sorted(os.path.basename(x) for x in glob.glob(SRC + ('mk' if MK else 'fam') + '-print-*.html') + [SRC + 'mk-kitabi-assessment-infitar.html']*MK) if FAM else sorted(os.path.basename(x) for x in glob.glob(SRC + 'ln-print-*.html') + [SRC + 'ln-kitabi-assessment-fajr.html']):
+for f in sorted(os.path.basename(x) for x in glob.glob(SRC + U + '-print-*.html') + [SRC + 'mk-kitabi-assessment-infitar.html']*MK) if FAM else sorted(os.path.basename(x) for x in glob.glob(SRC + 'ln-print-*.html') + [SRC + 'ln-kitabi-assessment-fajr.html']):
     s, b = load(f); sub = psub(f); tip = q(b, 'tip')
     for z in ('sub', 'foot', 'printbtn', 't', 'badge'): s = re.sub(rf'(<(\w+) class="{z}"[^>]*>)((?:(?!</\2>).)*?)(</\2>)', lambda m: m[1] + re.sub(GI, '', m[3], flags=re.S).strip() + m[4], s, flags=re.S)
     s = re.sub(r'(?i)#(0d6e6e|1e5631|2d7a4b|2c6a4d|1f4a39|14402e|12857f)\b', COL[sub][0], s)
     if FAM:
         for a, c in (('9ab0b6', 'B9ADA3'), ('b9c9c6', 'B9ADA3'), ('cdbf9f', 'B9ADA3'), ('f7fbfa', 'F7F3EE'), ('fbfdfc', 'FBF9F6'), ('eaf4f2', 'F1ECE5'), ('f2faf9', 'F7F3EE'), ('cfe7e4', 'E3DBD2'), ('dfe6e5', 'E3DBD2'), ('0b5c5c', COL[sub][0][1:]), ('0b5057', COL[sub][0][1:]), ('3a2a06', 'ffffff')): s = re.sub(f'(?i)#{a}\\b', '#' + c, s)
         if re.match(r'(fam|mk)-print-d\d\.', f) and not MK: s = ''.join(x.replace('<div class="cards">', '<div class="cards c2">') if x.count('<div class="cards') == 1 else x for x in re.split(r'(?=<div class="sheet")', s))
-        if MK:  # ورقة فيها صفّ بطاقات واحد: تكبر بطاقاتها لتملأ الصفحة
-            s = ''.join(re.sub(r'class="cutrow( four)?"', r'class="cutrow\1 solo"', x) if x.count('class="cutrow') == 1 and not re.search(r'class="(match|cards|summary|house)"', x) else x for x in re.split(r'(?=<div class="sheet")', s))
+        if MK or AM:  # ورقة فيها صفّ بطاقات واحد: تكبر بطاقاتها لتملأ الصفحة
+            s = ''.join(re.sub(r'class="cutrow( four)?"', r'class="cutrow\1 solo"', x) if x.count('class="cutrow') == 1 and not (AM and 'class="scene' in x) and not re.search(r'class="(match|cards|summary|house)"', x) else x for x in re.split(r'(?=<div class="sheet")', s))
         s = s.replace('content:counter(s)', 'content:counter(s,arabic-indic)')
         z = iter(ZOOM.get(f, [])); s = re.sub(r'<div class="sheet"', lambda m: m[0] + f' style="--z:{next(z, 1)}"', s)
-    s = s.replace('</head>', f'<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v={V}">{'<link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2">' if FAM else ''}{'<link rel="stylesheet" href="assets/lesson-v2/print-mk.css?v=m2">' if MK else ''}<style>@page{{size:A4;margin:12mm}}{'@media print{.sheet{zoom:%s}}' % FIT[f] if f in FIT else ""}</style></head>', 1).replace('<html', f'<html style="{root(sub)}"', 1).replace('<body', f'<body class="sk{" fs" if FAM else ""}{" let" if FAM and (sub in ("lisani", "markaz-lugha") or "fb3a" in f) else ""}"', 1)
+    s = s.replace('</head>', f'<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v={V}">{'<link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2">' if FAM else ''}{'<link rel="stylesheet" href="assets/lesson-v2/print-mk.css?v=m2">' if MK or AM else ''}{'<link rel="stylesheet" href="assets/lesson-v2/print-am-sheets.css?v=a3">' if AM else ''}<style>@page{{size:A4;margin:12mm}}{'@media print{.sheet{zoom:%s}}' % FIT[f] if f in FIT else ""}</style></head>', 1).replace('<html', f'<html style="{root(sub)}"', 1).replace('<body', f'<body class="sk{" fs" if FAM else ""}{" let" if FAM and (sub in ("lisani", "markaz-lugha") or "fb3a" in f) else ""}"', 1)
     if f == 'mk-kitabi-assessment-infitar.html': s = s.replace('</head>', '<style>.sheet .badge{background:none!important;color:var(--t2)!important;padding:0!important;border-radius:0!important;font-size:14px}.sheet .head{border-bottom-width:1px!important}.sheet .qbox{border:0!important}.mrow{height:60px}.mrow .mitem{height:60px;min-height:0}.act .hint{margin-inline:37px 0!important;font-size:14px}.act-h h2{font-size:19px}.sheet td,.sheet th{font-size:15px}td .chk{vertical-align:middle}.act{margin-top:16px!important}.mitem,.qbox .q{font-size:17px}.mcol.ayat .mitem{font-size:20px}</style></head>', 1)  # بلا شارة ولا شريط جانبيّ، وصفوف التوصيل متحاذية
     if tip: s = re.sub(r'<p class="tip">(.*?)</p>', lambda m: f'<div class="bar"><p>{m[1]}</p><button class="go" onclick="print()">طباعة</button></div>', s, flags=re.S)
     else:

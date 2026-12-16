@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html style="--act:#0B6F69;--leaf:#20A596" dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -9,7 +9,7 @@
 @font-face{font-family:'AlAwwal';src:url('assets/fonts/AlAwwal-Bold.woff2') format('woff2');font-weight:700}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Regular.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'Saudi';src:url('assets/fonts/Saudi-Bold.woff2') format('woff2');font-weight:700}
-:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;--t1:#1F4A39;--t2:#0d6e6e;--grn:#1E5631;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
+:root{--fd:'AlAwwal','Noto Naskh Arabic',serif;--fb:'Saudi','Noto Naskh Arabic',Tahoma,sans-serif;--t1:#0B6F69;--t2:#0B6F69;--grn:#0B6F69;--gold:#C79A3B;--gold-d:#7a5a12;--ink:#1E2E29;--muted:#6C776F;--line:#E9E1D2;--cream:#F4EDDE}
 @page{size:A4;margin:12mm}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
@@ -26,14 +26,14 @@ h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:10px 0 9px;padd
 .scene svg{width:100%;max-width:360px;height:auto}
 .cutrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .cutrow.four{grid-template-columns:repeat(4,1fr)}
-.pc{border:2px dashed #9ab0b6;border-radius:14px;padding:10px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pc{border:2px dashed #B9ADA3;border-radius:14px;padding:10px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:6px}
 .pc svg{width:54px;height:54px}
 .pc .t{font-family:var(--fd);font-weight:700;font-size:14px;color:var(--t1)}
 .pc .s{font-size:11px;color:var(--gold-d);line-height:1.5}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mc{border:2px dashed #b7a98a;border-radius:12px;padding:9px 10px;background:#fffdf5;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t1);font-weight:700}
 .mc svg{width:34px;height:34px;flex:0 0 auto}
-.summary{background:linear-gradient(135deg,#1F4A39,#1E5631);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px}
+.summary{background:linear-gradient(135deg,#0B6F69,#0B6F69);color:#fff;border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.85;text-align:center;margin:16px 0 6px}
 .foot{margin-top:12px;text-align:center;font-size:12px;color:var(--muted)}
 .ph{width:fit-content;max-width:100%;margin:0 auto;border-radius:9px;overflow:hidden;line-height:0;background:#fff;border:1px solid #e2d7bf}
 .ph .ph-lbl{display:none}
@@ -44,18 +44,18 @@ h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:10px 0 9px;padd
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;page-break-after:always}.sheet:last-child{page-break-after:auto}}
 
 </style>
-</head>
-<body>
-<p class="tip">حزمةُ طباعةٍ واحدةٌ لليوم الرابع · ٤ أقسام (قسمٌ لكلِّ ركن). اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري <b>A4</b>. تُقصّ البطاقاتُ وتُلوَّن الرسومُ الجاهزة. أعمار ٤–٦: بلا كتابةٍ ولا رسمٍ حرّ.</p>
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-fam.css?v=f2"><link rel="stylesheet" href="assets/lesson-v2/print-mk.css?v=m2"><link rel="stylesheet" href="assets/lesson-v2/print-am-sheets.css?v=a3"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk fs">
+<div class="bar"><p>حزمةُ طباعةٍ واحدةٌ لليوم الرابع · ٤ أقسام (قسمٌ لكلِّ ركن). اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري <b>A4</b>. تُقصّ البطاقاتُ وتُلوَّن الرسومُ الجاهزة. أعمار ٤–٦: بلا كتابةٍ ولا رسمٍ حرّ.</p><button class="go" onclick="print()">طباعة</button></div>
 
 <!-- القسم ١: البناء -->
-<div class="sheet">
+<div class="sheet" style="--z:1.7">
   <div class="hd"><div><span class="tag"><i class="gi" data-i="ساحة البناء" data-size="16" style="--ic-t:#C25A38"></i> ساحة البناء</span><h1>أبني بالأشكال وأتقن</h1><div class="sub">وحدة أنا مخلوق · اليوم الرابع — بطاقاتُ أشكالٍ نموذجية تُوضع على البناء (لا تلوين)</div></div><img class="logo" src="brand/logo-ghars.webp" alt="شعار غرس القيم"/></div>
   <div class="prompt"><b>طريقة العمل:</b> يبني الطفل بالمكعبات والبلاط المغناطيسيّ أشكالًا هندسية ويركّبها بناءً متقنًا، ثم <b>يضع البطاقةَ الجاهزة</b> على بنائه؛ وتذكّره المعلمةُ أنّ اللهَ أتقن خلقه. (لا تلوين هنا — التلوينُ في ركن فنوني.)</div>
   <h2>بطاقاتُ الأشكال — تُوضع على البناء</h2>
-  <div class="cutrow four">
-    <div class="pc"><svg viewBox="0 0 64 64"><path d="M32 14 L52 48 L12 48 Z" fill="none" stroke="#2C6A4D" stroke-width="3" stroke-linejoin="round"/></svg><div class="t">مثلّث</div></div>
-    <div class="pc"><svg viewBox="0 0 64 64"><rect x="16" y="16" width="32" height="32" rx="2" fill="none" stroke="#0d6e6e" stroke-width="3"/></svg><div class="t">مربّع</div></div>
+  <div class="cutrow four solo">
+    <div class="pc"><svg viewBox="0 0 64 64"><path d="M32 14 L52 48 L12 48 Z" fill="none" stroke="#0B6F69" stroke-width="3" stroke-linejoin="round"/></svg><div class="t">مثلّث</div></div>
+    <div class="pc"><svg viewBox="0 0 64 64"><rect x="16" y="16" width="32" height="32" rx="2" fill="none" stroke="#0B6F69" stroke-width="3"/></svg><div class="t">مربّع</div></div>
     <div class="pc"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="18" fill="none" stroke="#C79A3B" stroke-width="3"/></svg><div class="t">دائرة</div></div>
     <div class="pc"><svg viewBox="0 0 64 64"><path d="M32 12 L50 22 V42 L32 52 L14 42 V22 Z" fill="none" stroke="#6B3F22" stroke-width="3" stroke-linejoin="round"/></svg><div class="t">سُداسيّ</div></div>
   </div>
@@ -63,13 +63,13 @@ h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:10px 0 9px;padd
 </div>
 
 <!-- القسم ٢: أدرك -->
-<div class="sheet">
+<div class="sheet" style="--z:1.7">
   <div class="hd"><div><span class="tag"><i class="gi" data-i="ركن أدرك وأستمتع" data-size="16" style="--ic-t:#3D5A96"></i> ركن أدرك وأستمتع</span><h1>أطابقُ وأصنّفُ الأشكال</h1><div class="sub">وحدة أنا مخلوق · اليوم الرابع — بطاقاتُ مطابقةٍ تُقصّ (الشكلُ ↔ اسمُه)</div></div><img class="logo" src="brand/logo-ghars.webp" alt="شعار غرس القيم"/></div>
   <div class="prompt"><b>طريقة العمل:</b> تُقصّ البطاقاتُ، ويطابقُ الطفل كلَّ شكلٍ باسمه، ويصنّفُ الأشكالَ المتشابهةَ في سِلالها. حوارٌ بالصورة: «مَن جعل في الخلق هذا النظام؟».</div>
   <h2>الشكلُ ↔ اسمُه</h2>
   <div class="match">
-    <div class="mc"><svg viewBox="0 0 64 64"><path d="M32 16 L50 48 L14 48 Z" fill="none" stroke="#2C6A4D" stroke-width="3" stroke-linejoin="round"/></svg> هذا الشكل</div><div class="mc">مُثلّث</div>
-    <div class="mc"><svg viewBox="0 0 64 64"><rect x="18" y="18" width="28" height="28" rx="2" fill="none" stroke="#0d6e6e" stroke-width="3"/></svg> هذا الشكل</div><div class="mc">مُربّع</div>
+    <div class="mc"><svg viewBox="0 0 64 64"><path d="M32 16 L50 48 L14 48 Z" fill="none" stroke="#0B6F69" stroke-width="3" stroke-linejoin="round"/></svg> هذا الشكل</div><div class="mc">مُثلّث</div>
+    <div class="mc"><svg viewBox="0 0 64 64"><rect x="18" y="18" width="28" height="28" rx="2" fill="none" stroke="#0B6F69" stroke-width="3"/></svg> هذا الشكل</div><div class="mc">مُربّع</div>
     <div class="mc"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="16" fill="none" stroke="#C79A3B" stroke-width="3"/></svg> هذا الشكل</div><div class="mc">دائرة</div>
     <div class="mc"><svg viewBox="0 0 64 64"><path d="M32 14 L50 24 V40 L32 50 L14 40 V24 Z" fill="none" stroke="#6B3F22" stroke-width="3" stroke-linejoin="round"/></svg> هذا الشكل</div><div class="mc">سُداسيّ</div>
   </div>
@@ -77,33 +77,33 @@ h2{font-family:var(--fd);color:var(--t1);font-size:15.5px;margin:10px 0 9px;padd
 </div>
 
 <!-- القسم ٣: أكتشف -->
-<div class="sheet">
+<div class="sheet" style="--z:1.42">
   <div class="hd"><div><span class="tag"><i class="gi" data-i="ركن أكتشف ما حولي" data-size="16" style="--ic-t:#178A78"></i> ركن أكتشف ما حولي</span><h1>أشكالٌ في خلق الله</h1><div class="sub">وحدة أنا مخلوق · اليوم الرابع — بطاقاتُ عيّناتٍ للبحث عن الأشكال بالمكبّر</div></div><img class="logo" src="brand/logo-ghars.webp" alt="شعار غرس القيم"/></div>
   <div class="prompt"><b>طريقة العمل:</b> يبحثُ الطفل بالمكبّر عن الأشكال في عيّناتٍ طبيعية آمنة، ويطابقُ كلَّ عيّنةٍ بشكلها، ويقولُ عند كلِّ اكتشاف: «سبحان مَن أبدعها».</div>
   <h2>عيّنةٌ في خلق الله ↔ شكلُها</h2>
   <div class="match">
-    <div class="mc"><div class="ph"><img src="units-art/ws-am/shams.jpg" alt="قرصُ الشمس" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: شمس</span></div> قرصُ الشمس</div><div class="mc">دائرة</div>
-    <div class="mc"><div class="ph"><img src="units-art/ws-am/khaliyya.jpg" alt="خليّةُ النحل" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: خليّة</span></div> خليّةُ النحل</div><div class="mc">سُداسيّ</div>
-    <div class="mc"><div class="ph"><img src="units-art/ws-am/maa.jpg" alt="قطرةُ الماء" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: ماء</span></div> قطرةُ الماء</div><div class="mc">مُنحنية</div>
-    <div class="mc"><div class="ph"><img src="units-art/ws-am/waraqa.jpg" alt="ورقةُ الشجر" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: ورقة</span></div> ورقةُ الشجر</div><div class="mc">مُثلّث</div>
+    <div class="mc"><div class="ph"><img src="units-art/ws-am/shams.jpg" alt="قرصُ الشمس"/></div> قرصُ الشمس</div><div class="mc">دائرة</div>
+    <div class="mc"><div class="ph"><img src="units-art/ws-am/khaliyya.jpg" alt="خليّةُ النحل"/></div> خليّةُ النحل</div><div class="mc">سُداسيّ</div>
+    <div class="mc"><div class="ph"><img src="units-art/ws-am/qatra.jpg" alt="قطرةُ الماء"/></div> قطرةُ الماء</div><div class="mc">مُنحنية</div>
+    <div class="mc"><div class="ph"><img src="units-art/ws-am/waraqa.jpg" alt="ورقةُ الشجر"/></div> ورقةُ الشجر</div><div class="mc">مُثلّث</div>
   </div>
   <div class="foot">دليل معلمة غرس القيم · اليوم الرابع — ركن أكتشف ما حولي</div>
 </div>
 
 <!-- القسم ٤: أقرأ -->
-<div class="sheet">
+<div class="sheet" style="--z:0.78">
   <div class="hd"><div><span class="tag"><i class="gi" data-i="ركن أقرأ لأتعلم" data-size="16" style="--ic-t:#5C8A34"></i> ركن أقرأ</span><h1>مَن خلق النجوم؟</h1><div class="sub">وحدة أنا مخلوق · اليوم الرابع — مشهدُ سماءٍ للتلوين + بطاقاتُ مطابقةِ كلمة-صورة</div></div><img class="logo" src="brand/logo-ghars.webp" alt="شعار غرس القيم"/></div>
   <div class="prompt"><b>طريقة العمل:</b> يتصفّح الطفل قصّةَ النظرِ في السماء والنجوم، ويلوّن مشهدَ السماء، ويطابقُ كلمةَ ما في السماء بصورتها. حوارٌ: «مَن خلق النجمَ والقمرَ والسماء؟» بلا تجسيدٍ لنبيّ.</div>
   <h2>١) مشهدُ السماء — ألوّنه</h2>
-  <div class="scene">
-    <img src="units-art/ws-am/col-samaa.png" alt="مشهدٌ للتلوين" style="display:block;width:100%;height:auto;border-radius:8px"/>
+  <div class="scene sm">
+    <img src="units-art/ws-am/col-samaa.png" alt="مشهدٌ للتلوين"/>
   </div>
   <h2>٢) بطاقاتُ كلمة-صورة — تُقصّ وتُطابَق</h2>
   <div class="match">
-    <div class="mc"><div class="ph"><img src="units-art/ws-am/najm.jpg" alt="صورةُ نجمة" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: نجمة</span></div> صورةُ نجمة</div><div class="mc">نَجْم</div>
-    <div class="mc"><div class="ph"><img src="units-art/ws-am/hilal.jpg" alt="صورةُ هلال" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: هلال</span></div> صورةُ هلال</div><div class="mc">قَمَر</div>
-    <div class="mc"><div class="ph"><img src="units-art/ws-am/nahar.jpg" alt="صورةُ سماء" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: سماء</span></div> صورةُ سماء</div><div class="mc">سَمَاء</div>
-    <div class="mc"><div class="ph"><img src="units-art/ws-am/felt-tafakkur.jpg" alt="أنظرُ وأتفكّر" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: أتفكّر</span></div> أنظرُ وأتفكّر</div><div class="mc">مَن خَلَقها؟</div>
+    <div class="mc"><div class="ph"><img src="units-art/ws-am/najm.jpg" alt="صورةُ نجمة"/></div> صورةُ نجمة</div><div class="mc">نَجْم</div>
+    <div class="mc"><div class="ph"><img src="units-art/ws-am/hilal.jpg" alt="صورةُ هلال"/></div> صورةُ هلال</div><div class="mc">قَمَر</div>
+    <div class="mc"><div class="ph"><img src="units-art/ws-am/nahar.jpg" alt="صورةُ سماء"/></div> صورةُ سماء</div><div class="mc">سَمَاء</div>
+    <div class="mc"><div class="ph"><img src="units-art/ws-am/felt-tafakkur.jpg" alt="أنظرُ وأتفكّر"/></div> أنظرُ وأتفكّر</div><div class="mc">مَن خَلَقها؟</div>
   </div>
   <div class="summary"><b>المعنى المركزي المتكامل لليوم الرابع:</b> من مفاتيح التعلّم النظرُ والتدبّر؛ نظر إبراهيمُ عليه السلام في السماء فعرف ربَّه، وأتفكّرُ في أشكال خلق الله فأزدادُ معرفةً به.</div>
   <div class="foot">دليل معلمة غرس القيم · اليوم الرابع — ركن أقرأ · نشاطٌ تكامليٌّ بروح اللعب لا الاختبار</div>
