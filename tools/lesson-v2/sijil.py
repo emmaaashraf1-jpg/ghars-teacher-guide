@@ -1,24 +1,25 @@
 """سجلّ ملاحظة الوحدة «أنا مؤمن» بتصميم صفحة الوحدة.
 يقرأ الأوراق من src/sijil-amn.html (النصّ يُعدَّل هناك لا في الناتج) ويكتب sijil-amn.html؛ يُشغَّل بعد unit.py.
-وحدة الليل والنهار: python -X utf8 tools/lesson-v2/sijil.py ln (لكلّ لقاء فيها مؤشّراته، فالوصف يتبدّل مع الورقة)، ونعمة العائلة: sijil.py fam (دروس «علّمني ربي» الخمسة وحدها لها مؤشّرات)، ونعمة المسكن: sijil.py mk
+وحدة الليل والنهار: python -X utf8 tools/lesson-v2/sijil.py ln (لكلّ لقاء فيها مؤشّراته، فالوصف يتبدّل مع الورقة)، ونعمة العائلة: sijil.py fam (دروس «علّمني ربي» الخمسة وحدها لها مؤشّرات)، ونعمة المسكن: sijil.py mk، وأنا مخلوق: sijil.py am
 التشغيل من جذر الموقع: python -X utf8 tools/lesson-v2/sijil.py"""
 import re, json, collections, sys
 import lxml.html as L
 V = 's5'  # بادئة خاصّة لأنّ sw.js يحفظ الأصول برقمها
 FAM = 'fam' in sys.argv[1:]
 MK = 'mk' in sys.argv[1:]
-LN = FAM or MK or 'ln' in sys.argv[1:]
-PX, UNIT, UPAGE, OUT, ROWS = ('mk', 'نعمة المسكن', 'unit-maskan.html', 'sijil-maskan.html', 16) if MK else ('ln', 'الليل والنهار', 'unit-layl-nahar.html', 'sijil-layl-nahar.html', 16) if LN and not FAM else ('family', 'نعمة العائلة', 'unit-family.html', 'sijil-family.html', 16) if FAM else ('amn', 'أنا مؤمن', 'unit-mumin.html', 'sijil-amn.html', 15)
+AM = 'am' in sys.argv[1:]
+LN = FAM or MK or AM or 'ln' in sys.argv[1:]
+PX, UNIT, UPAGE, OUT, ROWS = ('am', 'أنا مخلوق', 'unit-makhluq.html', 'sijil-makhluq.html', 16) if AM else ('mk', 'نعمة المسكن', 'unit-maskan.html', 'sijil-maskan.html', 16) if MK else ('ln', 'الليل والنهار', 'unit-layl-nahar.html', 'sijil-layl-nahar.html', 16) if LN and not FAM else ('family', 'نعمة العائلة', 'unit-family.html', 'sijil-family.html', 16) if FAM else ('amn', 'أنا مؤمن', 'unit-mumin.html', 'sijil-amn.html', 15)
 SRC = 'tools/lesson-v2/src/' + OUT
-if LN: V = 'mk3' if MK else 'fam2' if FAM else 'ln2'
-PH = 'maskan' if MK else 'family' if FAM else 'layl'
-SLUG = 'maskan' if MK else 'family' if FAM else 'layl-nahar'; P3 = 'mk' if MK else 'fam' if FAM else 'ln'
+if LN: V = 'am1' if AM else 'mk3' if MK else 'fam2' if FAM else 'ln2'
+PH = 'makhlouq' if AM else 'maskan' if MK else 'family' if FAM else 'layl'
+SLUG = 'makhluq' if AM else 'maskan' if MK else 'family' if FAM else 'layl-nahar'; P3 = 'am' if AM else 'mk' if MK else 'fam' if FAM else 'ln'
 d = L.parse(SRC, L.HTMLParser(encoding='utf-8')).getroot()
 T = lambda e: re.sub(r'\s+', ' ', e.text_content()).strip()
 q = lambda e, k: e.xpath(f'.//*[contains(concat(" ",normalize-space(@class)," ")," {k} ")]')
 SUB = {'كتابي المنير': 'kitabi', 'علّمني ربي': 'allamni', 'أحبّك ربّي': 'ohb', 'قال رسولي': 'rasuli', 'أدب واقتداء': 'adab', 'لساني عربي': 'lisani', 'مهاراتي': 'maharati', 'مركز اللغة': 'markaz-lugha', 'مركز الرياضيات': 'markaz-math'}
 PAL = {m[0]: m[1:] for m in re.findall(r':root\[data-s="([\w-]+)"\]\{--gi-ln:(#\w+);.*?--leaf:(#\w+);.*?--on:(#\w+)', open('assets/lesson-v2/subjects.css', encoding='utf-8').read())}
-ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر']
+ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'] + (['الحادي عشر', 'الثاني عشر', 'الثالث عشر', 'الرابع عشر'] if AM else [])
 ar = lambda n: str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 NAME = {**SUB, 'أحبك ربي': 'ohb'}
 days = json.load(open(f'tools/lesson-v2/{P3}/days.json' if LN else 'tools/lesson-v2/gen/days.json', encoding='utf-8'))
@@ -28,7 +29,7 @@ for x in days:
     for i in x['items']:
         if FAM:
             if i['src'].startswith('family-'): F['allamni'].append((x['n'], i['src'][:-5]))
-        elif i['src'] and not (LN and 'lesson' not in i['src']) and not (MK and 'markaz' in i['src']): F[re.match(PX + r'-(markaz-\w+|\w+)-', i['src'])[1]].append((x['n'], i['src'][:-5]))
+        elif i['src'] and not (LN and 'lesson' not in i['src']) and not ((MK or AM) and 'markaz' in i['src']): F[re.match(PX + r'-(markaz-\w+|\w+)-', i['src'])[1]].append((x['n'], i['src'][:-5]))
 sheets, lev = [], None
 for s in d.xpath('//section[@class="sheet"]'):
     a, b = [T(x).split(': ', 1)[1] for x in q(s, 'sh-meta')[0]]
@@ -39,7 +40,7 @@ for s in d.xpath('//section[@class="sheet"]'):
     l = [[T(q(x, 'lvind')[0]), [[T(q(r, 'lvt')[0]), T(q(r, 'lvd')[0])] for r in q(x, 'lvrow')]] for x in q(s, 'lvblock')]
     assert LN or lev in (None, l); lev = lev or l; assert len(s.xpath('.//tbody/tr')) == ROWS and len(l) == 4
     sheets.append({'f': f, 'd': dn, 's': a, 't': t, 'c': PAL[k], **({'lev': l} if LN else {})})
-assert not any(F.values()) and len(sheets) == (17 if MK else 5 if FAM else 19 if LN else 52)
+assert not any(F.values()) and len(sheets) == (58 if AM else 17 if MK else 5 if FAM else 19 if LN else 52)
 order = {i['src'][:-5]: n for n, i in enumerate(i for x in days for i in x['items'] if i['src'])}
 sheets.sort(key=lambda x: order[x['f']])
 s0 = d.xpath('//section[@class="sheet"]')[0]; foot = [T(x) for x in q(s0, 'sh-foot')[0]]
