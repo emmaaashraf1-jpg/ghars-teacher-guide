@@ -33,7 +33,7 @@ def train(tools):
     assert [len(x) for x in cars]==[6,6,6]
     return '<div class="mk-train" role="img" aria-label="قطار المواضع: '+' ثمّ '.join(names)+'"><svg class="eng" viewBox="0 0 150 190" aria-hidden="true"><path d="M12 150V44a10 10 0 0 1 10-10h44a10 10 0 0 1 10 10v36h44a18 18 0 0 1 18 18v52Z"/><rect class="w" x="26" y="50" width="36" height="32" rx="6"/><path d="M104 80V52h18v28Z"/><circle class="r" cx="42" cy="160" r="22"/><circle class="r" cx="108" cy="160" r="22"/><circle class="h" cx="42" cy="160" r="7"/><circle class="h" cx="108" cy="160" r="7"/></svg>'+''.join(f'<div class="car"><div class="box"><small>{n}</small>'+''.join(f'<span class="ns">{w}</span>' for w in c)+'</div></div>' for n,c in zip(names,cars))+'</div>'
 
-FILES={}; PIC=lambda n:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{n}</svg>'
+FILES={}; OLD=False; PIC=lambda n:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{n}</svg>'
 PRINT=PIC('<path d="M7 9V4h10v5"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6H7z"/><path d="M16.5 11.8h.01"/>'); EXT=PIC('<path d="M14 5h5v5M19 5l-8.5 8.5M18 13.5v4A1.5 1.5 0 0 1 16.5 19h-10A1.5 1.5 0 0 1 5 17.5v-10A1.5 1.5 0 0 1 6.5 6h4"/>')
 BLANK=' target="_blank" rel="noopener"'
 def extras(o):
@@ -70,7 +70,7 @@ def body(o,L,V):
     sk=next(k for k in cards if k.startswith('خطوات النشاط')); st=[re.fullmatch(r'(?s)(?:<b>)?(.+?) \(([٠-٩]+(?=د)|دقيقتان)د?\):(?:</b>)?\s*(.*)',x).groups() for x in lis(cards[sk])]
     st=[(t,m.replace('دقيقتان','٢'),x) for t,m,x in st]; assert len(st)==6; mins=sum(num(m) for _,m,_ in st)
     if mins!=30: print('!! مجموع الدقائق',L['f'],mins)
-    old=bool(FILES); sy=(lambda x:x) if old else say
+    old=OLD; sy=(lambda x:x) if old else say
     mx=max(num(m) for _,m,_ in st); strip=f'<ol class="mk-time"'+(f' style="--mx:{mx}"' if mx>9 else '')+'>'+''.join(f'<li style="--m:{num(m)}"><b>{t}</b><span><i>{m}</i> {"دقائق" if 3<=num(m)<=10 else "دقيقة"}</span></li>' for t,m,_ in st)+'</ol>'
     flow='<div class="flow">'+''.join(f'<div class="step"><b class="k">{t} ({m}د):</b> {sy(x)}</div>' for t,m,x in st)+'</div>'
     # ٣) الأهداف
@@ -120,12 +120,13 @@ def body(o,L,V):
 
 U=dict(p='amn',name='وحدة أنا مؤمن',page='unit-mumin.html',key='gq-makhluq-day')
 def build(V,wr,UM=None):
-    global PAGES
+    global PAGES,OLD
     if UM:
+        OLD=not hasattr(UM,'MARKAZ')   # مراكز الوحدات الأقدم أقلّ تفصيلًا
         FILES.update(UM.FILES); U.update(UM.U); U['name']='وحدة '+UM.U['name']; at={q['f']:q for q in UM.LESSONS}; PAGES=[]
         for k,f in UM.FILES.items():
-            if not k.startswith('markaz'): continue
-            s,n=k.rsplit('-',1); q=dict(f=f[:-5] if f.endswith('.html') else f,s=s,n=n); p=UM.MARKAZ_PIC.get(q['f'])
+            if not k.startswith('markaz') or not (OLD or k in UM.MARKAZ): continue
+            s,n=k.rsplit('-',1); q=dict({} if OLD else UM.MARKAZ[k],f=f[:-5] if f.endswith('.html') else f,s=s,n=n); p=getattr(UM,'MARKAZ_PIC',{}).get(q['f'])
             if p: q.update(pic=p,alt=at[p]['alt'],at=[(*c[:2],*c[-2:]) for c in at[p]['at']])
             PAGES.append(q)
     d=tempfile.mkdtemp(); argv=sys.argv; sys.argv=['gen_boat.py',d,*((f'{HERE}/{U["p"]}/lessons.json',f'{HERE}/{U["p"]}/days.json') if UM else (HERE+'/gen/amn.json',HERE+'/gen/days.json'))]; os.mkdir(d+'/_boat')
@@ -147,7 +148,7 @@ def build(V,wr,UM=None):
         hero=re.sub(r'(<span class="tg"><i></i>)[^<]*',lambda m:m[1]+bd[0]+' · '+(ttl[1] or bd[1]),hero,count=1)
         hero=re.sub(r'(?s)(<h1>).*?(</h1>)\s*<p>.*?</p>',lambda m:m[1]+ttl[2]+m[2]+'\n  <p'+(' class="ns"' if L['n']=='1' and 'lugha' in L['f'] else '')+f'>{ttl[3]}</p>' if ttl[3] else m[1]+ttl[2]+m[2],hero,count=1)
         mt=[q.split(':',1) for q in g(r'class="c-meta">([^<]+)').split(' · ')]; loc=re.search(r'<dt>موضعه</dt><dd>([^<]+)',hero)[1]
-        rows=[(a.strip(),b.strip()) for a,b in (q for q in mt if len(q)==2)]; rows.insert(1,('المدّة',g(r'class="c-dur">المدة: ([^<]+)'))); rows.insert(2,('موضعه',loc))
+        rows=[(a.strip(),b.strip()) for a,b in (q for q in mt if len(q)==2)]; rows.insert(1,('المدّة',g(r'class="c-dur">المدة: ([^<]+)'))); rows.insert(2,('موضعه',loc)); rows+=[tuple(q[0].split(' ',1)) for q in mt if UM and not OLD and len(q)==1 and q[0].startswith('الأسبوع ')]
         hero=re.sub(r'(?s)<dl class="hmeta">.*?</dl>','<dl class="hmeta">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in rows)+'</dl>',hero)
         def leaf(m):
             k=palette.norm(m[3].split('·')[-1]); return m[1]+palette.LEAF[k]+m[2]+m[3]

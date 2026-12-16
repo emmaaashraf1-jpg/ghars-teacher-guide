@@ -241,4 +241,4 @@ for L in LESSONS:
 assert not LOST,LOST
 # ٣) لقاءات المركزين: صفحة واحدة لكلّ لقاء، بلا تبويبات
 if U['p']=='amn': import markaz; markaz.build(V,wr)
-elif hasattr(UM,'MARKAZ_PIC'): import markaz; markaz.build(V,wr,UM)
+elif hasattr(UM,'MARKAZ_PIC') or hasattr(UM,'MARKAZ'): import markaz; markaz.build(V,wr,UM)
