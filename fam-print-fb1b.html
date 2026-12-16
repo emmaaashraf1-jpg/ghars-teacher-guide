@@ -31,7 +31,7 @@ body{font-family:var(--fb);color:var(--ink);background:#eef1ec;padding:18px}
 .pan.no h3{color:var(--red)}
 .pan .say{text-align:center;font-size:12.5px;color:var(--muted)}
 h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;padding-inline-start:11px;border-inline-start:4px solid var(--t2)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.cards .card{width:calc((100% - 24px)/3)}
 .card{border:2px dashed #B9ADA3;border-radius:14px;padding:12px 8px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:112px;justify-content:center}
 .card svg{width:44px;height:44px}
 .card .t{font-weight:700;font-size:13.5px;color:var(--ink);line-height:1.5}
@@ -71,10 +71,9 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
     <div class="card"><div class="ph"><img src="units-art/ws-am/felt-tahara.jpg" alt="أتطهّرُ قبل المسّ" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: الطهارة</span></div><div class="t">أتطهّرُ قبل المسّ</div></div>
     <div class="card"><div class="ph"><img src="units-art/ws-am/felt-insat.jpg" alt="أُنصتُ للتلاوة بهدوء" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: الإنصات</span></div><div class="t">أُنصتُ للتلاوة بهدوء</div></div>
     <div class="card"><div class="ph"><img src="units-art/ws-am/felt-mushaf.jpg" alt="أحفظُ المصحفَ نظيفًا" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: صيانة المصحف</span></div><div class="t">أحفظُ المصحفَ نظيفًا</div></div>
-    <div class="card"><div class="ph"><img src="units-art/ws-am/felt-neg-mushaf.jpg" alt="أرمي المصحفَ على الأرض" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: (خطأ) رمي المصحف</span></div><div class="t">أرمي المصحفَ على الأرض</div></div>
     <div class="card"><div class="ph"><img src="units-art/ws-am/felt-neg-jawwal.jpg" alt="أنشغلُ بالجوّالِ أثناء التلاوة" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: (خطأ) الانشغال بالجوّال</span></div><div class="t">أنشغلُ بالجوّالِ أثناء التلاوة</div></div>
     <div class="card"><div class="ph"><img src="units-art/ws-am/felt-mushaf.jpg" alt="أُعظّمُ كلامَ الله بقلبي" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: تعظيم القرآن</span></div><div class="t">أُعظّمُ كلامَ الله بقلبي</div></div>
-    <div class="card"><div class="ph"><img src="units-art/ws-am/felt-neg-mushaf.jpg" alt="أعبثُ بأوراقِ المصحف" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: (خطأ) العبث بالمصحف</span></div><div class="t">أعبثُ بأوراقِ المصحف</div></div>
+    <div class="card"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="4" fill="#f7efec" stroke="#c07a6a" stroke-width="2.5"/><path d="M18 24 h12" fill="none" stroke="#c07a6a" stroke-width="3.5" stroke-linecap="round"/></svg><div class="t">أعبثُ بأوراقِ المصحف</div></div>
     <div class="card"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="4" fill="#eef6f0" stroke="#5f9070" stroke-width="2.5"/><path d="M18 24 l4 5 8 -10" fill="none" stroke="#5f9070" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="t">أتعهّدُ أدبًا أعملُ به</div></div>
   </div>
 
