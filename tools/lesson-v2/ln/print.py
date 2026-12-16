@@ -83,7 +83,7 @@ for f in sorted(map(os.path.basename, CARDS)):
         var = dict(re.findall(r'--(\w+):(#\w+)', s)); acc = dict(re.findall(r'\.mcard\.(\w+)\{--accent:var\(--(\w+)\)', s)); C = []
         for c in q(b, 'mcard'):
             k = c.get('class').split()[1]; t = txt(q(c, 'mc-q')[0]); t = t[1:].strip() + '؟' if t[0] == '؟' else t
-            C.append(f'<article class="c" style="--ac:{var[acc[k]]}"><i class="st"></i>{inner(q(c, "mc-scene")[0])}<h2>{txt(q(c, "mc-txt")[0])}</h2><p>{t}</p><span class="br">{" · ".join(txt(x) for k2 in ("brand", "tagname")[:1 + FAM] for x in q(c, k2))}</span></article>')
+            C.append(f'<article class="c" style="--ac:{var[acc[k]]}"><i class="st"></i>{inner(q(c, "mc-scene")[0])}<h2>{txt(q(c, "mc-txt")[0])}</h2><p>{t}</p><span class="br">{txt(q(c, "brand")[0])}</span></article>')
         assert len(C) == 6; leg = out(q(b, 'legend')[0]); leg = re.sub(r'var\(--(\w+)\)', lambda m: var[m[1]], leg)
         extra = leg + ''.join(f'<p>{inner(x)}</p>' for x in q(b, 'note'))
         k = q(b, 'tkey')[0]; h = k.xpath('.//h2')[0]; cut = txt(q(h, 'cut')[0])
