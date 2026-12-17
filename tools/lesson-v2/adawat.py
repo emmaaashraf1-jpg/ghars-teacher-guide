@@ -1,5 +1,5 @@
 """مكتبات أدوات الأركان بالتصميم المعتمد: python -X utf8 tools/lesson-v2/adawat.py [funun]
-الأصل صفحة بصور مضمّنة (حتى ١٥ م.ب)؛ يُستخرج مرّة إلى src/adawat/<k>.html وصوره إلى assets/adawat/<k>/، ثمّ يُبنى الناتج منه. عدّل النصّ في src لا في الناتج."""
+الأصل الآن src/adawat/<k>.html وصوره في assets/adawat/<k>/ (استُخرجت من صفحات «ملفات/تصنيف الأركان» القديمة، وحُذفت تلك الصفحات 2026-12-17). عدّل النصّ في src لا في الناتج."""
 import re, sys, os, io, glob, base64, html
 import lxml.html as L
 from PIL import Image, ImageOps
