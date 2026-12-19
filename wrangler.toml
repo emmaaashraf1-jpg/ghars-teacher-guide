@@ -1,0 +1,8 @@
+name = "ghars-teacher-guide"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ghars-auth"
+database_id = "TBD-TASK-14"

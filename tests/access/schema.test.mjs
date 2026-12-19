@@ -1,0 +1,19 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createTestDb } from '../helpers/d1.mjs';
+
+test('migration creates the four tables', async () => {
+  const db = await createTestDb();
+  const { results } = await db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all();
+  const names = results.map((r) => r.name);
+  for (const t of ['users', 'sessions', 'login_log', 'page_views']) {
+    assert.ok(names.includes(t), `missing table ${t}`);
+  }
+});
+
+test('email is unique case-insensitively', async () => {
+  const db = await createTestDb();
+  const ins = 'INSERT INTO users (email, name, password_hash, created_at) VALUES (?, ?, ?, ?)';
+  await db.prepare(ins).bind('a@x.com', 'A', 'h', 1).run();
+  await assert.rejects(() => db.prepare(ins).bind('A@X.com', 'B', 'h', 2).run(), /UNIQUE/);
+});
