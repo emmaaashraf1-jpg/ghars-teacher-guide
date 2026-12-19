@@ -43,3 +43,43 @@ test('clientMeta reads headers defensively', () => {
   assert.equal(bare.ip, null); assert.equal(bare.country, null); assert.equal(bare.city, null);
   assert.equal(bare.device, 'جهاز آخر · متصفّح آخر');
 });
+
+// ---- L3: ترويسات الأمان على الردود التي تنشئها الدوالّ ----
+import { readFileSync } from 'node:fs';
+import { CSP, SECURITY_HEADERS, securityHeaders } from '../../server/http.js';
+
+function headersFileCsp() {
+  const text = readFileSync(new URL('../../_headers', import.meta.url), 'utf8');
+  const lines = text.split(/\r?\n/);
+  let inRoot = false;
+  for (const line of lines) {
+    if (/^\S/.test(line)) { inRoot = line.trim() === '/*'; continue; }
+    const m = inRoot && line.match(/^\s+Content-Security-Policy:\s*(.+?)\s*$/);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+test('CSP in server/http.js equals the /* CSP in _headers (single source)', () => {
+  const fromFile = headersFileCsp();
+  assert.ok(fromFile, '_headers /* has a CSP');
+  assert.equal(CSP, fromFile);
+});
+
+test('security header set and helper', () => {
+  assert.deepEqual({ ...SECURITY_HEADERS }, {
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+  });
+  assert.equal(securityHeaders()['Content-Security-Policy'], undefined);
+  assert.equal(securityHeaders({ html: true })['Content-Security-Policy'], CSP);
+});
+
+test('json responses carry the security headers (no CSP: not HTML)', () => {
+  const r = json({ a: 1 }, 403);
+  assert.equal(r.headers.get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(r.headers.get('X-Frame-Options'), 'SAMEORIGIN');
+  assert.equal(r.headers.get('Referrer-Policy'), 'strict-origin-when-cross-origin');
+  assert.equal(r.headers.get('Content-Security-Policy'), null);
+});

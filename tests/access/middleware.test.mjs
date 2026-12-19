@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createTestDb } from '../helpers/d1.mjs';
 import { createSession } from '../../server/session.js';
 import { onRequest } from '../../functions/_middleware.js';
+import { CSP } from '../../server/http.js';
 
 const ORIGIN = 'https://ghars-teacher-guide.pages.dev';
 const IMG = '/assets/arkan-img/ln-adab-masa.jpg';
@@ -413,4 +414,42 @@ test('session-only API answered with text/html (SPA fallback) → 404', async ()
     assert.equal(res.status, 404, p);
     assert.notEqual(await res.text(), 'INDEX-HOME');
   }
+});
+
+// ---- L3: ردود الحارس نفسه تحمل ترويسات الأمان؛ الملفّات الثابتة لا تُكرَّر عليها ----
+function assertSecure(res, { html = false } = {}, label = '') {
+  assert.equal(res.headers.get('X-Content-Type-Options'), 'nosniff', label);
+  assert.equal(res.headers.get('X-Frame-Options'), 'SAMEORIGIN', label);
+  assert.equal(res.headers.get('Referrer-Policy'), 'strict-origin-when-cross-origin', label);
+  if (html) assert.equal(res.headers.get('Content-Security-Policy'), CSP, label);
+}
+
+test('guard-made responses carry security headers', async () => {
+  const db = createTestDb();
+  assertSecure(await run(ctx(db, '/ln-program.html')), {}, 'redirect to login');
+  assertSecure(await run(ctx(db, IMG)), {}, '401');
+  assertSecure(await run(ctx(db, '/a%2fb.html')), {}, '400');
+  assertSecure(await run(ctx(db, '/server/access.js')), {}, '404 denied');
+  assertSecure(await run(ctx(db, '/API/me')), {}, '404 json');
+  const { cookie } = await login(db, {});
+  const page = await run(ctx(db, '/mk-allamni-lesson1.html', { cookie }));
+  assert.equal(page.status, 403);
+  assertSecure(page, { html: true }, '403 no-access html');
+  const fallback = await run(ctx(db, '/mk-allamni-lesson1.html', { cookie, assets: async () => { throw new Error('x'); } }));
+  assert.equal(fallback.status, 403);
+  assertSecure(fallback, { html: true }, '403 inline text');
+  const bin = await run(ctx(db, '/assets/arkan-img/mk-x.jpg', { cookie }));
+  assert.equal(bin.status, 403);
+  assertSecure(bin, {}, '403 empty');
+  assertSecure(await run(ctx(db, '/api/admin/users', { cookie })), {}, '403 json');
+  assertSecure(await run(ctx(db, '/login', { cookie })), {}, 'logged-in /login redirect');
+});
+
+test('static responses from next() are not given duplicate security headers', async () => {
+  const db = createTestDb();
+  const { cookie } = await login(db, {});
+  const res = await run(ctx(db, IMG, { cookie }));
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('X-Frame-Options'), null);
+  assert.equal(res.headers.get('Content-Security-Policy'), null);
 });

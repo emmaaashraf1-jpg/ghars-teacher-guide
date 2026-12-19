@@ -1,10 +1,22 @@
 // HTTP response helpers and request guards.
 import { deviceLabel } from './log.js';
 
+// Pages لا يطبّق _headers على ردود تنشئها الدوالّ، فتُضاف هذه الترويسات هنا.
+// CSP يجب أن يطابق حرفيًّا سطر /* في _headers (يُختبر في tests/access/http.test.mjs).
+export const CSP = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://cdn.jsdelivr.net; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; upgrade-insecure-requests";
+export const SECURITY_HEADERS = Object.freeze({
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+});
+export function securityHeaders({ html = false } = {}) {
+  return html ? { ...SECURITY_HEADERS, 'Content-Security-Policy': CSP } : { ...SECURITY_HEADERS };
+}
+
 export function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
+    headers: { ...SECURITY_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
   });
 }
 

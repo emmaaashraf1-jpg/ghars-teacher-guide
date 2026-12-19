@@ -9,7 +9,7 @@
 import { normalizePath, resolveAlias, isPublic, isAdminPath, isSessionOnly, canAccess, isDenied } from '../server/access.js';
 import { readSession, touchSession, appendClearCookies, SESSION_COOKIE, LEGACY_COOKIE } from '../server/session.js';
 import { logPageView } from '../server/log.js';
-import { json } from '../server/http.js';
+import { json, securityHeaders } from '../server/http.js';
 
 const HTML_CC = 'private, no-store';
 const ASSET_CC = 'private, max-age=3600';
@@ -32,13 +32,13 @@ function addVaryCookie(headers) {
 }
 
 function redirect(location, extra = {}) {
-  return new Response(null, { status: 302, headers: { Location: location, 'Cache-Control': 'no-store', ...extra } });
+  return new Response(null, { status: 302, headers: { ...securityHeaders(), Location: location, 'Cache-Control': 'no-store', ...extra } });
 }
 
 function plain(status, text) {
   return new Response(text, {
     status,
-    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+    headers: { ...securityHeaders(), 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
   });
 }
 
@@ -115,7 +115,7 @@ export async function onRequest(context) {
       const back = aliased ? asciiPath(target) + url.search : url.pathname + url.search;
       res = redirect('/login?next=' + encodeURIComponent(back), extra);
     } else {
-      res = new Response(null, { status: 401, headers: { 'Cache-Control': 'no-store', ...extra } });
+      res = new Response(null, { status: 401, headers: { ...securityHeaders(), 'Cache-Control': 'no-store', ...extra } });
     }
     if (sentCookie) appendClearCookies(res.headers);
     return res;
@@ -151,10 +151,10 @@ export async function onRequest(context) {
       }
       return new Response(body, {
         status: 403,
-        headers: { 'Content-Type': type, 'Cache-Control': HTML_CC, Vary: 'Cookie' },
+        headers: { ...securityHeaders({ html: true }), 'Content-Type': type, 'Cache-Control': HTML_CC, Vary: 'Cookie' },
       });
     }
-    return new Response(null, { status: 403, headers: { 'Cache-Control': 'no-store', Vary: 'Cookie' } });
+    return new Response(null, { status: 403, headers: { ...securityHeaders(), 'Cache-Control': 'no-store', Vary: 'Cookie' } });
   }
 
   // ٧. الاسم المختصر: الصلاحيّة فُحصت على الهدف، فيُحوَّل إليه (Pages لا يطبّق _redirects هنا).

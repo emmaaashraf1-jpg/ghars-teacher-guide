@@ -283,6 +283,7 @@ for (const [label, h] of [
     assert.equal(out.headers.get('Location'), '/');
     assert.equal(out.headers.get('Set-Cookie'), null);
     assert.equal(out.headers.get('Clear-Site-Data'), null);
+    assert.equal(out.headers.get('X-Frame-Options'), 'SAMEORIGIN');
     assert.equal(await sessions(db), 1);
     assert.ok(await readSession(db, ck));
   });
@@ -300,6 +301,8 @@ for (const [label, h] of [
     assert.equal(out.status, 302);
     assert.equal(out.headers.get('Location'), '/login');
     assert.equal(out.headers.get('Clear-Site-Data'), '"cache"');
+    assert.equal(out.headers.get('X-Content-Type-Options'), 'nosniff');
+    assert.equal(out.headers.get('X-Frame-Options'), 'SAMEORIGIN');
     assert.equal(await sessions(db), 0);
   });
 }
