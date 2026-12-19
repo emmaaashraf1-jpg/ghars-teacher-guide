@@ -21,20 +21,34 @@ async function login(db, o) {
   return { uid, cookie: cookie.split(';')[0] };
 }
 
-function ctx(db, path, { cookie, accept, nextCalls } = {}) {
+// محاكاة سلوك Cloudflare Pages للأصول: /x.html ← 308 إلى /x، ورجوع SPA إلى index.html بحالة 200.
+function pagesAssets(files) {
+  return async (input) => {
+    const u = new URL(typeof input === 'string' ? input : input.url ?? input);
+    const p = decodeURIComponent(u.pathname);
+    if (p.endsWith('.html')) return new Response(null, { status: 308, headers: { Location: p.slice(0, -5) } });
+    if (Object.prototype.hasOwnProperty.call(files, p)) {
+      const [body, type] = files[p];
+      return new Response(body, { headers: { 'Content-Type': type } });
+    }
+    return new Response('INDEX-HOME', { headers: { 'Content-Type': 'text/html' } });
+  };
+}
+const DEFAULT_ASSETS = pagesAssets({ '/no-access': ['NOACCESS', 'text/html; charset=utf-8'] });
+
+function ctx(db, path, { cookie, accept, nextCalls, method, next, assets } = {}) {
   const headers = {};
   if (cookie) headers.Cookie = cookie;
   if (accept) headers.Accept = accept;
   const pending = [];
   const c = {
-    request: new Request(ORIGIN + path, { headers }),
-    env: {
-      DB: db,
-      ASSETS: { fetch: async () => new Response('NOACCESS', { headers: { 'Content-Type': 'text/html' } }) },
-    },
+    request: new Request(ORIGIN + path, { headers, method: method ?? 'GET' }),
+    env: { DB: db, ASSETS: { fetch: assets ?? DEFAULT_ASSETS } },
     next: async () => {
       if (nextCalls) nextCalls.n++;
-      return new Response('OK', { headers: { 'Cache-Control': 'public, max-age=604800', 'Content-Type': /\.(jpg|webp)(\?|$)/.test(path) ? 'image/jpeg' : 'text/html' } });
+      if (next) return next();
+      if (path.startsWith('/api/')) return new Response('{}', { headers: { 'Content-Type': 'application/json' } });
+      return new Response('OK', { headers: { 'Cache-Control': 'public, max-age=604800', 'Content-Type': /\.(jpg|webp|png)(\?|$)/.test(path) ? 'image/jpeg' : 'text/html' } });
     },
     waitUntil: (p) => pending.push(p),
     data: {},
@@ -60,13 +74,14 @@ test('anonymous page → 302 to /login?next=%2Fln-program.html%3Fa%3D1', async (
 
 test('anonymous Arabic page → Location stays ASCII with encoded next', async () => {
   const db = createTestDb();
-  const res = await run(ctx(db, '/' + encodeURIComponent('الدليل')));
+  const ar = '/' + encodeURIComponent('ملفات') + '/' + encodeURIComponent('دليل') + '.html';
+  const res = await run(ctx(db, ar));
   assert.equal(res.status, 302);
   const loc = res.headers.get('Location');
-  assert.match(loc, /^\/login\?next=%2F%25D8/);
+  assert.match(loc, /^\/login\?next=%2F%25D9/);
   assert.ok(/^[\x20-\x7e]+$/.test(loc));
   const next = new URL(loc, ORIGIN).searchParams.get('next');
-  assert.equal(decodeURIComponent(next), '/الدليل');
+  assert.equal(decodeURIComponent(next), '/ملفات/دليل.html');
 });
 
 test('anonymous Accept text/html on extensionless path → redirect', async () => {
@@ -170,7 +185,8 @@ test('alias /الدليل allowed for ln', async () => {
   const db = createTestDb();
   const { cookie } = await login(db);
   const res = await run(ctx(db, '/' + encodeURIComponent('الدليل'), { cookie }));
-  assert.equal(res.status, 200);
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('Location'), '/guide.html');
   const other = await login(db, { email: 'm@x.com', packages: ['platform', 'mk'] });
   assert.equal((await run(ctx(db, '/' + encodeURIComponent('الدليل'), { cookie: other.cookie }))).status, 403);
 });
@@ -210,4 +226,81 @@ test('works without waitUntil (awaits inline)', async () => {
   delete c.waitUntil;
   assert.equal((await onRequest(c)).status, 200);
   assert.deepEqual(await views(db), [{ user_id: uid, path: '/unit-layl-nahar.html' }]);
+});
+
+test('anonymous alias → login with next=target', async () => {
+  const db = createTestDb();
+  const res = await run(ctx(db, '/' + encodeURIComponent('الدليل')));
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('Location'), '/login?next=%2Fguide.html');
+});
+
+test('anonymous made-up card name never reaches next()', async () => {
+  const db = createTestDb();
+  const nextCalls = { n: 0 };
+  const res = await run(ctx(db, '/assets/unit-photo/zzz-card.webp', { nextCalls }));
+  assert.ok([302, 401].includes(res.status), String(res.status));
+  assert.equal(nextCalls.n, 0);
+});
+
+test('SPA fallback: non-html asset answered with text/html → 404', async () => {
+  const db = createTestDb();
+  const { cookie } = await login(db);
+  const next = () => new Response('INDEX-HOME', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  const res = await run(ctx(db, '/brand/nope.png', { cookie, next }));
+  assert.equal(res.status, 404);
+  assert.equal(res.headers.get('Cache-Control'), 'no-store');
+  assert.notEqual(await res.text(), 'INDEX-HOME');
+});
+
+test('SPA fallback on a public path → 404', async () => {
+  const db = createTestDb();
+  const next = () => new Response('INDEX-HOME', { headers: { 'Content-Type': 'text/html' } });
+  const res = await run(ctx(db, '/favicon.ico', { next }));
+  assert.equal(res.status, 404);
+});
+
+test('extensionless login page (text/html) is not treated as a leak', async () => {
+  const db = createTestDb();
+  const res = await run(ctx(db, '/login'));
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), 'OK');
+});
+
+test('no-access page fetched extensionless; inline fallback when unavailable', async () => {
+  const db = createTestDb();
+  const { cookie } = await login(db);
+  const seen = [];
+  const spy = async (u) => { seen.push(new URL(u).pathname); return DEFAULT_ASSETS(u); };
+  const a = await run(ctx(db, '/mk-allamni-lesson1.html', { cookie, assets: spy }));
+  assert.equal(a.status, 403);
+  assert.equal(await a.text(), 'NOACCESS');
+  assert.deepEqual(seen, ['/no-access']);
+  const broken = async () => new Response(null, { status: 308, headers: { Location: '/no-access' } });
+  const b = await run(ctx(db, '/mk-allamni-lesson1.html', { cookie, assets: broken }));
+  assert.equal(b.status, 403);
+  assert.match(await b.text(), /هذا المحتوى غير متاح لحسابك/);
+  const img = async () => new Response('x', { headers: { 'Content-Type': 'image/png' } });
+  const c = await run(ctx(db, '/mk-allamni-lesson1.html', { cookie, assets: img }));
+  assert.match(await c.text(), /هذا المحتوى غير متاح لحسابك/);
+});
+
+test('stale gh_sess cookie is cleared on redirect and 401', async () => {
+  const db = createTestDb();
+  const a = await run(ctx(db, '/unit-layl-nahar.html', { cookie: 'gh_sess=bogus' }));
+  assert.equal(a.status, 302);
+  assert.match(a.headers.get('Set-Cookie') || '', /gh_sess=;.*Max-Age=0/);
+  const b = await run(ctx(db, IMG, { cookie: 'gh_sess=bogus' }));
+  assert.equal(b.status, 401);
+  assert.match(b.headers.get('Set-Cookie') || '', /gh_sess=;.*Max-Age=0/);
+  const c = await run(ctx(db, IMG));
+  assert.equal(c.headers.get('Set-Cookie'), null);
+});
+
+test('page views logged only for GET', async () => {
+  const db = createTestDb();
+  const { cookie } = await login(db);
+  await run(ctx(db, '/unit-layl-nahar.html', { cookie, method: 'HEAD' }));
+  await run(ctx(db, '/unit-layl-nahar.html', { cookie, method: 'POST' }));
+  assert.deepEqual(await views(db), []);
 });

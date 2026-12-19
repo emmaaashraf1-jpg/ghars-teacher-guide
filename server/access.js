@@ -28,8 +28,13 @@ const PUBLIC_EXACT = new Set([
   '/assets/AlAwwal-Regular.woff2', '/assets/AlAwwal-Bold.woff2',
   '/favicon.ico', '/favicon.svg',
   '/sw.js', '/trial/sw.js',
+  '/404', '/404.html',
 ]);
-const UNIT_PHOTO = /^\/assets\/unit-photo\/[a-z]+-card\.webp$/;
+// صور بطاقات الوحدات على شاشة الدخول: قائمة حرفيّة لا نمط، حتى لا يفتح اسمٌ مختلَق
+// بابًا لرجوع Pages إلى index.html.
+const UNIT_CARDS = ['abq', 'amal', 'ashab', 'azmina', 'family', 'islam', 'kitab', 'layl', 'makhlouq',
+  'maskan', 'mumin', 'nabi', 'past', 'quroon', 'ramadan', 'sihha', 'warif', 'water'];
+for (const n of UNIT_CARDS) PUBLIC_EXACT.add(`/assets/unit-photo/${n}-card.webp`);
 
 // يعيد null عند ترميز معطوب (غير قانونيّ ← 400).
 function decode(p) {
@@ -62,7 +67,7 @@ export function resolveAlias(path) {
 
 export function isPublic(path) {
   if (path == null) return false;
-  return PUBLIC_EXACT.has(path) || UNIT_PHOTO.test(path);
+  return PUBLIC_EXACT.has(path);
 }
 
 export function isAdminPath(path) {

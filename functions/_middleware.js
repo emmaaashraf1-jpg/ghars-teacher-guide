@@ -1,12 +1,21 @@
 // الحارس: يمرّ عليه كلّ طلب إلى الموقع. الأصل هو المنع.
 // ESM متوافق مع Workers، بلا أيّ استيراد من node:.
+//
+// سلوك Cloudflare Pages الذي يراعيه الحارس:
+// - بلا 404.html في الجذر يرجع أيّ مسار مفقود إلى /index.html بحالة 200 (رجوع SPA).
+//   لذا أيّ مسار غير HTML يأتي جوابه text/html يُعدّ تسرّبًا ويُردّ 404.
+// - /x.html يُجاب بـ308 إلى /x، فصفحة المنع تُجلب بلا امتداد.
+// - _redirects لا يُطبَّق على ما يمرّ بالدوالّ، فالأسماء المختصرة تُحوَّل هنا بـ302.
 import { normalizePath, resolveAlias, isPublic, isAdminPath, canAccess } from '../server/access.js';
-import { readSession, touchSession } from '../server/session.js';
+import { readSession, touchSession, clearCookie, SESSION_COOKIE } from '../server/session.js';
 import { logPageView, purgeOld } from '../server/log.js';
 import { json } from '../server/http.js';
 
 const HTML_CC = 'private, no-store';
 const ASSET_CC = 'private, max-age=3600';
+const NO_ACCESS_TEXT = 'هذا المحتوى غير متاح لحسابك';
+// صفحات تخدمها Pages بلا امتداد (لا تمرّ بخريطة الحِزم فلا تُحسم إلى .html).
+const EXTLESS_PAGES = new Set(['/login', '/admin', '/no-access', '/404']);
 
 // يستعمل waitUntil في Workers، وينتظر مباشرةً حين لا يوجد (اختبارات).
 async function later(context, promise) {
@@ -25,6 +34,13 @@ function redirect(location, extra = {}) {
   return new Response(null, { status: 302, headers: { Location: location, 'Cache-Control': 'no-store', ...extra } });
 }
 
+function plain(status, text) {
+  return new Response(text, {
+    status,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+}
+
 // يعيد استجابة جديدة بترويسات قابلة للتعديل (استجابات next() قد تكون ثابتة).
 function withHeaders(res, set) {
   const out = new Response(res.body, res);
@@ -32,23 +48,31 @@ function withHeaders(res, set) {
   return out;
 }
 
+const isHtmlType = (res) => (res.headers.get('Content-Type') || '').toLowerCase().includes('text/html');
+
+// رجوع SPA: مسار غير HTML جاء جوابه HTML ← 404 بدل تسريب الرئيسيّة.
+function leaks(target, res) {
+  return !target.endsWith('.html') && !EXTLESS_PAGES.has(target) && isHtmlType(res);
+}
+
+// ASCII دائمًا: كلّ حرف غير ASCII يُرمَّز.
+const asciiPath = (p) => encodeURI(p);
+
 export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
 
   // ١. المسار القانونيّ أوّلًا: غير القانونيّ يُرفض 400 قبل أيّ شيء.
   const path = normalizePath(url.pathname);
-  if (path === null) {
-    return new Response('Bad Request', {
-      status: 400,
-      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
-    });
-  }
+  if (path === null) return plain(400, 'Bad Request');
+
   const target = resolveAlias(path);
+  const aliased = target !== path;
   const accept = request.headers.get('Accept') || '';
   const isPage = accept.includes('text/html') || target.endsWith('.html');
   const isLoginPage = path === '/login' || path === '/login.html';
   const cookie = request.headers.get('Cookie');
+  const sentCookie = new RegExp(`(^|;)\\s*${SESSION_COOKIE}=`).test(cookie || '');
   const now = Date.now();
 
   // ٢. صفحة الدخول مع جلسة صالحة ← الرئيسيّة.
@@ -59,17 +83,21 @@ export async function onRequest(context) {
   // ٣. المسارات العامّة.
   if (isPublic(path)) {
     const res = await context.next();
+    if (leaks(path, res)) return plain(404, 'Not Found');
     return isLoginPage ? withHeaders(res, { 'Cache-Control': 'no-store' }) : res;
   }
 
   // ٤. الجلسة.
   const session = env.DB ? await readSession(env.DB, cookie, now) : null;
   if (!session) {
+    const extra = { Vary: 'Cookie' };
+    if (sentCookie) extra['Set-Cookie'] = clearCookie();
     if (isPage) {
       // url.pathname مرمَّز أصلًا، وencodeURIComponent يُبقي Location بحروف ASCII.
-      return redirect('/login?next=' + encodeURIComponent(url.pathname + url.search), { Vary: 'Cookie' });
+      const back = aliased ? asciiPath(target) + url.search : url.pathname + url.search;
+      return redirect('/login?next=' + encodeURIComponent(back), extra);
     }
-    return new Response(null, { status: 401, headers: { 'Cache-Control': 'no-store', Vary: 'Cookie' } });
+    return new Response(null, { status: 401, headers: { 'Cache-Control': 'no-store', ...extra } });
   }
   const { user } = session;
   context.data = context.data || {};
@@ -88,12 +116,16 @@ export async function onRequest(context) {
       return json({ error: 'forbidden' }, 403, { Vary: 'Cookie' });
     }
     if (isPage) {
-      let body = 'هذا المحتوى غير متاح لحسابك';
+      let body = NO_ACCESS_TEXT;
       let type = 'text/plain; charset=utf-8';
       if (env.ASSETS && typeof env.ASSETS.fetch === 'function') {
-        const page = await env.ASSETS.fetch(new URL('/no-access.html', request.url));
-        body = page.body;
-        type = page.headers.get('Content-Type') || 'text/html; charset=utf-8';
+        try {
+          const page = await env.ASSETS.fetch(new URL('/no-access', request.url));
+          if (page.ok && isHtmlType(page)) {
+            body = page.body;
+            type = page.headers.get('Content-Type');
+          }
+        } catch { /* يبقى النصّ المضمَّن */ }
       }
       return new Response(body, {
         status: 403,
@@ -103,15 +135,18 @@ export async function onRequest(context) {
     return new Response(null, { status: 403, headers: { 'Cache-Control': 'no-store', Vary: 'Cookie' } });
   }
 
-  // ٧. المحتوى، بترويسات خاصّة.
+  // ٧. الاسم المختصر: الصلاحيّة فُحصت على الهدف، فيُحوَّل إليه (Pages لا يطبّق _redirects هنا).
+  if (aliased) return redirect(asciiPath(target) + url.search, { Vary: 'Cookie' });
+
+  // ٨. المحتوى، بترويسات خاصّة.
   const res = await context.next();
-  const isHtml = target.endsWith('.html')
-    || (res.headers.get('Content-Type') || '').toLowerCase().includes('text/html');
+  if (leaks(target, res)) return plain(404, 'Not Found');
+  const isHtml = target.endsWith('.html') || isHtmlType(res);
   const out = withHeaders(res, { 'Cache-Control': isHtml ? HTML_CC : ASSET_CC });
   addVaryCookie(out.headers);
 
-  // ٨. سجلّ الصفحات لـHTML فقط.
-  if (target.endsWith('.html') && out.status === 200) {
+  // ٩. سجلّ الصفحات لـHTML فقط، ولطلبات GET وحدها.
+  if (request.method === 'GET' && target.endsWith('.html') && out.status === 200) {
     await later(context, logPageView(env.DB, user.id, target, now));
   }
   return out;

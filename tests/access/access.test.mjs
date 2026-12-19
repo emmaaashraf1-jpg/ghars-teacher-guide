@@ -59,12 +59,20 @@ test('shared font open to any package', () => {
   assert.equal(canAccess(['mk'], '/brand/logo-ghars.webp'), true);
 });
 
+test('unit card images: exactly the 18 real files are public', () => {
+  const names = ['abq', 'amal', 'ashab', 'azmina', 'family', 'islam', 'kitab', 'layl', 'makhlouq',
+    'maskan', 'mumin', 'nabi', 'past', 'quroon', 'ramadan', 'sihha', 'warif', 'water'];
+  for (const n of names) assert.equal(isPublic(`/assets/unit-photo/${n}-card.webp`), true, n);
+  for (const n of ['zzz', 'a', 'laylx', 'index']) assert.equal(isPublic(`/assets/unit-photo/${n}-card.webp`), false, n);
+});
+
 test('public list exact', () => {
   for (const p of ['/login', '/login.html', '/api/login', '/assets/access/login.css',
     '/assets/access/login.js', '/brand/logo-ghars.webp', '/assets/AlAwwal-Regular.woff2',
     '/assets/AlAwwal-Bold.woff2', '/assets/unit-photo/layl-card.webp', '/favicon.ico',
-    '/favicon.svg', '/sw.js', '/trial/sw.js']) assert.equal(isPublic(p), true, p);
+    '/favicon.svg', '/sw.js', '/trial/sw.js', '/404', '/404.html']) assert.equal(isPublic(p), true, p);
   for (const p of ['/assets/unit-photo/layl-lake.webp', '/index.html', '/assets/unit-photo/',
+    '/assets/unit-photo/zzz-card.webp', '/assets/unit-photo/nope-card.webp',
     '/assets/unit-photo/layl-card.webp.html', '/api/admin/users', '/login2']) {
     assert.equal(isPublic(p), false, p);
   }
