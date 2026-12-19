@@ -3,6 +3,7 @@ import { json, sameOrigin, safeNext, clientMeta } from '../../server/http.js';
 import { verifyPassword, DUMMY_HASH } from '../../server/crypto.js';
 import { normalizeEmail, createSession, destroySession, clearLegacyCookie } from '../../server/session.js';
 import { logLogin, isLimited, purgeOld } from '../../server/log.js';
+import { verifyTurnstile, TOKEN_MAX } from '../../server/turnstile.js';
 
 const fail = (status, error) => json({ ok: false, error }, status);
 // المحاولات الفاشلة تنظّف السجلّ أحيانًا، حتى لا يكبر بلا حدّ حين لا يدخل أحد.
@@ -22,6 +23,19 @@ export async function onRequestPost(context) {
   try { body = await request.json(); } catch { return fail(400, 'bad'); }
   if (!body || typeof body.email !== 'string' || typeof body.password !== 'string') return fail(400, 'bad');
   if (body.email.length > 254 || body.password.length > 1024) return fail(400, 'bad');
+
+  // Turnstile أوّلًا: قبل الحدّ وقبل أيّ قراءة أو كتابة في D1. يُتجاوز حين لا يوجد السرّ (محلّيًّا).
+  if (env.TURNSTILE_SECRET) {
+    const t = body.turnstile;
+    if (typeof t !== 'string' || !t || t.length > TOKEN_MAX) return fail(403, 'captcha');
+    const verdict = await verifyTurnstile(t, {
+      secret: env.TURNSTILE_SECRET,
+      ip: request.headers.get('CF-Connecting-IP'),
+      hostname: new URL(request.url).hostname,
+    });
+    if (verdict === 'unavailable') return fail(503, 'captcha_unavailable');
+    if (verdict !== 'ok') return fail(403, 'captcha');
+  }
 
   const db = env.DB;
   const email = normalizeEmail(body.email);
