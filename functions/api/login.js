@@ -34,17 +34,16 @@ export async function onRequestPost(context) {
 
   const user = await db.prepare('SELECT id,password_hash,disabled,expires_at FROM users WHERE email = ?').bind(email).first();
   const ok = await verifyPassword(body.password, user ? user.password_hash : DUMMY_HASH);
-  if (!user || !ok) {
-    await logLogin(db, entry('bad', user ? user.id : null));
+  // الموقوف أو المنتهي يُجاب كالكلمة الخاطئة حرفًا بحرف (بعد تحقّق PBKDF2 نفسه)،
+  // فلا يكشف الردّ صحّة كلمة مرور حساب موقوف. السجلّ وحده يميّز 'inactive' للإدارة.
+  const inactive = !!user && (!!user.disabled || (user.expires_at !== null && user.expires_at <= now));
+  if (!user || !ok || inactive) {
+    await logLogin(db, entry(user && ok ? 'inactive' : 'bad', user ? user.id : null));
     if (Math.random() < PURGE_ON_FAIL_RATE) {
       const p = purgeLater(context, db, now);
       if (typeof context.waitUntil !== 'function') await p;
     }
     return fail(401, 'bad');
-  }
-  if (user.disabled || (user.expires_at !== null && user.expires_at <= now)) {
-    await logLogin(db, entry('inactive', user.id));
-    return fail(403, 'inactive');
   }
 
   await destroySession(db, request.headers.get('Cookie'));

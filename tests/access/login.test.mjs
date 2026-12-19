@@ -164,22 +164,35 @@ test('limited request does not purge either', async () => {
   }
 });
 
-test('disabled with right password → 403 inactive; wrong password stays 401', async () => {
+// L6: الحساب الموقوف أو المنتهي يُجاب تمامًا كالكلمة الخاطئة، ويُسجَّل 'inactive' للإدارة.
+test('disabled account: right and wrong password both → identical 401 bad', async () => {
   const db = createTestDb();
   await addUser(db, { disabled: true });
-  const res = await call(db, req({ email: 'ali@x.com', password: PW }));
-  assert.equal(res.status, 403);
-  assert.deepEqual(await res.json(), { ok: false, error: 'inactive' });
-  assert.equal(res.headers.get('Set-Cookie'), null);
-  const bad = await call(db, req({ email: 'ali@x.com', password: 'zzz' }));
-  assert.equal(bad.status, 401);
+  const right = await call(db, req({ email: 'ali@x.com', password: PW }));
+  const wrong = await call(db, req({ email: 'ali@x.com', password: 'zzz' }));
+  for (const res of [right, wrong]) {
+    assert.equal(res.status, 401);
+    assert.deepEqual(await res.json(), { ok: false, error: 'bad' });
+    assert.equal(res.headers.get('Set-Cookie'), null);
+  }
+  assert.deepEqual((await logRows(db)).map((r) => r.result), ['inactive', 'bad']);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').first()).n, 0);
 });
 
-test('expired account with right password → 403 inactive', async () => {
+test('expired account with right password → 401 bad, no session', async () => {
   const db = createTestDb();
   await addUser(db, { expiresAt: Date.now() - 1000 });
   const res = await call(db, req({ email: 'ali@x.com', password: PW }));
-  assert.equal(res.status, 403);
+  assert.equal(res.status, 401);
+  assert.deepEqual(await res.json(), { ok: false, error: 'bad' });
+  assert.equal(res.headers.get('Set-Cookie'), null);
+});
+
+test('inactive attempts count toward the lock like bad', async () => {
+  const db = createTestDb();
+  await addUser(db, { disabled: true });
+  for (let i = 0; i < 10; i++) await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '5.5.5.5' }));
+  assert.equal((await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '5.5.5.5' }))).status, 429);
 });
 
 test('cross-origin POST → 403', async () => {

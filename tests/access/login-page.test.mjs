@@ -83,10 +83,11 @@ test('login.js carries the fixed messages and the API contract', () => {
   const js = FILES['assets/access/login.js'];
   for (const s of [
     'البريد أو كلمة المرور غير صحيحة',
-    'هذا الحساب غير مفعّل الآن، تواصلي مع الإدارة',
     'محاولات كثيرة. انتظري ربع ساعة ثمّ أعيدي المحاولة',
     'تعذّر الاتصال، أعيدي المحاولة',
   ]) assert.ok(js.includes(s), `missing message: ${s}`);
+  // L6: الخادم يجيب الحساب الموقوف كالكلمة الخاطئة، فلا رسالة خاصّة به.
+  assert.ok(!js.includes('غير مفعّل') && !/inactive/.test(js), 'login.js must not special-case inactive');
   assert.match(js, /fetch\('\/api\/login', \{ method: 'POST', headers: \{ 'Content-Type': 'application\/json' \}/);
   assert.match(js, /location\.replace\(res\.next/);
   assert.match(js, /450/);
