@@ -24,3 +24,10 @@ test('0002 adds the three purge indexes', async () => {
   const names = results.map((r) => r.name);
   for (const i of ['idx_page_views_at', 'idx_login_log_at', 'idx_sessions_expires']) assert.ok(names.includes(i), i);
 });
+
+test('0003 adds the partial index for the ceiling exemption', async () => {
+  const db = await createTestDb();
+  const row = await db.prepare("SELECT sql FROM sqlite_master WHERE type='index' AND name='idx_login_log_ok_email_ip_at'").first();
+  assert.ok(row, 'idx_login_log_ok_email_ip_at');
+  assert.match(row.sql, /WHERE result = 'ok'/);
+});

@@ -93,7 +93,14 @@ export async function isLimited(db, email, ip, now) {
   const byEmail = await db.prepare(
     `SELECT COUNT(*) AS n FROM login_log WHERE email = ? AND at > ? AND ${FAILED}`
   ).bind(e, since).first('n');
-  return byEmail >= EMAIL_LIMIT;
+  if (byEmail < EMAIL_LIMIT) return false;
+  // السقف وحده يُعفى منه جهازٌ (نفس ipKey) دخل بهذا البريد بنجاح خلال RETAIN_MS،
+  // فلا يقفل المهاجم المعلّمةَ عن جهازها المعتاد. القفلان السابقان يبقيان على الجميع.
+  if (!ipv) return true;
+  const known = await db.prepare(
+    "SELECT 1 AS k FROM login_log WHERE email = ? AND ip = ? AND result = 'ok' AND at > ? LIMIT 1"
+  ).bind(e, ipv, now - RETAIN_MS).first('k');
+  return !known;
 }
 
 export async function logPageView(db, userId, path, now) {

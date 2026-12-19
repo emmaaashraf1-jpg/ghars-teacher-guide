@@ -191,3 +191,50 @@ test('per-email ceiling: 50 bad from 50 sources → limited from anywhere; 49 �
   assert.equal(await isLimited(db, 'b@x.com', '8.8.8.8', NOW), false);
   assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW + 15 * MIN + 10_000), false);
 });
+
+// ---- Round 3: سقف البريد لا يقفل جهازًا دخل بهذا البريد من قبل (نفس ipKey، خلال ٩٠ يومًا) ----
+async function overCeiling(db) {
+  for (let i = 0; i < 50; i++) await fail(db, { at: NOW - i * 1000, ip: `10.0.${i}.1` });
+}
+
+test('ceiling exemption: prior ok for this email from the same IP → not limited', async () => {
+  const db = createTestDb();
+  await overCeiling(db);
+  await fail(db, { result: 'ok', ip: '8.8.8.8', at: NOW - 80 * D });
+  assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW), false);
+  assert.equal(await isLimited(db, ' A@X.com', '8.8.8.8', NOW), false);
+});
+
+test('ceiling exemption: IP with no prior success → limited; old (>90d) success or other email does not count', async () => {
+  const db = createTestDb();
+  await overCeiling(db);
+  await fail(db, { result: 'ok', ip: '7.7.7.7', at: NOW - 91 * D });
+  await fail(db, { result: 'ok', ip: '6.6.6.6', email: 'b@x.com' });
+  for (const ip of ['9.9.9.9', '7.7.7.7', '6.6.6.6']) assert.equal(await isLimited(db, 'a@x.com', ip, NOW), true, ip);
+});
+
+test('ceiling exemption is per /64: same /64 exempt, different /64 not', async () => {
+  const db = createTestDb();
+  await overCeiling(db);
+  await fail(db, { result: 'ok', ip: '2001:db8:1:2::10' });
+  assert.equal(await isLimited(db, 'a@x.com', '2001:db8:1:2:abcd::1', NOW), false);
+  assert.equal(await isLimited(db, 'a@x.com', '2001:db8:1:3::10', NOW), true);
+});
+
+test('ceiling exemption does not lift the pair or per-IP locks', async () => {
+  const db = createTestDb();
+  await fail(db, { result: 'ok', ip: '8.8.8.8', at: NOW - D });
+  for (let i = 0; i < 10; i++) await fail(db, { ip: '8.8.8.8' });
+  assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW), true);
+  const db2 = createTestDb();
+  await fail(db2, { result: 'ok', ip: '8.8.8.8', at: NOW - D });
+  for (let i = 0; i < 30; i++) await fail(db2, { email: `s${i}@x.com`, ip: '8.8.8.8' });
+  assert.equal(await isLimited(db2, 'a@x.com', '8.8.8.8', NOW), true);
+});
+
+test('exemption lookup uses an index on (email, ip, at) for ok rows', () => {
+  const db = createTestDb();
+  const plan = db.sqlite.prepare("EXPLAIN QUERY PLAN SELECT 1 FROM login_log WHERE email = ? AND ip = ? AND result = 'ok' AND at > ? LIMIT 1")
+    .all('a', 'b', 1).map((r) => r.detail).join(' | ');
+  assert.match(plan, /idx_login_log_ok_email_ip_at/);
+});

@@ -452,3 +452,12 @@ test('successful login purges old rows (in waitUntil); failed login without the 
   await Promise.all(pending);
   assert.equal(await count(), 0);
 });
+
+test('round 3: a teacher who logged in before from this IP still gets in while her email is over the ceiling', async () => {
+  const db = createTestDb();
+  await addUser(db);
+  assert.equal((await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '8.8.8.8' }))).status, 200);
+  for (let i = 0; i < 50; i++) await call(db, req({ email: 'ali@x.com', password: 'x' }, { ip: `2001:db8:${i.toString(16)}:1::1` }));
+  assert.equal((await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '9.9.9.9' }))).status, 429);
+  assert.equal((await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '8.8.8.8' }))).status, 200);
+});
