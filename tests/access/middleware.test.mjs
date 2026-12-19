@@ -171,6 +171,36 @@ test('admin without packages may open admin paths', async () => {
   assert.equal((await run(ctx(db, '/mk-allamni-lesson1.html', { cookie }))).status, 403);
 });
 
+test('admin page and admin.js: admin → 200; "all" non-admin and platform+ln → 403', async () => {
+  const db = createTestDb();
+  const js = () => new Response('/*js*/', { headers: { 'Content-Type': 'application/javascript' } });
+  const admin = await login(db, { email: 'adm@x.com', isAdmin: true, packages: ['all'] });
+  const allUser = await login(db, { email: 'rev@x.com', packages: ['all'] });
+  const qatar = await login(db, { email: 'q@x.com', packages: ['platform', 'ln'] });
+  const cases = [
+    ['/admin.html', {}], ['/admin', {}],
+    ['/assets/access/admin.js', { next: js }], ['/Assets/Access/Admin.js', { next: js }],
+  ];
+  for (const [path, o] of cases) {
+    const ok = await run(ctx(db, path, { cookie: admin.cookie, ...o }));
+    assert.equal(ok.status, 200, `admin ${path}`);
+    assert.equal(ok.headers.get('Vary'), 'Cookie');
+    for (const who of [allUser, qatar]) {
+      const nextCalls = { n: 0 };
+      const res = await run(ctx(db, path, { cookie: who.cookie, nextCalls, ...o }));
+      assert.equal(res.status, 403, `non-admin ${path}`);
+      assert.equal(nextCalls.n, 0, `content must not be fetched for ${path}`);
+    }
+  }
+  // حروف كبيرة: التوجيه لا يفرّق بين الحالات، فتبقى للإدارة وحدها.
+  for (const who of [allUser, qatar]) {
+    assert.equal((await run(ctx(db, '/ADMIN.HTML', { cookie: who.cookie }))).status, 403);
+  }
+  // بلا جلسة: الصفحة تُحوَّل إلى الدخول، والملفّ 401.
+  assert.equal((await run(ctx(db, '/admin.html'))).status, 302);
+  assert.equal((await run(ctx(db, '/assets/access/admin.js'))).status, 401);
+});
+
 test('disabled mid-session → next request redirected to login', async () => {
   const db = createTestDb();
   const { uid, cookie } = await login(db);
