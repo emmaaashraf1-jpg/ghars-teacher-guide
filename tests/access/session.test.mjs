@@ -5,6 +5,7 @@ import { sha256Hex } from '../../server/crypto.js';
 import {
   SESSION_COOKIE, SESSION_MS, normalizeEmail, createSession, readSession,
   touchSession, destroySession, destroyUserSessions, clearCookie,
+  LEGACY_COOKIE, clearLegacyCookie,
 } from '../../server/session.js';
 
 const NOW = 1_800_000_000_000;
@@ -41,6 +42,24 @@ test('cookie attributes exact', async () => {
     assert.ok(cookie.includes(a), a);
   }
   assert.equal(SESSION_MS, 1209600000);
+  // L5: بادئة __Host- تشترط Secure وPath=/ وبلا Domain.
+  assert.equal(SESSION_COOKIE, '__Host-gh_sess');
+  assert.ok(cookie.startsWith('__Host-gh_sess='));
+  assert.doesNotMatch(cookie, /domain=/i);
+});
+
+test('legacy gh_sess cookie is still read, __Host- wins when both are sent', async () => {
+  const db = createTestDb();
+  const a = await addUser(db, { email: 'a@x.com' });
+  const b = await addUser(db, { email: 'b@x.com' });
+  const ta = cookieHeader((await createSession(db, a, META, NOW)).cookie).split('=')[1];
+  const tb = cookieHeader((await createSession(db, b, META, NOW)).cookie).split('=')[1];
+  assert.equal(LEGACY_COOKIE, 'gh_sess');
+  assert.equal((await readSession(db, `gh_sess=${ta}`, NOW)).user.email, 'a@x.com');
+  assert.equal((await readSession(db, `gh_sess=${ta}; __Host-gh_sess=${tb}`, NOW)).user.email, 'b@x.com');
+  assert.equal((await readSession(db, `__Host-gh_sess=${tb}; gh_sess=${ta}`, NOW)).user.email, 'b@x.com');
+  await destroySession(db, `gh_sess=${ta}`);
+  assert.equal(await readSession(db, `gh_sess=${ta}`, NOW), null);
 });
 
 test('stored id is hash not raw token', async () => {
@@ -118,8 +137,11 @@ test('garbage cookie → null', async () => {
 
 test('clearCookie expires it', () => {
   const c = clearCookie();
-  assert.ok(c.startsWith('gh_sess=;'));
+  assert.ok(c.startsWith('__Host-gh_sess=;'));
   assert.ok(c.includes('Max-Age=0'));
+  const l = clearLegacyCookie();
+  assert.ok(l.startsWith('gh_sess=;'));
+  assert.ok(l.includes('Max-Age=0'));
 });
 
 test('normalizeEmail', () => {

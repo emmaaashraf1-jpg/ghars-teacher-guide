@@ -7,7 +7,7 @@
 // - /x.html يُجاب بـ308 إلى /x، فصفحة المنع تُجلب بلا امتداد.
 // - _redirects لا يُطبَّق على ما يمرّ بالدوالّ، فالأسماء المختصرة تُحوَّل هنا بـ302.
 import { normalizePath, resolveAlias, isPublic, isAdminPath, isSessionOnly, canAccess, isDenied } from '../server/access.js';
-import { readSession, touchSession, clearCookie, SESSION_COOKIE } from '../server/session.js';
+import { readSession, touchSession, appendClearCookies, SESSION_COOKIE, LEGACY_COOKIE } from '../server/session.js';
 import { logPageView } from '../server/log.js';
 import { json } from '../server/http.js';
 
@@ -89,7 +89,8 @@ export async function onRequest(context) {
   const isPage = accept.includes('text/html') || target.endsWith('.html') || extless;
   const isLoginPage = path === '/login' || path === '/login.html';
   const cookie = request.headers.get('Cookie');
-  const sentCookie = new RegExp(`(^|;)\\s*${SESSION_COOKIE}=`).test(cookie || '');
+  const sentCookie = [SESSION_COOKIE, LEGACY_COOKIE]
+    .some((n) => new RegExp(`(^|;)\\s*${n}=`).test(cookie || ''));
   const now = Date.now();
 
   // ٢. صفحة الدخول مع جلسة صالحة ← الرئيسيّة.
@@ -108,13 +109,16 @@ export async function onRequest(context) {
   const session = env.DB ? await readSession(env.DB, cookie, now) : null;
   if (!session) {
     const extra = { Vary: 'Cookie' };
-    if (sentCookie) extra['Set-Cookie'] = clearCookie();
+    let res;
     if (isPage) {
       // url.pathname مرمَّز أصلًا، وencodeURIComponent يُبقي Location بحروف ASCII.
       const back = aliased ? asciiPath(target) + url.search : url.pathname + url.search;
-      return redirect('/login?next=' + encodeURIComponent(back), extra);
+      res = redirect('/login?next=' + encodeURIComponent(back), extra);
+    } else {
+      res = new Response(null, { status: 401, headers: { 'Cache-Control': 'no-store', ...extra } });
     }
-    return new Response(null, { status: 401, headers: { 'Cache-Control': 'no-store', ...extra } });
+    if (sentCookie) appendClearCookies(res.headers);
+    return res;
   }
   const { user } = session;
   context.data = context.data || {};

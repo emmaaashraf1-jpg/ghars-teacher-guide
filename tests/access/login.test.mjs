@@ -36,7 +36,11 @@ test('correct login sets cookie and returns safe next', async () => {
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { ok: true, next: '/guide.html' });
   const sc = res.headers.get('Set-Cookie');
-  assert.match(sc, /^gh_sess=/);
+  assert.match(sc, /^__Host-gh_sess=/);
+  // L5: الاسم القديم يُمسح مع كلّ Set-Cookie.
+  const all = res.headers.getSetCookie();
+  assert.equal(all.length, 2);
+  assert.match(all[1], /^gh_sess=;.*Max-Age=0/);
   const s = await readSession(db, sc.split(';')[0]);
   assert.equal(s.user.email, 'ali@x.com');
   const u = await db.prepare('SELECT last_login_at FROM users').first();
@@ -210,6 +214,18 @@ test('invalid body → 400 bad', async () => {
   assert.equal((await call(db, req({ email: 'a@x.com' }))).status, 400);
 });
 
+test('a legacy gh_sess session still works and is replaced on next login', async () => {
+  const db = createTestDb();
+  await addUser(db);
+  const first = await call(db, req({ email: 'ali@x.com', password: PW }));
+  const token = first.headers.get('Set-Cookie').split(';')[0].split('=')[1];
+  assert.ok(await readSession(db, `gh_sess=${token}`));
+  const r = req({ email: 'ali@x.com', password: PW });
+  r.headers.set('Cookie', `gh_sess=${token}`);
+  await call(db, r);
+  assert.equal(await readSession(db, `gh_sess=${token}`), null);
+});
+
 test('logout deletes session row', async () => {
   const db = createTestDb();
   await addUser(db);
@@ -221,6 +237,9 @@ test('logout deletes session row', async () => {
   });
   assert.equal(out.status, 200);
   assert.match(out.headers.get('Set-Cookie'), /Max-Age=0/);
+  const cleared = out.headers.getSetCookie();
+  assert.ok(cleared.some((c) => /^__Host-gh_sess=;.*Max-Age=0/.test(c)));
+  assert.ok(cleared.some((c) => /^gh_sess=;.*Max-Age=0/.test(c)));
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').first()).n, 0);
 });
 
@@ -233,6 +252,9 @@ test('GET /logout deletes session and redirects to /login', async () => {
   assert.equal(out.status, 302);
   assert.equal(out.headers.get('Location'), '/login');
   assert.match(out.headers.get('Set-Cookie'), /Max-Age=0/);
+  const cleared = out.headers.getSetCookie();
+  assert.ok(cleared.some((c) => /^__Host-gh_sess=;.*Max-Age=0/.test(c)));
+  assert.ok(cleared.some((c) => /^gh_sess=;.*Max-Age=0/.test(c)));
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').first()).n, 0);
 });
 

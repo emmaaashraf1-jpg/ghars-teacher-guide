@@ -327,6 +327,24 @@ test('stale gh_sess cookie is cleared on redirect and 401', async () => {
   assert.equal(c.headers.get('Set-Cookie'), null);
 });
 
+test('stale __Host-gh_sess cookie: both names are cleared', async () => {
+  const db = createTestDb();
+  const a = await run(ctx(db, '/unit-layl-nahar.html', { cookie: '__Host-gh_sess=bogus' }));
+  assert.equal(a.status, 302);
+  const sc = a.headers.getSetCookie();
+  assert.ok(sc.some((c) => /^__Host-gh_sess=;.*Max-Age=0/.test(c)), sc.join(' | '));
+  assert.ok(sc.some((c) => /^gh_sess=;.*Max-Age=0/.test(c)), sc.join(' | '));
+});
+
+test('legacy gh_sess session cookie still opens pages', async () => {
+  const db = createTestDb();
+  const { cookie } = await login(db, {});
+  const legacy = cookie.replace(/^__Host-gh_sess=/, 'gh_sess=');
+  assert.ok(legacy.startsWith('gh_sess='));
+  const res = await run(ctx(db, IMG, { cookie: legacy }));
+  assert.equal(res.status, 200);
+});
+
 test('page views logged only for GET', async () => {
   const db = createTestDb();
   const { cookie } = await login(db);

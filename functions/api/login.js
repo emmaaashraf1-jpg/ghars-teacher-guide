@@ -1,7 +1,7 @@
 // POST /api/login — الدخول. الترتيب مقصود: لا كشف لوجود الحساب بالرسالة ولا بالزمن.
 import { json, sameOrigin, safeNext, clientMeta } from '../../server/http.js';
 import { verifyPassword, DUMMY_HASH } from '../../server/crypto.js';
-import { normalizeEmail, createSession, destroySession } from '../../server/session.js';
+import { normalizeEmail, createSession, destroySession, clearLegacyCookie } from '../../server/session.js';
 import { logLogin, isLimited, purgeOld } from '../../server/log.js';
 
 const fail = (status, error) => json({ ok: false, error }, status);
@@ -55,5 +55,7 @@ export async function onRequestPost(context) {
   const purge = purgeLater(context, db, now);
   if (typeof context.waitUntil !== 'function') await purge;
 
-  return json({ ok: true, next: safeNext(body.next) }, 200, { 'Set-Cookie': cookie });
+  const res = json({ ok: true, next: safeNext(body.next) }, 200, { 'Set-Cookie': cookie });
+  res.headers.append('Set-Cookie', clearLegacyCookie());
+  return res;
 }

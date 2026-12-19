@@ -1,7 +1,10 @@
 // الجلسات: رمز عشوائيّ في الكوكي، ومُجزَّأ SHA-256 في D1.
 import { randomToken, sha256Hex } from './crypto.js';
 
-export const SESSION_COOKIE = 'gh_sess';
+// __Host-: يشترط Secure وPath=/ وبلا Domain، فلا يستطيع نطاق فرعيّ أن يزرع كوكي الجلسة.
+export const SESSION_COOKIE = '__Host-gh_sess';
+// الاسم القديم: يُقرأ حتى لا تسقط الجلسات القائمة، ويُمسح مع كلّ Set-Cookie.
+export const LEGACY_COOKIE = 'gh_sess';
 export const SESSION_MS = 14 * 24 * 3600 * 1000;
 const TOUCH_AFTER_MS = 5 * 60 * 1000;
 
@@ -9,17 +12,21 @@ export function normalizeEmail(s) {
   return String(s ?? '').trim().toLowerCase();
 }
 
-function rawToken(cookieHeader) {
-  if (!cookieHeader) return null;
+function cookieValue(cookieHeader, name) {
   for (const part of String(cookieHeader).split(';')) {
     const i = part.indexOf('=');
     if (i < 0) continue;
-    if (part.slice(0, i).trim() === SESSION_COOKIE) {
+    if (part.slice(0, i).trim() === name) {
       const v = part.slice(i + 1).trim();
       return v || null;
     }
   }
   return null;
+}
+
+function rawToken(cookieHeader) {
+  if (!cookieHeader) return null;
+  return cookieValue(cookieHeader, SESSION_COOKIE) ?? cookieValue(cookieHeader, LEGACY_COOKIE);
 }
 
 function parsePackages(s) {
@@ -84,4 +91,15 @@ export async function destroyUserSessions(db, userId) {
 
 export function clearCookie() {
   return `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`;
+}
+
+export function clearLegacyCookie() {
+  return `${LEGACY_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`;
+}
+
+// يضيف إلى الترويسات مسح الاسمين (الجديد والقديم).
+export function appendClearCookies(headers) {
+  headers.append('Set-Cookie', clearCookie());
+  headers.append('Set-Cookie', clearLegacyCookie());
+  return headers;
 }
