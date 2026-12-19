@@ -21,6 +21,8 @@ export function safeNext(next) {
   // Browsers strip tab/CR/LF, so '/\t/evil.com' acts like '//evil.com'. Reject any
   // control char, space or backslash. A literal '%09' stays as a harmless on-site path.
   if (/[\u0000- \u007f\\]/.test(next)) return '/';
+  const p = next.split(/[?#]/)[0];
+  if (p === '/logout' || p.startsWith('/logout/') || p === '/api' || p.startsWith('/api/')) return '/';
   return next;
 }
 

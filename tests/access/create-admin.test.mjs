@@ -26,3 +26,9 @@ test('buildAdminSql upserts on an existing email', async () => {
   assert.equal(rows[0].password_hash, 'h2');
   assert.equal(rows[0].is_admin, 1);
 });
+
+test('buildAdminSql rejects invalid email and non-finite now', () => {
+  assert.throws(() => buildAdminSql({ email: 'a@b', name: 'x', hash: 'h', now: 1 }));
+  assert.throws(() => buildAdminSql({ email: 'a b@x.com', name: 'x', hash: 'h', now: 1 }));
+  assert.throws(() => buildAdminSql({ email: 'a@x.com', name: 'x', hash: 'h', now: NaN }));
+});

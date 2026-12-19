@@ -1,7 +1,7 @@
 // POST /api/login — الدخول. الترتيب مقصود: لا كشف لوجود الحساب بالرسالة ولا بالزمن.
 import { json, sameOrigin, safeNext, clientMeta } from '../../server/http.js';
 import { verifyPassword, DUMMY_HASH } from '../../server/crypto.js';
-import { normalizeEmail, createSession } from '../../server/session.js';
+import { normalizeEmail, createSession, destroySession } from '../../server/session.js';
 import { logLogin, isLimited, purgeOld } from '../../server/log.js';
 
 const fail = (status, error) => json({ ok: false, error }, status);
@@ -13,6 +13,7 @@ export async function onRequestPost(context) {
   let body;
   try { body = await request.json(); } catch { return fail(400, 'bad'); }
   if (!body || typeof body.email !== 'string' || typeof body.password !== 'string') return fail(400, 'bad');
+  if (body.email.length > 254 || body.password.length > 1024) return fail(400, 'bad');
 
   const db = env.DB;
   const email = normalizeEmail(body.email);
@@ -36,6 +37,7 @@ export async function onRequestPost(context) {
     return fail(403, 'inactive');
   }
 
+  await destroySession(db, request.headers.get('Cookie'));
   const { cookie } = await createSession(db, user.id, meta, now);
   const where = [meta.city, meta.country].filter(Boolean).join('، ') || null;
   await db.prepare('UPDATE users SET last_login_at = ?, last_login_where = ? WHERE id = ?').bind(now, where, user.id).run();

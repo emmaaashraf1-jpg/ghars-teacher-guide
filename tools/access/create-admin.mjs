@@ -11,7 +11,11 @@ import { normalizeEmail } from '../../server/session.js';
 
 const q = (s) => `'${String(s).replace(/'/g, "''")}'`;
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function buildAdminSql({ email, name, hash, now }) {
+  if (!EMAIL_RE.test(normalizeEmail(email))) throw new Error('بريد غير صالح');
+  if (!Number.isFinite(Number(now))) throw new Error('now غير صالح');
   return `INSERT INTO users (email,name,password_hash,packages,is_admin,disabled,expires_at,created_at)
 VALUES (${q(normalizeEmail(email))},${q(name)},${q(hash)},'["all"]',1,0,NULL,${Number(now)})
 ON CONFLICT(email) DO UPDATE SET name=excluded.name, password_hash=excluded.password_hash,
@@ -22,7 +26,7 @@ ON CONFLICT(email) DO UPDATE SET name=excluded.name, password_hash=excluded.pass
 async function main() {
   const [emailArg, ...nameParts] = process.argv.slice(2);
   const email = normalizeEmail(emailArg);
-  if (!email || !email.includes('@')) {
+  if (!EMAIL_RE.test(email)) {
     console.error('الاستعمال: node tools/access/create-admin.mjs <email> [الاسم]');
     process.exit(1);
   }

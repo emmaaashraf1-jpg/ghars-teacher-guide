@@ -155,3 +155,78 @@ test('me returns packages', async () => {
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { email: 'ali@x.com', name: 'علي', packages: ['platform', 'ln'], isAdmin: false });
 });
+
+// ---- عبر الحارس الحقيقيّ ----
+import { onRequest } from '../../functions/_middleware.js';
+import { createSession } from '../../server/session.js';
+
+function guarded(db, path, { cookie, method = 'GET', handler, body } = {}) {
+  const headers = {};
+  if (cookie) headers.Cookie = cookie;
+  if (method === 'POST') { headers.Origin = ORIGIN; headers['Content-Type'] = 'application/json'; }
+  const request = new Request(ORIGIN + path, { method, headers, body: method === 'POST' ? (body ?? '{}') : undefined });
+  const c = { request, env: { DB: db }, data: {}, waitUntil: () => {}, next: async () => handler({ request, env: { DB: db }, data: c.data }) };
+  return onRequest(c);
+}
+async function qatarCookie(db) {
+  const r = await db.prepare('INSERT INTO users (email,name,password_hash,packages,is_admin,disabled,created_at) VALUES (?,?,?,?,0,0,?)')
+    .bind('q@x.com', 'قطر', 'h', '["platform","ln"]', Date.now()).run();
+  return (await createSession(db, r.meta.last_row_id, {}, Date.now())).cookie.split(';')[0];
+}
+
+test('guard: /api/me works for a non-all user', async () => {
+  const db = createTestDb();
+  const cookie = await qatarCookie(db);
+  const res = await guarded(db, '/api/me', { cookie, handler: me });
+  assert.equal(res.status, 200);
+  assert.deepEqual((await res.json()).packages, ['platform', 'ln']);
+});
+
+test('guard: POST /api/logout works and removes session', async () => {
+  const db = createTestDb();
+  const cookie = await qatarCookie(db);
+  const res = await guarded(db, '/api/logout', { cookie, method: 'POST', handler: logoutApi });
+  assert.equal(res.status, 200);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').first()).n, 0);
+});
+
+test('guard: GET /logout with stale cookie → 302 /login, cleared, no loop', async () => {
+  const db = createTestDb();
+  const res = await guarded(db, '/logout', { cookie: 'gh_sess=stale', handler: logoutPage });
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('Location'), '/login');
+  assert.match(res.headers.get('Set-Cookie'), /Max-Age=0/);
+});
+
+test('guard: anonymous /api/me → 401', async () => {
+  const db = createTestDb();
+  const res = await guarded(db, '/api/me', { handler: me });
+  assert.equal(res.status, 401);
+});
+
+test('safeNext: /logout and /api/* → /', async () => {
+  const db = createTestDb();
+  await addUser(db);
+  for (const n of ['/logout', '/api/me', '/logout?x=1']) {
+    const res = await call(db, req({ email: 'ali@x.com', password: PW, next: n }));
+    assert.equal((await res.json()).next, '/');
+  }
+});
+
+test('length caps → 400 and nothing logged', async () => {
+  const db = createTestDb();
+  assert.equal((await call(db, req({ email: 'a'.repeat(255), password: 'x' }))).status, 400);
+  assert.equal((await call(db, req({ email: 'a@x.com', password: 'x'.repeat(1025) }))).status, 400);
+  assert.deepEqual(await logRows(db), []);
+});
+
+test('login destroys a presented old session', async () => {
+  const db = createTestDb();
+  await addUser(db);
+  const first = await call(db, req({ email: 'ali@x.com', password: PW }));
+  const ck = first.headers.get('Set-Cookie').split(';')[0];
+  const r = req({ email: 'ali@x.com', password: PW });
+  r.headers.set('Cookie', ck);
+  await call(db, r);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').first()).n, 1);
+});

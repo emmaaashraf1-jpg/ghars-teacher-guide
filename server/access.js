@@ -22,7 +22,7 @@ const allGlobRes = Object.values(rules.packages).flatMap((d) => (d.globs || []).
 export const ALIASES = { '/الدليل': '/guide.html', '/التعريفي': '/intro-guide.html' };
 
 const PUBLIC_EXACT = new Set([
-  '/login', '/login.html', '/api/login',
+  '/login', '/login.html', '/api/login', '/logout',
   '/assets/access/login.css', '/assets/access/login.js',
   '/brand/logo-ghars.webp',
   '/assets/AlAwwal-Regular.woff2', '/assets/AlAwwal-Bold.woff2',
@@ -68,6 +68,11 @@ export function resolveAlias(path) {
 export function isPublic(path) {
   if (path == null) return false;
   return PUBLIC_EXACT.has(path);
+}
+
+// مسارات تكفيها جلسة صالحة بصرف النظر عن الحِزم.
+export function isSessionOnly(path) {
+  return path === '/api/me' || path === '/api/logout';
 }
 
 export function isAdminPath(path) {

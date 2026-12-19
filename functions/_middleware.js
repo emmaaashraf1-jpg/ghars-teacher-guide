@@ -6,7 +6,7 @@
 //   لذا أيّ مسار غير HTML يأتي جوابه text/html يُعدّ تسرّبًا ويُردّ 404.
 // - /x.html يُجاب بـ308 إلى /x، فصفحة المنع تُجلب بلا امتداد.
 // - _redirects لا يُطبَّق على ما يمرّ بالدوالّ، فالأسماء المختصرة تُحوَّل هنا بـ302.
-import { normalizePath, resolveAlias, isPublic, isAdminPath, canAccess } from '../server/access.js';
+import { normalizePath, resolveAlias, isPublic, isAdminPath, isSessionOnly, canAccess } from '../server/access.js';
 import { readSession, touchSession, clearCookie, SESSION_COOKIE } from '../server/session.js';
 import { logPageView, purgeOld } from '../server/log.js';
 import { json } from '../server/http.js';
@@ -110,7 +110,8 @@ export async function onRequest(context) {
 
   // ٦. الصلاحيّة. مسارات الإدارة للمدير وحده، بصرف النظر عن حِزمه.
   const adminPath = isAdminPath(path) || isAdminPath(target);
-  const allowed = adminPath ? user.isAdmin : canAccess(user.packages, target);
+  const sessionOnly = isSessionOnly(path);
+  const allowed = sessionOnly || (adminPath ? user.isAdmin : canAccess(user.packages, target));
   if (!allowed) {
     if (target.startsWith('/api/')) {
       return json({ error: 'forbidden' }, 403, { Vary: 'Cookie' });
@@ -140,7 +141,7 @@ export async function onRequest(context) {
 
   // ٨. المحتوى، بترويسات خاصّة.
   const res = await context.next();
-  if (leaks(target, res)) return plain(404, 'Not Found');
+  if (!sessionOnly && leaks(target, res)) return plain(404, 'Not Found');
   const isHtml = target.endsWith('.html') || isHtmlType(res);
   const out = withHeaders(res, { 'Cache-Control': isHtml ? HTML_CC : ASSET_CC });
   addVaryCookie(out.headers);
