@@ -5,6 +5,14 @@ import { normalizeEmail, createSession, destroySession } from '../../server/sess
 import { logLogin, isLimited, purgeOld } from '../../server/log.js';
 
 const fail = (status, error) => json({ ok: false, error }, status);
+// المحاولات الفاشلة تنظّف السجلّ أحيانًا، حتى لا يكبر بلا حدّ حين لا يدخل أحد.
+export const PURGE_ON_FAIL_RATE = 1 / 50;
+
+function purgeLater(context, db, now) {
+  const p = purgeOld(db, now).catch(() => {});
+  if (typeof context.waitUntil === 'function') context.waitUntil(p);
+  return p;
+}
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -21,15 +29,17 @@ export async function onRequestPost(context) {
   const now = Date.now();
   const entry = (result, userId = null) => ({ at: now, userId, email, result, ip: meta.ip, country: meta.country, city: meta.city, device: meta.device });
 
-  if (await isLimited(db, email, meta.ip, now)) {
-    await logLogin(db, entry('limited'));
-    return fail(429, 'limited');
-  }
+  // المحظور لا يُكتب في السجلّ: لا كتابة في D1 لطلبٍ محظور أصلًا.
+  if (await isLimited(db, email, meta.ip, now)) return fail(429, 'limited');
 
   const user = await db.prepare('SELECT id,password_hash,disabled,expires_at FROM users WHERE email = ?').bind(email).first();
   const ok = await verifyPassword(body.password, user ? user.password_hash : DUMMY_HASH);
   if (!user || !ok) {
     await logLogin(db, entry('bad', user ? user.id : null));
+    if (Math.random() < PURGE_ON_FAIL_RATE) {
+      const p = purgeLater(context, db, now);
+      if (typeof context.waitUntil !== 'function') await p;
+    }
     return fail(401, 'bad');
   }
   if (user.disabled || (user.expires_at !== null && user.expires_at <= now)) {
@@ -43,8 +53,8 @@ export async function onRequestPost(context) {
   await db.prepare('UPDATE users SET last_login_at = ?, last_login_where = ? WHERE id = ?').bind(now, where, user.id).run();
   await logLogin(db, entry('ok', user.id));
 
-  const purge = purgeOld(db, now).catch(() => {});
-  if (typeof context.waitUntil === 'function') context.waitUntil(purge); else await purge;
+  const purge = purgeLater(context, db, now);
+  if (typeof context.waitUntil !== 'function') await purge;
 
   return json({ ok: true, next: safeNext(body.next) }, 200, { 'Set-Cookie': cookie });
 }

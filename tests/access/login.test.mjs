@@ -76,18 +76,92 @@ test('uppercase email with spaces logs in', async () => {
   assert.equal(res.status, 200);
 });
 
-test('11th attempt → 429 limited', async () => {
+test('10 bad from one IP → 429 limited for that IP; limited attempts are not logged', async () => {
   const db = createTestDb();
   await addUser(db);
   for (let i = 0; i < 10; i++) {
-    const r = await call(db, req({ email: 'ali@x.com', password: 'bad' + i }, { ip: '5.5.5.' + i }));
+    const r = await call(db, req({ email: 'ali@x.com', password: 'bad' + i }, { ip: '5.5.5.5' }));
     assert.equal(r.status, 401);
   }
-  const res = await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '7.7.7.7' }));
+  const res = await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '5.5.5.5' }));
   assert.equal(res.status, 429);
   assert.deepEqual(await res.json(), { ok: false, error: 'limited' });
+  assert.equal(res.headers.get('Set-Cookie'), null);
   const rows = await logRows(db);
-  assert.equal(rows[rows.length - 1].result, 'limited');
+  assert.equal(rows.length, 10);
+  assert.ok(rows.every((r) => r.result === 'bad'));
+});
+
+test('correct password from another IP still logs in while one IP is locked for that email', async () => {
+  const db = createTestDb();
+  await addUser(db);
+  for (let i = 0; i < 12; i++) await call(db, req({ email: 'ali@x.com', password: 'bad' + i }, { ip: '6.6.6.6' }));
+  assert.equal((await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '6.6.6.6' }))).status, 429);
+  const ok = await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '7.7.7.7' }));
+  assert.equal(ok.status, 200);
+  assert.ok(ok.headers.get('Set-Cookie'));
+});
+
+test('bad attempts for one email from many IPs do not lock the account', async () => {
+  const db = createTestDb();
+  await addUser(db);
+  for (let i = 0; i < 15; i++) await call(db, req({ email: 'ali@x.com', password: 'bad' + i }, { ip: '5.5.5.' + i }));
+  assert.equal((await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '7.7.7.7' }))).status, 200);
+});
+
+test('password spraying: 30 bad from one IP across emails → that IP is limited', async () => {
+  const db = createTestDb();
+  await addUser(db);
+  for (let i = 0; i < 30; i++) await call(db, req({ email: `u${i}@x.com`, password: 'x' }, { ip: '4.4.4.4' }));
+  assert.equal((await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '4.4.4.4' }))).status, 429);
+  assert.equal((await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '3.3.3.3' }))).status, 200);
+});
+
+test('unknown-email attempts count toward the pair lock like bad', async () => {
+  const db = createTestDb();
+  for (let i = 0; i < 10; i++) await call(db, req({ email: 'ghost@x.com', password: 'x' }, { ip: '5.5.5.5' }));
+  const res = await call(db, req({ email: 'ghost@x.com', password: 'x' }, { ip: '5.5.5.5' }));
+  assert.equal(res.status, 429);
+});
+
+test('failed attempts purge old rows with probability 1/50 (in waitUntil)', async () => {
+  const db = createTestDb();
+  await addUser(db);
+  const old = Date.now() - 100 * 24 * 3600 * 1000;
+  await db.prepare('INSERT INTO page_views (at,user_id,path) VALUES (?,?,?)').bind(old, 1, '/old.html').run();
+  const count = async () => (await db.prepare('SELECT COUNT(*) AS n FROM page_views').first()).n;
+  const realRandom = Math.random;
+  try {
+    const pending = [];
+    Math.random = () => 0.5;
+    const r1 = await login({ request: req({ email: 'ali@x.com', password: 'wrong' }), env: { DB: db }, waitUntil: (p) => pending.push(p) });
+    assert.equal(r1.status, 401);
+    assert.equal(pending.length, 0);
+    assert.equal(await count(), 1);
+    Math.random = () => 0.001;
+    const r2 = await login({ request: req({ email: 'ali@x.com', password: 'wrong' }), env: { DB: db }, waitUntil: (p) => pending.push(p) });
+    assert.equal(r2.status, 401);
+    assert.equal(pending.length, 1);
+    await Promise.all(pending);
+    assert.equal(await count(), 0);
+  } finally {
+    Math.random = realRandom;
+  }
+});
+
+test('limited request does not purge either', async () => {
+  const db = createTestDb();
+  for (let i = 0; i < 10; i++) await call(db, req({ email: 'a@x.com', password: 'x' }, { ip: '5.5.5.5' }));
+  const realRandom = Math.random;
+  try {
+    Math.random = () => 0;
+    const pending = [];
+    const r = await login({ request: req({ email: 'a@x.com', password: 'x' }, { ip: '5.5.5.5' }), env: { DB: db }, waitUntil: (p) => pending.push(p) });
+    assert.equal(r.status, 429);
+    assert.equal(pending.length, 0);
+  } finally {
+    Math.random = realRandom;
+  }
 });
 
 test('disabled with right password → 403 inactive; wrong password stays 401', async () => {
@@ -231,13 +305,15 @@ test('login destroys a presented old session', async () => {
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').first()).n, 1);
 });
 
-test('successful login purges old rows (in waitUntil); failed login does not', async () => {
+test('successful login purges old rows (in waitUntil); failed login without the 1/50 draw does not', async () => {
   const db = createTestDb();
   await addUser(db);
   const old = Date.now() - 100 * 24 * 3600 * 1000;
   await db.prepare('INSERT INTO page_views (at,user_id,path) VALUES (?,?,?)').bind(old, 1, '/old.html').run();
   const count = async () => (await db.prepare('SELECT COUNT(*) AS n FROM page_views').first()).n;
-  await call(db, req({ email: 'ali@x.com', password: 'wrong-pass' }));
+  const realRandom = Math.random;
+  Math.random = () => 0.99;
+  try { await call(db, req({ email: 'ali@x.com', password: 'wrong-pass' })); } finally { Math.random = realRandom; }
   assert.equal(await count(), 1);
   const pending = [];
   const res = await login({ request: req({ email: 'ali@x.com', password: PW }), env: { DB: db }, waitUntil: (p) => pending.push(p) });

@@ -2,7 +2,8 @@
 import { normalizeEmail } from './session.js';
 
 const WINDOW_MS = 15 * 60 * 1000;
-const LIMIT = 10;
+const PAIR_LIMIT = 10; // (البريد، IP): لا يقفل الحساب من عناوين أخرى
+const IP_LIMIT = 30;   // IP عبر كلّ البُرُد: يوقف رشّ كلمات المرور، ويحتمل مدرسة خلف NAT
 const RETAIN_MS = 90 * 24 * 3600 * 1000;
 const SHARE_MS = 24 * 3600 * 1000;
 
@@ -29,27 +30,32 @@ export async function logLogin(db, e) {
   ).bind(e.at, e.userId ?? null, normalizeEmail(e.email ?? ''), e.result, e.ip ?? null, e.country ?? null, e.city ?? null, e.device ?? null).run();
 }
 
-// Only real failures ('bad') count: blocked ('limited') attempts are logged but must
-// not extend the lock, or anyone could lock a teacher out indefinitely.
+// Only real failures ('bad', and 'inactive' which answers exactly like 'bad') count:
+// blocked ('limited') attempts are not even logged, so they cannot extend the lock.
+// The hard lock is keyed on the (email, ip) pair, so a stranger cannot lock a known
+// account (the shared guest account, the admin) out from everywhere; a second,
+// higher per-IP ceiling across all emails stops password spraying.
+const FAILED = "result IN ('bad','inactive')";
 export async function isLimited(db, email, ip, now) {
   const since = now - WINDOW_MS;
   const e = normalizeEmail(email ?? '');
-  const byEmail = await db.prepare(
-    "SELECT COUNT(*) AS n FROM login_log WHERE email = ? AND at > ? AND result = 'bad'"
-  ).bind(e, since).first('n');
-  if (byEmail >= LIMIT) return true;
-  if (!ip) return false;
+  const ipv = ip || null;
+  const byPair = await db.prepare(
+    `SELECT COUNT(*) AS n FROM login_log WHERE email = ? AND ip IS ? AND at > ? AND ${FAILED}`
+  ).bind(e, ipv, since).first('n');
+  if (byPair >= PAIR_LIMIT) return true;
+  if (!ipv) return false;
   const byIp = await db.prepare(
-    "SELECT COUNT(*) AS n FROM login_log WHERE ip = ? AND at > ? AND result = 'bad'"
-  ).bind(ip, since).first('n');
-  return byIp >= LIMIT;
+    `SELECT COUNT(*) AS n FROM login_log WHERE ip = ? AND at > ? AND ${FAILED}`
+  ).bind(ipv, since).first('n');
+  return byIp >= IP_LIMIT;
 }
 
 export async function logPageView(db, userId, path, now) {
   await db.prepare('INSERT INTO page_views (at,user_id,path) VALUES (?,?,?)').bind(now, userId ?? null, path).run();
 }
 
-// يُستدعى بعد الدخول الناجح وحده (في waitUntil). كلّ حذف محدود بـPURGE_LIMIT صفًّا،
+// يُستدعى بعد الدخول الناجح، وبعد المحاولة الفاشلة باحتمال 1/50 (في waitUntil). كلّ حذف محدود بـPURGE_LIMIT صفًّا،
 // ويمشي على فهارس 0002_purge_indexes، فلا يمسح جدولًا كاملًا ولا يحذف بلا حدّ.
 export const PURGE_LIMIT = 500;
 const bounded = (table, col) =>
