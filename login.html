@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدخول · غرس القيم</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/access/login.css">
+</head><body>
+<div class="stage" aria-hidden="true"><div class="plane" id="wall"></div></div>
+<div class="fade" aria-hidden="true"></div>
+<main><div class="col">
+  <div class="top rise"><img src="/brand/logo-ghars.webp" alt="نادي غرس القيم للطفولة" width="74" height="74"><span>دليل المعلّمة</span></div>
+  <div><h1 class="rise" style="--d:200">غرس <em>القيم</em></h1>
+  <p class="tag rise" style="--d:320">من هدايات الوحي إلى حياة الطفل</p></div>
+  <div class="panel rise" style="--d:450">
+    <form class="form" id="login" method="post" action="/api/login" novalidate>
+      <p class="err" id="err" role="alert" aria-live="assertive"></p>
+      <div class="field"><label for="em">البريد الإلكترونيّ</label>
+        <div class="inp"><input id="em" name="email" type="email" placeholder="name@example.com" autocomplete="username" maxlength="254" required></div></div>
+      <div class="field"><label for="pw">كلمة المرور</label>
+        <div class="inp pw"><input id="pw" name="password" type="password" placeholder="••••••••" autocomplete="current-password" maxlength="1024" required>
+          <button type="button" class="eye" aria-label="إظهار كلمة المرور" aria-controls="pw">
+            <svg class="o" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="c" style="display:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+          </button></div></div>
+      <button class="btn" type="submit"><span class="lbl">دخول</span><span class="spin" aria-hidden="true"><i></i></span>
+        <span class="ok" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FBF9F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+      <p class="frow"><span>نسيتِ كلمة المرور؟</span> <span class="link">تواصلي مع الإدارة</span></p>
+    </form>
+  </div>
+</div></main>
+<p class="hint rise" style="--d:1200" aria-hidden="true">مرّري على الجدار ليتوقّف</p>
+<script src="/assets/access/login.js"></script>
+</body></html>

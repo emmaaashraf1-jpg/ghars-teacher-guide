@@ -1,0 +1,122 @@
+/* شاشة الدخول «جدار السنة» وصفحة «غير متاح».
+   عامّة للزائر بلا جلسة: لا تحمّل إلّا ما يسمح به isPublic في server/access.js
+   (الخطّان، والشعار، وصور بطاقات الوحدات الثماني عشرة). كلّ المسارات مطلقة. */
+@font-face{font-family:'AlAwwal';src:url('/assets/AlAwwal-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'AlAwwal';src:url('/assets/AlAwwal-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{
+  --forest:#1F4A39;--deep:#22332F;--ivory:#FBF9F2;--sand:#F4EEE1;--gold:#C79A3B;--gold2:#E0B860;
+  --ink:#1D2A26;--muted:#5E6B66;--line:rgba(31,74,57,.14);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html,body{background:var(--sand);margin:0}
+body{font-family:'AlAwwal',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100svh;overflow:hidden}
+a{color:inherit}
+
+/* ===== الجدار ===== */
+.stage{position:fixed;inset:0;perspective:1500px;overflow:hidden}
+.plane{position:absolute;left:-10%;top:50%;width:2600px;margin-top:-560px;direction:ltr;display:grid;gap:26px;
+  transform:rotateX(44deg) rotateZ(-20deg) translateX(-4%);transform-origin:50% 50%;transform-style:preserve-3d}
+.wrow{display:flex;gap:26px;width:max-content;animation:mv var(--dur,260s) linear infinite}
+.wrow:nth-child(even){animation-direction:reverse}
+.stage:hover .wrow{animation-play-state:paused}
+@keyframes mv{to{transform:translateX(-50%)}}
+.t{width:360px;height:250px;border-radius:22px;flex:none;position:relative;overflow:hidden;background:#ddd center/cover;
+  box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 40px 50px -34px rgba(31,74,57,.55);transition:transform .6s var(--ease)}
+.t:hover{transform:translateZ(30px) scale(1.04)}
+.t .ch{position:absolute;right:14px;bottom:14px;direction:rtl;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 16px;border-radius:14px;
+  background:rgba(251,249,242,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--forest);font-weight:700;font-size:19px;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.45)}
+.t .ch em{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--forest);color:#E9CF94;font-size:14px}
+/* تلاشٍ عاجيّ يقود العين إلى الدخول */
+.fade{position:fixed;inset:0;pointer-events:none;
+  background:linear-gradient(270deg,#F4EEE1 0%,rgba(244,238,225,.96) 30%,rgba(244,238,225,.55) 46%,rgba(244,238,225,0) 62%),
+             linear-gradient(0deg,rgba(244,238,225,.9),transparent 22%,transparent 80%,rgba(244,238,225,.85))}
+
+/* ===== العمود ===== */
+main{position:relative;z-index:2;min-height:100svh;display:flex;align-items:center;padding:0 7vw;pointer-events:none}
+.col{width:min(430px,100%);display:flex;flex-direction:column;gap:22px;pointer-events:auto}
+.top{display:flex;align-items:center;gap:14px}
+.top img{width:74px;height:auto}
+.top span{font-size:13px;color:var(--gold);font-weight:700;line-height:1.6}
+.col h1{margin:0;font-size:clamp(40px,4.2vw,68px);line-height:1.08;color:var(--forest);letter-spacing:-.01em}
+.col h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin:12px 0 0;font-size:clamp(18px,1.6vw,23px);line-height:1.7;color:var(--muted)}
+.panel{padding:26px 26px 20px;border-radius:26px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 40px 80px -46px rgba(31,74,57,.6)}
+.hint{position:fixed;z-index:3;bottom:22px;inset-inline-end:24px;color:var(--muted);font-size:13px;background:rgba(251,249,242,.85);padding:8px 14px;border-radius:999px;margin:0}
+
+/* ===== النموذج ===== */
+.form{display:grid;gap:18px;margin:0}
+.field{display:grid;gap:8px}
+.field label{font-size:14px;font-weight:700;color:var(--deep)}
+.inp{position:relative}
+.inp input{width:100%;height:54px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.78);
+  padding:0 18px;font:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.inp input::placeholder{color:#9AA39F}
+.inp input:focus{border-color:var(--forest);background:#fff;box-shadow:0 0 0 4px rgba(31,74,57,.12)}
+.inp input[type=email]{direction:ltr;text-align:right}
+.inp input[type=email]:placeholder-shown{direction:rtl}
+.eye{position:absolute;inset-inline-end:10px;top:50%;translate:0 -50%;width:36px;height:36px;border:0;background:none;
+  border-radius:10px;display:grid;place-items:center;color:var(--muted);cursor:pointer}
+.eye:hover{background:rgba(31,74,57,.07);color:var(--forest)}
+.eye:focus-visible,.btn:focus-visible,.link:focus-visible{outline:3px solid rgba(199,154,59,.55);outline-offset:2px}
+.inp.pw input{padding-inline-end:54px}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin:0}
+.link{color:var(--forest);text-decoration:none;font-weight:700}
+a.link:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{position:relative;height:56px;border:0;border-radius:16px;background:var(--forest);color:var(--ivory);font:inherit;font-weight:700;font-size:17px;
+  cursor:pointer;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px -14px rgba(31,74,57,.65)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn[disabled]{cursor:default}
+.btn .lbl,.btn .spin,.btn .ok{transition:opacity .3s,transform .4s var(--ease)}
+.btn .spin,.btn .ok{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
+.btn.loading .lbl{opacity:0;transform:translateY(-8px)}
+.btn.loading .spin{opacity:1}
+.btn.done{background:#2E6B4F}
+.btn.done .lbl,.btn.done .spin{opacity:0}
+.btn.done .ok{opacity:1}
+.spin i{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(251,249,242,.35);border-top-color:var(--ivory);animation:sp .8s linear infinite}
+@keyframes sp{to{rotate:360deg}}
+.err{display:none;font-size:14px;color:#9A3B2E;background:#FBEDEA;border-radius:12px;padding:10px 14px;margin:0;line-height:1.7}
+.form.msg .err{display:block}
+.form.bad .inp input{border-color:#C9786B}
+.shake{animation:sh .45s var(--ease)}
+@keyframes sh{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+
+/* ===== دخول متدرّج ===== */
+.rise{opacity:0;filter:blur(10px);transform:translateY(18px);animation:rise 1s var(--ease) forwards;animation-delay:calc(var(--d,0)*1ms)}
+@keyframes rise{to{opacity:1;filter:blur(0);transform:none}}
+
+/* ===== صفحة «غير متاح» ===== */
+.na main{justify-content:center;padding:28px 18px}
+.na .col{align-items:stretch;text-align:center}
+.na .top{justify-content:center}
+.na .panel{display:grid;gap:18px;padding:30px 26px}
+.na h1{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.35;color:var(--forest)}
+.na p{margin:0;font-size:17px;line-height:1.8;color:var(--muted)}
+.na .btn{display:grid;place-items:center;text-decoration:none}
+.na .out{font-size:15px}
+
+/* ===== الجوال ===== */
+@media (max-width:900px){
+  body{overflow-x:hidden;overflow-y:auto}
+  .fade{background:linear-gradient(0deg,#F4EEE1 46%,rgba(244,238,225,.4) 70%,rgba(244,238,225,.1))}
+  main{align-items:flex-end;padding:0 18px 28px}
+  .col h1{font-size:38px}
+  .hint{display:none}
+  .na main{align-items:center}
+  .na h1{font-size:26px}
+}
+
+/* ===== حركة مخفّضة: الجدار ساكن ===== */
+@media (prefers-reduced-motion:reduce){
+  .wrow,.wrow:nth-child(even){animation:none;transform:translateX(-25%)}
+  .t,.t:hover{transition:none;transform:none}
+  .rise{animation:none;opacity:1;filter:none;transform:none}
+  .shake{animation:none}
+  .btn,.btn .lbl,.btn .spin,.btn .ok,.inp input{transition:none}
+  .btn:hover{transform:none}
+  .hint{display:none}
+}
