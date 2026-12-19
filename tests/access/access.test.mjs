@@ -167,3 +167,14 @@ test('the deployed-pages list never lists a denied path, and matches the builder
     assert.equal(map[p], undefined, `${p} is already in the map`);
   }
 });
+
+// L1: فهرس مواد كلّ الوحدات لا تحمّله أيّ صفحة، فهو لحزمة all وحدها لا لـshared.
+test('materials-library.* is not shared: only "all" may read it', () => {
+  const every = ['platform', 'ln', 'fam', 'mk', 'am', 'amn'];
+  for (const p of ['/materials-library.js', '/materials-library.css']) {
+    assert.equal(packagesFor(p).includes('shared'), false, p);
+    assert.equal(canAccess(['ln'], p), false, p);
+    assert.equal(canAccess(every, p), false, p);
+    assert.equal(canAccess(['all'], p), true, p);
+  }
+});

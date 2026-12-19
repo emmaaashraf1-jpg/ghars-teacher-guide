@@ -2216,7 +2216,6 @@ export const rules = {
     "/app.js",
     "/gq-redesign-v7.*",
     "/corner-cards-runtime.js",
-    "/materials-library.*",
     "/assets/lesson-v2/*.css",
     "/assets/lesson-v2/*.js",
     "/assets/access/locks.js"
@@ -2341,6 +2340,7 @@ export const rules = {
  },
  "allOnly": [
   "/_*",
+  "/materials-library.*",
   "/_*/**",
   "/trial/**",
   "/tools/**",
