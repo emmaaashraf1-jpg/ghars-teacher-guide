@@ -5,4 +5,4 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "ghars-auth"
-database_id = "TBD-TASK-14"
+database_id = "38b01b4e-2790-4f97-b1eb-5bcd9cbca66a"
