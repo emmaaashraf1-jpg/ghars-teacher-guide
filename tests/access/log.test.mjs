@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createTestDb } from '../helpers/d1.mjs';
+import {
+  deviceLabel, logLogin, isLimited, logPageView, purgeOld, shareAlert,
+} from '../../server/log.js';
+
+const NOW = 1_800_000_000_000;
+const MIN = 60_000, H = 3_600_000, D = 24 * H;
+
+test('deviceLabel on real UA strings', () => {
+  assert.equal(deviceLabel('Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1'), 'iPhone · Safari');
+  assert.equal(deviceLabel('Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36'), 'Android · Chrome');
+  assert.equal(deviceLabel('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 Edg/124.0.0.0'), 'Windows · Edge');
+  assert.equal(deviceLabel('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15'), 'Mac · Safari');
+  assert.equal(deviceLabel('Mozilla/5.0 (iPad; CPU OS 17_4 like Mac OS X) AppleWebKit/605.1.15 Version/17.4 Mobile/15E148 Safari/604.1'), 'iPad · Safari');
+  assert.equal(deviceLabel('Mozilla/5.0 (X11; Linux x86_64; rv:125.0) Gecko/20100101 Firefox/125.0'), 'Linux · Firefox');
+  assert.equal(deviceLabel(''), 'جهاز آخر · متصفّح آخر');
+  assert.equal(deviceLabel(undefined), 'جهاز آخر · متصفّح آخر');
+});
+
+const fail = (db, o) => logLogin(db, { at: NOW, userId: null, email: 'a@x.com', result: 'bad', ip: '1.1.1.1', country: 'SA', city: 'R', device: 'd', ...o });
+
+test('isLimited by email: true at 10, false at 9, false after 15 min', async () => {
+  const db = createTestDb();
+  for (let i = 0; i < 9; i++) await fail(db, { at: NOW - i * 1000, ip: `9.9.9.${i}` });
+  assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW), false);
+  await fail(db, { result: 'limited', ip: '9.9.9.99' });
+  assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW), true);
+  assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW + 15 * MIN + 10_000), false);
+});
+
+test('isLimited by ip: true at 10, false at 9, false after 15 min', async () => {
+  const db = createTestDb();
+  for (let i = 0; i < 9; i++) await fail(db, { email: `u${i}@x.com`, at: NOW - i * 1000 });
+  assert.equal(await isLimited(db, 'new@x.com', '1.1.1.1', NOW), false);
+  await fail(db, { email: 'u9@x.com' });
+  assert.equal(await isLimited(db, 'new@x.com', '1.1.1.1', NOW), true);
+  assert.equal(await isLimited(db, 'new@x.com', '1.1.1.1', NOW + 15 * MIN + 10_000), false);
+});
+
+test('isLimited ignores ok rows', async () => {
+  const db = createTestDb();
+  for (let i = 0; i < 12; i++) await fail(db, { result: 'ok' });
+  assert.equal(await isLimited(db, 'a@x.com', '1.1.1.1', NOW), false);
+});
+
+test('purgeOld keeps 89-day row and deletes 91-day row', async () => {
+  const db = createTestDb();
+  await fail(db, { at: NOW - 89 * D, email: 'keep@x.com' });
+  await fail(db, { at: NOW - 91 * D, email: 'drop@x.com' });
+  await logPageView(db, 1, '/a.html', NOW - 89 * D);
+  await logPageView(db, 1, '/b.html', NOW - 91 * D);
+  await db.prepare('INSERT INTO users (email,name,password_hash,created_at) VALUES (?,?,?,?)').bind('u@x.com', 'u', 'h', NOW).run();
+  await db.prepare('INSERT INTO sessions (id,user_id,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?)').bind('old', 1, NOW - D, NOW - 1, NOW - D).run();
+  await db.prepare('INSERT INTO sessions (id,user_id,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?)').bind('live', 1, NOW - D, NOW + D, NOW - D).run();
+  await purgeOld(db, NOW);
+  const logs = (await db.prepare('SELECT email FROM login_log').all()).results.map(r => r.email);
+  assert.deepEqual(logs, ['keep@x.com']);
+  const pv = (await db.prepare('SELECT path FROM page_views').all()).results.map(r => r.path);
+  assert.deepEqual(pv, ['/a.html']);
+  const ss = (await db.prepare('SELECT id FROM sessions').all()).results.map(r => r.id);
+  assert.deepEqual(ss, ['live']);
+});
+
+test('shareAlert: 4 devices true, 2 countries true, 3 devices same country false', async () => {
+  const ok = (db, o) => logLogin(db, { at: NOW - H, userId: 5, email: 'a@x.com', result: 'ok', ip: '1.1.1.1', country: 'SA', city: 'R', device: 'd1', ...o });
+  let db = createTestDb();
+  for (const d of ['d1', 'd2', 'd3', 'd4']) await ok(db, { device: d });
+  assert.equal(await shareAlert(db, 5, NOW), true);
+  db = createTestDb();
+  await ok(db, { country: 'SA' }); await ok(db, { country: 'TR' });
+  assert.equal(await shareAlert(db, 5, NOW), true);
+  db = createTestDb();
+  for (const d of ['d1', 'd2', 'd3']) await ok(db, { device: d });
+  assert.equal(await shareAlert(db, 5, NOW), false);
+  // outside 24h window or failed logins do not count
+  db = createTestDb();
+  for (const d of ['d1', 'd2', 'd3']) await ok(db, { device: d });
+  await ok(db, { device: 'd4', at: NOW - 25 * H });
+  await ok(db, { device: 'd5', result: 'bad' });
+  assert.equal(await shareAlert(db, 5, NOW), false);
+});

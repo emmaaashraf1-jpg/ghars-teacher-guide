@@ -1,0 +1,32 @@
+// HTTP response helpers and request guards.
+import { deviceLabel } from './log.js';
+
+export function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
+  });
+}
+
+export function sameOrigin(request) {
+  const m = request.method.toUpperCase();
+  if (m === 'GET' || m === 'HEAD') return true;
+  if (request.headers.get('Origin') !== new URL(request.url).origin) return false;
+  return (request.headers.get('Content-Type') || '').toLowerCase().startsWith('application/json');
+}
+
+export function safeNext(next) {
+  if (typeof next !== 'string') return '/';
+  if (!next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return '/';
+  if (/[\r\n]/.test(next)) return '/';
+  return next;
+}
+
+export function clientMeta(request) {
+  return {
+    ip: request.headers.get('CF-Connecting-IP') || null,
+    country: request.cf?.country ?? null,
+    city: request.cf?.city ?? null,
+    device: deviceLabel(request.headers.get('User-Agent') || ''),
+  };
+}
