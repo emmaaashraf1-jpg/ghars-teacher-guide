@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "description": "Static public files skip the Functions guard (M1). Test: tests/access/routes.test.mjs",
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/assets/access/login.css",
+    "/assets/access/login.js",
+    "/assets/AlAwwal-Regular.woff2",
+    "/assets/AlAwwal-Bold.woff2",
+    "/brand/logo-ghars.webp",
+    "/favicon.ico",
+    "/favicon.svg",
+    "/sw.js",
+    "/trial/sw.js",
+    "/assets/unit-photo/abq-card.webp",
+    "/assets/unit-photo/amal-card.webp",
+    "/assets/unit-photo/ashab-card.webp",
+    "/assets/unit-photo/azmina-card.webp",
+    "/assets/unit-photo/family-card.webp",
+    "/assets/unit-photo/islam-card.webp",
+    "/assets/unit-photo/kitab-card.webp",
+    "/assets/unit-photo/layl-card.webp",
+    "/assets/unit-photo/makhlouq-card.webp",
+    "/assets/unit-photo/maskan-card.webp",
+    "/assets/unit-photo/mumin-card.webp",
+    "/assets/unit-photo/nabi-card.webp",
+    "/assets/unit-photo/past-card.webp",
+    "/assets/unit-photo/quroon-card.webp",
+    "/assets/unit-photo/ramadan-card.webp",
+    "/assets/unit-photo/sihha-card.webp",
+    "/assets/unit-photo/warif-card.webp",
+    "/assets/unit-photo/water-card.webp"
+  ]
+}
