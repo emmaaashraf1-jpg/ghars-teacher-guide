@@ -35,8 +35,13 @@ function decode(p) {
   try { return decodeURIComponent(p); } catch { return p; }
 }
 
+// تنبيه للحارس: إن أعادت normalizePath القيمة null فالمسار غير قانونيّ ويجب الردّ 400.
+// (ترميز / أو \ ، أو \ أو حرف تحكّم أو // أو مقطع . / .. بعد الفكّ.)
 export function normalizePath(pathname, map = defaultMap) {
+  if (/%2f|%5c/i.test(pathname)) return null;
   let p = decode(pathname);
+  if (p.includes('\\') || /[\x00-\x1f]/.test(p) || p.includes('//')) return null;
+  if (p.split('/').some((seg) => seg === '.' || seg === '..')) return null;
   if (p === '' || p === '/') return '/index.html';
   if (!p.startsWith('/')) p = '/' + p;
   if (p.endsWith('/')) return p + 'index.html';
@@ -49,19 +54,23 @@ export function normalizePath(pathname, map = defaultMap) {
 }
 
 export function resolveAlias(path) {
+  if (path == null) return null;
   return Object.prototype.hasOwnProperty.call(ALIASES, path) ? ALIASES[path] : path;
 }
 
 export function isPublic(path) {
+  if (path == null) return false;
   return PUBLIC_EXACT.has(path) || UNIT_PHOTO.test(path);
 }
 
 export function isAdminPath(path) {
-  return path === '/admin' || path === '/admin.html' || path === '/assets/access/admin.js'
+  if (path == null) return false;
+  return path === '/admin' || path === '/api/admin' || path === '/admin.html' || path === '/assets/access/admin.js'
     || path.startsWith('/api/admin/');
 }
 
 export function packagesFor(path, map = defaultMap) {
+  if (path == null) return [];
   const own = Object.prototype.hasOwnProperty.call(map, path) ? map[path] : [];
   const out = own.slice();
   if (sharedRes.some((r) => r.test(path)) && !out.includes('shared')) out.push('shared');
@@ -69,6 +78,7 @@ export function packagesFor(path, map = defaultMap) {
 }
 
 export function canAccess(userPackages, path, map = defaultMap) {
+  if (path == null) return false;
   if (userPackages.includes('all')) return true;
   const need = packagesFor(path, map);
   if (need.includes('shared')) return true;

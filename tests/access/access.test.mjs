@@ -89,3 +89,28 @@ test('glob matcher parity with generator tool', () => {
     for (const p of paths) assert.equal(b.test(p), a.test(p), `${g} vs ${p}`);
   }
 });
+
+test('illegal paths normalize to null and are denied', () => {
+  for (const p of ['/brand/..%2fmk-allamni-lesson1.html', '/brand/%2e%2e%2fmk-allamni-lesson1.html',
+    '/brand/..%5cmk-x.html', '/brand/..%2Fmk-x.html', '/brand/%5Cx', '/brand/../mk-allamni-lesson1.html',
+    '/brand/./x', '/a//b', '/a\\b', '/a%00b', '/a%0Ab', '/%2e%2e/x']) {
+    const n = normalizePath(p, map);
+    assert.equal(n, null, p);
+    assert.equal(canAccess(['fam'], n), false);
+    assert.equal(canAccess(['all'], n), false);
+    assert.equal(isPublic(n), false);
+    assert.equal(isAdminPath(n), false);
+    assert.deepEqual(packagesFor(n), []);
+  }
+});
+
+test('legit encoded paths still normalize', () => {
+  assert.equal(normalizePath('/%D9%85%D9%84%D9%81%D8%A7%D8%AA/x.pdf', map), '/ملفات/x.pdf');
+  assert.equal(normalizePath('/a%20b.pdf', map), '/a b.pdf');
+  assert.equal(normalizePath('/trial/', map), '/trial/index.html');
+});
+
+test('admin path exactness', () => {
+  for (const p of ['/api/admin', '/api/admin/', '/api/admin/users']) assert.equal(isAdminPath(p), true, p);
+  assert.equal(isAdminPath('/api/adminx'), false);
+});
