@@ -1,0 +1,76 @@
+// قرار الوصول للمسار: منطق نقيّ بلا أيّ استيراد من node:، يعمل في Workers.
+import defaultMap, { rules } from '../access/packages.js';
+
+// مطابِق glob مطابق حرفيًّا لـ globToRegExp في tools/access/build-packages.mjs
+// (يُختبر بالتكافؤ في tests/access/access.test.mjs).
+// *  = أيّ حروف عدا /   ·   **  = أيّ حروف بما فيها /   ·   ?  = حرف واحد عدا /
+export function globMatcher(glob) {
+  let re = '';
+  for (let i = 0; i < glob.length; i++) {
+    const c = glob[i];
+    if (c === '*') {
+      if (glob[i + 1] === '*') { re += '.*'; i++; } else re += '[^/]*';
+    } else if (c === '?') re += '[^/]';
+    else re += c.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+  }
+  return new RegExp('^' + re + '$');
+}
+
+const sharedRes = ((rules.packages.shared || {}).globs || []).map(globMatcher);
+const allGlobRes = Object.values(rules.packages).flatMap((d) => (d.globs || []).map(globMatcher));
+
+export const ALIASES = { '/الدليل': '/guide.html', '/التعريفي': '/intro-guide.html' };
+
+const PUBLIC_EXACT = new Set([
+  '/login', '/login.html', '/api/login',
+  '/assets/access/login.css', '/assets/access/login.js',
+  '/brand/logo-ghars.webp',
+  '/assets/AlAwwal-Regular.woff2', '/assets/AlAwwal-Bold.woff2',
+  '/favicon.ico', '/favicon.svg',
+  '/sw.js', '/trial/sw.js',
+]);
+const UNIT_PHOTO = /^\/assets\/unit-photo\/[a-z]+-card\.webp$/;
+
+function decode(p) {
+  try { return decodeURIComponent(p); } catch { return p; }
+}
+
+export function normalizePath(pathname, map = defaultMap) {
+  let p = decode(pathname);
+  if (p === '' || p === '/') return '/index.html';
+  if (!p.startsWith('/')) p = '/' + p;
+  if (p.endsWith('/')) return p + 'index.html';
+  const last = p.slice(p.lastIndexOf('/') + 1);
+  if (!last.includes('.')) {
+    const h = p + '.html';
+    if (Object.prototype.hasOwnProperty.call(map, h) || allGlobRes.some((r) => r.test(h))) return h;
+  }
+  return p;
+}
+
+export function resolveAlias(path) {
+  return Object.prototype.hasOwnProperty.call(ALIASES, path) ? ALIASES[path] : path;
+}
+
+export function isPublic(path) {
+  return PUBLIC_EXACT.has(path) || UNIT_PHOTO.test(path);
+}
+
+export function isAdminPath(path) {
+  return path === '/admin' || path === '/admin.html' || path === '/assets/access/admin.js'
+    || path.startsWith('/api/admin/');
+}
+
+export function packagesFor(path, map = defaultMap) {
+  const own = Object.prototype.hasOwnProperty.call(map, path) ? map[path] : [];
+  const out = own.slice();
+  if (sharedRes.some((r) => r.test(path)) && !out.includes('shared')) out.push('shared');
+  return out;
+}
+
+export function canAccess(userPackages, path, map = defaultMap) {
+  if (userPackages.includes('all')) return true;
+  const need = packagesFor(path, map);
+  if (need.includes('shared')) return true;
+  return need.some((p) => userPackages.includes(p));
+}
