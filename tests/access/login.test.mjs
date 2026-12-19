@@ -121,6 +121,26 @@ test('password spraying: 30 bad from one IP across emails → that IP is limited
   assert.equal((await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '3.3.3.3' }))).status, 200);
 });
 
+test('IPv6 rotation inside one /64 hits the pair lock', async () => {
+  const db = createTestDb();
+  await addUser(db);
+  for (let i = 0; i < 10; i++) await call(db, req({ email: 'ali@x.com', password: 'bad' + i }, { ip: `2001:db8:aa:bb::${i + 1}` }));
+  const res = await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '2001:db8:aa:bb:1234::9' }));
+  assert.equal(res.status, 429);
+  assert.equal((await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '2001:db8:aa:cc::1' }))).status, 200);
+});
+
+test('per-email ceiling: 50 bad from many /64s → 429 from anywhere, no row written', async () => {
+  const db = createTestDb();
+  await addUser(db);
+  for (let i = 0; i < 50; i++) await call(db, req({ email: 'ali@x.com', password: 'x' }, { ip: `2001:db8:${i.toString(16)}:1::1` }));
+  const before = (await logRows(db)).length;
+  const res = await call(db, req({ email: 'ali@x.com', password: PW }, { ip: '9.8.7.6' }));
+  assert.equal(res.status, 429);
+  assert.deepEqual(await res.json(), { ok: false, error: 'limited' });
+  assert.equal((await logRows(db)).length, before);
+});
+
 test('unknown-email attempts count toward the pair lock like bad', async () => {
   const db = createTestDb();
   for (let i = 0; i < 10; i++) await call(db, req({ email: 'ghost@x.com', password: 'x' }, { ip: '5.5.5.5' }));

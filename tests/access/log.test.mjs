@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createTestDb } from '../helpers/d1.mjs';
 import {
-  deviceLabel, logLogin, isLimited, logPageView, purgeOld, shareAlert,
+  deviceLabel, logLogin, isLimited, logPageView, purgeOld, shareAlert, ipKey,
 } from '../../server/log.js';
 
 const NOW = 1_800_000_000_000;
@@ -39,9 +39,9 @@ test('pair lock does not lock the same email from another IP, nor another email 
   assert.equal(await isLimited(db, 'b@x.com', '1.1.1.1', NOW), false);
 });
 
-test('bad attempts on one email spread over many IPs do not lock the email', async () => {
+test('bad attempts on one email spread over many IPs do not lock the email (under the ceiling)', async () => {
   const db = createTestDb();
-  for (let i = 0; i < 50; i++) await fail(db, { at: NOW - i * 1000, ip: `9.9.${i >> 8}.${i & 255}` });
+  for (let i = 0; i < 49; i++) await fail(db, { at: NOW - i * 1000, ip: `9.9.${i >> 8}.${i & 255}` });
   assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW), false);
 });
 
@@ -140,4 +140,54 @@ test('purge statements use the purge indexes (no full-table scan)', async () => 
   assert.match(plan('SELECT rowid FROM page_views WHERE at < ? LIMIT 500'), /idx_page_views_at/);
   assert.match(plan('SELECT rowid FROM login_log WHERE at < ? LIMIT 500'), /idx_login_log_at/);
   assert.match(plan('SELECT rowid FROM sessions WHERE expires_at < ? LIMIT 500'), /idx_sessions_expires/);
+});
+
+// ---- Round 2: IPv6 بمفتاح /64، وسقف لكلّ بريد عبر كلّ المصادر ----
+test('ipKey: IPv4 unchanged, IPv6 → /64 prefix, "::" expanded, mapped IPv4 → IPv4', () => {
+  assert.equal(ipKey('1.2.3.4'), '1.2.3.4');
+  assert.equal(ipKey(null), null);
+  assert.equal(ipKey(''), null);
+  assert.equal(ipKey('2001:db8:1:2:aaaa:bbbb:cccc:dddd'), '2001:db8:1:2::/64');
+  assert.equal(ipKey('2001:0DB8:0001:0002:0:0:0:1'), '2001:db8:1:2::/64');
+  assert.equal(ipKey('2001:db8::1'), '2001:db8:0:0::/64');
+  assert.equal(ipKey('2001:db8:1::'), '2001:db8:1:0::/64');
+  assert.equal(ipKey('::1'), '0:0:0:0::/64');
+  assert.equal(ipKey('2001:db8:1:2::5'), ipKey('2001:db8:1:2:ffff:ffff:ffff:ffff'));
+  assert.notEqual(ipKey('2001:db8:1:2::5'), ipKey('2001:db8:1:3::5'));
+  assert.equal(ipKey('::ffff:1.2.3.4'), '1.2.3.4');
+  assert.equal(ipKey('::FFFF:1.2.3.4'), '1.2.3.4');
+  assert.equal(ipKey('::ffff:0102:0304'), '1.2.3.4');
+});
+
+test('two IPv6 addresses in the same /64 share the pair lock; another /64 does not', async () => {
+  const db = createTestDb();
+  for (let i = 0; i < 10; i++) await fail(db, { ip: `2001:db8:1:2::${(i + 1).toString(16)}` });
+  assert.equal(await isLimited(db, 'a@x.com', '2001:db8:1:2:dead:beef:0:1', NOW), true);
+  assert.equal(await isLimited(db, 'a@x.com', '2001:db8:1:3::1', NOW), false);
+});
+
+test('per-IP lock across emails uses the /64 key', async () => {
+  const db = createTestDb();
+  for (let i = 0; i < 30; i++) await fail(db, { email: `u${i}@x.com`, ip: `2001:db8:5:6:${i.toString(16)}::1` });
+  assert.equal(await isLimited(db, 'new@x.com', '2001:db8:5:6::99', NOW), true);
+  assert.equal(await isLimited(db, 'new@x.com', '2001:db8:5:7::99', NOW), false);
+});
+
+test('mapped IPv4 and plain IPv4 share a lock', async () => {
+  const db = createTestDb();
+  for (let i = 0; i < 10; i++) await fail(db, { ip: '::ffff:5.6.7.8' });
+  assert.equal(await isLimited(db, 'a@x.com', '5.6.7.8', NOW), true);
+  const row = await db.prepare('SELECT ip FROM login_log LIMIT 1').first();
+  assert.equal(row.ip, '5.6.7.8');
+});
+
+test('per-email ceiling: 50 bad from 50 sources → limited from anywhere; 49 → not', async () => {
+  const db = createTestDb();
+  for (let i = 0; i < 49; i++) await fail(db, { at: NOW - i * 1000, ip: `10.0.${i}.1` });
+  assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW), false);
+  await fail(db, { ip: '10.9.9.9' });
+  assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW), true);
+  assert.equal(await isLimited(db, ' A@X.com', '2001:db8::1', NOW), true);
+  assert.equal(await isLimited(db, 'b@x.com', '8.8.8.8', NOW), false);
+  assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW + 15 * MIN + 10_000), false);
 });
