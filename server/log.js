@@ -1,4 +1,6 @@
 // Login / page-view logging, rate limiting, sharing alerts, purge.
+import { normalizeEmail } from './session.js';
+
 const WINDOW_MS = 15 * 60 * 1000;
 const LIMIT = 10;
 const RETAIN_MS = 90 * 24 * 3600 * 1000;
@@ -24,25 +26,27 @@ export function deviceLabel(ua) {
 export async function logLogin(db, e) {
   await db.prepare(
     'INSERT INTO login_log (at,user_id,email,result,ip,country,city,device) VALUES (?,?,?,?,?,?,?,?)'
-  ).bind(e.at, e.userId ?? null, e.email ?? '', e.result, e.ip ?? null, e.country ?? null, e.city ?? null, e.device ?? null).run();
+  ).bind(e.at, e.userId ?? null, normalizeEmail(e.email ?? ''), e.result, e.ip ?? null, e.country ?? null, e.city ?? null, e.device ?? null).run();
 }
 
+// Only real failures ('bad') count: blocked ('limited') attempts are logged but must
+// not extend the lock, or anyone could lock a teacher out indefinitely.
 export async function isLimited(db, email, ip, now) {
   const since = now - WINDOW_MS;
-  const e = String(email ?? '').trim().toLowerCase();
+  const e = normalizeEmail(email ?? '');
   const byEmail = await db.prepare(
-    "SELECT COUNT(*) AS n FROM login_log WHERE email = ? AND at > ? AND result IN ('bad','limited')"
+    "SELECT COUNT(*) AS n FROM login_log WHERE email = ? AND at > ? AND result = 'bad'"
   ).bind(e, since).first('n');
   if (byEmail >= LIMIT) return true;
   if (!ip) return false;
   const byIp = await db.prepare(
-    "SELECT COUNT(*) AS n FROM login_log WHERE ip = ? AND at > ? AND result IN ('bad','limited')"
+    "SELECT COUNT(*) AS n FROM login_log WHERE ip = ? AND at > ? AND result = 'bad'"
   ).bind(ip, since).first('n');
   return byIp >= LIMIT;
 }
 
 export async function logPageView(db, userId, path, now) {
-  await db.prepare('INSERT INTO page_views (at,user_id,path) VALUES (?,?,?)').bind(now, userId, path).run();
+  await db.prepare('INSERT INTO page_views (at,user_id,path) VALUES (?,?,?)').bind(now, userId ?? null, path).run();
 }
 
 export async function purgeOld(db, now) {

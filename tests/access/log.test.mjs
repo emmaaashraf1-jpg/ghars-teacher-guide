@@ -25,7 +25,7 @@ test('isLimited by email: true at 10, false at 9, false after 15 min', async () 
   const db = createTestDb();
   for (let i = 0; i < 9; i++) await fail(db, { at: NOW - i * 1000, ip: `9.9.9.${i}` });
   assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW), false);
-  await fail(db, { result: 'limited', ip: '9.9.9.99' });
+  await fail(db, { ip: '9.9.9.99' });
   assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW), true);
   assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW + 15 * MIN + 10_000), false);
 });
@@ -37,6 +37,24 @@ test('isLimited by ip: true at 10, false at 9, false after 15 min', async () => 
   await fail(db, { email: 'u9@x.com' });
   assert.equal(await isLimited(db, 'new@x.com', '1.1.1.1', NOW), true);
   assert.equal(await isLimited(db, 'new@x.com', '1.1.1.1', NOW + 15 * MIN + 10_000), false);
+});
+
+test('limited rows do not count nor extend the lock', async () => {
+  const db = createTestDb();
+  for (let i = 0; i < 10; i++) await fail(db, { at: NOW - i * 1000, ip: `9.9.9.${i}` });
+  for (let i = 1; i <= 20; i++) await fail(db, { result: 'limited', at: NOW + i * MIN, ip: '7.7.7.7' });
+  assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW + MIN), true);
+  assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW + 15 * MIN + 10_000), false);
+  const only = createTestDb();
+  for (let i = 0; i < 12; i++) await fail(only, { result: 'limited', ip: `9.9.9.${i}` });
+  assert.equal(await isLimited(only, 'a@x.com', '8.8.8.8', NOW), false);
+});
+
+test('email is normalized on log and on lookup', async () => {
+  const db = createTestDb();
+  for (let i = 0; i < 10; i++) await fail(db, { email: '  A@X.com ', ip: `9.9.9.${i}` });
+  assert.equal(await isLimited(db, 'a@x.com', '8.8.8.8', NOW), true);
+  assert.equal(await isLimited(db, ' A@x.COM', '8.8.8.8', NOW), true);
 });
 
 test('isLimited ignores ok rows', async () => {

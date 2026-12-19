@@ -14,11 +14,15 @@ test('json sets status, body and no-store', async () => {
 
 test('safeNext', () => {
   assert.equal(safeNext('/ln-program.html?x=1'), '/ln-program.html?x=1');
-  for (const bad of ['//evil.com', '/\\evil.com', 'https://evil.com', null, undefined, 5, 'ln.html', '/a\r\nSet-Cookie: x', '/a\nb'])
+  for (const bad of ['//evil.com', '/\\evil.com', 'https://evil.com', null, undefined, 5, 'ln.html', '/a\r\nSet-Cookie: x', '/a\nb', '/\t/evil.com', '/\t\\evil', '/ /evil'])
     assert.equal(safeNext(bad), '/');
 });
 
 const req = (method, headers = {}) => new Request('https://site.test/api/login', { method, headers });
+
+test('safeNext keeps encoded %09 as a literal on-site path', () => {
+  assert.equal(safeNext('/%09/evil.com'), '/%09/evil.com');
+});
 
 test('sameOrigin', () => {
   assert.equal(sameOrigin(req('GET')), true);

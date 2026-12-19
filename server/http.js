@@ -18,7 +18,9 @@ export function sameOrigin(request) {
 export function safeNext(next) {
   if (typeof next !== 'string') return '/';
   if (!next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return '/';
-  if (/[\r\n]/.test(next)) return '/';
+  // Browsers strip tab/CR/LF, so '/\t/evil.com' acts like '//evil.com'. Reject any
+  // control char, space or backslash. A literal '%09' stays as a harmless on-site path.
+  if (/[\u0000- \u007f\\]/.test(next)) return '/';
   return next;
 }
 
