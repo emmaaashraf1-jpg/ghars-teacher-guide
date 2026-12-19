@@ -43,5 +43,4 @@
  function route(){var h=location.hash.slice(1),m=/^d(\d+)$/.exec(h);if(m&&D.getElementById(h))go(+m[1],1);else{var d=+get(KD,1);go(d>=1&&d<=$('.dy').length?d:1,1);if(/^u-/.test(h)&&D.getElementById(h))show(h.slice(2),1)}}
  addEventListener('hashchange',function(){route();top()});addEventListener('storage',prog);route();prog();st();
  if(/^#(d\d|u-)/.test(location.hash))addEventListener('load',function(){setTimeout(function(){var s=D.documentElement.style;s.scrollBehavior='auto';st();scrollTo(0,main.getBoundingClientRect().top+scrollY-(innerWidth>1000?100:60));s.scrollBehavior=''},60)});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 })();

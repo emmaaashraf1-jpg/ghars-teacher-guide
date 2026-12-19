@@ -239,7 +239,6 @@
     [].forEach.call(doc.querySelectorAll('.frame-wrap iframe'),function(fr){ fr.addEventListener('load',function(){enhanceFrame(fr);refreshProg();}); });
     afterNav();
     // PWA
-    if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
   }
   if(doc.readyState!=='loading') setTimeout(init,60); else doc.addEventListener('DOMContentLoaded',function(){setTimeout(init,60);});
 })();
