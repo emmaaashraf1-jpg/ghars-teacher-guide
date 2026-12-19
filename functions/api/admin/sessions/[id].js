@@ -7,7 +7,7 @@ const ALLOW = 'DELETE';
 
 export async function onRequestDelete(context) {
   const { request, env, params } = context;
-  if (!currentUser(context)) return err(401, 'unauthorized');
+  if (!currentUser(context)) return forbidden();
   if (!sameOrigin(request)) return forbidden();
   const id = params && params.id;
   if (!isSessionId(id)) return badRequest();

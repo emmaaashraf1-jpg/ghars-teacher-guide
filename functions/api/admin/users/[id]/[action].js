@@ -47,7 +47,7 @@ const ACTIONS = {
 
 async function dispatch(context) {
   const { request, env, params } = context;
-  if (!currentUser(context)) return err(401, 'unauthorized');
+  if (!currentUser(context)) return forbidden();
   const action = params && Object.prototype.hasOwnProperty.call(ACTIONS, params.action) ? ACTIONS[params.action] : null;
   if (!action) return err(404, 'not_found');
   const method = request.method.toUpperCase();

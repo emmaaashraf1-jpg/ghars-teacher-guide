@@ -11,7 +11,7 @@ import {
 const ALLOW = 'GET, POST';
 
 export async function onRequestGet(context) {
-  if (!currentUser(context)) return err(401, 'unauthorized');
+  if (!currentUser(context)) return forbidden();
   const db = context.env.DB;
   const now = Date.now();
   const { results } = await db.prepare(`SELECT ${USER_COLUMNS} FROM users ORDER BY created_at DESC, id DESC`).all();
@@ -22,7 +22,7 @@ export async function onRequestGet(context) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
-  if (!currentUser(context)) return err(401, 'unauthorized');
+  if (!currentUser(context)) return forbidden();
   if (!sameOrigin(request)) return forbidden();
   const body = await readObject(request);
   if (!body) return badRequest();

@@ -13,6 +13,7 @@ import { json } from '../server/http.js';
 
 const HTML_CC = 'private, no-store';
 const ASSET_CC = 'private, max-age=3600';
+const API_CC = 'private, no-store';
 const NO_ACCESS_TEXT = 'هذا المحتوى غير متاح لحسابك';
 // صفحات تخدمها Pages بلا امتداد (لا تمرّ بخريطة الحِزم فلا تُحسم إلى .html).
 const EXTLESS_PAGES = new Set(['/login', '/admin', '/no-access', '/404']);
@@ -67,6 +68,15 @@ export async function onRequest(context) {
   if (path === null) return plain(400, 'Bad Request');
 
   const target = resolveAlias(path);
+
+  // مسارات الواجهة بحروف صغيرة فقط: توجيه Pages لا يفرّق بين الحالات، فـ/API/admin
+  // كان يصل إلى دوالّ الإدارة متجاوزًا فحص isAdminPath.
+  for (const p of [path, target]) {
+    const low = p.toLowerCase();
+    if ((low === '/api' || low.startsWith('/api/')) && p !== low) {
+      return json({ error: 'not_found' }, 404);
+    }
+  }
   const aliased = target !== path;
   const accept = request.headers.get('Accept') || '';
   const isPage = accept.includes('text/html') || target.endsWith('.html');
@@ -143,7 +153,9 @@ export async function onRequest(context) {
   const res = await context.next();
   if (!sessionOnly && leaks(target, res)) return plain(404, 'Not Found');
   const isHtml = target.endsWith('.html') || isHtmlType(res);
-  const out = withHeaders(res, { 'Cache-Control': isHtml ? HTML_CC : ASSET_CC });
+  // ردود الواجهة لا تُخزَّن أبدًا، ولا يُلغى no-store الذي وضعته الدالّة.
+  const noStore = target.startsWith('/api/') || /no-store/i.test(res.headers.get('Cache-Control') || '');
+  const out = withHeaders(res, { 'Cache-Control': noStore ? API_CC : (isHtml ? HTML_CC : ASSET_CC) });
   addVaryCookie(out.headers);
 
   // ٩. سجلّ الصفحات لـHTML فقط، ولطلبات GET وحدها.

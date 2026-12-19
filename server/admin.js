@@ -64,9 +64,10 @@ export function checkPackages(v) {
   return ok([...v]);
 }
 
+// null أو مِلّي ثانية (عدد صحيح > 1e12)؛ الثواني تُرفض حتى لا يُنشأ حساب منتهٍ خطأً.
 export function checkExpires(v) {
   if (v === null) return ok(null);
-  if (typeof v !== 'number' || !Number.isSafeInteger(v)) return no;
+  if (typeof v !== 'number' || !Number.isSafeInteger(v) || v <= 1e12) return no;
   return ok(v);
 }
 
@@ -128,4 +129,8 @@ export async function listedUser(db, row, now) {
   return { ...publicUser(row), activeSessions: Number(activeSessions) || 0, shareAlert: await shareAlert(db, row.id, now) };
 }
 
-export const currentUser = (context) => (context.data && context.data.user) || null;
+// المدير الحاليّ، وإلّا null. الدوالّ لا تعتمد على الحارس وحده.
+export function currentUser(context) {
+  const u = context && context.data && context.data.user;
+  return u && u.isAdmin === true ? u : null;
+}

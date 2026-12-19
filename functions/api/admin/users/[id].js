@@ -1,6 +1,7 @@
 // PATCH /api/admin/users/:id — {name?,packages?,expiresAt?,disabled?,isAdmin?}
 // الإيقاف أو انتهاءٌ في الماضي يُخرج كلّ جلسات الحساب.
 // الإدارة لا توقف حسابها ولا تنزع إدارتها ولا تجعل انتهاءه ماضيًا ← 400 {error:'self'}.
+// ولا يُترك الموقع بلا مدير فعّال ← 409 {error:'last_admin'}.
 import { json, sameOrigin } from '../../../../server/http.js';
 import { destroyUserSessions } from '../../../../server/session.js';
 import {
@@ -14,7 +15,7 @@ const COLUMNS = { name: 'name', packages: 'packages', expiresAt: 'expires_at', d
 export async function onRequestPatch(context) {
   const { request, env, params } = context;
   const me = currentUser(context);
-  if (!me) return err(401, 'unauthorized');
+  if (!me) return forbidden();
   if (!sameOrigin(request)) return forbidden();
   const id = parseId(params && params.id);
   if (id === null) return badRequest();
@@ -42,8 +43,19 @@ export async function onRequestPatch(context) {
     sets.push(`${col} = ?`);
     args.push(val);
   }
+  // آخر مدير فعّال: نزع الإدارة أو الإيقاف أو انتهاء ماضٍ لا يمرّ إلّا إن بقي مدير فعّال آخر.
+  // الشرط داخل WHERE نفسه فلا سباق بين الفحص والتحديث.
+  const demotes = patch.isAdmin === false || patch.disabled === true || expiresPast;
   if (sets.length) {
-    await db.prepare(`UPDATE users SET ${sets.join(', ')} WHERE id = ?`).bind(...args, id).run();
+    let where = 'id = ?';
+    const whereArgs = [id];
+    if (demotes) {
+      where += ` AND (is_admin = 0 OR EXISTS (SELECT 1 FROM users o WHERE o.id != ? AND o.is_admin = 1
+                 AND o.disabled = 0 AND (o.expires_at IS NULL OR o.expires_at > ?)))`;
+      whereArgs.push(id, now);
+    }
+    const r = await db.prepare(`UPDATE users SET ${sets.join(', ')} WHERE ${where}`).bind(...args, ...whereArgs).run();
+    if (demotes && !(r.meta && r.meta.changes)) return err(409, 'last_admin');
   }
   if (patch.disabled === true || expiresPast) await destroyUserSessions(db, id);
 

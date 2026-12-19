@@ -75,8 +75,9 @@ export function isSessionOnly(path) {
   return path === '/api/me' || path === '/api/logout';
 }
 
-export function isAdminPath(path) {
-  if (path == null) return false;
+export function isAdminPath(raw) {
+  if (raw == null) return false;
+  const path = String(raw).toLowerCase(); // دفاع إضافيّ: التوجيه لا يفرّق بين الحالات
   return path === '/admin' || path === '/api/admin' || path === '/admin.html' || path === '/assets/access/admin.js'
     || path.startsWith('/api/admin/');
 }

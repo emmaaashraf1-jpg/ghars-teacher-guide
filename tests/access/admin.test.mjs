@@ -9,6 +9,7 @@ import * as usersApi from '../../functions/api/admin/users.js';
 import * as userApi from '../../functions/api/admin/users/[id].js';
 import * as actionApi from '../../functions/api/admin/users/[id]/[action].js';
 import * as sessionApi from '../../functions/api/admin/sessions/[id].js';
+import { onRequestGet as meApi } from '../../functions/api/me.js';
 
 const ORIGIN = 'https://ghars-teacher-guide.pages.dev';
 
@@ -80,6 +81,7 @@ async function call(db, method, path, { cookie, body, origin = ORIGIN, json = tr
 const sessionCount = async (db, uid) =>
   db.prepare('SELECT COUNT(*) AS n FROM sessions WHERE user_id = ?').bind(uid).first('n');
 
+const PAST = 1_000_000_000_001; // مِلّي ثانية في الماضي (> 1e12)
 const NEW_USER = { email: 'Qatar@X.com ', name: 'حساب قطر', packages: ['platform', 'ln'], expiresAt: null, isAdmin: false };
 
 // ---- الاختبارات العشرة في الخطّة ----
@@ -319,7 +321,7 @@ test('patch: past expiresAt kicks sessions; re-enable works', async () => {
   const { db, adminCookie } = await setup();
   const uid = await addUser(db);
   await sessionFor(db, uid);
-  const r = await call(db, 'PATCH', `/api/admin/users/${uid}`, { cookie: adminCookie, body: { expiresAt: 1000 } });
+  const r = await call(db, 'PATCH', `/api/admin/users/${uid}`, { cookie: adminCookie, body: { expiresAt: PAST } });
   assert.equal(r.status, 200);
   assert.equal(await sessionCount(db, uid), 0);
   await call(db, 'PATCH', `/api/admin/users/${uid}`, { cookie: adminCookie, body: { disabled: true } });
@@ -331,7 +333,7 @@ test('patch: past expiresAt kicks sessions; re-enable works', async () => {
 
 test('self: past expiresAt → 400 self; own name edit allowed', async () => {
   const { db, adminId, adminCookie } = await setup();
-  const r = await call(db, 'PATCH', `/api/admin/users/${adminId}`, { cookie: adminCookie, body: { expiresAt: 1000 } });
+  const r = await call(db, 'PATCH', `/api/admin/users/${adminId}`, { cookie: adminCookie, body: { expiresAt: PAST } });
   assert.equal(r.status, 400);
   assert.deepEqual(r.data, { error: 'self' });
   const ok = await call(db, 'PATCH', `/api/admin/users/${adminId}`, { cookie: adminCookie, body: { name: 'اسم', isAdmin: true, disabled: false } });
@@ -354,10 +356,12 @@ test('delete all user sessions; unknown user → 404', async () => {
 
 test('session id must be 64 hex; unknown → 404; own session delete is allowed', async () => {
   const { db, adminCookie } = await setup();
-  for (const id of ['abc', 'Z'.repeat(64), 'a'.repeat(63), 'A'.repeat(64)]) {
+  for (const id of ['abc', 'z'.repeat(64), 'a'.repeat(63), 'g'.repeat(64)]) {
     const r = await call(db, 'DELETE', `/api/admin/sessions/${id}`, { cookie: adminCookie });
     assert.equal(r.status, 400, id);
   }
+  // حروف كبيرة: يوقفها الحارس (مسارات الواجهة بحروف صغيرة فقط).
+  assert.equal((await call(db, 'DELETE', `/api/admin/sessions/${'A'.repeat(64)}`, { cookie: adminCookie })).status, 404);
   assert.equal((await call(db, 'DELETE', `/api/admin/sessions/${'a'.repeat(64)}`, { cookie: adminCookie })).status, 404);
   const own = await sha256Hex(adminCookie.split('=')[1]);
   const r = await call(db, 'DELETE', `/api/admin/sessions/${own}`, { cookie: adminCookie });
@@ -394,4 +398,133 @@ test('unknown action → 404, wrong method → 405 (JSON)', async () => {
   assert.equal(e.status, 405);
   const f = await call(db, 'GET', `/api/admin/sessions/${'a'.repeat(64)}`, { cookie: adminCookie });
   assert.equal(f.status, 405);
+});
+
+// ---- جولة الإصلاح ١ ----
+
+test('case variants of /api/admin never reach handlers for an all non-admin', async () => {
+  const { db } = await setup();
+  const uid = await addUser(db, { packages: ['all'] });
+  const cookie = await sessionFor(db, uid);
+  const cases = [
+    ['GET', '/API/admin/users'],
+    ['POST', '/api/ADMIN/users', { ...NEW_USER, isAdmin: true }],
+    ['PATCH', `/Api/admin/users/${uid}`, { isAdmin: true }],
+    ['PATCH', `/api/admin/Users/${uid}`, { isAdmin: true }],
+    ['GET', `/api/admin/users/${uid}/ACTIVITY`],
+  ];
+  for (const [m, p, body] of cases) {
+    const r = await call(db, m, p, { cookie, body });
+    assert.ok(r.status === 404 || r.status === 403, `${m} ${p} → ${r.status}`);
+    assert.equal(Array.isArray(r.data), false);
+  }
+  assert.equal(await db.prepare('SELECT COUNT(*) AS n FROM users').first('n'), 2);
+  assert.equal(await db.prepare('SELECT is_admin FROM users WHERE id = ?').bind(uid).first('is_admin'), 0);
+});
+
+test('uppercase API path → 404 JSON no-store, even for admin', async () => {
+  const { db, adminCookie } = await setup();
+  const r = await call(db, 'GET', '/API/admin/users', { cookie: adminCookie });
+  assert.equal(r.status, 404);
+  assert.deepEqual(r.data, { error: 'not_found' });
+});
+
+test('handlers called directly with a non-admin user → 403', async () => {
+  const db = createTestDb();
+  const uid = await addUser(db, { packages: ['all'] });
+  const mk = (method, path, params, body) => ({
+    request: new Request(ORIGIN + path, {
+      method,
+      headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    }),
+    env: { DB: db },
+    data: { user: { id: uid, isAdmin: false, packages: ['all'] } },
+    params,
+  });
+  const calls = [
+    usersApi.onRequestGet(mk('GET', '/api/admin/users', {})),
+    usersApi.onRequestPost(mk('POST', '/api/admin/users', {}, NEW_USER)),
+    userApi.onRequestPatch(mk('PATCH', `/api/admin/users/${uid}`, { id: String(uid) }, { isAdmin: true })),
+    actionApi.onRequestGet(mk('GET', `/api/admin/users/${uid}/activity`, { id: String(uid), action: 'activity' })),
+    actionApi.onRequestPost(mk('POST', `/api/admin/users/${uid}/reset-password`, { id: String(uid), action: 'reset-password' })),
+    sessionApi.onRequestDelete(mk('DELETE', `/api/admin/sessions/${'a'.repeat(64)}`, { id: 'a'.repeat(64) })),
+  ];
+  for (const res of await Promise.all(calls)) {
+    assert.equal(res.status, 403);
+    assert.deepEqual(await res.json(), { error: 'forbidden' });
+  }
+  // isAdmin غير true حرفيًّا لا يكفي.
+  const c = mk('GET', '/api/admin/users', {});
+  c.data.user.isAdmin = 1;
+  assert.equal((await usersApi.onRequestGet(c)).status, 403);
+  assert.equal(await db.prepare('SELECT COUNT(*) AS n FROM users').first('n'), 1);
+});
+
+async function rawGuard(db, path, cookie, handler) {
+  const request = new Request(ORIGIN + path, { headers: { Cookie: cookie, Accept: 'application/json' } });
+  const context = { request, env: { DB: db }, data: {}, params: {}, waitUntil: () => {} };
+  context.next = () => handler(context);
+  return guard(context);
+}
+
+test('guard keeps API JSON no-store: /api/me and /api/admin/users', async () => {
+  const { db, adminCookie } = await setup();
+  const a = await rawGuard(db, '/api/admin/users', adminCookie, usersApi.onRequestGet);
+  assert.equal(a.status, 200);
+  assert.equal(a.headers.get('Cache-Control'), 'private, no-store');
+  assert.match(a.headers.get('Vary'), /Cookie/);
+  const m = await rawGuard(db, '/api/me', adminCookie, meApi);
+  assert.equal(m.status, 200);
+  assert.equal(m.headers.get('Cache-Control'), 'private, no-store');
+  assert.match(m.headers.get('Vary'), /Cookie/);
+});
+
+test('last active admin: demotion → 409 last_admin, atomic in UPDATE', async () => {
+  const db = createTestDb();
+  const onlyAdmin = await addUser(db, { email: 'boss@x.com', packages: ['all'], isAdmin: true });
+  // مدير آخر موقوف، وآخر منتهٍ: لا يُحسبان.
+  await addUser(db, { email: 'off@x.com', packages: ['all'], isAdmin: true, disabled: true });
+  await addUser(db, { email: 'old@x.com', packages: ['all'], isAdmin: true, expiresAt: PAST });
+  // الطالب مدير لم يَعُد في القاعدة (سباق): الدالّة تُستدعى مباشرةً.
+  const mk = (body) => ({
+    request: new Request(ORIGIN + `/api/admin/users/${onlyAdmin}`, {
+      method: 'PATCH', headers: { Origin: ORIGIN, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    }),
+    env: { DB: db },
+    data: { user: { id: 99999, isAdmin: true } },
+    params: { id: String(onlyAdmin) },
+  });
+  for (const body of [{ isAdmin: false }, { disabled: true }, { expiresAt: PAST }, { disabled: true, name: 'x' }]) {
+    const r = await userApi.onRequestPatch(mk(body));
+    assert.equal(r.status, 409, JSON.stringify(body));
+    assert.deepEqual(await r.json(), { error: 'last_admin' });
+  }
+  const row = await db.prepare('SELECT name,is_admin,disabled,expires_at FROM users WHERE id = ?').bind(onlyAdmin).first();
+  assert.deepEqual(row, { name: 'قطر', is_admin: 1, disabled: 0, expires_at: null });
+  // تعديل لا ينزع الإدارة يمرّ.
+  assert.equal((await userApi.onRequestPatch(mk({ name: 'الرئيسة' }))).status, 200);
+});
+
+test('demoting one of two active admins is allowed', async () => {
+  const { db, adminCookie } = await setup();
+  const other = await addUser(db, { email: 'b@x.com', packages: ['all'], isAdmin: true });
+  const r = await call(db, 'PATCH', `/api/admin/users/${other}`, { cookie: adminCookie, body: { isAdmin: false } });
+  assert.equal(r.status, 200);
+  assert.equal(r.data.user.isAdmin, false);
+  // والحساب العاديّ يُوقف مع وجود مدير واحد فقط (المديرة الحاليّة).
+  const t = await addUser(db, { email: 't@x.com' });
+  assert.equal((await call(db, 'PATCH', `/api/admin/users/${t}`, { cookie: adminCookie, body: { disabled: true } })).status, 200);
+});
+
+test('expiresAt must be null or milliseconds (> 1e12)', async () => {
+  const { db, adminCookie } = await setup();
+  const uid = await addUser(db);
+  for (const expiresAt of [0, 1000, 1735689600, 1e12, -5]) {
+    const a = await call(db, 'POST', '/api/admin/users', { cookie: adminCookie, body: { ...NEW_USER, expiresAt } });
+    assert.equal(a.status, 400, `POST ${expiresAt}`);
+    const b = await call(db, 'PATCH', `/api/admin/users/${uid}`, { cookie: adminCookie, body: { expiresAt } });
+    assert.equal(b.status, 400, `PATCH ${expiresAt}`);
+  }
+  assert.equal((await call(db, 'PATCH', `/api/admin/users/${uid}`, { cookie: adminCookie, body: { expiresAt: 1e12 + 1 } })).status, 200);
 });
