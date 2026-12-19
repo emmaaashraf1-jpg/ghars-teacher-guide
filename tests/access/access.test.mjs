@@ -23,8 +23,8 @@ test('arabic encoded path', () => {
   const enc = encodeURI('/ملفات/ملف.pdf');
   assert.equal(normalizePath(enc, map), '/ملفات/ملف.pdf');
   assert.equal(normalizePath('/%D9%85%D9%84%D9%81', map), '/ملف');
-  // ترميز مشوَّه لا يرمي
-  assert.equal(normalizePath('/bad%E0%A4%A', map), '/bad%E0%A4%A');
+  // ترميز مشوَّه لا يرمي بل يعيد null
+  assert.equal(normalizePath('/bad%E0%A4%A', map), null);
 });
 
 test('aliases resolve to guide', () => {
@@ -113,4 +113,12 @@ test('legit encoded paths still normalize', () => {
 test('admin path exactness', () => {
   for (const p of ['/api/admin', '/api/admin/', '/api/admin/users']) assert.equal(isAdminPath(p), true, p);
   assert.equal(isAdminPath('/api/adminx'), false);
+});
+
+test('malformed encoding is null and denied', () => {
+  for (const p of ['/brand/%2e%2e/mk-allamni-lesson1.html%E0%A4%A', '/brand/%2e%2e/%zz', '/bad%E0%A4%A']) {
+    const n = normalizePath(p, map);
+    assert.equal(n, null, p);
+    assert.equal(canAccess(['fam'], n), false);
+  }
 });

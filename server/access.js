@@ -31,8 +31,9 @@ const PUBLIC_EXACT = new Set([
 ]);
 const UNIT_PHOTO = /^\/assets\/unit-photo\/[a-z]+-card\.webp$/;
 
+// يعيد null عند ترميز معطوب (غير قانونيّ ← 400).
 function decode(p) {
-  try { return decodeURIComponent(p); } catch { return p; }
+  try { return decodeURIComponent(p); } catch { return null; }
 }
 
 // تنبيه للحارس: إن أعادت normalizePath القيمة null فالمسار غير قانونيّ ويجب الردّ 400.
@@ -40,6 +41,7 @@ function decode(p) {
 export function normalizePath(pathname, map = defaultMap) {
   if (/%2f|%5c/i.test(pathname)) return null;
   let p = decode(pathname);
+  if (p === null) return null;
   if (p.includes('\\') || /[\x00-\x1f]/.test(p) || p.includes('//')) return null;
   if (p.split('/').some((seg) => seg === '.' || seg === '..')) return null;
   if (p === '' || p === '/') return '/index.html';
