@@ -248,7 +248,7 @@ test('GET /logout deletes session and redirects to /login', async () => {
   await addUser(db);
   const res = await call(db, req({ email: 'ali@x.com', password: PW }));
   const ck = res.headers.get('Set-Cookie').split(';')[0];
-  const out = await logoutPage({ request: new Request(ORIGIN + '/logout', { headers: { Cookie: ck } }), env: { DB: db } });
+  const out = await logoutPage({ request: new Request(ORIGIN + '/logout', { headers: { Cookie: ck, 'Sec-Fetch-Site': 'same-origin' } }), env: { DB: db } });
   assert.equal(out.status, 302);
   assert.equal(out.headers.get('Location'), '/login');
   assert.match(out.headers.get('Set-Cookie'), /Max-Age=0/);
@@ -256,6 +256,78 @@ test('GET /logout deletes session and redirects to /login', async () => {
   assert.ok(cleared.some((c) => /^__Host-gh_sess=;.*Max-Age=0/.test(c)));
   assert.ok(cleared.some((c) => /^gh_sess=;.*Max-Age=0/.test(c)));
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').first()).n, 0);
+});
+
+// ---- L2: GET /logout لا يُخرج إلا بطلب من الموقع نفسه ----
+async function sessionCookie(db) {
+  await addUser(db);
+  const res = await call(db, req({ email: 'ali@x.com', password: PW }));
+  return res.headers.get('Set-Cookie').split(';')[0];
+}
+const sessions = async (db) => (await db.prepare('SELECT COUNT(*) AS n FROM sessions').first()).n;
+const getLogout = (db, headers) => logoutPage({ request: new Request(ORIGIN + '/logout', { headers }), env: { DB: db } });
+
+for (const [label, h] of [
+  ['Sec-Fetch-Site: cross-site', { 'Sec-Fetch-Site': 'cross-site' }],
+  ['Sec-Fetch-Site: same-site', { 'Sec-Fetch-Site': 'same-site' }],
+  ['Sec-Fetch-Site: cross-site even with a same-origin Referer', { 'Sec-Fetch-Site': 'cross-site', Referer: ORIGIN + '/' }],
+  ['no Sec-Fetch-Site, foreign Referer', { Referer: 'https://evil.test/page' }],
+  ['no Sec-Fetch-Site, look-alike Referer', { Referer: 'https://site.test.evil.test/' }],
+  ['no Sec-Fetch-Site and no Referer', {}],
+]) {
+  test(`GET /logout cross-site (${label}) → 302 / and session untouched`, async () => {
+    const db = createTestDb();
+    const ck = await sessionCookie(db);
+    const out = await getLogout(db, { Cookie: ck, ...h });
+    assert.equal(out.status, 302);
+    assert.equal(out.headers.get('Location'), '/');
+    assert.equal(out.headers.get('Set-Cookie'), null);
+    assert.equal(out.headers.get('Clear-Site-Data'), null);
+    assert.equal(await sessions(db), 1);
+    assert.ok(await readSession(db, ck));
+  });
+}
+
+for (const [label, h] of [
+  ['Sec-Fetch-Site: same-origin', { 'Sec-Fetch-Site': 'same-origin' }],
+  ['Sec-Fetch-Site: none (typed in the address bar)', { 'Sec-Fetch-Site': 'none' }],
+  ['no Sec-Fetch-Site, same-origin Referer', { Referer: ORIGIN + '/guide.html?x=1' }],
+]) {
+  test(`GET /logout same-origin (${label}) → logs out with Clear-Site-Data cache`, async () => {
+    const db = createTestDb();
+    const ck = await sessionCookie(db);
+    const out = await getLogout(db, { Cookie: ck, ...h });
+    assert.equal(out.status, 302);
+    assert.equal(out.headers.get('Location'), '/login');
+    assert.equal(out.headers.get('Clear-Site-Data'), '"cache"');
+    assert.equal(await sessions(db), 0);
+  });
+}
+
+test('POST /api/logout: Clear-Site-Data cache on success; cross-origin stays 403 and keeps the session', async () => {
+  const db = createTestDb();
+  const ck = await sessionCookie(db);
+  const post = (origin) => logoutApi({
+    request: new Request(ORIGIN + '/api/logout', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', Cookie: ck }, body: '{}' }),
+    env: { DB: db },
+  });
+  const bad = await post('https://evil.test');
+  assert.equal(bad.status, 403);
+  assert.equal(bad.headers.get('Clear-Site-Data'), null);
+  assert.equal(await sessions(db), 1);
+  const ok = await post(ORIGIN);
+  assert.equal(ok.status, 200);
+  assert.equal(ok.headers.get('Clear-Site-Data'), '"cache"');
+  assert.equal(await sessions(db), 0);
+});
+
+test('guard: cross-site GET /logout through the middleware keeps the session', async () => {
+  const db = createTestDb();
+  const cookie = await qatarCookie(db);
+  const res = await guarded(db, '/logout', { cookie, handler: logoutPage, extraHeaders: { 'Sec-Fetch-Site': 'cross-site' } });
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('Location'), '/');
+  assert.equal(await sessions(db), 1);
 });
 
 test('me returns packages', async () => {
@@ -269,8 +341,8 @@ test('me returns packages', async () => {
 import { onRequest } from '../../functions/_middleware.js';
 import { createSession } from '../../server/session.js';
 
-function guarded(db, path, { cookie, method = 'GET', handler, body } = {}) {
-  const headers = {};
+function guarded(db, path, { cookie, method = 'GET', handler, body, extraHeaders = {} } = {}) {
+  const headers = { ...extraHeaders };
   if (cookie) headers.Cookie = cookie;
   if (method === 'POST') { headers.Origin = ORIGIN; headers['Content-Type'] = 'application/json'; }
   const request = new Request(ORIGIN + path, { method, headers, body: method === 'POST' ? (body ?? '{}') : undefined });
@@ -301,7 +373,7 @@ test('guard: POST /api/logout works and removes session', async () => {
 
 test('guard: GET /logout with stale cookie → 302 /login, cleared, no loop', async () => {
   const db = createTestDb();
-  const res = await guarded(db, '/logout', { cookie: 'gh_sess=stale', handler: logoutPage });
+  const res = await guarded(db, '/logout', { cookie: 'gh_sess=stale', handler: logoutPage, extraHeaders: { 'Sec-Fetch-Site': 'same-origin' } });
   assert.equal(res.status, 302);
   assert.equal(res.headers.get('Location'), '/login');
   assert.match(res.headers.get('Set-Cookie'), /Max-Age=0/);

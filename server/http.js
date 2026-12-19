@@ -15,6 +15,16 @@ export function sameOrigin(request) {
   return (request.headers.get('Content-Type') || '').toLowerCase().startsWith('application/json');
 }
 
+// طلب تنقّل (GET) من الموقع نفسه: Sec-Fetch-Site هو same-origin أو none (عنوان مكتوب)،
+// وحين تغيب الترويسة (متصفّح قديم) يجب أن يطابق أصلُ Referer أصلَ الطلب.
+export function sameOriginNavigation(request) {
+  const site = request.headers.get('Sec-Fetch-Site');
+  if (site !== null) return site === 'same-origin' || site === 'none';
+  const ref = request.headers.get('Referer');
+  if (!ref) return false;
+  try { return new URL(ref).origin === new URL(request.url).origin; } catch { return false; }
+}
+
 export function safeNext(next) {
   if (typeof next !== 'string') return '/';
   if (!next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return '/';
