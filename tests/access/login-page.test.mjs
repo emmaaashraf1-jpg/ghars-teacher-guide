@@ -94,10 +94,10 @@ test('login.js carries the fixed messages and the API contract', () => {
   assert.ok(html.replace(/<[^>]+>/g, '').includes('نسيتِ كلمة المرور؟ تواصلي مع الإدارة'));
 });
 
-test('wall units match the 18 unit cards of index.html verbatim and in order', () => {
+test('wall units match the 18 unit books of the index.html shelf verbatim and in order', () => {
   const index = read('index.html');
-  const cards = [...index.matchAll(/data-k="([a-z]+)"><(?:span class="soon-badge">[^<]*<\/span><)?span class="card-num">([^<]+)<\/span>.*?<h4>([^<]+)<\/h4>/g)]
-    .map((m) => [m[2], m[3], `/assets/unit-photo/${m[1]}-card.webp`]);
+  const cards = [...index.matchAll(/<figure class="bk mm" data-card data-k="[a-z]+" data-i="\d+" data-t="([^"]+)" data-h="[^"]*" data-n="([^"]+)"><img src="([^"]+)"/g)]
+    .map((m) => [m[2], m[1], '/' + m[3]]);
   assert.equal(cards.length, 18);
   const js = FILES['assets/access/login.js'];
   const units = [...js.matchAll(/\['([^']+)', '([^']+)', '([^']+)'\]/g)].map((m) => [m[1], m[2], m[3]]);
