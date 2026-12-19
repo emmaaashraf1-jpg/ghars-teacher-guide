@@ -238,7 +238,6 @@
     // حسّن كل إطار عند تحميله
     [].forEach.call(doc.querySelectorAll('.frame-wrap iframe'),function(fr){ fr.addEventListener('load',function(){enhanceFrame(fr);refreshProg();}); });
     afterNav();
-    // PWA
   }
   if(doc.readyState!=='loading') setTimeout(init,60); else doc.addEventListener('DOMContentLoaded',function(){setTimeout(init,60);});
 })();

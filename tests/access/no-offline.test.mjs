@@ -7,13 +7,14 @@ const KILLER = `self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const k of await caches.keys())await caches.delete(k);
   await self.registration.unregister();
-  for(const c of await self.clients.matchAll({type:'window'}))c.navigate(c.url);
 })()));`;
 const norm = (s) => s.replace(/\r\n/g, '\n').split('\n').map((l) => l.trimEnd()).join('\n').trim();
 
 test('sw.js و trial/sw.js هما عامل القتل حرفيًّا', () => {
   for (const f of ['sw.js', 'trial/sw.js']) {
-    assert.equal(norm(readFileSync(f, 'utf8')), norm(KILLER), f);
+    const t = readFileSync(f, 'utf8');
+    assert.equal(norm(t), norm(KILLER), f);
+    assert.ok(!/navigate/.test(t), f + ' بلا navigate');
   }
 });
 
