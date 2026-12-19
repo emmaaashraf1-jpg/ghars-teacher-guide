@@ -99,3 +99,23 @@ test('shareAlert: 4 devices true, 2 countries true, 3 devices same country false
   await ok(db, { device: 'd5', result: 'bad' });
   assert.equal(await shareAlert(db, 5, NOW), false);
 });
+
+test('purgeOld is bounded: one call deletes at most PURGE_LIMIT rows per table', async () => {
+  const { PURGE_LIMIT } = await import('../../server/log.js');
+  const db = createTestDb();
+  for (let i = 0; i < PURGE_LIMIT + 100; i++) await logPageView(db, 1, '/old.html', NOW - 100 * D);
+  await logPageView(db, 1, '/new.html', NOW);
+  await purgeOld(db, NOW);
+  const n = async () => (await db.prepare('SELECT COUNT(*) AS n FROM page_views').first()).n;
+  assert.equal(await n(), 101);
+  await purgeOld(db, NOW);
+  assert.equal(await n(), 1);
+});
+
+test('purge statements use the purge indexes (no full-table scan)', async () => {
+  const db = createTestDb();
+  const plan = (sql) => db.sqlite.prepare('EXPLAIN QUERY PLAN ' + sql).all(1).map((r) => r.detail).join(' | ');
+  assert.match(plan('SELECT rowid FROM page_views WHERE at < ? LIMIT 500'), /idx_page_views_at/);
+  assert.match(plan('SELECT rowid FROM login_log WHERE at < ? LIMIT 500'), /idx_login_log_at/);
+  assert.match(plan('SELECT rowid FROM sessions WHERE expires_at < ? LIMIT 500'), /idx_sessions_expires/);
+});

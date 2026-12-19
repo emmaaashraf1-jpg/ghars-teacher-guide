@@ -230,3 +230,19 @@ test('login destroys a presented old session', async () => {
   await call(db, r);
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM sessions').first()).n, 1);
 });
+
+test('successful login purges old rows (in waitUntil); failed login does not', async () => {
+  const db = createTestDb();
+  await addUser(db);
+  const old = Date.now() - 100 * 24 * 3600 * 1000;
+  await db.prepare('INSERT INTO page_views (at,user_id,path) VALUES (?,?,?)').bind(old, 1, '/old.html').run();
+  const count = async () => (await db.prepare('SELECT COUNT(*) AS n FROM page_views').first()).n;
+  await call(db, req({ email: 'ali@x.com', password: 'wrong-pass' }));
+  assert.equal(await count(), 1);
+  const pending = [];
+  const res = await login({ request: req({ email: 'ali@x.com', password: PW }), env: { DB: db }, waitUntil: (p) => pending.push(p) });
+  assert.equal(res.status, 200);
+  assert.equal(pending.length, 1);
+  await Promise.all(pending);
+  assert.equal(await count(), 0);
+});

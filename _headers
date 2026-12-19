@@ -19,6 +19,10 @@
 /assets/*
   Cache-Control: private, max-age=604800
 
+/assets/access/*
+  ! Cache-Control
+  Cache-Control: private, max-age=3600
+
 /brand/*
   Cache-Control: private, max-age=604800
 

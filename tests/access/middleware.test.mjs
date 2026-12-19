@@ -334,3 +334,65 @@ test('page views logged only for GET', async () => {
   await run(ctx(db, '/unit-layl-nahar.html', { cookie, method: 'POST' }));
   assert.deepEqual(await views(db), []);
 });
+
+test('guard never purges: a touched session leaves old rows for the login purge', async () => {
+  const db = createTestDb();
+  const { cookie } = await login(db);
+  await db.prepare('UPDATE sessions SET last_seen_at = ?').bind(Date.now() - 10 * 60 * 1000).run();
+  const old = Date.now() - 100 * 24 * 3600 * 1000;
+  await db.prepare('INSERT INTO page_views (at,user_id,path) VALUES (?,?,?)').bind(old, 1, '/old.html').run();
+  await run(ctx(db, '/unit-layl-nahar.html', { cookie }));
+  const n = (await db.prepare("SELECT COUNT(*) AS n FROM page_views WHERE path = '/old.html'").first()).n;
+  assert.equal(n, 1);
+});
+
+test('repo source paths → 404 for everyone, admin and "all" included, without next()', async () => {
+  const db = createTestDb();
+  const admin = await login(db, { email: 'adm@x.com', isAdmin: true, packages: ['all'] });
+  for (const p of ['/functions/_middleware.js', '/server/session.js', '/tools/access/create-admin.mjs',
+    '/access/packages.js', '/wrangler.toml', '/README-AR.md', '/.git/config', '/Tools/x.html', '/_lock-sample.html']) {
+    for (const cookie of [admin.cookie, undefined]) {
+      const nextCalls = { n: 0 };
+      const res = await run(ctx(db, p, { cookie, nextCalls, accept: 'text/html' }));
+      assert.equal(res.status, 404, `${p} ${cookie ? 'admin' : 'anon'}`);
+      assert.equal(nextCalls.n, 0, p);
+    }
+  }
+});
+
+test('anonymous extensionless GET/HEAD without Accept → 302 to login; /api stays 401', async () => {
+  const db = createTestDb();
+  const a = await run(ctx(db, '/admin'));
+  assert.equal(a.status, 302);
+  assert.equal(a.headers.get('Location'), '/login?next=%2Fadmin');
+  const h = await run(ctx(db, '/trial/index', { method: 'HEAD' }));
+  assert.equal(h.status, 302);
+  assert.equal((await run(ctx(db, '/api/me'))).status, 401);
+  assert.equal((await run(ctx(db, IMG))).status, 401);
+});
+
+test('"all" user: unmapped extensionless pages pass via next(); others get 403', async () => {
+  const db = createTestDb();
+  const all = await login(db, { email: 'rev@x.com', packages: ['all'] });
+  const qatar = await login(db, { email: 'q2@x.com', packages: ['platform', 'ln'] });
+  for (const p of ['/trial/index', '/trial/', '/unit-template', '/lesson-template']) {
+    const nextCalls = { n: 0 };
+    const res = await run(ctx(db, p, { cookie: all.cookie, nextCalls }));
+    assert.equal(res.status, 200, p);
+    assert.equal(nextCalls.n, 1, p);
+    assert.equal(res.headers.get('Cache-Control'), 'private, no-store', p);
+    const no = await run(ctx(db, p, { cookie: qatar.cookie }));
+    assert.equal(no.status, 403, `qatar ${p}`);
+  }
+});
+
+test('session-only API answered with text/html (SPA fallback) → 404', async () => {
+  const db = createTestDb();
+  const { cookie } = await login(db);
+  const next = () => new Response('INDEX-HOME', { headers: { 'Content-Type': 'text/html' } });
+  for (const p of ['/api/me', '/api/logout']) {
+    const res = await run(ctx(db, p, { cookie, next }));
+    assert.equal(res.status, 404, p);
+    assert.notEqual(await res.text(), 'INDEX-HOME');
+  }
+});

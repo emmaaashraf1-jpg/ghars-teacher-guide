@@ -1,5 +1,5 @@
 // قرار الوصول للمسار: منطق نقيّ بلا أيّ استيراد من node:، يعمل في Workers.
-import defaultMap, { rules } from '../access/packages.js';
+import defaultMap, { rules, pages as extraPages } from '../access/packages.js';
 
 // مطابِق glob مطابق حرفيًّا لـ globToRegExp في tools/access/build-packages.mjs
 // (يُختبر بالتكافؤ في tests/access/access.test.mjs).
@@ -17,6 +17,8 @@ export function globMatcher(glob) {
 }
 
 const sharedRes = ((rules.packages.shared || {}).globs || []).map(globMatcher);
+// صفحات HTML المنشورة خارج الخريطة (للحِزمة all وحدها): تكفي ليُحسم /x إلى /x.html.
+const pageSet = new Set(extraPages || []);
 const allGlobRes = Object.values(rules.packages).flatMap((d) => (d.globs || []).map(globMatcher));
 
 export const ALIASES = { '/الدليل': '/guide.html', '/التعريفي': '/intro-guide.html' };
@@ -55,9 +57,27 @@ export function normalizePath(pathname, map = defaultMap) {
   const last = p.slice(p.lastIndexOf('/') + 1);
   if (!last.includes('.')) {
     const h = p + '.html';
-    if (Object.prototype.hasOwnProperty.call(map, h) || allGlobRes.some((r) => r.test(h))) return h;
+    if (Object.prototype.hasOwnProperty.call(map, h) || pageSet.has(h) || allGlobRes.some((r) => r.test(h))) return h;
   }
   return p;
+}
+
+// ملفّات المستودع التي لا تُخدَم لأحد (ولا للمدير ولا لحزمة all): مصدر الخادم والأدوات
+// والوثائق والأسرار المحتملة. المقارنة بحروف صغيرة لأنّ التوجيه لا يفرّق بين الحالات.
+// (لا صفحة حيّة تحمّل شيئًا من هذه المسارات؛ فُحص بـgrep على HTML/JS/CSS المتتبَّعة.)
+export const DENY_DIRS = ['/functions/', '/server/', '/migrations/', '/tests/', '/tools/', '/docs/',
+  '/scratchpad/', '/access/', '/units-source/', '/node_modules/'];
+const DENY_EXACT = new Set(['/wrangler.toml', '/netlify.toml', '/package.json', '/package-lock.json',
+  '/optimization-report.json']);
+
+export function isDenied(raw) {
+  if (raw == null) return false;
+  const p = String(raw).toLowerCase();
+  if (p.split('/').some((seg) => seg.startsWith('.'))) return true;
+  if (DENY_DIRS.some((d) => p.startsWith(d))) return true;
+  if (DENY_EXACT.has(p)) return true;
+  if (/\.(?:md|sha256|mjs)$/.test(p)) return true;
+  return /^\/_[^/]*-sample\.html$/.test(p);
 }
 
 export function resolveAlias(path) {

@@ -190,11 +190,21 @@ export function checkMap(map, { files, readFile, rules }) {
   return { unassigned, breaks, crossLinks };
 }
 
-export function renderModule(map, rules) {
+// مسارات لا تُخدَم لأحد (مطابقة لـ isDenied في server/access.js، ويختبر التطابقَ
+// tests/access/access.test.mjs). لا نستورد server/access.js هنا لأنّه يستورد الخريطة نفسها.
+const NEVER_SERVED = /^\/(?:functions|server|migrations|tests|tools|docs|scratchpad|access|units-source|node_modules)\/|(?:^|\/)\.|^\/_[^/]*-sample\.html$/i;
+
+/** صفحات HTML المنشورة التي ليست في الخريطة: يحتاجها الحارس ليحسم /x إلى /x.html. */
+export function extraPages(map, files) {
+  return [...files].filter((f) => /\.html$/i.test(f) && !map[f] && !NEVER_SERVED.test(f)).sort();
+}
+
+export function renderModule(map, rules, pages = []) {
   const lines = Object.keys(map).sort().map((k) => `${JSON.stringify(k)}:${JSON.stringify(map[k])}`);
   return '// مولَّد بـ tools/access/build-packages.mjs، لا تعدّله يدويًّا.\n'
     + 'export default {\n' + lines.join(',\n') + '\n};\n'
-    + 'export const rules = ' + JSON.stringify(rules, null, 1) + ';\n';
+    + 'export const rules = ' + JSON.stringify(rules, null, 1) + ';\n'
+    + 'export const pages = ' + JSON.stringify(pages) + ';\n';
 }
 
 function gitFiles(root) {
@@ -202,24 +212,35 @@ function gitFiles(root) {
   return new Set(out.toString('utf8').split('\0').filter(Boolean).map((p) => '/' + p));
 }
 
-function main(argv) {
-  const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+/** يبني نصّ access/packages.js من الملفّات المتتبَّعة في git. */
+export function build(root = ROOT) {
   const rules = JSON.parse(readFileSync(join(root, 'access', 'rules.json'), 'utf8'));
   const files = gitFiles(root);
   const readFile = (p) => readFileSync(join(root, p.slice(1)), 'utf8');
   const ctx = { files, readFile, rules };
   const map = buildMap(ctx);
-  const src = renderModule(map, rules);
+  return { ctx, map, src: renderModule(map, rules, extraPages(map, files)) };
+}
+
+/** الخريطة المحفوظة قديمة؟ (core.autocrlf قد يحوّل نهايات الأسطر عند السحب؛ نقارن المحتوى لا CRLF) */
+export function isStale(src, root = ROOT) {
+  let saved = '';
+  try { saved = readFileSync(join(root, 'access', 'packages.js'), 'utf8'); } catch { /* لا خريطة محفوظة */ }
+  return saved.replace(/\r\n/g, '\n') !== src;
+}
+
+function main(argv) {
+  const root = ROOT;
+  const { ctx, map, src } = build(root);
   const outPath = join(root, 'access', 'packages.js');
   if (!argv.includes('--check')) {
     writeFileSync(outPath, src);
     console.log(`كُتب access/packages.js: ${Object.keys(map).length} مسارًا، ${Buffer.byteLength(src)} بايت`);
     return 0;
   }
-  let saved = '';
-  try { saved = readFileSync(outPath, 'utf8'); } catch { /* لا خريطة محفوظة */ }
-  // core.autocrlf قد يحوّل نهايات الأسطر عند السحب؛ نقارن المحتوى لا CRLF
-  const stale = saved.replace(/\r\n/g, '\n') !== src;
+  const stale = isStale(src, root);
   const { unassigned, breaks, crossLinks } = checkMap(map, ctx);
   const count = {};
   for (const pkgs of Object.values(map)) for (const p of pkgs) count[p] = (count[p] || 0) + 1;

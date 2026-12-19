@@ -6,9 +6,9 @@
 //   لذا أيّ مسار غير HTML يأتي جوابه text/html يُعدّ تسرّبًا ويُردّ 404.
 // - /x.html يُجاب بـ308 إلى /x، فصفحة المنع تُجلب بلا امتداد.
 // - _redirects لا يُطبَّق على ما يمرّ بالدوالّ، فالأسماء المختصرة تُحوَّل هنا بـ302.
-import { normalizePath, resolveAlias, isPublic, isAdminPath, isSessionOnly, canAccess } from '../server/access.js';
+import { normalizePath, resolveAlias, isPublic, isAdminPath, isSessionOnly, canAccess, isDenied } from '../server/access.js';
 import { readSession, touchSession, clearCookie, SESSION_COOKIE } from '../server/session.js';
-import { logPageView, purgeOld } from '../server/log.js';
+import { logPageView } from '../server/log.js';
 import { json } from '../server/http.js';
 
 const HTML_CC = 'private, no-store';
@@ -67,6 +67,9 @@ export async function onRequest(context) {
   const path = normalizePath(url.pathname);
   if (path === null) return plain(400, 'Bad Request');
 
+  // ١ب. ملفّات المستودع (المصدر والأدوات والوثائق): 404 للجميع، المدير وحزمة all معهم.
+  if (isDenied(path)) return plain(404, 'Not Found');
+
   const target = resolveAlias(path);
 
   // مسارات الواجهة بحروف صغيرة فقط: توجيه Pages لا يفرّق بين الحالات، فـ/API/admin
@@ -79,7 +82,11 @@ export async function onRequest(context) {
   }
   const aliased = target !== path;
   const accept = request.headers.get('Accept') || '';
-  const isPage = accept.includes('text/html') || target.endsWith('.html');
+  // آخر مقطع بلا امتداد في GET/HEAD صفحةٌ ولو بلا Accept (عدا الواجهة): يُحوَّل المجهول إلى الدخول.
+  const lastSeg = target.slice(target.lastIndexOf('/') + 1);
+  const extless = (request.method === 'GET' || request.method === 'HEAD')
+    && !lastSeg.includes('.') && !target.startsWith('/api/');
+  const isPage = accept.includes('text/html') || target.endsWith('.html') || extless;
   const isLoginPage = path === '/login' || path === '/login.html';
   const cookie = request.headers.get('Cookie');
   const sentCookie = new RegExp(`(^|;)\\s*${SESSION_COOKIE}=`).test(cookie || '');
@@ -113,9 +120,9 @@ export async function onRequest(context) {
   context.data = context.data || {};
   context.data.user = user;
 
-  // ٥. تحديث آخر ظهور، وتنظيف السجلّات القديمة معه (مرّة كلّ ٥ دقائق لكلّ جلسة على الأكثر).
+  // ٥. تحديث آخر ظهور (مرّة كلّ ٥ دقائق لكلّ جلسة على الأكثر). التنظيف بعد الدخول وحده.
   if (session.touch) {
-    await later(context, touchSession(env.DB, session.sessionId, now).then(() => purgeOld(env.DB, now)));
+    await later(context, touchSession(env.DB, session.sessionId, now));
   }
 
   // ٦. الصلاحيّة. مسارات الإدارة للمدير وحده، بصرف النظر عن حِزمه.
@@ -151,7 +158,7 @@ export async function onRequest(context) {
 
   // ٨. المحتوى، بترويسات خاصّة.
   const res = await context.next();
-  if (!sessionOnly && leaks(target, res)) return plain(404, 'Not Found');
+  if (leaks(target, res)) return plain(404, 'Not Found');
   const isHtml = target.endsWith('.html') || isHtmlType(res);
   // ردود الواجهة لا تُخزَّن أبدًا، ولا يُلغى no-store الذي وضعته الدالّة.
   const noStore = target.startsWith('/api/') || /no-store/i.test(res.headers.get('Cache-Control') || '');

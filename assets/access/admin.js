@@ -229,6 +229,17 @@
   function checkedPackages(container) {
     return Array.prototype.map.call(container.querySelectorAll('input[type=checkbox]:checked'), function (c) { return c.value; });
   }
+  // بلا platform ولا all يُردّ الحساب 403 على الصفحة الرئيسيّة: تنبيه مضمَّن (لا منع).
+  function needsPlatformWarning(pkgs) { return pkgs.indexOf('platform') === -1 && pkgs.indexOf('all') === -1; }
+  function platformWarn(container) {
+    var w = container.nextElementSibling;
+    if (!w || !w.classList.contains('pk-warn')) {
+      w = el('p', 'note err pk-warn', 'بدون المنصّة لن تفتح الصفحة الرئيسيّة');
+      w.setAttribute('role', 'status');
+      container.parentNode.insertBefore(w, container.nextSibling);
+    }
+    w.hidden = !needsPlatformWarning(checkedPackages(container));
+  }
 
   // ===== كلمة المرور لمرّة واحدة =====
   function passwordBox(target, title, password) {
@@ -278,7 +289,8 @@
     var f = $('fNew');
     f.reset();
     f.hidden = false;
-    packageBoxes($('newPk'), 'np-', []);
+    packageBoxes($('newPk'), 'np-', ['platform']);
+    platformWarn($('newPk'));
     clearPassword($('newDone'));
     note($('newErr'), '');
     $('dNew').showModal();
@@ -481,6 +493,7 @@
     wireClose($('dNew'), function () { clearPassword($('newDone')); $('fNew').reset(); $('fNew').hidden = false; });
     wireClose($('dUser'), function () { clearPassword($('resetDone')); state.open = null; });
     $('new').addEventListener('click', openNew);
+    $('newPk').addEventListener('change', function () { platformWarn($('newPk')); });
     $('fNew').addEventListener('submit', submitNew);
     $('fEdit').addEventListener('submit', submitEdit);
     $('noExp').addEventListener('click', function () { $('fEdit').elements.expires.value = ''; });

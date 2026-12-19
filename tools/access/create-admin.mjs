@@ -20,6 +20,7 @@ export function buildAdminSql({ email, name, hash, now }) {
 VALUES (${q(normalizeEmail(email))},${q(name)},${q(hash)},'["all"]',1,0,NULL,${Number(now)})
 ON CONFLICT(email) DO UPDATE SET name=excluded.name, password_hash=excluded.password_hash,
   packages='["all"]', is_admin=1, disabled=0, expires_at=NULL;
+DELETE FROM sessions WHERE user_id=(SELECT id FROM users WHERE email=${q(normalizeEmail(email))});
 `;
 }
 

@@ -2364,3 +2364,4 @@ export const rules = {
   "/assets/access/admin.js"
  ]
 };
+export const pages = ["/404.html","/admin.html","/arkan-image-prompts.html","/demos/wahy-motion.html","/ghars-image-generation-brief.html","/guide-chapter-illustrations-prompts.html","/intro-guide-preview.html","/lesson-image-prompts.html","/lesson-template.html","/login.html","/no-access.html","/trial/index.html","/trial/unit-family.html","/trial/unit-layl-nahar.html","/unit-template.html"];

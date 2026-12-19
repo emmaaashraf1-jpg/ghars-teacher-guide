@@ -32,3 +32,18 @@ test('buildAdminSql rejects invalid email and non-finite now', () => {
   assert.throws(() => buildAdminSql({ email: 'a b@x.com', name: 'x', hash: 'h', now: 1 }));
   assert.throws(() => buildAdminSql({ email: 'a@x.com', name: 'x', hash: 'h', now: NaN }));
 });
+
+test('buildAdminSql: resetting an existing admin password logs out all its sessions', async () => {
+  const db = createTestDb();
+  db.sqlite.exec(buildAdminSql({ email: 'a@x.com', name: 'أ', hash: 'h1', now: 1 }));
+  const other = await db.prepare("INSERT INTO users (email,name,password_hash,created_at) VALUES ('b@x.com','ب','h',1)").run();
+  const ins = 'INSERT INTO sessions (id,user_id,created_at,expires_at,last_seen_at) VALUES (?,?,1,9999999999999,1)';
+  await db.prepare(ins).bind('s1', 1).run();
+  await db.prepare(ins).bind('s2', 1).run();
+  await db.prepare(ins).bind('s3', other.meta.last_row_id).run();
+  const sql = buildAdminSql({ email: 'A@X.com', name: 'أ', hash: 'h2', now: 2 });
+  assert.match(sql, /DELETE FROM sessions WHERE user_id=\(SELECT id FROM users WHERE email='a@x\.com'\);/);
+  db.sqlite.exec(sql);
+  const left = (await db.prepare('SELECT id FROM sessions ORDER BY id').all()).results.map((r) => r.id);
+  assert.deepEqual(left, ['s3']);
+});

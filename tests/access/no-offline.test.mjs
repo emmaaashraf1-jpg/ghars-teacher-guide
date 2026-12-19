@@ -35,3 +35,13 @@ test('_headers: لا Cache-Control عامّ، وكتلتا sw.js بلا تخزي
     assert.match(block, /^\s*Cache-Control: no-store$/m);
   }
 });
+
+test('_headers: /assets/access/* detaches the summed Cache-Control and sets one value, after /assets/*', () => {
+  const h = readFileSync('_headers', 'utf8').replace(/\r\n/g, '\n');
+  const blocks = h.split(/\n\n+/).map((b) => b.trim());
+  const at = (p) => blocks.findIndex((b) => b.split('\n')[0].trim() === p);
+  const i = at('/assets/access/*');
+  assert.ok(i > at('/assets/*') && at('/assets/*') >= 0, 'order');
+  const lines = blocks[i].split('\n').slice(1).map((l) => l.trim());
+  assert.deepEqual(lines, ['! Cache-Control', 'Cache-Control: private, max-age=3600']);
+});

@@ -17,3 +17,10 @@ test('email is unique case-insensitively', async () => {
   await db.prepare(ins).bind('a@x.com', 'A', 'h', 1).run();
   await assert.rejects(() => db.prepare(ins).bind('A@X.com', 'B', 'h', 2).run(), /UNIQUE/);
 });
+
+test('0002 adds the three purge indexes', async () => {
+  const db = await createTestDb();
+  const { results } = await db.prepare("SELECT name FROM sqlite_master WHERE type='index'").all();
+  const names = results.map((r) => r.name);
+  for (const i of ['idx_page_views_at', 'idx_login_log_at', 'idx_sessions_expires']) assert.ok(names.includes(i), i);
+});

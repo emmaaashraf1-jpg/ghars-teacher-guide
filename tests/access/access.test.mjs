@@ -130,3 +130,40 @@ test('malformed encoding is null and denied', () => {
     assert.equal(canAccess(['fam'], n), false);
   }
 });
+
+test('isDenied: repo source, tools, docs and dotfiles are never served', async () => {
+  const { isDenied } = await import('../../server/access.js');
+  const denied = ['/.git/config', '/.gitignore', '/.claude/settings.local.json', '/a/.env', '/.wrangler/state/x',
+    '/functions/_middleware.js', '/server/session.js', '/migrations/0001_init.sql', '/tests/access/x.test.mjs',
+    '/tools/access/create-admin.mjs', '/tools/lnbuild/a.html', '/docs/x.html', '/scratchpad/a.txt',
+    '/access/packages.js', '/access/rules.json', '/units-source/README.md', '/node_modules/x/index.js',
+    '/wrangler.toml', '/netlify.toml', '/package.json', '/package-lock.json', '/OPTIMIZATION-REPORT.json',
+    '/README-AR.md', '/BUILDING-UNITS.md', '/x/y/notes.md', '/CHECKSUMS.sha256', '/a.mjs', '/x/y.mjs',
+    '/_lock-sample.html', '/_admin-sample.html', '/TOOLS/x.html', '/Server/a.js', '/Wrangler.TOML', '/README.MD'];
+  for (const p of denied) assert.equal(isDenied(p), true, p);
+  const allowed = ['/index.html', '/assets/access/locks.js', '/assets/access/admin.js', '/admin.html', '/login',
+    '/trial/index.html', '/manifest.json', '/brand/logo-ghars.webp', '/toolsx.html', '/access.html',
+    '/_home-a.html', '/_x/sample.html', '/a.md.html', '/ln-allamni-lesson1.html', '/sw.js', '/'];
+  for (const p of allowed) assert.equal(isDenied(p), false, p);
+  assert.equal(isDenied(null), false);
+});
+
+test('extensionless pages outside the map resolve to .html; /x/ to /x/index.html', () => {
+  assert.equal(normalizePath('/trial/index', map), '/trial/index.html');
+  assert.equal(normalizePath('/trial/unit-family', map), '/trial/unit-family.html');
+  assert.equal(normalizePath('/unit-template', map), '/unit-template.html');
+  assert.equal(normalizePath('/admin', map), '/admin.html');
+  assert.equal(normalizePath('/trial/', map), '/trial/index.html');
+  assert.equal(normalizePath('/no-such-page', map), '/no-such-page');
+});
+
+test('the deployed-pages list never lists a denied path, and matches the builder filter', async () => {
+  const { pages } = await import('../../access/packages.js');
+  const { isDenied } = await import('../../server/access.js');
+  assert.ok(pages.length > 0);
+  for (const p of pages) {
+    assert.ok(p.endsWith('.html'), p);
+    assert.equal(isDenied(p), false, p);
+    assert.equal(map[p], undefined, `${p} is already in the map`);
+  }
+});

@@ -49,12 +49,18 @@ export async function logPageView(db, userId, path, now) {
   await db.prepare('INSERT INTO page_views (at,user_id,path) VALUES (?,?,?)').bind(now, userId ?? null, path).run();
 }
 
+// يُستدعى بعد الدخول الناجح وحده (في waitUntil). كلّ حذف محدود بـPURGE_LIMIT صفًّا،
+// ويمشي على فهارس 0002_purge_indexes، فلا يمسح جدولًا كاملًا ولا يحذف بلا حدّ.
+export const PURGE_LIMIT = 500;
+const bounded = (table, col) =>
+  `DELETE FROM ${table} WHERE rowid IN (SELECT rowid FROM ${table} WHERE ${col} < ? LIMIT ${PURGE_LIMIT})`;
+
 export async function purgeOld(db, now) {
   const cut = now - RETAIN_MS;
   await db.batch([
-    db.prepare('DELETE FROM login_log WHERE at < ?').bind(cut),
-    db.prepare('DELETE FROM page_views WHERE at < ?').bind(cut),
-    db.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
+    db.prepare(bounded('login_log', 'at')).bind(cut),
+    db.prepare(bounded('page_views', 'at')).bind(cut),
+    db.prepare(bounded('sessions', 'expires_at')).bind(now),
   ]);
 }
 

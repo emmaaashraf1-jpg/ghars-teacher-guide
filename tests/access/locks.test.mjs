@@ -56,3 +56,64 @@ test('الملفّ مشترك لكلّ حساب، والرئيسيّة تحمّ�
   const js = readFileSync(root + 'assets/access/locks.js', 'utf8');
   assert.doesNotMatch(js, /grayscale|saturate|opacity\(/);
 });
+
+// مستند مزيّف صغير: ما يكفي لـ accountLinks وحدها.
+function fakeDoc({ withMenu = true } = {}) {
+  const byId = {};
+  const mk = (tag) => {
+    const e = { tag, id: '', className: '', attrs: {}, textContent: '', children: [] };
+    e.setAttribute = (k, v) => { e.attrs[k] = v; };
+    e.getAttribute = (k) => e.attrs[k];
+    e.innerHTML = undefined;
+    return e;
+  };
+  const cta = mk('a'); cta.className = 'cta';
+  const menu = mk('nav');
+  menu.children = [mk('a'), cta];
+  menu.querySelector = (sel) => (sel === 'a.cta' ? cta : null);
+  menu.insertBefore = (node, ref) => {
+    const i = ref ? menu.children.indexOf(ref) : menu.children.length;
+    menu.children.splice(i, 0, node);
+    if (node.id) byId[node.id] = node;
+    return node;
+  };
+  if (withMenu) byId.menu = menu;
+  return { menu, cta, getElementById: (id) => byId[id] || null, createElement: mk };
+}
+const { accountLinks } = require('../../assets/access/locks.js');
+const linksOf = (d) => d.menu.children.filter((c) => c.className === 'gh-acct')
+  .map((c) => [c.attrs.href, c.textContent]);
+
+test('accountLinks: المدير يرى «الإدارة» و«خروج» قبل زرّ الدعوة', () => {
+  const d = fakeDoc();
+  assert.equal(accountLinks(d, { email: 'a@x.com', packages: ['all'], isAdmin: true }), 2);
+  assert.deepEqual(linksOf(d), [['/admin', 'الإدارة'], ['/logout', 'خروج']]);
+  assert.equal(d.menu.children.at(-1), d.cta);
+  // لا تكرار عند الاستدعاء ثانيةً
+  assert.equal(accountLinks(d, { email: 'a@x.com', packages: ['all'], isAdmin: true }), 0);
+  assert.equal(linksOf(d).length, 2);
+});
+
+test('accountLinks: غير المدير «خروج» فقط؛ وبلا جلسة أو بلا قائمة لا شيء', () => {
+  const d = fakeDoc();
+  assert.equal(accountLinks(d, { email: 'q@x.com', packages: ['platform', 'ln'], isAdmin: false }), 1);
+  assert.deepEqual(linksOf(d), [['/logout', 'خروج']]);
+  const e = fakeDoc();
+  assert.equal(accountLinks(e, { email: 'q@x.com', packages: [], isAdmin: 'true' }), 1);
+  assert.deepEqual(linksOf(e), [['/logout', 'خروج']]);
+  for (const me of [null, undefined, { error: 'unauthorized' }]) {
+    const f = fakeDoc();
+    assert.equal(accountLinks(f, me), 0);
+    assert.deepEqual(linksOf(f), []);
+  }
+  assert.equal(accountLinks(fakeDoc({ withMenu: false }), { email: 'a@x.com', packages: ['all'], isAdmin: true }), 0);
+});
+
+test('accountLinks تبني بـtextContent بلا innerHTML ولا إيموجي، والرئيسيّة فيها #menu', () => {
+  const js = readFileSync(root + 'assets/access/locks.js', 'utf8');
+  const body = js.slice(js.indexOf('function accountLinks'), js.indexOf('function run('));
+  assert.doesNotMatch(body, /innerHTML/);
+  assert.doesNotMatch(body, /\p{Extended_Pictographic}/u);
+  const idx = readFileSync(root + 'index.html', 'utf8');
+  assert.match(idx, /<nav class="menu" id="menu"/);
+});

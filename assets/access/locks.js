@@ -113,15 +113,36 @@
     return n;
   }
 
+  // روابط الحساب في رأس الرئيسيّة (#menu): «الإدارة» للمدير وحده، و«خروج» لكلّ حساب مسجّل.
+  // تُبنى عناصرَ بـtextContent، قبل زرّي الدعوة (.cta) لتأخذ نمط روابط القائمة نفسه.
+  function accountLinks(doc, me) {
+    if (!me || typeof me.email !== 'string' || !Array.isArray(me.packages)) return 0;
+    var menu = doc.getElementById('menu');
+    if (!menu || doc.getElementById('gh-acct-logout')) return 0;
+    var before = menu.querySelector('a.cta');
+    var links = [];
+    if (me.isAdmin === true) links.push(['gh-acct-admin', '/admin', 'الإدارة']);
+    links.push(['gh-acct-logout', '/logout', 'خروج']);
+    links.forEach(function (l) {
+      var a = doc.createElement('a');
+      a.id = l[0];
+      a.className = 'gh-acct';
+      a.setAttribute('href', l[1]);
+      a.textContent = l[2];
+      menu.insertBefore(a, before || null);
+    });
+    return links.length;
+  }
+
   function run(fetchImpl) {
     var f = fetchImpl || root.fetch;
     return f('/api/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; })
-      .then(function (me) { return applyLocks(document, me); });
+      .then(function (me) { accountLinks(document, me); return applyLocks(document, me); });
   }
 
-  var api = { UNIT_PKG: UNIT_PKG, pageOf: pageOf, lockedUnits: lockedUnits, isLockedHref: isLockedHref, applyLocks: applyLocks, run: run };
+  var api = { UNIT_PKG: UNIT_PKG, pageOf: pageOf, lockedUnits: lockedUnits, isLockedHref: isLockedHref, applyLocks: applyLocks, accountLinks: accountLinks, run: run };
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;

@@ -128,3 +128,15 @@ test('no emoji in the admin page', () => {
     assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(text), `${name}: has an emoji`);
   }
 });
+
+test('new-account form pre-ticks platform and warns inline when neither platform nor all is ticked', () => {
+  assert.match(JS, /packageBoxes\(\$\('newPk'\), 'np-', \['platform'\]\)/);
+  assert.ok(JS.includes('بدون المنصّة لن تفتح الصفحة الرئيسيّة'));
+  assert.match(JS, /\$\('newPk'\)\.addEventListener\('change'/);
+  const src = JS.slice(JS.indexOf('function needsPlatformWarning'));
+  const fn = new Function('return (' + src.slice(0, src.indexOf('}') + 1) + ')')();
+  assert.equal(fn(['ln']), true);
+  assert.equal(fn([]), true);
+  assert.equal(fn(['platform', 'ln']), false);
+  assert.equal(fn(['all']), false);
+});
