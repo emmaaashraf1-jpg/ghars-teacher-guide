@@ -29,7 +29,9 @@
   var MSG = {
     bad: 'البريد أو كلمة المرور غير صحيحة',
     limited: 'محاولات كثيرة. انتظري ربع ساعة ثمّ أعيدي المحاولة',
-    network: 'تعذّر الاتصال، أعيدي المحاولة'
+    network: 'تعذّر الاتصال، أعيدي المحاولة',
+    captcha: 'تعذّر التأكّد أنّك لستِ برنامجًا آليًّا، أعيدي المحاولة.',
+    captcha_unavailable: 'خدمة التحقّق لا تستجيب الآن، أعيدي المحاولة بعد قليل.'
   };
 
   // ===== الجدار: أربعة صفوف، كلّ صفّ يمرّ ببطء؛ المرور بالمؤشّر يوقفه (CSS) =====
@@ -98,6 +100,68 @@
     }
   }
 
+  // ===== Turnstile (التحقّق أنّها ليست برنامجًا آليًّا) =====
+  // السكربت في login.html بـ?render=explicit&onload=ghTsReady؛ يظهر الويدجت عند الحاجة فقط.
+  var TS_SITEKEY = '0x4AAAAAAG3327AsVhsfGOLq';
+  var TS_WAIT_MS = 8000;
+  var tsWidget = null;
+  var tsToken = null;
+  var tsBroken = false; // السكربت لم يُحمَّل أو فشل الويدجت
+
+  function tsRender() {
+    if (tsWidget !== null || !window.turnstile) return;
+    try {
+      tsWidget = window.turnstile.render('#ts', {
+        sitekey: TS_SITEKEY,
+        action: 'login',
+        appearance: 'interaction-only',
+        language: 'ar',
+        theme: 'light',
+        callback: function (t) { tsToken = t; tsBroken = false; },
+        'expired-callback': function () { tsToken = null; },
+        'error-callback': function () { tsToken = null; }
+      });
+    } catch (x) {
+      tsBroken = true;
+    }
+  }
+  window.ghTsReady = tsRender;
+  if (window.turnstile) tsRender();
+  var tsScript = document.getElementById('ts-api');
+  if (tsScript) tsScript.addEventListener('error', function () { tsBroken = true; });
+
+  function tsReset() {
+    tsToken = null;
+    if (window.turnstile && tsWidget !== null) {
+      try { window.turnstile.reset(tsWidget); } catch (x) { /* لا شيء */ }
+    }
+  }
+
+  // ينتظر الرمز حتى TS_WAIT_MS ثمّ يستسلم برسالة: لا تعليق إن فشل تحميل السكربت.
+  function withToken(done) {
+    var waited = 0;
+    (function poll() {
+      if (tsToken) return done(null, tsToken);
+      if (tsBroken && !window.turnstile) return done('captcha_unavailable');
+      if (waited >= TS_WAIT_MS) return done(window.turnstile && tsWidget !== null ? 'captcha' : 'captcha_unavailable');
+      if (window.turnstile && tsWidget === null) tsRender();
+      waited += 200;
+      setTimeout(poll, 200);
+    })();
+  }
+
+  function settle(res) {
+    btn.classList.remove('loading');
+    if (res && res.ok) {
+      btn.classList.add('done');
+      setTimeout(function () { location.replace(res.next || '/'); }, 450);
+      return;
+    }
+    busy = false;
+    btn.disabled = false;
+    showError(res && res.error);
+  }
+
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (busy) return;
@@ -107,30 +171,25 @@
     btn.disabled = true;
     btn.classList.add('loading');
 
-    var body = JSON.stringify({
-      email: form.querySelector('#em').value,
-      password: form.querySelector('#pw').value,
-      next: nextParam()
-    });
-
-    fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, credentials: 'same-origin' })
-      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'network' }; }); })
-      .then(function (res) {
-        btn.classList.remove('loading');
-        if (res && res.ok) {
-          btn.classList.add('done');
-          setTimeout(function () { location.replace(res.next || '/'); }, 450);
-          return;
-        }
-        busy = false;
-        btn.disabled = false;
-        showError(res && res.error);
-      })
-      .catch(function () {
-        btn.classList.remove('loading');
-        busy = false;
-        btn.disabled = false;
-        showError('network');
+    withToken(function (problem, token) {
+      if (problem) return settle({ ok: false, error: problem });
+      var body = JSON.stringify({
+        email: form.querySelector('#em').value,
+        password: form.querySelector('#pw').value,
+        next: nextParam(),
+        turnstile: token
       });
+
+      fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, credentials: 'same-origin' })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'network' }; }); })
+        .then(function (res) {
+          tsReset(); // الرمز يُستعمل مرّة واحدة
+          settle(res);
+        })
+        .catch(function () {
+          tsReset();
+          settle({ ok: false, error: 'network' });
+        });
+    });
   });
 })();

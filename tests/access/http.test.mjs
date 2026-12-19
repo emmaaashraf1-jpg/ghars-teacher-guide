@@ -83,3 +83,11 @@ test('json responses carry the security headers (no CSP: not HTML)', () => {
   assert.equal(r.headers.get('Referrer-Policy'), 'strict-origin-when-cross-origin');
   assert.equal(r.headers.get('Content-Security-Policy'), null);
 });
+
+test('CSP allows Turnstile in script-src, frame-src and connect-src only where needed', () => {
+  const dir = (name) => (CSP.split(';').map((d) => d.trim()).find((d) => d.startsWith(name + ' ')) || '');
+  for (const d of ['script-src', 'frame-src', 'connect-src']) {
+    assert.ok(dir(d).split(/\s+/).includes('https://challenges.cloudflare.com'), d);
+  }
+  assert.ok(!dir('default-src').includes('challenges.cloudflare.com'));
+});
