@@ -100,3 +100,17 @@
 /* نعمة المسكن: ما في ورقة العمل من أنشطة، والملفّات الاختياريّة */
 :root #p1 .mk-more{font-family:'AlAwwal';font-size:24px!important;line-height:1.5;margin:40px 0 8px;color:rgb(var(--k1D2B2A))}
 .mk-ind.at{margin-top:0}
+/* معاينة أوراق العمل (مراكز الليل والنهار): صور الأوراق، كلّ صورة تفتح ملفّها */
+.mk-prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:6px 0 18px}
+.mk-prev a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line,#E6DFD2);border-radius:14px;padding:10px;box-shadow:0 2px 8px rgba(40,30,15,.06);transition:transform .2s,box-shadow .2s}
+.mk-prev a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(40,30,15,.12)}
+.mk-prev img{width:100%;height:auto;aspect-ratio:1/1.414;object-fit:cover;object-position:top;border-radius:8px;background:#F6F1E7}
+.mk-prev span{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.95rem}
+.mk-prev svg{width:18px;height:18px;flex:none;color:var(--sc,#0F5F57)}
+/* خطوات بلا عناوين (مراكز الليل والنهار): قائمة مرقّمة بلون المادّة */
+.mk-steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
+:root .mk-steps li{position:relative;padding-block:14px!important;padding-inline-start:54px!important;padding-inline-end:0!important;font-size:19px;line-height:2;border-bottom:1px solid var(--line,#E6DFD2)}
+.mk-steps li:last-child{border-bottom:0}
+:root .mk-steps li::before{content:counter(o,arabic-indic)!important;position:absolute;inset-inline-start:0;right:0;left:auto;top:16px;width:36px!important;height:36px!important;border-radius:50%;background:var(--sc,#585E18)!important;color:#fff!important;display:grid;place-items:center;font:700 17px 'AlAwwal',sans-serif!important}
+.mk-prev figure{margin:0;display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line,#E6DFD2);border-radius:14px;padding:10px;box-shadow:0 2px 8px rgba(40,30,15,.06)}
+.mk-prev figure img{aspect-ratio:4/3;object-position:center}

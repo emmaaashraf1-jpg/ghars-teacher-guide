@@ -64,6 +64,12 @@
     "time": ""
    },
    {
+    "label": "مركز اللغة",
+    "kind": "lesson",
+    "src": "ln-markaz-lugha-lesson1.html",
+    "time": ""
+   },
+   {
     "label": "منظومة الوحدة",
     "kind": "manzoom",
     "src": "",
@@ -133,6 +139,12 @@
     "label": "مهاراتي",
     "kind": "lesson",
     "src": "ln-maharati-lesson1.html",
+    "time": ""
+   },
+   {
+    "label": "مركز الرياضيات",
+    "kind": "lesson",
+    "src": "ln-markaz-math-lesson1.html",
     "time": ""
    },
    {
@@ -208,6 +220,12 @@
     "time": ""
    },
    {
+    "label": "مركز اللغة",
+    "kind": "lesson",
+    "src": "ln-markaz-lugha-lesson2.html",
+    "time": ""
+   },
+   {
     "label": "منظومة الوحدة",
     "kind": "manzoom",
     "src": "",
@@ -277,6 +295,12 @@
     "label": "لساني عربي",
     "kind": "lesson",
     "src": "ln-lisani-lesson4.html",
+    "time": ""
+   },
+   {
+    "label": "مركز الرياضيات",
+    "kind": "lesson",
+    "src": "ln-markaz-math-lesson2.html",
     "time": ""
    },
    {
