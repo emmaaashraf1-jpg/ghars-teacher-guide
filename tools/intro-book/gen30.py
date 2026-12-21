@@ -649,7 +649,7 @@ CSS += r'''
 .anth{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--cd),var(--c));color:#fff;border-radius:18px;padding:16px 18px}.anth .gi{--gi-ln:#fff;flex:none}
 .anth b{font:700 15.5px/1.6 'AlAwwal'}.anth p{font-size:12.5px;line-height:1.8;color:#FFF6E6;margin:2px 0 0}
 .anth .pl{background:#fff;color:var(--cd)}
-.pl{display:inline-block;font:700 11.5px 'Saudi';background:var(--c);color:#fff;border-radius:99px;padding:5px 14px;text-decoration:none;white-space:nowrap}
+.pl:not(.pg){display:inline-block;font:700 11.5px 'Saudi';background:var(--c);color:#fff;border-radius:99px;padding:5px 14px;text-decoration:none;white-space:nowrap}
 .song{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}.song .gi{--gi-ln:var(--cd)}
 .v2p .song h3{font:700 15px 'AlAwwal';color:var(--ink);margin:0}.song p{font-size:12.5px;line-height:1.8;color:var(--ink2);margin:2px 0 6px}
 .qr img{width:64px;height:64px;display:block;border:1px solid var(--line);border-radius:8px;background:#fff;padding:3px}

@@ -63,7 +63,8 @@ CSS = r'''
 .meas{position:fixed;left:-9999px;top:0;visibility:hidden}
 .tocb{position:absolute;left:-40px;top:9%;width:40px;height:110px;border:0;background:#1A9488;color:#fff;font:700 13px 'Saudi';writing-mode:vertical-rl;border-radius:6px 0 0 6px;cursor:pointer;box-shadow:-3px 3px 8px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .4s;direction:rtl}
 .book.chapter~.tocb,.book.chapter .tocb{opacity:1;pointer-events:auto}
-.pn{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:30;display:none;align-items:center;gap:16px;background:rgba(251,246,236,.95);border-radius:999px;padding:6px 10px;box-shadow:0 8px 18px rgba(40,22,8,.25)}
+/* المقلِّب ثابت داخل الشريط العلويّ، فيبقى ظاهرًا مهما كان طول الشاشة */
+.pn{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:16px;background:rgba(251,246,236,.95);border-radius:999px;padding:6px 10px;border:1px solid #E3DDD4;box-shadow:0 4px 12px rgba(40,22,8,.12)}
 .desk.chapter .pn{display:flex}
 .pn button{width:40px;height:40px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:22px;cursor:pointer}.pn button:disabled{opacity:.3;cursor:default}
 .pn span{font:700 14px 'Saudi';color:var(--ink);min-width:60px;text-align:center}
@@ -102,7 +103,7 @@ function paginate(ch){const half=bk.querySelector('.half.left').getBoundingClien
    out.push(meas.innerHTML);meas.innerHTML='';carry.forEach(x=>meas.appendChild(x));meas.appendChild(el)}});
  out.push(meas.innerHTML);return out}
 function foot(i,ch){return `<div class="fo"><span>${ch.num} · ${ch.title}</span><span>${an(i+1)}</span></div>`}
-function show(dir){const ch=CHAPS[cur];const r=pages[sp*2],l=pages[sp*2+1];
+function show(dir){if(dir&&scrollY>0)scrollTo({top:0,behavior:'smooth'});const ch=CHAPS[cur];const r=pages[sp*2],l=pages[sp*2+1];
  cpR.innerHTML=(r||'')+foot(sp*2,ch);cpL.innerHTML=l!==undefined?l+foot(sp*2+1,ch):(ch.next?`<a class="nx" href="intro-guide.html#${ch.next.id}" data-id="${ch.next.id}"><span>الفصل التالي</span><i style="background-image:url(${ch.next.img})"></i><small>${ch.next.num}</small><b>${ch.next.title}</b><em>←</em></a>`:'');const nx=cpL.querySelector('.nx');if(nx)nx.onclick=e=>{if(openCh(nx.dataset.id,true))e.preventDefault()};
  [cpR,cpL].forEach(p=>{p.style.setProperty('--c',ch.c);p.style.setProperty('--cd',ch.cd||ch.c);p.classList.toggle('v2p',!!ch.v2)});cpR.parentNode.querySelectorAll('.chc').forEach(a=>a.onclick=e=>{if(openCh(a.dataset.id,true))e.preventDefault()});
  const n=Math.ceil(pages.length/2);pC.textContent=an(sp+1)+' / '+an(n);document.getElementById('pN').disabled=sp>=n-1;document.getElementById('pP').disabled=sp<=0;
@@ -129,7 +130,7 @@ html = _re.sub(r'١٧((?:<[^>]+>|\s)*فصلًا)', r'١٨\1', html).replace('س�
 html = _re.sub(r'٥((?:<[^>]+>|\s)*مواطن الأثر)', r'٤\1', html)
 # مساعد المعلمة للبحث — زرار ثابت + لوحة
 SRCH_CSS = r"""
-.gsb{position:fixed;top:20px;left:246px;z-index:90;display:flex;align-items:center;gap:7px;border:0;background:#1A9488;color:#fff;font:700 13px 'Saudi';border-radius:999px;padding:9px 16px;cursor:pointer;box-shadow:0 6px 16px rgba(10,50,45,.3);direction:rtl}
+.gsb{position:fixed;top:19px;left:calc(max(0px,(100% - 1280px)/2) + 190px);z-index:90;display:flex;align-items:center;gap:7px;border:0;background:#1A9488;color:#fff;font:700 13px 'Saudi';border-radius:999px;padding:9px 16px;cursor:pointer;box-shadow:0 6px 16px rgba(10,50,45,.3);direction:rtl}
 .gsb svg{width:16px;height:16px}
 .gsp{position:fixed;inset:0;z-index:95;background:rgba(30,22,12,.45);display:none;align-items:flex-start;justify-content:center;padding:8vh 16px;direction:rtl}
 .gsp.on{display:flex}
@@ -142,7 +143,7 @@ SRCH_CSS = r"""
 .gsw .rs a{display:block;text-decoration:none;background:#fff;border:1px solid #EADFCB;border-radius:12px;padding:9px 14px;margin-top:8px;color:#1F2A24;cursor:pointer}
 .gsw .rs a b{font:700 14.5px 'AlAwwal'}.gsw .rs a small{color:#9a8f80;font:700 11px 'Saudi';margin-inline-start:6px}.gsw .rs a p{font-size:12.5px;line-height:1.8;color:#6a6258;margin:3px 0 0}.gsw .rs mark{background:#FBE7B5;color:inherit;border-radius:3px}
 .gsw .em{font-size:13px;color:#9a8f80;margin-top:10px}.gsw .x{float:left;border:0;background:none;font-size:22px;color:#9a8f80;cursor:pointer;line-height:1}
-@media(max-width:860px){.gsb{top:auto;bottom:18px;left:18px}}
+@media(max-width:860px){.gsb{top:auto;bottom:18px;left:18px}.pn{display:none!important}}
 .gsp.on~*{}
 """
 SRCH_HTML = """<button class="gsb" id="gsb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4-4"></path></svg>مساعد البحث</button>
