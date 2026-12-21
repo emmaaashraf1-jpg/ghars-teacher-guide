@@ -180,7 +180,7 @@ def build_components(ROOT):
     # ٢ المكوّنات العشرة
     B.append(_sh(next(n), *SH[1]))
     rc = re.findall(r'<div class="resource-card"><h4>(.*?)</h4><p>(.*?)</p></div>', g)
-    B += _cards(rc, ['الوحدة', 'المخطط الدراسي للمنهج', 'بطاقات ونماذج مصوّرة', 'مكتبة الركن المصوّرة', 'مركز اللغة', 'مركز الرياضيات', 'اللياقة البدنية', 'مراجع إثرائية للمعلمة', 'استمارات التقييم والأسرة', 'مساعد المعلمة للبحث'])
+    B += _cards(rc, ['الوحدة', 'المخطط الدراسي للمنهج', 'بطاقات ونماذج مصوّرة', 'مكتبة الركن المصوّرة', 'مركز اللغة', 'مركز الرياضيات', 'اللياقة البدنية', 'مراجع إثرائية للمعلمة', 'استمارات التقييم والأسرة', 'مساعد المعلمة للبحث', 'كتب', 'قائمة', 'رسالة لولي الأمر', 'مخطوطة'])
     # ٣ جدول الموارد
     B.append(_sh(next(n), *SH[2]))
     at = g[g.find('class="asset-table"'):]
@@ -415,6 +415,9 @@ def build_lesson2(ROOT):
     ma = re.findall(r'<div class="mock-block"><b>(.*?)</b><span>(.*?)</span></div>', g[g.find('mock-aside'):g.find('</aside>', g.find('mock-aside'))])
     cell = lambda b, x: f'<div><i class="gi" data-i="{MOCKI[b]}" data-size="24"></i><b>{b}</b><span>{x}</span></div>'
     B.append(f'<div class="blk"><div class="mock2"><header>{mh}</header><div class="mb"><div class="mm">' + ''.join(cell(*x) for x in mm) + '</div><div class="ma">' + ''.join(cell(*x) for x in ma) + '</div></div></div></div>')
+    # تبويبات صفحة اللقاء كما هي في الوحدات (tools/lesson-v2)
+    TB = ['التحضير والخلفية', 'دليل الدرس كامل', 'التكامل اليومي', 'التقويم', 'العلاج والإثراء', 'الآداب الصفية', 'تحضيرات ولي الأمر', 'القيم والمفاهيم والاستراتيجيات', 'الحصيلة اللغوية', 'مراجع المعلمة', 'الأركان التطبيقية']
+    B.append('<div class="blk day3"><b>أحد عشر تبويبًا في صفحة كلّ لقاء</b><div>' + ''.join(f'<span>{x}</span>' for x in TB) + '</div></div>')
     r = re.search(r'id="lesson-duration-rule"><strong>(.*?)</strong>(.*?)</div>', g, re.S)
     B.append(f'<div class="blk note2"><p><b>{r.group(1)}</b>{r.group(2)}</p></div>')
     B.append(_sh('٣', *SH[2][:2]))
@@ -710,13 +713,18 @@ def _tbl_rows(tbl):
     rows = re.findall(r'<tr>((?:<td>.*?</td>)+)</tr>', tbl[tbl.find('<tbody>'):], re.S)
     return th, [re.findall(r'<td>(.*?)</td>', r, re.S) for r in rows]
 def build_assessment(ROOT):
-    g = _sec(ROOT, 'assessment'); h1, B = _head(g); N = iter('١٢٣٤٥٦٧٨')
+    g = _sec(ROOT, 'assessment'); h1, B = _head(g); N = iter('١٢٣٤٥٦٧٨٩')
     lb = re.search(r'class="lead-box">(.*?)</div>', g, re.S).group(1).replace('strong>', 'b>')
     B.append(f'<div class="blk note2"><p>{lb}</p></div>')
     SH = re.findall(r'class="gp-sechead"[^>]*><div class="k">(.*?)</div><h2>(.*?)</h2>(?:<p>(.*?)</p>)?', g)
     B.append(_sh(next(N), SH[0][0], SH[0][1]))
     dm = re.findall(r'assessment-domain">.*?</div><b>(.*?)</b><span>(.*?)</span>', g, re.S)
     B.append('<div class="blk dom5">' + ''.join(f'<div><i class="gi" data-i="{ic}" data-size="30"></i><b>{b}</b><p>{x}</p></div>' for (b, x), ic in zip(dm, ['ضابط عقدي وشرعي', 'هدف معرفي', 'الحصيلة اللغوية', 'مهاراتي', 'هدف سلوكي'])) + '</div>')
+    # أنواع التقويم الأربعة كما هي في تبويب «التقويم» داخل اللقاءات
+    EV = [('قبلي', 'أوّل الدرس'), ('بنائي', 'أثناء الدرس'), ('نهائي', 'آخر الدرس'), ('تتبّعي', 'بعد الدرس بمدّة')]
+    B.append(_sh(next(N), 'داخل كلّ لقاء', 'أربعة أنواع للتقويم'))
+    B.append('<div class="blk rtn">' + ''.join(f'<div><span>{"١٢٣٤"[i]}</span><b>{t}</b><p>{x}</p></div>' for i, (t, x) in enumerate(EV)) + '</div>')
+    B.append(_note('وفي سجلّ ملاحظة الوحدة أربعة مؤشّرات لكلّ لقاء: المعرفيّ، والمهاريّ، والوجدانيّ، والتطبيقيّ، بمستويات: مبتدئ · نامٍ · متمكّن.'))
     lp = re.findall(r'loop-card"><b>(.*?)</b><p>(.*?)</p>', g)
     B.append('<div class="blk rtn">' + ''.join(f'<div><span>{"١٢٣٤"[i]}</span><b>{t}</b><p>{x}</p></div>' for i, (t, x) in enumerate(lp)) + '</div>')
     for pan in re.findall(r'<section class="parent-assessment-panel".*?</section>', g, re.S):
