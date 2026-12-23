@@ -1,0 +1,17 @@
+# -*- coding: utf-8 -*-
+"""يربط لقاءات «لساني عربي» ببطاقاتها وورقة عملها، في الناتج والمصدر معًا، ويُعاد تشغيله بلا تكرار."""
+import re
+b = open('am-allamni-lesson3.html', encoding='utf-8').read()
+m = re.search(r'    <a class="print-link" href="am-allamni-lesson3-cards\.html".*?</a>\n', b, re.S)[0]
+A = '    <div class="sec-head"><div class="num gold"><i class="gi" data-i="النشاط المصاحب"'
+for l in '1 2 3 4 5 6 7 8 9 10a 10 11 12 13'.split():
+    f = f'am-lisani-lesson{l}'
+    T = [re.search(r'<h1>(.*?)</h1>', open(f'{f}-{k}.html', encoding='utf-8').read())[1] for k in ('cards', 'print')]
+    R = (('cards', T[0] + '، جاهزةً للطباعة', 'اطبعيها وقُصّيها لعرضها على الأطفال ↗'), ('print', f'ورقة عمل «{T[1]}»', 'ورقةٌ واحدة لكلّ طفل ↗'))
+    out = ''.join(re.sub(r'<b>.*?</b><small>.*?</small>', lambda _: f'<b>{t}</b><small>{s}</small>', m.replace('am-allamni-lesson3-cards', f'{f}-{k}')) for k, t, s in R)
+    src = ''.join(f'    <a class="linkbtn" href="{f}-{k}.html" target="_blank" rel="noopener" style="margin-top:10px"><i class="gi" data-i="طباعة / PDF" data-size="20"></i> {t} — {s}</a>\n' for k, t, s in R)
+    for p, x in ((f + '.html', out), (f'tools/lesson-v2/src/{f}.html', src)):
+        h = open(p, encoding='utf-8', newline='').read(); nl = '\r\n' if '\r\n' in h else '\n'
+        h = re.sub(rf'[ ]*<a class="(?:print-link|linkbtn)" href="{f}-(?:cards|print)\.html".*?</a>\r?\n', '', h, flags=re.S)
+        assert h.count(A) == 1, p
+        open(p, 'w', encoding='utf-8', newline='').write(h.replace(A, x.replace('\n', nl) + A))
