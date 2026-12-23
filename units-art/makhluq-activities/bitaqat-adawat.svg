@@ -5,24 +5,24 @@
   <g>
     <rect x="684" y="32" width="300" height="230" rx="22" fill="#FBF6EA" stroke="#B0842E" stroke-width="2.5"/>
     <circle cx="718" cy="66" r="22" fill="#1F4A39"/>
-    <text x="718" y="75" text-anchor="middle" font-size="26" fill="#F7E9C6" font-weight="700">Ù¡</text>
-    <text x="834" y="175" text-anchor="middle" direction="rtl" font-size="72" fill="#1F4A39" font-weight="700">Ø§ÙØ³ÙÙÙØ¹</text>
+    <text x="718" y="75" text-anchor="middle" font-size="26" fill="#F7E9C6" font-weight="700">١</text>
+    <text x="834" y="175" text-anchor="middle" direction="rtl" font-size="72" fill="#1F4A39" font-weight="700">السَّمع</text>
     <rect x="792" y="216" width="84" height="7" rx="3.5" fill="#C79A3B"/>
   </g>
 
   <g>
     <rect x="358" y="32" width="300" height="230" rx="22" fill="#FBF6EA" stroke="#B0842E" stroke-width="2.5"/>
     <circle cx="392" cy="66" r="22" fill="#1F4A39"/>
-    <text x="392" y="75" text-anchor="middle" font-size="26" fill="#F7E9C6" font-weight="700">Ù¢</text>
-    <text x="508" y="175" text-anchor="middle" direction="rtl" font-size="72" fill="#1F4A39" font-weight="700">Ø§ÙØ¨ÙØµÙØ±</text>
+    <text x="392" y="75" text-anchor="middle" font-size="26" fill="#F7E9C6" font-weight="700">٢</text>
+    <text x="508" y="175" text-anchor="middle" direction="rtl" font-size="72" fill="#1F4A39" font-weight="700">البَصَر</text>
     <rect x="466" y="216" width="84" height="7" rx="3.5" fill="#C79A3B"/>
   </g>
 
   <g>
     <rect x="32" y="32" width="300" height="230" rx="22" fill="#FBF6EA" stroke="#B0842E" stroke-width="2.5"/>
     <circle cx="66" cy="66" r="22" fill="#1F4A39"/>
-    <text x="66" y="75" text-anchor="middle" font-size="26" fill="#F7E9C6" font-weight="700">Ù£</text>
-    <text x="182" y="175" text-anchor="middle" direction="rtl" font-size="72" fill="#1F4A39" font-weight="700">Ø§ÙÙÙØ¤Ø§Ø¯</text>
+    <text x="66" y="75" text-anchor="middle" font-size="26" fill="#F7E9C6" font-weight="700">٣</text>
+    <text x="182" y="175" text-anchor="middle" direction="rtl" font-size="72" fill="#1F4A39" font-weight="700">الفُؤاد</text>
     <rect x="140" y="216" width="84" height="7" rx="3.5" fill="#C79A3B"/>
   </g>
 </svg>
