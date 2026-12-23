@@ -53,6 +53,9 @@ def extras(o):
     at=re.search(r'(?s)<h3>(أوراق العمل المرفقة[^<]*)</h3>(<ul>.*?</ul>)<p[^>]*>(.*?)</p>',b)   # ما في الورقة من أنشطة
     if at: ws+=f'<h3 class="mk-more">{at[1]}</h3><div class="mk-ind at">{at[2]}</div><p class="mk-hint">{at[3]}</p>'
     return opts,ws,fs
+def prints(f):   # روابط بطاقات المركز وورقته إن وُجدت
+    if not os.path.exists(f+'-cards.html'): return ''
+    sys.path.insert(0,HERE+'/am'); import cards_links; return cards_links.links(f)[0]
 def body(o,L,V):
     sec=lambda a,z:o[o.index(a):o.index(z,o.index(a))]
     chips=dict((k,v.strip()) for k,v in re.findall(r'(?s)<div class="mc-chip"><strong>([^<]+)</strong>(.*?)</div>',o)); assert len(chips)==4
@@ -91,7 +94,7 @@ def body(o,L,V):
         w,h=Image.open(f'assets/lesson-v2/act/{L.get("pic",L["f"])}.webp').size
         fig=f'<div class="actim"><img src="assets/lesson-v2/act/{L.get("pic",L["f"])}.webp?v={V}" width="{w}" height="{h}" alt="آليّة تنفيذ النشاط: {L["alt"]}" loading="lazy">'+''.join(f'<span aria-hidden="true" style="left:{x:.2f}%;top:{y}%;font-size:{z}cqw">{t}</span>' for x,y,t,z in L['at'])+'</div>'
     elif not old: fig=train(tools)
-    act='' if old and 'at' not in L else head('النشاط بلمحة','النشاط المصاحب')+f'<figure class="actful-impl{"" if "at" in L else " tr"}"><figcaption>آليّةُ التنفيذ بلمحة — هكذا يُهيَّأ النشاط</figcaption>{fig}</figure>'
+    act='' if old and 'at' not in L else head('النشاط بلمحة','النشاط المصاحب')+f'<figure class="actful-impl{"" if "at" in L else " tr"}"><figcaption>آليّةُ التنفيذ بلمحة — هكذا يُهيَّأ النشاط</figcaption>{fig}</figure>'+prints(L['f'])
     bk=next((k for k in cards if k.startswith('لوحةُ')),None)
     if bk:
         b=cards[bk]; snd=re.findall(r'(?s)<div[^>]*>([^<>]+)</div><audio[^>]*>(.*?)</audio>',b); hint=re.search(r'<div[^>]*>([^<]+)</div>',b)[1]; rows=re.findall(r'(?s)<div style="border:1px.*?(?=<div style="border:1px|$)',b); assert len(rows)==6

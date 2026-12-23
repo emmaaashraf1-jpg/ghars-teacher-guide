@@ -1,0 +1,21 @@
+/* بطاقات مركز الرياضيات وأوراقه في «أنا مخلوق» */
+.fs svg{position:absolute;inset:0;width:100%;height:100%}.fs text,.wd1 text,.cp text,.sq9 b,.cpl b,.nsh b,.mwq h2 b,.dc b{font-family:'Amiri',serif;font-weight:700}.fs text.tl{font-family:'AlAwwal';fill:#6B615A}
+.sq9{display:grid;place-content:center;gap:0}.sq9 b{display:grid;place-items:center;border:calc(.3*var(--u)) dashed var(--cut,#B9AEA1);margin:calc(-.15*var(--u));color:var(--act);line-height:1}
+.sq9.sm{grid-template-columns:repeat(3,calc(44*var(--u)));grid-auto-rows:calc(44*var(--u))}.sq9.sm b{font-size:calc(28*var(--u))}
+.sq9.md{grid-template-columns:repeat(3,calc(66*var(--u)));grid-auto-rows:calc(70*var(--u))}.sq9.md b{font-size:calc(46*var(--u))}
+.sq9.cu{grid-template-columns:repeat(3,calc(54*var(--u)));grid-auto-rows:calc(54*var(--u))}.sq9.cu b{font-size:calc(38*var(--u))}
+.cpl{display:grid;grid-template:repeat(5,1fr)/1fr 1fr;gap:calc(5*var(--u));padding:calc(8*var(--u))}.cpl b{display:grid;place-items:center;border:calc(1.1*var(--u)) solid var(--act);border-radius:calc(7*var(--u));font-size:calc(40*var(--u));line-height:1;color:var(--act)}
+.mwq h2 b{font-size:1.5em;color:var(--act)}
+.rsd{display:flex;flex-direction:column;padding:calc(12*var(--u));gap:calc(4*var(--u))}.rsd h2{font:700 calc(11*var(--u))/1.4 'AlAwwal';margin:0;color:var(--act)}.rsd p{font-size:calc(5*var(--u));line-height:1.6;margin:0}
+.rsd table{flex:1;width:100%;border-collapse:collapse;table-layout:fixed}.rsd th,.rsd td{border:calc(.3*var(--u)) solid #B9AEA1;padding:calc(1.5*var(--u))}.rsd th{font:700 calc(4.8*var(--u))/1.4 'AlAwwal';background:#F6F1EA;height:calc(16*var(--u))}.rsd th:first-child{width:36%}
+.nsh{display:grid;place-items:center}.nsh.a{position:absolute;inset:calc(8*var(--u));grid-template-columns:repeat(4,1fr);border:calc(.6*var(--u)) solid var(--act);border-radius:calc(6*var(--u))}.nsh.a b{font-size:calc(34*var(--u));line-height:1}
+.nsh.w{width:100%;grid-template-columns:repeat(8,1fr);row-gap:calc(3*var(--u))}.nsh.w b{font-size:calc(14*var(--u));line-height:1.1}
+.hc .hd{height:calc(80*var(--u));max-width:calc(98*var(--u))}
+.wd1{width:100%;display:block}.wd1.ck{width:calc(122*var(--u));margin:auto}.ol *{stroke:#241C18;stroke-width:1.6}
+.dc{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.dc>div{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:calc(3*var(--u))}.dc .dt{width:calc(var(--c)*8*var(--u));height:calc(var(--l)*8*var(--u))}
+.dc .op,.nms .op{display:flex;gap:calc(6*var(--u))}.dc .op span{display:flex;align-items:center;gap:calc(1.5*var(--u))}.dc .op b{font-size:calc(11*var(--u));line-height:1.2}.dc .op i{width:calc(7*var(--u));height:calc(7*var(--u));border:calc(.6*var(--u)) solid var(--act);border-radius:50%}
+.nz .hd{height:calc(26*var(--u));width:calc(26*var(--u))}.kq .ol{width:calc(136*var(--u))}
+.cz>div{grid-template-columns:repeat(var(--n),1fr)!important}.cz .sk{height:calc(62*var(--u))}.cz .cp{height:calc(26*var(--u))}.cb .cp{height:calc(20*var(--u));width:calc(18*var(--u));flex:none}
+.mwq .fc img{object-fit:contain!important;height:calc(100*var(--u))!important;width:auto!important;max-width:100%}
+.ws .dc{gap:calc(10*var(--u))}.ws .dc .dt{width:calc(var(--c)*7.2*var(--u))!important;height:calc(var(--l)*7.2*var(--u))!important}.ws .wd1{width:calc(176*var(--u));margin:auto}.ws .wd1.ck{width:calc(122*var(--u))}.ws .kq .wd1{width:calc(136*var(--u));margin:0}
+.ws .act:has(.nms+.nms) .do{gap:calc(3*var(--u))}

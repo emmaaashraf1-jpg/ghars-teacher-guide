@@ -4,16 +4,9 @@
 import sys
 sys.path.insert(0, 'tools/lesson-v2/am')
 import cardkit
-from cardkit import *
+from mathkit import *
 subject('maharati', 'am-maharati-lesson', 'مهاراتي')
 cardkit.CSS += (('print-mh', 'h1'),); cardkit.WSX = (('print-mh', 'h1'),)
-N = '٠١٢٣٤٥٦٧٨٩'; num = lambda n: '١٠' if n == 10 else N[n]
-CH = {'دائرة': Y, 'مربّع': G, 'مثلّث': R, 'مستطيل': U}   # لون كلّ شكل، ثابتٌ في اللقاءين ٤ و٦
-def shp(n, f=None, s='none', w=0, x=''):
-    a = f'fill="{f or CH[n]}" stroke="{s}" stroke-width="{w}" stroke-linejoin="round"{x}'
-    return {'دائرة': f'<circle cx="50" cy="50" r="40" {a}/>', 'مربّع': f'<rect x="12" y="12" width="76" height="76" {a}/>',
-            'مثلّث': f'<path d="M50 10 94 86H6Z" {a}/>', 'مستطيل': f'<rect x="4" y="24" width="92" height="52" {a}/>'}[n]
-G4 = tuple(CH)
 PIC.update({
  'ساعة دائرة': c(50, 50, 42, B) + c(50, 50, 35, '#fff') + ''.join(f'<path d="M50 19V24" stroke="{K}" stroke-width="2.4" transform="rotate({i*30} 50 50)"/>' for i in range(12)) + ln('M50 50V29M50 50H65', K, 3.4) + c(50, 50, 3, K),
  'صحن': c(50, 50, 42, '#E4E9EA') + c(50, 50, 40, '#F4F7F7') + c(50, 50, 27, '#fff', ' stroke="#CBD5D7" stroke-width="1.6"'),
@@ -36,30 +29,15 @@ def nest(n):   # عشّ من قشّ، فيه n بيضات
     front = p('M14 66Q20 108 80 110 140 108 146 66 120 84 80 84 40 84 14 66Z', D) + ''.join(ln(d, s, 2.6) for d, s in (
       ('M18 74Q60 100 142 72', A), ('M22 84Q80 108 138 82', '#8A6238'), ('M30 94Q84 100 134 78', A), ('M40 101Q86 108 124 94', B), ('M12 68 4 60M146 70 155 62M26 92 16 98M134 92 145 97', B), ('M34 80 60 98M70 88 98 104M104 86 128 96', '#8A6238')))
     return f'<svg class="nest" viewBox="0 0 160 116" role="img" aria-label="عشّ فيه {num(n)}">{back}{e}{front}</svg>'
-def dots(n, f=None, k='', per=5, o=False):   # صفوف خمسة تبدأ من اليمين؛ o: دوائر فارغة
-    f = f or CO[0]; rw = -(-n//per)
-    if not n: return ''
-    w = 24*min(n, per); a = f'fill="#fff" stroke="{f}" stroke-width="1.8"' if o else f'fill="{f}"'
-    return f'<svg class="dt {k}" style="--c:{min(n, per)};--l:{rw}" viewBox="0 0 {w} {24*rw}" role="img" aria-label="{num(n)}">' + ''.join(f'<circle cx="{w-12-24*(i%per)}" cy="{12+24*(i//per)}" r="9" {a}/>' for i in range(n)) + '</svg>'
-def many(x, n, per=3):   # n نسخ من رسمٍ واحد
-    per = min(n, per); rw = -(-n//per); return f'<svg class="mn" viewBox="0 0 {100*per} {100*rw}" role="img" aria-label="{num(n)}">' + ''.join(f'<g transform="translate({100*(per-1-i%per)+8} {100*(i//per)+8}) scale(.84)">{PIC[x]}</g>' for i in range(n)) + '</svg>'
-D1 = lambda n: f'<h2 class="dg">{num(n)}</h2>'
-numcards = lambda L_, rows: grid(rows, 'pw mh nc', [f'<article class="c">{D1(n)}{dots(n)}</article>' for n in L_])
-def trd(n, w=30):
-    q = {4: (-34, -72, 68, 84), 10: (-52, -78, 104, 92)}.get(n, (-32, -78, 64, 92)); return tr(num(n), q, w)
-hollow = lambda n: f'<svg class="ho" viewBox="{"-26 -52 52 62" if n == 0 else "-42 -84 84 100"}" role="img" aria-label="{num(n)} مفرّغًا"><text text-anchor="middle">{num(n)}</text></svg>'
 LS4 = '<a href="am-maharati-lesson4-cards.html">بطاقات مهاراتي ٤</a>'
 
 # ───── ١ · الأرقام ١–٦
 cone = p('M22 46H78L50 96Z', B) + ln('M31 47 58 82M45 47 65 69M59 47 72 56M69 47 42 82M55 47 35 69M41 47 28 56', D, 1.8) + r(19, 40, 62, 8, D, 3)
-def strips(f, a): return f'<figure class="st6"><img src="{W}{f}.jpg" alt="{a}">' + ''.join(f'<b>{num(i)}</b>' for i in range(1, 7)) + '</figure>'
 cards('1', 'بطاقات الأرقام من ١ إلى ٦', ['بطاقات الأرقام وتحت كلّ رقمٍ نقطه للعدّ باللمس، ثمّ بطاقات المعدود للمطابقة، ثمّ المثلجات: يضع الطفل على البسكويت من الكرات العدد المطلوب، ثمّ ثلاث صورٍ لكلٍّ منها ستّ قطعٍ مرقّمة تُرتَّب بالتسلسل.', 'صور الترتيب تُقصّ على الخطوط البيضاء. ' + CUT],
   numcards(range(1, 7), 3) + grid(3, 'pw mh qc', [f'<article class="c">{many("مكعّب", n)}</article>' for n in range(1, 7)]) +
   sheet_('ice', f'{svg(cone, "", "بسكويت المثلجات")}<div class="tag"></div><p>تكتب المعلمة الرقم في المربّع، وأضع على البسكويت كراتٍ بقدره</p>') +
   sheet_('scp', ''.join(f'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="{f}"/><path d="M22 38Q32 18 54 16 36 26 30 44Z" fill="#fff" opacity=".45"/></svg>' for f in ('#E9A9A0', '#F0DCA3', '#A9C79B')*4)) +
   sheet_('s2', strips('bayt', 'بيت') + strips('safina', 'سفينة')) + sheet_('s2', strips('shajara', 'شجرة')))
-def seqn(S_, O): return '<div class="nms"><div>' + ''.join('<b class="q">؟</b>' if x == '؟' else f'<b>{x}</b>' for x in S_) + '</div><div class="op">' + ''.join(f'<span><b>{x}</b><i></i></span>' for x in O) + '</div></div>'
-link = lambda L_, M_, pc: '<div class="zz nz" style="--n:%d"><div>' % len(L_) + ''.join(f'<span><b>{num(n)}</b><i></i></span>' for n in L_) + '</div><div>' + ''.join(f'<span><i></i>{pc(n)}</span>' for n in M_) + '</div></div>'
 ws('1', 'الأرقام من ١ إلى ٦', 'ورقة مهاراتي ١: أنشطة استعداد، الأرقام والمعدودات من ١ إلى ٦. تُستعمل بعد العدّ بالمحسوس.', [
   ('أتتبّع الأرقام', FING, '<div class="trace nt">' + ''.join(trd(n, 22) for n in range(1, 7)) + '</div>'),
   ('أصل الرقم بمعدوده', 'أعدّ أوّلًا، ثمّ أصل.', link((1, 2, 3), (3, 1, 2), lambda n: many('كرة', n)) + link((4, 5, 6), (5, 6, 4), lambda n: many('مكعّب', n))),
