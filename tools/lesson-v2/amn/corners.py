@@ -10,7 +10,7 @@ word = lambda t: f'<div class="wc">{t}</div>'
 pic = lambda src, t, s='': f'<div class="pc"><div class="ph"><img src="{src}" alt="{t}"/></div><div class="t">{t}</div>' + (f'<div class="s">{s}</div>' if s else '') + '</div>'
 grp = lambda c, cards: f'<div class="{c}">{"".join(cards)}</div>'
 DAYS = {3: dict(
-    name='الثالث', learn='كتابي المنير (الألفاظ المتشابهة) · علّمني ربي (الإيمان بالكتب) · لساني عربي (حرف الراء) · أحبّك ربّي (اسم الله الرحمن) · قال رسولي (الإيمان بالكتب والرسل) · مهاراتي (الرقم ٧).',
+    name='الثالث',
     end='القرآنُ كلامُ الله، أُنصتُ إليه وأُعظّمُه، وأؤمنُ أنّ الله حفظه؛ وأرى رحمةَ الرحمن في البحر العذب والمالح، وفي الثمر والرَّيحان، فأحمدُه وأحبُّه.',
     acts=[
      dict(c='ركن أدرك وأستمتع', t='كلمتان متشابهتان', img='amn-d3-idrak', per=1,
@@ -67,6 +67,7 @@ DAYS = {3: dict(
       g=[('١) بطاقاتُ الطلب — تُقصّ ويُعدّ المطلوبُ فيها', grp('cutrow', [pic('assets/lesson-v2/words/rumman.webp', '٧ · سبعُ رمّانات'), pic(W+'tuffah.jpg', '٥ · خمسُ تفّاحات'), pic('assets/lesson-v2/words/rayhan.webp', '٣ · ثلاثُ باقاتِ ريحان')])),
          ('٢) بطاقاتُ الأصناف — تُقصّ وتُفرز', grp('cutrow four', [pic('assets/lesson-v2/words/rumman.webp', 'رُمّان'), pic(W+'tuffah.jpg', 'تفّاح'), pic('assets/lesson-v2/words/rayhan.webp', 'رَيحان'), pic(W+'burtuqal.jpg', 'برتقال')]))]),
     ])}
+import sys; sys.path.insert(0, 'tools/lesson-v2/amn'); from days import MORE; DAYS.update(MORE)  # الأيام ٤–١٠ في days.py
 gi = lambda n: f'<i class="gi" data-i="{n}"></i>'
 def art(d, a):
     k, r = K[a['c']]
@@ -85,7 +86,6 @@ if __name__ == '__main__':
     for d, D in DAYS.items():
         for per in (1, 2):
             at = [m.start() for m in re.finditer('أركان اليوم — أفكارٌ', s)][(d-1)*2 + per-1]; end = s.index('<div class="subpanel"', at); b = s[at:end]
-            b = re.sub(r'(دروس اليوم المتكاملة:</span> ).*?</div>', lambda m: m[1] + D['learn'] + '</div>', b, count=1, flags=re.S)
             mark = f'<!--c{d}-{per}-->'
             new = mark + '<div style="display:flex;align-items:center;gap:10px"><span>&#8592;</span><span>في الطريق من الفصل إلى الأركان: <b>تُشغَّل منظومة الوحدة (أنشودة العلم)</b> &#8212; لكلِّ الأركان.</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">' + ''.join(art(d, a) for a in D['acts'] if a['per'] == per) + f'</div><div style="text-align:center"><b>المعنى المركزي المتكامل لليوم:</b> {D["end"]}</div><div style="text-align:center">' + ('أركانُ الفترة الأخرى في خانة الأركان الثانية من مسار اليوم' if per == 1 else 'أركانُ الفترة الأخرى في خانة الأركان الأولى من مسار اليوم') + '، وتفاصيلُ الأركان وروتينُها في تبويب «خريطة الأركان» أعلى الصفحة.</div>' + mark
             if mark in b: b = re.sub(re.escape(mark) + '.*' + re.escape(mark), lambda m: new, b, flags=re.S)

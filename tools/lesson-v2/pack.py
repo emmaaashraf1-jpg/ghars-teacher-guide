@@ -19,7 +19,7 @@ def card(e):
     if 'wc' in e.get('class') or not len(e): return f'<div><b class="kt kb">{T(e)}</b></div>'
     im = e.xpath('.//img'); sv = e.xpath('./svg'); big = q(e, 'big') + q(e, 'nm'); t = q(e, 't'); s = q(e, 's'); n = ''
     x = T(t[0]) if t else ''
-    m = re.match(r'([١-٩]) · (.*)', x)
+    m = re.match(r'([٠-٩]+) · (.*)', x)
     if m: n, x = f'<i class="no">{m[1]}</i>', m[2]
     v = f'<img src="{im[0].get("src")}" alt="{im[0].get("alt")}">' if im else L.tostring(sv[0], encoding='unicode', with_tail=False) if sv else f'<b class="kt kb">{T(big[0])}</b>' if big else ''
     return f'<div>{v}<p>{n}' + (f'<b class="kt">{x}</b>' if x else '') + (f'<span>{T(s[0])}</span>' if s else '') + '</p></div>'
