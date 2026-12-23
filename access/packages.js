@@ -733,7 +733,6 @@ export default {
 "/assets/cards/am-a2-4-idham.jpg":["am"],
 "/assets/cards/am-a2-5-lahm.jpg":["am"],
 "/assets/cards/am-a2-6-tifl.jpg":["am"],
-"/assets/cards/am-a3-qalb.jpg":["am"],
 "/assets/cards/am-a8-nafidha.jpg":["am"],
 "/assets/cards/fam-fann-taawun.webp":["fam"],
 "/assets/cards/fam-idrak-afrad.webp":["fam"],
