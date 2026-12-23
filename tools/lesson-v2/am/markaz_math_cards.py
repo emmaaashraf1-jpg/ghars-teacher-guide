@@ -7,20 +7,9 @@ import cardkit
 from mathkit import *
 subject('markaz-math', 'am-markaz-math-lesson', 'مركز الرياضيات')
 cardkit.CSS += (('print-mh', 'h1'), ('print-mm', 'q1')); cardkit.WSX = (('print-mh', 'h1'), ('print-mm', 'q1'))
-page = lambda b, k='': sheet_('fs ' + k, f'<svg viewBox="0 0 210 297">{b}</svg>')
 sq = lambda L_, k: sheet_('sq9 ' + k, ''.join(f'<b>{num(n)}</b>' for n in L_))   # بطاقات أرقام صغيرة
 T = lambda n, x, y, s, f=None: f'<text x="{x}" y="{y}" font-size="{s}" text-anchor="middle" fill="{f or CO[0]}">{num(n)}</text>'
-def rasd(cols, note, lv='مستقلًّا · بمساعدة · لم يتعرّف'):   # جدول رصد المعلمة
-    return sheet_('rsd', f'<h2>جدول الرصد</h2><p>{lv}</p><table style="--n:{len(cols)}"><tr><th>اسم الطفل</th>{"".join(f"<th>{c}</th>" for c in cols)}</tr>' + ('<tr>' + '<td></td>'*(len(cols)+1) + '</tr>')*15 + f'</table><p>{note}</p>')
-def cube():   # مكعّب أرقام ١–٦ يُقصّ ويُطوى، والوجهان المتقابلان مجموعهما ٧
-    s, x0, y0 = 54, 78, 30; F = {(0, 0): 1, (0, 1): 2, (0, 2): 6, (0, 3): 5, (-1, 1): 3, (1, 1): 4}
-    tab = lambda a, b, c_, d: f'<path d="M{a} {b}L{c_} {d}" stroke-width="0"/>'
-    t = [(-1, 1, 't'), (-1, 1, 'b'), (-1, 1, 'l'), (1, 1, 't'), (1, 1, 'b'), (1, 1, 'r'), (0, 3, 'b')]; o = ''
-    for i, j, e in t:
-        x, y = x0 + i*s, y0 + j*s; h = 10
-        o += {'t': f'<path d="M{x} {y}l6-{h}h{s-12}l6 {h}Z"/>', 'b': f'<path d="M{x} {y+s}l6 {h}h{s-12}l6-{h}Z"/>', 'l': f'<path d="M{x} {y}l-{h} 6v{s-12}l{h} 6Z"/>', 'r': f'<path d="M{x+s} {y}l{h} 6v{s-12}l-{h} 6Z"/>'}[e]
-    f = ''.join(f'<rect x="{x0+i*s}" y="{y0+j*s}" width="{s}" height="{s}" fill="#fff" stroke="{CO[0]}" stroke-width=".6"/>' + T(n, x0+i*s+s/2, y0+j*s+s/2+13, 44) for (i, j), n in F.items())
-    return page(f'<g fill="#F1ECE6" stroke="#B9AEA1" stroke-width=".4" stroke-dasharray="2 1.4">{o}</g>{f}<text x="105" y="272" font-size="7.5" text-anchor="middle" class="tl">يُقصّ الشكل، وتُطوى الأوجه، وتُلصق الأطراف الرماديّة</text>')
+cube = lambda: net(lambda i, j, x, y, m: T({(0, 0): 1, (0, 1): 2, (0, 2): 6, (0, 3): 5, (-1, 1): 3, (1, 1): 4}[i, j], x, y + 13, 44))   # الوجهان المتقابلان مجموعهما ٧
 
 # ───── ١ · ترتيب البطاقات والبالونات
 def balloon(n, x, y, f='#fff', s=1): return f'<g transform="translate({x} {y}) scale({s})"><path d="M0 24C-16 14-18-20 0-20S16 14 0 24ZM0 24l-3 5h6Z" fill="{f}" stroke="{CO[0]}" stroke-width=".9" stroke-linejoin="round"/><text y="8" font-size="19" text-anchor="middle" fill="{K}">{num(n)}</text></g>'

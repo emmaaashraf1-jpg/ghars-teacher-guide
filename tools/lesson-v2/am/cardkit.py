@@ -60,4 +60,14 @@ def sizes(P, k): # زوجان: كبير وصغير، أو طويل وقصير، 
 def match(N, O): return '<div class="zz"><div>' + ''.join(f'<span>{pic(n)}<i></i></span>' for n in N) + '</div><div>' + ''.join(f'<span><i></i>{pic(n, "dk")}</span>' for n in O) + '</div></div>'
 FING = 'أتتبّعه بإصبعي أوّلًا، ثمّ بقلمي.'; SAY = 'تنطق المعلمة اسم كلّ صورة، ويلوّن الطفل الدائرة التي تحتها.'
 SENT = 'تقرأ المعلمة الجملة، ويلوّن الطفل الدائرة تحت الصورة المناسبة.'
-
+# ───── للمراكز: صفحة رسمٍ كاملة، وجدول الرصد، وشبكة المكعّب (أنماطها في print-mm.css)
+page = lambda b, k='': sheet_('fs ' + k, f'<svg viewBox="0 0 210 297">{b}</svg>')
+def rasd(cols, note, lv='مستقلًّا · بمساعدة · لم يتعرّف'):   # جدول رصد المعلمة
+    return sheet_('rsd', f'<h2>جدول الرصد</h2><p>{lv}</p><table style="--n:{len(cols)}"><tr><th>اسم الطفل</th>{"".join(f"<th>{c}</th>" for c in cols)}</tr>' + ('<tr>' + '<td></td>'*(len(cols)+1) + '</tr>')*15 + f'</table><p>{note}</p>')
+def net(face):   # مكعّب يُقصّ ويُطوى؛ face(عمود، صفّ، مركز س، مركز ص، الضلع) محتوى الوجه
+    s, x0, y0 = 54, 78, 30; F = ((0, 0), (0, 1), (0, 2), (0, 3), (-1, 1), (1, 1)); o = ''
+    for i, j, e in ((-1, 1, 't'), (-1, 1, 'b'), (-1, 1, 'l'), (1, 1, 't'), (1, 1, 'b'), (1, 1, 'r'), (0, 3, 'b')):
+        x, y = x0 + i*s, y0 + j*s; h = 10
+        o += {'t': f'<path d="M{x} {y}l6-{h}h{s-12}l6 {h}Z"/>', 'b': f'<path d="M{x} {y+s}l6 {h}h{s-12}l6-{h}Z"/>', 'l': f'<path d="M{x} {y}l-{h} 6v{s-12}l{h} 6Z"/>', 'r': f'<path d="M{x+s} {y}l{h} 6v{s-12}l-{h} 6Z"/>'}[e]
+    f = ''.join(f'<rect x="{x0+i*s}" y="{y0+j*s}" width="{s}" height="{s}" fill="#fff" stroke="{CO[0]}" stroke-width=".6"/>' + face(i, j, x0+i*s+s/2, y0+j*s+s/2, s) for i, j in F)
+    return page(f'<g fill="#F1ECE6" stroke="#B9AEA1" stroke-width=".4" stroke-dasharray="2 1.4">{o}</g>{f}<text x="105" y="272" font-size="7.5" text-anchor="middle" class="tl">يُقصّ الشكل، وتُطوى الأوجه، وتُلصق الأطراف الرماديّة</text>')

@@ -1,0 +1,6 @@
+/* بطاقات مركز اللغة وأوراقه في «أنا مخلوق» */
+.fc.ln2 .sh{width:calc(120*var(--u));height:calc(88*var(--u))}.lnc .sh{width:calc(74*var(--u));height:calc(74*var(--u))}
+.ws .rws:has(.pcs[style="--n:2"]) .pcs{width:calc(120*var(--u))}.ws .z3>div{grid-template-columns:repeat(3,1fr)}.ws .zz.z3{gap:calc(9*var(--u))}.ws .z3 b{font:700 calc(13*var(--u))/1 'AlAwwal';color:var(--act)}
+.ar4{width:100%;display:grid;grid-template-columns:1fr 1fr}.ar4>div{padding:calc(3*var(--u));position:relative}.ar4>div:nth-child(odd){border-inline-end:calc(.5*var(--u)) dashed #B9AEA1}.ar4>div:nth-child(-n+2){border-bottom:calc(.5*var(--u)) dashed #B9AEA1}
+.ar4 small{display:block;font:700 calc(5*var(--u))/1.4 'AlAwwal';color:var(--act)}.ar4 svg{display:block;width:100%;height:calc(66*var(--u))}
+.ws .rws>div:has([style="--n:2"]){justify-content:center}.ws .acts:has(.z3) .rws .pcs img,.ws .acts:has(.z3) .rws .pcs .sh{height:calc(17*var(--u))}.ws .z3 img{height:calc(19*var(--u))}
