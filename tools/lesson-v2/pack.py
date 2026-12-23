@@ -1,8 +1,8 @@
 """حزمتا طباعة أركان اليومين (amn-print-d1/d2) بالتصميم الجديد. النصّ يُقرأ من src/ (يُعدَّل هناك لا في الناتج).
 التشغيل من جذر الموقع: python -X utf8 tools/lesson-v2/pack.py"""
-import re, html
+import re, html, sys
 import lxml.html as L
-V = 'k4'  # بادئة خاصّة لأنّ sw.js يحفظ الأصول برقمها
+V = 'k5'  # بادئة خاصّة لأنّ sw.js يحفظ الأصول برقمها
 SRC, OUT = 'tools/lesson-v2/src/amn-print-d{}.html', 'amn-print-d{}.html'
 T = lambda e: re.sub(r'\s+', ' ', e.text_content()).strip()
 q = lambda e, k: e.xpath(f'.//*[contains(concat(" ",normalize-space(@class)," ")," {k} ")]')
@@ -10,6 +10,8 @@ inner = lambda e: (html.escape(e.text or '', quote=False) + ''.join(L.tostring(x
 # شكل كلّ مجموعة بطاقات بترتيبها في الصفحة، و| تبدأ ورقة جديدة
 LAY = {1: [['book', 'slot'], ['draw', '|board'], ['step'], ['three', 'three']], 2: [['word'], ['pair'], ['step'], ['invite', 'four']]}
 DAY = {1: 'اليوم الأول', 2: 'اليوم الثاني'}
+sys.path.insert(0, 'tools/lesson-v2/amn'); from corners import DAYS  # الأيام ٣ فما بعد
+for d, D in DAYS.items(): LAY[d], DAY[d] = [a['lay'] for a in D['acts']], 'اليوم ' + D['name']
 norm = lambda t: set(re.findall(r'[\u0621-\u065F\u0670-\u06D3٠-٩]+', t))
 
 def card(e):
@@ -22,7 +24,7 @@ def card(e):
     v = f'<img src="{im[0].get("src")}" alt="{im[0].get("alt")}">' if im else L.tostring(sv[0], encoding='unicode', with_tail=False) if sv else f'<b class="kt kb">{T(big[0])}</b>' if big else ''
     return f'<div>{v}<p>{n}' + (f'<b class="kt">{x}</b>' if x else '') + (f'<span>{T(s[0])}</span>' if s else '') + '</p></div>'
 
-for n in (1, 2):
+for n in LAY:
     d = L.parse(SRC.format(n), L.HTMLParser(encoding='utf-8')).getroot()
     secs, nav = '', ''; end = ''
     for i, sh in enumerate(q(d, 'sheet'), 1):
