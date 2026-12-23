@@ -238,6 +238,7 @@ for L in LESSONS:
     h,c=re.subn(r'</footer>\s*</main>\s*</div>','</footer>',h); assert c==1,c
     assert '_boat' not in h and 'نموذج تجريب' not in h and '"v2/' not in h
     for e,d in(('✅','M5 12.5l4.5 4.5L19 7.5'),('❎','M7 7l10 10M17 7L7 17')): h=h.replace(e,f'<svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>')
+    h=h.replace('<small>الأرجوزة الميئية','<small style="display:block;margin:10px 0 18px;font-weight:400;font-size:.78em">الأرجوزة الميئية')  # سطرُ الناظم تحت الأبيات
     # حارس: لا تسقط كلمة من الأصل بصمت (القالب يتجاهل ما لا يعرف عنوانه)
     W=lambda t:set(re.sub(r'[^\w\u064B-\u0652\u0670\s]',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'(?s)<(style|script|svg)\b.*?</\1>|<!--.*?-->',' ',t[t.index('<body'):])))).split())
     lost=W(o)-W(h)-SKIP; LOST.update({L['f']:lost} if lost else {})

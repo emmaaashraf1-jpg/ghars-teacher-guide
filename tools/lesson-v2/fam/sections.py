@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """أقسام لقاءات نعمة العائلة التي لم تكن مكتوبة: التحضير والخلفية · الإغلاق · العلاج والإثراء · بطاقة العودة من البيت.
-النصّ كلّه هنا؛ python -X utf8 tools/lesson-v2/fam/sections.py يضعه في src/ (ويستبدله إن سبق وضعه)، ثمّ build.py fam."""
-import re
+نصّ اللقاء الأوّل هنا، وبقيّة اللقاءات في text_*.py بجواره؛ python -X utf8 tools/lesson-v2/fam/sections.py يضعه في src/ (ويستبدله إن سبق وضعه)، ثمّ build.py fam."""
+import glob, re
 SRC = 'tools/lesson-v2/src/'
 qv = lambda s: f'<span class="qv">﴿{s}﴾</span>'
 src = lambda s: f'<span class="src">{s}</span>'
@@ -88,7 +88,7 @@ def ptahdir(d):
       + head('قائمة تجهيز اللقاء', 'الوسائل والأدوات', ' first') + ''.join(card(*x) for x in d['prep'])
       + head('ما تحتاجين معرفته', 'مراجع إثرائية للمعلمة') + card('', d['know'])
       + head(lt, 'بناء المعنى') + info(li) + card('', lx)
-      + head('الضابط العقديّ وحدُّ ما يُقال للطفل', 'ضابط عقدي وشرعي') + card('', d['aqd'])
+      + head(d.get('aqdt', 'الضابط العقديّ وحدُّ ما يُقال للطفل'), 'ضابط عقدي وشرعي') + card('', d['aqd'])
       + head('ثلاثة أخطاء شائعة في هذا اللقاء', 'تنبيه للمعلمة')
       + ''.join(card(f'{AR[n]} · {t}', [b('الخطأ', e), b('العلاج', r)]) for n, (t, e, r) in enumerate(d['err'], 1)) + '  </div>\n')
 
@@ -119,6 +119,35 @@ def put(s, key, text, before):
     assert len(re.findall(before, s)) == 1, (key, len(re.findall(before, s)))
     return re.sub(before, lambda m: A + text + Z + m[0], s)
 
+def put_close(s, text):
+    """الإغلاق بعد «سير اللقاء» مباشرةً، قبل أوّل عنوانٍ يليه (يختلف نصّه من لقاءٍ إلى آخر)"""
+    A, Z = '<!-- قسم:close -->\n', '<!-- /قسم:close -->\n'
+    s = re.sub(re.escape(A) + '.*?' + re.escape(Z), '', s, flags=re.S)
+    assert s.count('<h2>سير اللقاء</h2>') == 1
+    i = s.index('\n    <div class="sec-head">', s.index('<h2>سير اللقاء</h2>')) + 1
+    return s[:i] + A + text + Z + s[i:]
+
+def tatabbu(s, tat):
+    """النوع الرابع في تبويب «التقويم»: التتبّعيّ"""
+    A, Z = '<!-- قسم:tat -->\n', '<!-- /قسم:tat -->\n'
+    s = re.sub(re.escape(A) + '.*?' + re.escape(Z), '', s, flags=re.S)
+    s = s.replace('التقويم في منهج غرس القيم ثلاثي المراحل — يرصد الطفل قبل الدرس وأثناءه وبعده.', 'التقويم في منهج غرس القيم رباعيُّ الأنواع — يرصد الطفل قبل الدرس وأثناءه وبعده، ثمّ بعده بمدّة.')
+    i = s.index('<div class="panel" id="p3"'); j = s.index('<h2>مؤشرات النجاح</h2>', i); p = s[i:j]
+    p = p.replace('<div class="grid g3">', '<div class="grid g2">')
+    assert p.count('class="card taq n"') == 1 and p.count('<div class="grid g2">') == 1, (p.count('class="card taq n"'), p.count('<div class="grid g2">'))
+    # عرض الأنواع الأربعة يقرأ السؤال من <span> والزمن بعد الشرطة في العنوان (كما في family-lesson1)
+    p = re.sub(r'<li>(?!<span>|<b>)(.*?)</li>', r'<li><span>\1</span></li>', p, flags=re.S)
+    for n, w in (('التقويم القبلي', 'أوّل الدرس'), ('التقويم التكويني', 'أثناء الدرس'), ('التقويم النهائي', 'آخر الدرس')):
+        p = p.replace(f'</i> {n}</h3>', f'</i> {n} — {w}</h3>')
+    k = p.index('</ul></div>\n', p.index('class="card taq n"')) + len('</ul></div>\n')
+    card4 = ('      <div class="card taq" style="border-top-color:#3D5A96"><h3 style="color:#3D5A96"><i class="gi" data-i="التقويم النهائي" data-size="20"></i> التقويم التتبّعيّ — بعد الدرس بمدّة</h3><ul>\n'
+             + ''.join(f'        <li><span>{x}</span></li>\n' for x in tat)
+             + '        <li>قرارُ المعلمة: إن أخفق أغلبُ الأطفال فالعلّةُ في طريقة النشاط لا في الأطفال؛ تُغيَّر الوسيلةُ في اللقاء التالي.</li>\n      </ul></div>\n')
+    return s[:i] + p[:k] + A + card4 + Z + p[k:] + s[j:]
+
+for f in sorted(glob.glob('tools/lesson-v2/fam/text_*.py')):
+    exec(compile(open(f, encoding='utf-8').read(), f, 'exec'))
+
 if __name__ == '__main__':
     for f, d in L.items():
         p = SRC + f + '.html'; s = open(p, encoding='utf-8').read()
@@ -127,6 +156,7 @@ if __name__ == '__main__':
             s, c = re.subn(r'( *)(<button class="tab" data-p="p4">)', r'\1<button class="tab" data-p="pilaj">العلاج والإثراء</button>\n\1\2', s); assert c == 1
         s = put(s, 'ptahdir', ptahdir(d), r'  <!-- ═+ 1\) دليل الدرس ═+ -->')
         s = put(s, 'pilaj', pilaj(d), r'  <!-- ═+ 4\) الآداب الصفية ═+ -->')
-        s = put(s, 'close', close(d), r'    <div class="sec-head"><div class="num"><i class="gi" data-i="الوسائل والأدوات" data-size="22"></i></div><h2>الوسائل والصور المعروضة في اللقاء</h2>')
+        s = put_close(s, close(d))
         s = put(s, 'home', home(d), r'    <div class="wa-wrap">')
+        s = tatabbu(s, d['tat'])
         open(p, 'w', encoding='utf-8', newline='\n').write(s); print(f)
