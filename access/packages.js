@@ -1928,6 +1928,8 @@ export default {
 "/units-art/makhluq-activities/rukn-funun-jamal.jpg":["am"],
 "/units-art/makhluq-activities/rukn-funun-khayl.jpg":["am"],
 "/units-art/makhluq-activities/rukn-funun-nahla.jpg":["am"],
+"/units-art/makhluq-activities/rukn-funun-rahl.webp":["am"],
+"/units-art/makhluq-activities/rukn-funun-sarj.webp":["am"],
 "/units-art/makhluq-activities/rukn-funun-tasnif.jpg":["am"],
 "/units-art/makhluq-activities/rukn-funun-waraqa.jpg":["am"],
 "/units-art/makhluq-activities/rukn-idrak-samaa.jpg":["am"],
