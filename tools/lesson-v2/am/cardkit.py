@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
-"""أدوات بطاقات الطباعة وأوراق العمل في «أنا مخلوق»، يشترك فيها lisani_cards.py وmaharati_cards.py."""
+"""أدوات بطاقات الطباعة وأوراق العمل في «أنا مخلوق» و«أنا مؤمن»، تشترك فيها ملفّات *_cards.py."""
 import sys, re
 sys.path.insert(0, 'tools/lesson-v2'); sys.path.insert(0, 'tools/lesson-v2/am'); import palette
 from lisani_shapes import *
-CO = {}; NOW = {}; WSX = ()   # WSX: أنماطٌ تزيدها مادّةٌ على أوراقها
+CO = {}; NOW = {'unit': 'أنا مخلوق كرّمني الله'}; WSX = ()   # WSX: أنماطٌ تزيدها مادّةٌ على أوراقها
 def subject(key, pre, name):   # تُنادى أوّل كلّ مولّد: لون المادّة، وبادئة ملفّاتها، واسمها
     CO.update(enumerate({s[0]: (s[5], s[6]) for s in palette.SUB}[key])); NOW.update(pre=pre, name=name)
 W = 'units-art/ws-am/'; FELT = 'assets/lesson-v2/cards/'; M = 'units-art/makhluq-activities/'
 CSS = (('print', 'n1'), ('print-ln', 'n1'), ('print-fam', 'f2'), ('print-mk', 'm2'), ('print-am', 'a1'), ('print-ls', 's1'))
 HEAD = lambda t, css: f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl" style="--act:{CO[0]};--leaf:{CO[1]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{t} · أنا مخلوق كرّمني الله</title><link rel="icon" href="brand/logo-ghars.webp">
+<title>{t} · {NOW["unit"]}</title><link rel="icon" href="brand/logo-ghars.webp">
 ''' + ''.join(f'<link rel="stylesheet" href="assets/lesson-v2/{x}.css?v={v}">' for x, v in css) + '</head>'
 JPG = {'بيت': 'bayt', 'باب': 'bab', 'تفّاح': 'tuffah', 'قلم': 'qalam', 'بنت': 'felt-ukht', 'عصفور': 'taer', 'أمواج البحر': 'bahr', 'ماء': 'maa', 'لبن': 'haleeb', 'شجرة': 'shajara', 'كتاب': 'kitab', 'حقيبة': 'haqiba', 'ملعقة': 'milaaqa', 'ساعة': 'saa3a', 'شمس': 'shams', 'مال': 'nuqud',
        'عسل': 'asal', 'فرشاة': 'furshah', 'سرير': 'sareer', 'دفتر': 'daftar', 'نملة': 'namla', 'نخلة': 'nakhla'}
@@ -47,7 +47,7 @@ def ws(n, t, use, acts):
     S = ''.join(f'<section class="act"><h2><i>{AR[k]}</i>{a[0]}</h2>' + (f'<p class="hint">{a[1]}</p>' if a[1] else '') + f'<div class="do">{a[2]}</div></section>' for k, a in enumerate(acts))
     open(f'{NOW["pre"]}{n}-print.html', 'w', encoding='utf-8', newline='\n').write(HEAD(f'ورقة عمل: {t} · {NOW["name"]}', (('ws', 'w1'), ('print-ls', 's1')) + WSX) + f'''<body class="ws">
 <div class="bar"><p>{use}</p><button type="button" onclick="print()">طباعة الورقة</button></div>
-<main class="sheet"><header><div><small>ورقة عمل · {NOW["name"]} · أنا مخلوق كرّمني الله</small><h1>{t}</h1></div><img src="brand/logo-ghars.webp" alt="شعار نادي غرس القيم"></header>
+<main class="sheet"><header><div><small>ورقة عمل · {NOW["name"]} · {NOW["unit"]}</small><h1>{t}</h1></div><img src="brand/logo-ghars.webp" alt="شعار نادي غرس القيم"></header>
 <div class="nm"><span>الاسم:</span><span>التاريخ:</span></div><div class="acts">{S}</div></main></body></html>''')
 opts = lambda P, k='': f'<div class="pcs {k}" style="--n:{len(P)}">' + ''.join(f'<span>{pic(x)}<i></i></span>' for x in P) + '</div>'
 rows = lambda Q: '<div class="rws">' + ''.join(f'<div><b>{AR[i]}</b>{opts(q)}</div>' for i, q in enumerate(Q)) + '</div>'

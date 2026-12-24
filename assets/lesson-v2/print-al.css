@@ -1,0 +1,8 @@
+/* بطاقات «لساني عربي» وأوراقه في «أنا مؤمن» */
+.al .wd>img{width:calc(60*var(--u))!important;height:calc(56*var(--u))!important;object-fit:cover!important}.al .wd>img[src*=qadam],.al .wd>img[src*=misbah],.al .wd>img[src*=sarukh],.al .wd>img[src*=sahn],.al .wd>img[src*=reesha],.al .wd>img[src*=sunduq]{object-fit:contain!important}.al .wd.big h2{font-size:calc(34*var(--u))!important;margin:0!important}
+.ls .fc.mad img{width:calc(150*var(--u));height:calc(104*var(--u));object-fit:cover!important}.fc.mad article{justify-content:center}.fc.mad h2.na{font-size:calc(58*var(--u))!important;color:var(--act);margin:0}
+.fc.lbl article{justify-content:center}.fc.lbl h2{font:700 calc(62*var(--u))/1.75 'Amiri',serif;color:var(--act);margin:0}.ls .fc.lbl p{font:700 calc(13*var(--u))/1.5 'AlAwwal'!important;color:var(--ink)}
+.bl{overflow:visible}.trn{display:grid;grid-template-rows:repeat(4,1fr)}.trn div{display:grid;place-items:center;border-bottom:calc(.3*var(--u)) dashed var(--cut);min-height:0}.trn div:last-child{border:0}.trn svg{width:calc(186*var(--u));height:calc(68*var(--u))}.trn text{font-family:'AlAwwal';font-weight:700;fill:var(--act)}
+.wg svg{width:calc(24*var(--u))!important;height:calc(16.800*var(--u))!important}.ay2 h2{white-space:nowrap}
+.ws .acts:has(.wg){gap:calc(3*var(--u))}
+.ws .wh3.wg{row-gap:calc(3.5*var(--u));padding-bottom:calc(3*var(--u))}

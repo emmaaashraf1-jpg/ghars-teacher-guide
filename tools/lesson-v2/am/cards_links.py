@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""يربط لقاءات «لساني عربي» و«مهاراتي» و«أدب واقتداء» ومركزَي الرياضيات واللغة ببطاقاتها وورقة عملها، في الناتج والمصدر معًا، ويُعاد تشغيله بلا تكرار."""
+"""يربط لقاءات «أنا مخلوق»، و«لساني عربي» في «أنا مؤمن»: «لساني عربي» و«مهاراتي» و«أدب واقتداء» ومركزَي الرياضيات واللغة ببطاقاتها وورقة عملها، في الناتج والمصدر معًا، ويُعاد تشغيله بلا تكرار."""
 import re
 b = open('am-allamni-lesson3.html', encoding='utf-8').read()
 m = re.search(r'    <a class="print-link" href="am-allamni-lesson3-cards\.html".*?</a>\n', b, re.S)[0]
@@ -18,7 +18,7 @@ def put(p, f, x, find):
     assert len(re.findall(find, h)) == 1, p
     open(p, 'w', encoding='utf-8', newline='').write(re.sub(find, lambda z: x.replace('\n', nl) + z[0], h))
 if __name__ == '__main__':
-    for f in [f'am-lisani-lesson{l}' for l in '1 2 3 4 5 6 7 8 9 10a 10 11 12 13'.split()] + [f'am-maharati-lesson{l}' for l in range(1, 7)] + [f'am-adab-lesson{l}' for l in range(1, 4)]:
+    for f in [f'am-lisani-lesson{l}' for l in '1 2 3 4 5 6 7 8 9 10a 10 11 12 13'.split()] + [f'am-maharati-lesson{l}' for l in range(1, 7)] + [f'am-adab-lesson{l}' for l in range(1, 4)] + [f'amn-lisani-lesson{l}' for l in range(1, 13)]:
         out, src = links(f); put(f + '.html', f, out, A.pattern); put(f'{M}{f}.html', f, src, A.pattern)
     for f in [f'am-markaz-math-lesson{l}' for l in range(1, 6)] + [f'am-markaz-lugha-lesson{l}' for l in range(1, 4)]:
         out, src = links(f); put(f + '.html', f, out, re.escape(B))
