@@ -1,0 +1,4 @@
+.grid.tf{grid-template-rows:repeat(3,minmax(0,1fr))}.tf .c{align-items:center;text-align:center;padding:calc(8*var(--u))}
+.tf img{width:calc(86*var(--u));height:calc(74*var(--u));object-fit:cover;border-radius:calc(6*var(--u))}.tf img.whole{object-fit:contain}.tf img.wide{height:calc(50*var(--u))}.tf .an img{height:calc(58*var(--u))}
+.tf h2{margin:0;font-size:calc(17*var(--u));line-height:1.4}.tf .an h2{margin-top:calc(4*var(--u))}.tf .wo h2{font-size:calc(27*var(--u))}.tf .nu h2{font:700 calc(92*var(--u))/1 'Amiri',serif;color:var(--act)}
+.tf .as h2{font-size:calc(11*var(--u));line-height:1.6}.tf .as small{display:block;font:400 calc(5.4*var(--u))/1.6 'Saudi';color:var(--act);margin-bottom:calc(4*var(--u))}
