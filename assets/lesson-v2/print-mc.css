@@ -1,0 +1,5 @@
+/* بطاقات مراكز «نعمة المسكن» */
+.q6.dy img{width:calc(78*var(--u));height:calc(62*var(--u))}.q6.dy h3{font-size:calc(13*var(--u))}
+.q4.tb article{justify-content:flex-start;padding:calc(5*var(--u));border:calc(.8*var(--u)) solid var(--act);margin:calc(-.4*var(--u));gap:calc(2*var(--u))}.q4.tb img{width:100%;height:calc(34*var(--u))}.q4.tb h3{font-size:calc(11*var(--u))}
+.hd2.qb article{flex-direction:column;gap:calc(4*var(--u))}.hd2.qb h3{font-size:calc(34*var(--u))}
+.q4.tb img[src*="zuhr"]{object-position:50% 0}
