@@ -1,0 +1,5 @@
+/* بطاقات «لساني عربي» في «الليل والنهار» */
+.sy3{display:grid;grid-template-rows:repeat(3,1fr);padding:calc(9*var(--u))}.sy3 article{display:flex;align-items:center;justify-content:center;gap:calc(12*var(--u));min-height:0;border:calc(.3*var(--u)) dashed var(--cut,#B9AEA1);margin:calc(-.15*var(--u))}.sy3 svg{width:calc(76*var(--u));height:calc(86*var(--u))}.sy3 h2{margin:0;width:calc(62*var(--u));font:700 calc(17*var(--u))/1.4 'AlAwwal';color:var(--act)}.sy3 small{display:block;font-size:calc(10*var(--u));color:#3A332E}
+.g12.frz div{color:#111;font-size:calc(40*var(--u));line-height:1.5}
+.lwhr{display:grid;grid-template:auto repeat(3,1fr)/repeat(3,1fr);padding:calc(9*var(--u))}.lwhr>*{border:calc(.8*var(--u)) solid var(--act);margin:calc(-.4*var(--u))}.lwhr h2{margin:calc(-.4*var(--u));padding:calc(4*var(--u)) 0;text-align:center;font:700 calc(13*var(--u))/1.4 'AlAwwal';color:var(--act)}.lwhr small{display:block;font-size:calc(7.5*var(--u));color:#3A332E}.lwhr div{display:grid;place-items:center;min-height:0}.lwhr svg{width:calc(60*var(--u));height:calc(72*var(--u))}
+.q4.kl article{gap:calc(9*var(--u))}

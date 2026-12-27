@@ -1772,6 +1772,7 @@ export default {
 "/ln-kitabi-lesson4.html":["ln"],
 "/ln-kitabi-lesson5-segments-cards.html":["ln"],
 "/ln-kitabi-lesson5.html":["ln"],
+"/ln-lisani-lesson1-cards.html":["ln"],
 "/ln-lisani-lesson1.html":["ln"],
 "/ln-lisani-lesson2.html":["ln"],
 "/ln-lisani-lesson3.html":["ln"],
