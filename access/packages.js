@@ -1734,6 +1734,7 @@ export default {
 "/layl-manzuma.html":["ln"],
 "/lisani-lesson1-cards.html":["fam"],
 "/lisani-lesson1.html":["fam"],
+"/lisani-lesson2-cards.html":["fam"],
 "/lisani-lesson2.html":["fam"],
 "/lisani-lesson3-cards.html":["fam"],
 "/lisani-lesson3.html":["fam"],
