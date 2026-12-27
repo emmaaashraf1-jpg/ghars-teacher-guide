@@ -12,3 +12,18 @@ IMG = {'ثَوْب': 'thawb', 'وَرَقَة': 'waraqa', 'وَرْدَة': 'zah
 leaf2 = f'<span class="tw">' + f'<img src="{W}waraqa.jpg" alt="">'*2 + '</span>'
 im = lambda w: leaf2 if w == 'مِثْل' else svg(DRAW[w], '', w) if w in DRAW else f'<img src="{W}{IMG[w]}.jpg" alt="{w}">'
 pw_ = lambda w, h=None: im(w) + f'<h2>{h or w}</h2>'
+# ───── وردة المواضع، والأوعية والأكواب
+def flower():
+    P_ = ((155, 186, POS[0], 236), (105, 82, POS[1], 32), (55, 186, POS[2], 236))
+    o = f'<path d="M105 170V290" stroke="{CO[0]}" stroke-width="4" stroke-linecap="round"/>'
+    for x, y, t, ty in P_: o += f'<ellipse cx="{x}" cy="{y}" rx="46" ry="68" fill="#FBE3DC" stroke="#D98A74" stroke-width="1"/>'
+    for x, y, t, ty in P_: o += f'<text class="tl" x="{x}" y="{ty}" font-size="10" text-anchor="middle" style="fill:#8A3414">{t}</text>'
+    return page(o + f'<circle cx="105" cy="142" r="15" fill="#F2C53D"/><text x="105" y="147" font-size="24" text-anchor="middle" fill="#5B3A12">و</text>')
+HW = {'وَرَقَة': '<em>وَ</em>رَقَة', 'مَوْز': 'مَ<em>وْ</em>ز', 'دَلْو': 'دَلْ<em>و</em>'}
+WTR = '#BFE3EE'
+def jar(wide, full, k=1.6):   # وعاءٌ شفّاف وخطّ امتلائه الأحمر
+    x, w = (14, 72) if wide else (30, 40); y, h = (34, 54) if wide else (10, 78); l = y + h*.22
+    return (f'<path d="M{x+1} {l}H{x+w-1}V{y+h-6}a6 6 0 0 1-6 6H{x+7}a6 6 0 0 1-6-6Z" fill="{WTR}"/>' if full else '') + f'<path d="M{x} {y}V{y+h-6}a6 6 0 0 0 6 6H{x+w-6}a6 6 0 0 0 6-6V{y}" fill="none" stroke="#5E7C88" stroke-width="{k*1.6}" stroke-linecap="round"/><path d="M{x} {l}H{x+w}" stroke="#B5311A" stroke-width="{k}" stroke-dasharray="4 2.4"/>'
+cup = lambda f=WTR, s=.32, x=0, y=0: f'<g transform="translate({x} {y}) scale({s})"><path d="M18 14H82L72 90H28Z" fill="{f}" stroke="#5E7C88" stroke-width="5" stroke-linejoin="round"/></g>'
+cups = lambda n, f=WTR: f'<svg class="cu" viewBox="0 0 150 {32*(-(-n//5))}">' + ''.join(cup(f, .29, 120 - 30*(i % 5) - 15*(5 - min(5, n - i//5*5)), 32*(i//5)) for i in range(n)) + '</svg>'
+vb = lambda b, a: f'<svg class="jr" viewBox="0 0 100 100" role="img" aria-label="{a}">{b}</svg>'
