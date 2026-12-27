@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """الأرقام والأشكال والنقط، يشترك فيها maharati_cards.py وmarkaz_math_cards.py."""
+import math
 from cardkit import *
 N = '٠١٢٣٤٥٦٧٨٩'; num = lambda n: ''.join(N[int(c)] for c in str(n))
 CH = {'دائرة': Y, 'مربّع': G, 'مثلّث': R, 'مستطيل': U}   # لون كلّ شكل، ثابتٌ في اللقاءين ٤ و٦
@@ -8,6 +9,8 @@ def shp(n, f=None, s='none', w=0, x=''):
     return {'دائرة': f'<circle cx="50" cy="50" r="40" {a}/>', 'مربّع': f'<rect x="12" y="12" width="76" height="76" {a}/>',
             'مثلّث': f'<path d="M50 10 94 86H6Z" {a}/>', 'مستطيل': f'<rect x="4" y="24" width="92" height="52" {a}/>'}[n]
 G4 = tuple(CH)
+star = 'M' + 'L'.join(f'{50+(42 if i % 2 == 0 else 18)*math.sin(i*math.pi/5):.1f} {52-(42 if i % 2 == 0 else 18)*math.cos(i*math.pi/5):.1f}' for i in range(10)) + 'Z'
+PIC['نجمة'] = f'<path d="{star}" fill="{Y}" stroke="{Y}" stroke-width="5" stroke-linejoin="round"/>'
 PIC['ورقة شجر'] = p('M50 8C84 30 82 66 50 84 18 66 16 30 50 8Z', G) + ln('M50 24V94M50 46 66 36M50 46 34 36M50 62 66 52M50 62 34 52', '#456C48', 3)
 def dots(n, f=None, k='', per=5, o=False):   # صفوف خمسة تبدأ من اليمين؛ o: دوائر فارغة
     f = f or CO[0]; rw = -(-n//per)

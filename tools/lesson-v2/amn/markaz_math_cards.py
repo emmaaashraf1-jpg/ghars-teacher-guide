@@ -7,9 +7,7 @@ import cardkit
 from solids import *
 subject('markaz-math', 'amn-markaz-math-lesson', 'مركز الرياضيات'); NOW['unit'] = 'أنا مؤمن'
 S_ = (('print-mh', 'h1'), ('print-mm', 'q1'), ('print-mq', 'q1'), ('print-mr', 'r1')); cardkit.CSS += S_; cardkit.WSX = S_
-star = 'M' + 'L'.join(f'{50+(42 if i % 2 == 0 else 18)*math.sin(i*math.pi/5):.1f} {52-(42 if i % 2 == 0 else 18)*math.cos(i*math.pi/5):.1f}' for i in range(10)) + 'Z'
-PIC.update({'نجمة': f'<path d="{star}" fill="{Y}" stroke="{Y}" stroke-width="5" stroke-linejoin="round"/>',
-  'خرزة': c(50, 50, 38, U) + c(50, 50, 12, '#fff') + '<path d="M24 40A28 28 0 0 1 42 23" stroke="#fff" stroke-opacity=".6" stroke-width="6" fill="none" stroke-linecap="round"/>',
+PIC.update({'خرزة': c(50, 50, 38, U) + c(50, 50, 12, '#fff') + '<path d="M24 40A28 28 0 0 1 42 23" stroke="#fff" stroke-opacity=".6" stroke-width="6" fill="none" stroke-linecap="round"/>',
   'حصاة': p('M14 58C10 34 32 20 54 22 80 24 92 42 88 60 84 80 60 84 42 82 26 80 16 74 14 58Z', '#B58E6A') + p('M28 44C34 32 48 29 58 31 46 34 38 40 34 50Z', '#D8BC9C'),
   'غطاء': ''.join(f'<rect x="46" y="6" width="8" height="14" rx="3" fill="{R}" transform="rotate({k*20} 50 50)"/>' for k in range(18)) + c(50, 50, 38, R) + '<circle cx="50" cy="50" r="26" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>'})
 
