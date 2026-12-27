@@ -20,6 +20,6 @@ def put(p, f, x, find):
 if __name__ == '__main__':
     for f in [f'am-lisani-lesson{l}' for l in '1 2 3 4 5 6 7 8 9 10a 10 11 12 13'.split()] + [f'am-maharati-lesson{l}' for l in range(1, 7)] + [f'am-adab-lesson{l}' for l in range(1, 4)] + [f'amn-lisani-lesson{l}' for l in range(1, 13)] + [f'amn-maharati-lesson{l}' for l in range(1, 7)]:
         out, src = links(f); put(f + '.html', f, out, A.pattern); put(f'{M}{f}.html', f, src, A.pattern)
-    for f in [f'am-markaz-math-lesson{l}' for l in range(1, 6)] + [f'am-markaz-lugha-lesson{l}' for l in range(1, 4)] + [f'amn-markaz-lugha-lesson{l}' for l in range(1, 3)]:
+    for f in [f'am-markaz-math-lesson{l}' for l in range(1, 6)] + [f'am-markaz-lugha-lesson{l}' for l in range(1, 4)] + [f'amn-markaz-lugha-lesson{l}' for l in range(1, 3)] + [f'amn-markaz-math-lesson{l}' for l in range(1, 3)]:
         out, src = links(f); put(f + '.html', f, out, re.escape(B))
         put(f'{M}{f}.html', f, src, r'[ ]*<div class="mc-note" style="margin:0"><strong>يلزم تجهيزه:')

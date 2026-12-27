@@ -1,0 +1,12 @@
+/* بطاقات مركز الرياضيات وأوراقه في «أنا مؤمن» */
+.nb2,.fr2,.vs2{display:grid;grid-template-rows:1fr 1fr}.nb2 div,.fr2 div,.vs2 div{display:grid;place-items:center;min-height:0}.nb2 div+div,.fr2 div+div,.vs2 div+div{border-top:calc(.3*var(--u)) dashed var(--cut,#B9AEA1)}
+.nb2 div{font:700 calc(150*var(--u))/.95 'Amiri',serif;color:var(--act)}
+.fr2 i{width:calc(178*var(--u));height:calc(120*var(--u));border:calc(1.2*var(--u)) solid var(--act);border-radius:calc(9*var(--u))}
+.vs2 div{align-content:center;gap:calc(4*var(--u))}.vs2 .sh{width:calc(92*var(--u));height:calc(92*var(--u))}.vs2 b{font:700 calc(18*var(--u))/1.4 'AlAwwal'}
+.ty{display:grid;grid-template:repeat(5,1fr)/1fr 1fr;gap:calc(5*var(--u));padding:calc(12*var(--u))}.ty i{border:calc(1*var(--u)) solid var(--act);border-radius:calc(7*var(--u))}
+.pk6 .c{display:grid;place-items:center}.pk6 .mn{width:calc(88*var(--u))!important;height:calc(78*var(--u))!important}
+.cts{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(8*var(--u))}.ct{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:calc(2*var(--u))}.ct>div{grid-column:1/-1}.ct .mn{width:calc(50*var(--u));height:calc(27*var(--u))}
+.ct span{display:flex;flex-direction:column;align-items:center;gap:calc(1.5*var(--u))}.ct b{font:700 calc(13*var(--u))/1.1 'Amiri',serif}.ct i{width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;border:calc(.6*var(--u)) solid var(--act)}
+.fz .mx{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(4*var(--u)) calc(7*var(--u))}.fz .mx .sh{width:calc(24*var(--u));height:calc(24*var(--u))}
+.ws .acts:has(.cts){gap:calc(4*var(--u))}.ws .acts:has(.cts) .cb{gap:calc(1*var(--u))}.ws .acts:has(.cts) .zz{gap:calc(8*var(--u))}
+.ws .acts:has(.cts) .cb{padding-bottom:calc(5*var(--u))}
