@@ -40,8 +40,8 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;page-break-after:always}.sheet:last-child{page-break-after:auto}.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
-<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><style>@page{size:A4;margin:12mm}</style></head>
-<body class="sk">
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-lf.css?v=f1"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk lf">
 <div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. صفحةُ لوحة الترتيب تُطبع مرّة، وصفحةُ البطاقات تُقصّ على الخطّ المتقطّع ثمّ تُخلط لِيُعيد الطفلُ ترتيبها.</p><button class="go" onclick="print()">طباعة</button></div>
 
 <!-- ===== الصفحة 1: لوحة الترتيب ===== -->
@@ -69,7 +69,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 <!-- ===== الصفحة 2: بطاقات تتابع اليوم ===== -->
 <div class="sheet">
   <h2>بطاقاتُ تتابع اليوم — تُقصّ وتُخلط ثمّ يُعيدُ الطفلُ ترتيبها</h2>
-  <div class="cards">
+  <div class="cards fit">
     <div class="card"><div class="ph"><img src="units-art/ws-am/sabah.jpg" alt="الصباح — تشرق الشمس" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: الصباح</span></div><div class="t">الصباح</div></div>
     <div class="card"><div class="ph"><img src="units-art/ws-am/nahar.jpg" alt="النهار — الشمس في كبد السماء" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: النهار</span></div><div class="t">النهار</div></div>
     <div class="card"><div class="ph"><img src="units-art/ws-am/masaa.jpg" alt="الغروب — تغيب الشمس" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: الغروب</span></div><div class="t">الغروب</div></div>

@@ -1,0 +1,52 @@
+/* أوراق «الليل والنهار»: المحتوى يملأ ورقة A4. تُضاف بعد print-ln.css، والصنف lf على body */
+.lf .sheet{display:flex;flex-direction:column;min-height:1160px}
+.lf .sheet>*{flex:none;width:100%}.lf .foot{margin-top:12px;padding:0}
+.lf .prompt{font-size:16.5px}.lf .sheet>h2{font-size:23px;margin:4px 0 12px}
+.lf :is(.cards,.cutrow){flex:1 1 0!important;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:14px;margin:0 0 14px}
+.lf :is(.cards,.cutrow):has(>:nth-child(4):last-child),.lf .cards:has(>:nth-child(6):last-child){grid-template-columns:1fr 1fr!important}
+.lf .sheet:not(:has(.cutrow~.cutrow)) .cutrow:has(>:nth-child(3):last-child){grid-template-columns:repeat(4,1fr)!important}
+.lf .sheet:not(:has(.cutrow~.cutrow)) .cutrow:has(>:nth-child(3):last-child)>*{grid-column:span 2}.lf .sheet:not(:has(.cutrow~.cutrow)) .cutrow>:nth-child(3):last-child{grid-column:2/span 2}
+.lf :is(.card,.pc){min-height:0;height:auto;padding:12px;gap:8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lf :is(.card,.pc) .t{font-size:25px;line-height:1.45;flex:none}
+.lf :is(.card,.pc) .ph{flex:1 1 0;min-height:0;width:100%;height:auto;border:0}.lf :is(.card,.pc) .ph img{width:100%;height:100%;object-fit:cover}
+.lf :is(.card,.pc)>svg{flex:1 1 0;min-height:0;width:100%;height:auto}
+.lf .wcard{display:grid;place-items:center;min-height:0;height:auto}.lf .wcard .w{font-size:64px;line-height:1.7}
+.lf .seqrow{flex:1 1 0;display:grid;grid-template:1fr auto 1fr/1fr auto 1fr;gap:10px 14px;margin:6px 0}
+.lf .slot .num{width:58px;height:58px;font-size:30px}.lf .slot .lbl{font-size:30px}.lf .slot .hint{font-size:17px}
+.lf .arr{justify-content:center;font-size:40px;line-height:1}.lf .seqrow>.arr:nth-child(4){grid-column:1/-1;transform:rotate(-135deg);justify-self:center}
+.lf .zikr{padding:26px}
+/* بطاقاتٌ توضع في خانات لوحة: أصغر من الخانة */
+.lf .cards.fit{width:88%;max-height:680px;margin:auto}
+/* صفٌّ من بطاقةٍ واحدة، وخمس بطاقات (٣+٢)، وثلاث بطاقاتٍ بعرض الورقة (one)، وثلاثة أعمدة (c3) */
+.lf .cutrow:has(>:only-child){grid-template-columns:50%!important;justify-content:center}
+.lf .sheet:not(:has(.cards~.cards)) :is(.cards,.cutrow):has(>:nth-child(5):last-child){grid-template-columns:repeat(6,1fr)}
+.lf .sheet:not(:has(.cards~.cards)) :is(.cards,.cutrow):has(>:nth-child(5):last-child)>*{grid-column:span 2}
+.lf .sheet:not(:has(.cards~.cards)) :is(.cards,.cutrow):has(>:nth-child(5):last-child)>:nth-child(4){grid-column:2/span 2}
+.lf .sheet:has(.cards~.cards) .cards:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)!important}
+.lf #suq .t{font-size:18px}
+.lf .one{grid-template-columns:1fr!important}.lf .sheet .cards.c3.c3{grid-template-columns:repeat(3,1fr)!important}
+.lf .cards .card{width:auto}.lf .card>.ph{margin:0}.lf .card .nm{font-size:25px}.lf .card .num{font-size:120px;line-height:1.1}.lf .card :is(.hint,.h){font-size:16px}
+.lf .card .sand{width:100%;flex:1;display:grid;place-items:center}.lf .card .l{font-size:92px;line-height:1.4}
+.lf .card>.w{width:100%;flex:1;display:grid;place-items:center;font-size:74px}.lf .card>.s{font-size:22px}.lf .one svg~.nm{font-size:46px}
+.lf :is(.card,.sign) .ph img[src*=qamar]{object-fit:contain;background:#081023}.lf .step{min-width:0}
+.lf .cut{min-height:0}.lf .cut svg{width:100%;height:auto;flex:1 1 0;min-height:0}.lf .cut .t{font-size:18px}
+.lf .icard{min-height:0}.lf .icard svg{width:100%;height:auto;flex:1 1 0;min-height:0;padding:12px}.lf .icard .dots{height:34px;flex:none}
+/* لوحاتٌ ومشاهد تمتدّ */
+.lf :is(.mat,.basket,.passport,.scene){flex:1 1 0!important;min-height:0}.lf .pan h3{font-size:28px}.lf .pan .say{font-size:17px}
+.lf .scene svg{max-width:none;max-height:100%}.lf .cutrow~:not(.cutrow){flex:none}.lf .scene:has(~.cutrow){flex:none!important}.lf .scene:has(~.cutrow){height:190px;margin-bottom:12px}.lf .scene:has(~.cutrow) svg{height:180px;width:auto;max-width:100%}
+.lf .basket .lbl{font-size:20px}
+.lf .passport{display:flex;flex-direction:column}.lf .prow{flex:1}.lf .prow svg{width:96px;height:96px}.lf .prow .n b{font-size:26px}.lf .prow .n p{font-size:18px}.lf .stamp{width:120px;height:120px;font-size:16px}.lf .learn{font-size:19px}.lf .learn .line{height:44px}
+.lf .signs{flex:1;grid-template-columns:1fr;gap:14px;min-height:0}.lf .sign{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}.lf .sign .ph{flex:1 1 0;min-height:0;width:100%;height:auto;border:0}.lf .sign .ph img{width:100%;height:100%;object-fit:cover}.lf .sign svg{flex:1 1 0;min-height:0;width:100%;height:auto}.lf .sign .t{font-size:28px}
+.lf .show{flex:1;display:flex;flex-direction:column;padding:26px 30px;margin-bottom:14px}.lf .show .lead{font-size:20px}.lf .show ul{flex:1;grid-template-columns:1fr;align-content:space-evenly}.lf .show li{font-size:25px;padding-inline-start:34px}.lf .show li::before{font-size:18px;top:10px}
+.lf .count-row{flex:1}.lf .count-row .dots{gap:7px}.lf .count-row .dots span{width:27px;height:27px}.lf .count-row .lbl{font-size:22px;flex-basis:112px}.lf .write{width:96px;height:84px}
+.lf .compare{flex:1.6}.lf .compare .basket{height:100%}.lf .compare .cap{font-size:20px}.lf .compare .dots span{width:32px;height:32px}
+.lf .coins{flex:1;align-content:space-evenly;gap:0 30px}.lf .coin{width:205px;height:205px;display:grid;place-items:center;padding:0}.lf .coin svg{width:130px;height:130px}
+.lf .letters{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);margin-bottom:14px}.lf .lcard{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.lf .lcard .slot{width:74px;height:74px;margin:0;flex:none}.lf .lcard .l{font-size:130px;line-height:1.35}
+.lf .letters.one .lcard{flex-direction:row;padding:6px 26px}.lf .letters.one :is(.fatha,.read){flex:0 0 150px}.lf .letters.one .read{font-size:60px}.lf .letters.one svg{height:100%}
+.lf .lcard svg{flex:1 1 0;min-height:0;height:auto}.lf .lcard .read{font-size:34px}.lf .lcard .fatha{font-size:19px}
+.lf .dmm .d{width:66px;height:66px;font-size:42px}
+.lf .wgrid{flex:1;min-height:0;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);margin-bottom:14px}.lf .wgrid .wcard{display:flex;justify-content:center}.lf .wgrid .wcard svg{width:84px;height:84px}.lf .wgrid .wcard .w{font-size:54px}.lf .maqati{margin-bottom:12px}.lf .mq{width:92px;height:92px;font-size:44px}
+.lf .mcards{flex:1;min-height:0;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);margin-bottom:14px}.lf .mcards .t{font-size:26px}.lf .mcards .q{font-size:21px}
+.lf .color-strip{flex:1;min-height:0;display:grid;grid-template:1fr auto 1fr/1fr auto 1fr}.lf .pcell{min-height:0;height:100%}.lf .pcell svg{width:100%;height:auto;flex:1 1 0;min-height:0}.lf .pcell .nm{font-size:26px}.lf .color-strip .arrow{margin:0;font-size:36px;justify-self:center}.lf .color-strip>.arrow:nth-child(4){grid-column:1/-1;transform:rotate(-135deg)}
+@media(max-width:640px){.lf .sheet{min-height:0}.lf :is(.cards,.cutrow){flex:none!important;grid-auto-rows:minmax(150px,auto)}.lf :is(.card,.pc) .ph{flex:none;height:130px}.lf :is(.card,.pc)>svg{flex:none;height:120px}.lf :is(.card,.pc) .t{font-size:17px}.lf .wcard .w{font-size:32px}.lf .slot .lbl{font-size:20px}.lf .slot .hint{font-size:13px}.lf :is(.mat,.basket,.passport,.scene,.show,.signs,.letters,.wgrid,.mcards,.color-strip,.coins,.count-row,.compare){flex:none!important}.lf .scene:has(~.cutrow){height:auto}.lf .pcell svg{flex:none;height:110px}.lf .lcard svg{flex:none;height:120px}.lf .lcard .l,.lf .card .l{font-size:56px}.lf .card>.w{font-size:36px}.lf .card .num{font-size:60px}.lf :is(.cut,.icard,.sign) svg{flex:none;height:90px}.lf .sign .ph{flex:none;height:150px}.lf .coin{width:120px;height:120px}.lf .coin svg{width:76px;height:76px}.lf .wgrid .wcard .w{font-size:32px}.lf .mcards .t{font-size:17px}.lf .show li{font-size:18px}.lf .stamp{width:74px;height:74px;font-size:12px}.lf .prow svg{width:52px;height:52px}.lf .count-row .dots span,.lf .compare .dots span{width:20px;height:20px}}
+@media print{.lf .sheet{min-height:0;height:272mm}}

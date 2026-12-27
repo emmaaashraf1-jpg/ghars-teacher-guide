@@ -45,8 +45,8 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 .foot{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff;padding:0}.tip{display:none}.sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;page-break-after:always}.sheet:last-child{page-break-after:auto}.ph,.pan{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
-<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><style>@page{size:A4;margin:12mm}</style></head>
-<body class="sk">
+<link rel="icon" href="brand/logo-ghars.webp"><link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1"><link rel="stylesheet" href="assets/lesson-v2/print-lf.css?v=f1"><style>@page{size:A4;margin:12mm}</style></head>
+<body class="sk lf">
 <div class="bar"><p>للطباعة: اضغطي <b>Ctrl/⌘ + P</b> ثم اختاري الحجم <b>A4</b>. صفحةُ لوحة الفرز تُطبع مرّة، وصفحةُ البطاقات تُقصّ على الخطّ المتقطّع ثمّ تُخلط.</p><button class="go" onclick="print()">طباعة</button></div>
 
 <!-- ===== الصفحة 1: لوحة الفرز ===== -->
@@ -81,7 +81,7 @@ h2{font-family:var(--fd);color:var(--t1);font-size:16px;margin:6px 0 12px;paddin
 <!-- ===== الصفحة 2: بطاقات الأعمال ===== -->
 <div class="sheet">
   <h2>بطاقاتُ الأعمال — تُقصّ وتُخلط ثمّ تُفرز</h2>
-  <div class="cards">
+  <div class="cards fit">
     <!-- نهارية -->
     <div class="card"><div class="ph"><img src="units-art/ws-am/haqiba.jpg" alt="حقيبةُ التعلّم" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: حقيبة التعلّم</span></div><div class="t">التعلّمُ نهارًا</div></div>
     <div class="card"><div class="ph"><img src="units-art/ws-am/felt-salah.jpg" alt="الصلاةُ نهارًا" onerror="this.style.display='none';this.closest('.ph').classList.add('noimg')"/><span class="ph-lbl">صورة: الصلاة</span></div><div class="t">الصلاةُ والذكر</div></div>

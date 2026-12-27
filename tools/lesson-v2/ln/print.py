@@ -134,3 +134,4 @@ for f in sorted(os.path.basename(x) for x in glob.glob(SRC + U + '-print-*.html'
     if d5 := re.fullmatch(r'(?:ln|fam|mk)-print-d([1-5])\.html', f): s = s.replace('<button class="go"', f'<a class="go" style="display:inline-flex;align-items:center;text-decoration:none;background:none;color:var(--act);box-shadow:inset 0 0 0 1.5px" href="{"mk" if MK else "family" if FAM else "ln"}-arkan-ayyam.html#d{d5[1]}">شرح تنفيذ الأركان</a><button class="go" style="margin-inline-start:0"', 1)
     write(f, s)
 print('تمّت البطاقات والأوراق')
+if not FAM and not OUT: exec(open('tools/lesson-v2/ln/fill_sheets.py', encoding='utf-8').read())   # أوراق الليل والنهار تملأ الصفحة
