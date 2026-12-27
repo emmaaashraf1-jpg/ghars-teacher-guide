@@ -3,7 +3,7 @@
 python -X utf8 tools/lesson-v2/ln/fill_sheets.py"""
 import re
 F = 'a1a a2b a3a a3b a4b a5a d1 d2 d3 d4 d5 d_a d_b k2b l1b l2a l2b l3a l4a l4b m_a m_b mizan o1a o1b o2a p_a p_b r_b'.split()
-CLS = {'a1a': 'fit', 'a3a': 'fit', 'a5a': 'c3', 'm_b': 'one'}   # أصنافٌ لشبكة البطاقات: أصغر من خانة اللوحة، ثلاثة أعمدة، بعرض الورقة
+CLS = {'a1a': 'fit', 'a3a': 'fit', 'a5a': 'c3', 'o1a': 'c3', 'm_b': 'one'}   # أصنافٌ لشبكة البطاقات: أصغر من خانة اللوحة، ثلاثة أعمدة، بعرض الورقة
 L = '<link rel="stylesheet" href="assets/lesson-v2/print-ln.css?v=n1">'
 def rd(f): return open(f,encoding='utf8',newline='').read()
 def wr(f,h): open(f,'w',encoding='utf8',newline='').write(h)
