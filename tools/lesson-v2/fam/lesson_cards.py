@@ -5,6 +5,7 @@ import sys, re
 sys.path[:0] = ['tools/lesson-v2/am', 'tools/lesson-v2/fam']
 import cardkit
 from famart import *
+from countkit import *
 from cards_links import only_cards, M as SRC
 NOW['unit'] = 'نعمة العائلة'
 cardkit.CSS += (('print-mm', 'q1'), ('print-lm', 'l1'), ('print-mf', 'f1'), ('print-my', 'y1'))
@@ -42,11 +43,8 @@ subject('maharati', 'maharati-lesson', 'مهاراتي')
 def fish(n, f):   # سمكة ورقيّة بلا عينٍ ولا فم
     return f'<article><svg viewBox="0 0 96 88" role="img" aria-label="سمكة العدد {num(n)}"><path d="M30 44C40 16 78 12 92 44 78 76 40 72 30 44L6 66Q14 44 6 22Z" fill="{f}" stroke="#8C8279" stroke-width=".7" stroke-dasharray="3 2" stroke-linejoin="round"/><path d="M12 34 22 42M11 44H22M12 54 22 46" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><text x="59" y="54" text-anchor="middle" font-size="30" font-family="Amiri" font-weight="700" fill="#111">{num(n)}</text></svg></article>'
 FC = ('#F7D9A8', '#BFDCE6', '#D5E3B5')
-ball = lambda P_, k: f'<article><svg class="bl14" viewBox="0 0 180 120" role="img" aria-label="{num(len(P_))}">' + ''.join(f'<circle cx="{x}" cy="{y}" r="11" fill="{k}"/>' for x, y in P_) + '</svg></article>'
-gr = lambda *R_: [(180/2 + 28*(i - (n-1)/2), 60 + 28*(j - (len(R_)-1)/2)) for j, n in enumerate(R_) for i in range(n)]
 QT = ((gr(4, 5, 4), G), (gr(5, 5, 4), U), (gr(4, 3, 4, 3), Y), (gr(6, 6), G), (gr(3, 4, 4, 3), Y), (gr(5, 5, 5), U)); assert [len(q) for q, _ in QT] == [13, 14, 14, 12, 14, 15]
-fr14 = page(''.join(f'<rect x="{20+34*(i%5)}" y="{48+34*(i//5)}" width="34" height="34" fill="#fff" stroke="{CO[0]}" stroke-width="1"/>' for i in range(10)) + ''.join(f'<rect x="{34+36*i}" y="140" width="34" height="34" rx="3" fill="#fff" stroke="#2E6E8C" stroke-width="1" stroke-dasharray="3 2"/>' for i in range(4)) +
-    '<text class="tl" x="105" y="38" text-anchor="middle" font-size="11">عشرة</text><text class="tl" x="105" y="190" text-anchor="middle" font-size="11">وأربعة</text><rect x="62" y="206" width="86" height="66" rx="4" fill="none" stroke="#8C8279" stroke-width=".8" stroke-dasharray="4 3"/>')
+fr14 = tenand(4, 'وأربعة')
 T1 = 'بطاقات العدد ١٤ وأسماك الأعداد'
 cards('1', T1, ['بطاقات الأعداد ١–١٥ لشريط الأعداد ومعها بطاقة الاسم «أربعة عشر» مرّتين، ثمّ ستّ أسماكٍ للصيد منها ثلاثٌ تحمل ١٤، ثمّ لوح عشرة وأربعة، ثمّ بطاقات العدّ: في ثلاثٍ منها ١٤ بترتيبٍ مختلف، وفي الباقي ١٢ و١٣ و١٥، ثمّ بطاقة تتبّع الرمز ١٤.',
     'تُقصّ الأسماك على حدّها، ويُثبَّت المغناطيس بإحكامٍ خلف السمكة. تُعلَّق بطاقات الأعداد في مستوى نظر الأطفال من اليمين، وتكون بطاقة ١٤ قابلةً للنزع.',
