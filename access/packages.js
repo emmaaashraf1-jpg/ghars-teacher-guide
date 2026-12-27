@@ -1781,6 +1781,7 @@ export default {
 "/ln-lisani-lesson4-cards.html":["ln"],
 "/ln-lisani-lesson4.html":["ln"],
 "/ln-lugha-harakat-worksheet.html":["ln"],
+"/ln-maharati-lesson1-cards.html":["ln"],
 "/ln-maharati-lesson1.html":["ln"],
 "/ln-markaz-lugha-lesson1-cards.html":["ln"],
 "/ln-markaz-lugha-lesson1.html":["ln"],

@@ -2,11 +2,11 @@
 """بطاقات لقاءات «لساني عربي» في «الليل والنهار»: python -X utf8 tools/lesson-v2/ln/lisani_cards.py
 الأدوات من «قائمة تجهيز اللقاء» و«النشاط المصاحب» في صفحة اللقاء، ويُكتب الرابط في الصفحة ومصدرها معًا بلا تكرار. عدّلي هنا لا في الناتج.
 ما كان له ملفّ قائم (ورقة العمل ln-lugha-harakat-worksheet، وبطاقات الأركان ln-print-l*) لا يُكرَّر هنا."""
-import sys, re
+import sys
 sys.path[:0] = ['tools/lesson-v2/am']
 import cardkit
 from markazkit import *
-from cards_links import m as LINK, A as BEFORE, put
+from cards_links import only_cards
 NOW['unit'] = 'الليل والنهار'
 cardkit.CSS += (('print-mm', 'q1'), ('print-lm', 'l1'), ('print-mf', 'f1'), ('print-li', 'i1'))
 subject('lisani', 'ln-lisani-lesson', 'لساني عربي')
@@ -63,7 +63,4 @@ G3 = G_('بطاقات التهجئة بالكسرة', 'بطاقة الكسرة �
 G4 = G_('بطاقات التهجئة بالضمّة', 'بطاقة الضمّة ووسم سلّتها، ثمّ ٨ أحرفٍ بالضمّة و٤ بالفتحة للفرز، ' + SEQ + 'الضمّة الدائريّة.', 1, 'سلّة الضمّة', 'بُ تُ نَ نُ مُ بَ سُ لُ مَ دُ رُ لَ',
         ['كُتِبَ', 'خُلِقَ', 'حَسُنَ', 'نُور', 'شُكْر', 'كُتُب'], (('كُـ ـتِـ ـبَ', 'خُـ ـلِـ ـقَ', 'حَـ ـسُـ ـنَ', 'نُـ ـو ر'), ('شُـ ـكْـ ـر', 'كُـ ـتُـ ـب')))
 for n, g in ((1, G1), (2, G2), (3, G3), (4, G4)):
-    f = f'ln-lisani-lesson{n}'; cards(str(n), g['t'], g['P'], g['body'])
-    t, s = g['t'] + '، جاهزةً للطباعة', 'اطبعيها وقُصّيها لعرضها على الأطفال ↗'
-    put(f + '.html', f, re.sub(r'<b>.*?</b><small>.*?</small>', lambda _: f'<b>{t}</b><small>{s}</small>', LINK.replace('am-allamni-lesson3-cards', f + '-cards')), BEFORE.pattern)
-    put(f'tools/lesson-v2/src/{f}.html', f, f'    <a class="linkbtn" href="{f}-cards.html" target="_blank" rel="noopener" style="margin-top:10px"><i class="gi" data-i="طباعة / PDF" data-size="20"></i> {t} — {s}</a>\n', BEFORE.pattern)
+    cards(str(n), g['t'], g['P'], g['body']); only_cards(f'ln-lisani-lesson{n}', g['t'])

@@ -17,6 +17,10 @@ def put(p, f, x, find):
     h = re.sub(rf'[ ]*<a class="(?:print-link|linkbtn)" href="{f}-(?:cards|print)\.html".*?</a>\r?\n', '', h, flags=re.S)
     assert len(re.findall(find, h)) == 1, p
     open(p, 'w', encoding='utf-8', newline='').write(re.sub(find, lambda z: x.replace('\n', nl) + z[0], h))
+def only_cards(f, t):   # لقاءٌ له بطاقات وورقة عمله ملفٌّ قائم: رابطٌ واحد في الناتج والمصدر
+    t += '، جاهزةً للطباعة'; s = 'اطبعيها وقُصّيها لعرضها على الأطفال ↗'
+    put(f + '.html', f, re.sub(r'<b>.*?</b><small>.*?</small>', lambda _: f'<b>{t}</b><small>{s}</small>', m.replace('am-allamni-lesson3-cards', f + '-cards')), A.pattern)
+    put(f'{M}{f}.html', f, f'    <a class="linkbtn" href="{f}-cards.html" target="_blank" rel="noopener" style="margin-top:10px"><i class="gi" data-i="طباعة / PDF" data-size="20"></i> {t} — {s}</a>\n', A.pattern)
 if __name__ == '__main__':
     for f in [f'am-lisani-lesson{l}' for l in '1 2 3 4 5 6 7 8 9 10a 10 11 12 13'.split()] + [f'am-maharati-lesson{l}' for l in range(1, 7)] + [f'am-adab-lesson{l}' for l in range(1, 4)] + [f'amn-lisani-lesson{l}' for l in range(1, 13)] + [f'amn-maharati-lesson{l}' for l in range(1, 7)] + ['amn-adab-lesson1']:
         out, src = links(f); put(f + '.html', f, out, A.pattern); put(f'{M}{f}.html', f, src, A.pattern)
