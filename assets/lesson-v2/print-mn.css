@@ -1,0 +1,14 @@
+/* بطاقات مركز اللغة وأوراقه في «أنا مؤمن» */
+.bd6{height:100%;display:grid;grid-template:repeat(6,1fr)/1fr;padding:calc(6*var(--u)) calc(8*var(--u))}
+.bd6>div{display:grid;grid-template-columns:calc(34*var(--u)) calc(30*var(--u)) 1fr 1fr;align-items:center;justify-items:center;border-bottom:calc(.3*var(--u)) solid #DDD3C8;min-height:0}.bd6>div:last-child{border:0}
+.bd6 b{font:700 calc(26*var(--u))/1.7 'Amiri',serif;color:var(--act)}.bd6 small{font:700 calc(8*var(--u))/1.4 'AlAwwal'}
+.bd6 span{display:flex;flex-direction:column;align-items:center;gap:calc(1*var(--u))}.bd6 img{width:calc(44*var(--u));height:calc(33*var(--u));object-fit:cover!important;border-radius:calc(3*var(--u))}.bd6 em{font:700 calc(6.5*var(--u))/1.5 'AlAwwal'}
+.fm6{height:100%;display:grid;grid-template:calc(24*var(--u)) repeat(6,1fr)/calc(40*var(--u)) repeat(3,1fr);align-items:center;justify-items:center;padding:calc(8*var(--u))}
+.fm6 small{font:700 calc(7.5*var(--u))/1.4 'AlAwwal'}.fm6 b{font:700 calc(26*var(--u))/1.6 'Amiri',serif;color:var(--act)}
+.rsd.rl th:not(:first-child){font:700 calc(9*var(--u))/1.5 'Amiri',serif;color:var(--act)}
+.pks{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(6*var(--u))}.pk{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:calc(1*var(--u))}
+.pk img{grid-column:1/-1;width:calc(30*var(--u));height:calc(25*var(--u));object-fit:cover;border-radius:calc(2*var(--u))}.pk span{display:flex;flex-direction:column;align-items:center;gap:calc(1*var(--u))}
+.pk b{font:700 calc(12*var(--u))/1.5 'Amiri',serif}.pk i{width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;border:calc(.6*var(--u)) solid var(--act)}
+.zz.bk{gap:calc(9*var(--u))}.zz.bk img{object-fit:cover;border-radius:calc(2*var(--u))}.zz .bsk{width:calc(28*var(--u));height:calc(27.4*var(--u));fill:#fff;stroke:var(--act);stroke-width:2.4;stroke-linejoin:round}.bsk text{font:700 38px 'Amiri',serif;fill:var(--act);stroke:none}
+.wg.cx b em{color:var(--act);font-style:normal}
+.cd .wx em,.wg.cx b em{color:#B5311A;font-style:normal}.ws .pk span{gap:calc(3.5*var(--u))}.pk{row-gap:calc(3*var(--u))}
