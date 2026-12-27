@@ -1,0 +1,6 @@
+/* بطاقات مراكز «الليل والنهار» وأوراقها */
+.tw11{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(6*var(--u))}.tw11 svg{width:calc(186*var(--u));height:calc(202*var(--u));overflow:visible}.tw11 text{font:700 100px 'Amiri',serif;fill:var(--act);letter-spacing:-12px}.ho1 text{fill:#fff;stroke:var(--act);stroke-width:1.2}.tw11 p{font:700 calc(8*var(--u))/1.5 'AlAwwal';margin:0}
+.g12{display:grid;grid-template:repeat(4,1fr)/repeat(3,1fr);padding:calc(9*var(--u))}.g12 div{display:grid;place-items:center;min-width:0;min-height:0;border:calc(.3*var(--u)) dashed var(--cut,#B9AEA1);margin:calc(-.15*var(--u));font:700 calc(44*var(--u))/1 'Amiri',serif;color:var(--act)}.g12 .sh{width:calc(54*var(--u));height:calc(58*var(--u))}.g12 img{width:calc(34*var(--u))}
+.g12.lwh div{border:calc(1*var(--u)) solid var(--act);margin:calc(-.5*var(--u))}.g12.cl div{background:#F9C4AC}
+.cts.c2{grid-template-columns:1fr 1fr}.c2 .ct .mn{width:calc(82*var(--u));height:calc(29*var(--u))}
+.ws .l2 .dt{width:calc(var(--c)*11*var(--u));height:calc(var(--l)*11*var(--u))}.ws .l2{gap:calc(4*var(--u))!important}.ws .acts:has(.c2){gap:calc(4*var(--u))}.ws .acts:has(.c2) .nms{padding-bottom:calc(4*var(--u))}

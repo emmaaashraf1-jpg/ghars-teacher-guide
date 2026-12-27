@@ -1781,6 +1781,8 @@ export default {
 "/ln-markaz-lugha-lesson1.html":["ln"],
 "/ln-markaz-lugha-lesson2.html":["ln"],
 "/ln-markaz-math-lesson1.html":["ln"],
+"/ln-markaz-math-lesson2-cards.html":["ln"],
+"/ln-markaz-math-lesson2-print.html":["ln"],
 "/ln-markaz-math-lesson2.html":["ln"],
 "/ln-math-num-worksheet.html":["ln"],
 "/ln-ohb-lesson1-match-cards.html":["ln"],
