@@ -5,26 +5,16 @@
 import sys, math
 sys.path[:0] = ['tools/lesson-v2/am']
 import cardkit
-from mathkit import *
+from markazkit import *
 NOW['unit'] = 'نعمة العائلة'
 S_ = (('print-mm', 'q1'), ('print-lm', 'l1'), ('print-mf', 'f1')); cardkit.CSS += S_
-cell = lambda b, k='': f'<div class="{k}">{b}</div>'
-LV = 'م = مستقل · ت = بتلميح · س = بمساعدة مباشرة'
 
 # ───── اللغة: ما يتكرّر في أكثر من مركز
 subject('markaz-lugha', 'markaz-lugha-lesson', 'مركز اللغة')
-PATH = {'ث': ('-62 -84 124 100', ('M46,-34 C50,-14 40,0 0,0 C-40,0 -50,-12 -46,-32',), ((26.5, -3, 164), (-38.4, -7.7, -145)), ((46, -34),), ((0, -66), (12, -46), (-12, -46)))}   # المسار من ملفّ «كتابة الأحرف الهجائية»
-def road_(l, say):   # مسار الحرف كبيرًا: يصفّ الطفل القطع على المسار، ثمّ يضع النقاط في دوائرها
-    vb, D_, AW, ST, DT = PATH[l]
-    return sheet_('rd', f'<svg viewBox="{vb}" role="img" aria-label="مسار حرف {l}"><g fill="none" stroke-linecap="round" stroke-linejoin="round">' + ''.join(f'<path d="{d}" stroke="#E3EBA0" stroke-width="15"/>' for d in D_) + ''.join(f'<path d="{d}" stroke="{CO[0]}" stroke-width="1" stroke-dasharray="3 2.6"/>' for d in D_) + ''.join(f'<circle cx="{x}" cy="{y}" r="8" stroke="#B5311A" stroke-width="1" stroke-dasharray="2.6 2"/>' for x, y in DT) + '</g>' +
-        ''.join(f'<path d="M-3.4-3.6 3.4 0-3.4 3.6Z" fill="{CO[0]}" transform="translate({x} {y}) rotate({r_})"/>' for x, y, r_ in AW) + ''.join(f'<circle cx="{x}" cy="{y}" r="3.6" fill="#B5311A"/>' for x, y in ST) + f'</svg><p>{say}</p>')
 # الكشّاف الورقيّ: دائرة الضوء بيضاء بقدر خانة الشبكة
 def torch(x, y): return f'<g transform="translate({x} {y})"><path d="M-14 36-9 58V90a5 5 0 0 0 5 5H4a5 5 0 0 0 5-5V58L14 36Z" fill="{CO[1]}" stroke="#B9AEA1" stroke-width=".4"/><circle r="38" fill="#fff" stroke="#B9AEA1" stroke-width=".5" stroke-dasharray="2 1.4"/><path d="M-9 58H9" stroke="{CO[0]}" stroke-width="1.4"/><rect x="-3" y="66" width="6" height="11" rx="3" fill="#fff"/></g>'
 TORCH = page(torch(155, 46) + torch(55, 46) + torch(155, 192) + torch(55, 192))
-board = lambda L_: sheet_('g12 lwh bk', ''.join(cell(l) for l in L_.split()))
 KSH = 'شبكة الحروف تُطبع على ورقٍ شفّاف، أو تُنسخ حروفها بقلمٍ أسود على الملف الشفّاف. توضع الورقة السوداء خلف الحروف، ويتحرّك الكشّاف الأبيض بينهما فيظهر الحرف.'
-quad = lambda C, k='': sheet_('q4 ' + k, ''.join(f'<article>{x}</article>' for x in C))
-six = lambda L_: sheet_('q6', ''.join(f'<article><b>{l}</b></article>' for l in L_.split()))
 
 # ───── اللغة ١ · حرف الثاء: الكشف والبناء والمطابقة
 cards('1', 'بطاقات حرف الثاء (ث)', ['شبكة لوح الكشف: ١٢ حرفًا، منها ٥ ث و٧ من ب وت، ثمّ أربعة كشّافات ورقيّة، ثمّ مسار الثاء الكبير، ثمّ بطاقات ث · ب · ت وبطاقة «ثَوْب»، ثمّ بطاقات جديدة للتقويم لا يلمسها الطفل قبله، ثمّ بطاقة ملاحظة المعلمة.',
@@ -43,14 +33,8 @@ DRAW = {
 IMG = {'ثَوْب': 'thawb', 'وَرَقَة': 'waraqa', 'وَرْدَة': 'zahra', 'شَمْس': 'shams', 'شَجَرَة': 'shajara'}
 leaf2 = f'<span class="tw">' + f'<img src="{W}waraqa.jpg" alt="">'*2 + '</span>'
 im = lambda w: leaf2 if w == 'مِثْل' else svg(DRAW[w], '', w) if w in DRAW else f'<img src="{W}{IMG[w]}.jpg" alt="{w}">'
-six_ = lambda C, k='': sheet_('q6 ' + k, ''.join(f'<article>{x}</article>' for x in C))
 pw_ = lambda w, h=None: im(w) + f'<h2>{h or w}</h2>'
-rows3 = lambda C, k='': sheet_('w3 ' + k, ''.join(f'<article>{x}</article>' for x in C))
-POS = ('أوّل الكلمة', 'وسط الكلمة', 'آخر الكلمة')
-NOTE = 'يُسجَّل مرّة واحدة بعد التطبيق الفردي، ولا يتحوّل المركز إلى اختبار.'; NOTE2 = 'يُسجَّل مرّة واحدة في بطاقة الملاحظة، ولا يتحوّل المركز إلى اختبار.'
 WR = 'وبطاقة التتبّع بالقلم من ملف <a href="assets/gq_center_lugha_writing.pdf">كتابة الأحرف الهجائية</a>.'
-PATH['و'] = ('-42 -60 84 96', ('M18,-14 C-2,-8 -12,-22 -4,-36 C6,-52 28,-44 28,-22 C28,8 8,26 -28,24',), ((-6.6, -28.8, -82), (28, -19.8, 92), (-4.1, 21.9, 165)), ((18, -14),), ())
-PATH['ش'] = ('-70 -98 144 146', ('M62,-30 C64,-12 60,0 50,0 C40,0 37,-10 37,-26 C37,-8 32,0 23,0 C13,0 10,-10 10,-26 C12,10 6,34 -24,34 C-52,34 -58,16 -52,-8',), ((53.5, -.6, 161), (33.7, -6.9, 117), (10.3, -18.1, 89), (-8.8, 31.2, 157), (-53.5, 14.5, -101)), ((62, -30),), ((36, -76), (48, -56), (24, -56)))
 
 # ───── اللغة ٢ · صيد الثاء ومواضعه
 g16 = lambda L_: sheet_('g16', ''.join(cell(l) for l in L_.split()))
@@ -99,10 +83,6 @@ cards('5', 'قرص الشين (ش) وبطاقاته', ['قرصان بثماني�
 
 # ───── الرياضيات ١ · العدد ١٤
 subject('markaz-math', 'markaz-math-lesson', 'مركز الرياضيات')
-MC = (CO[0], '#2E6E8C', '#585E18', '#6E4A8C', '#8A5A2B')
-ring = lambda n: f'<article><i>{num(n) if n else ""}</i></article>'
-rings = lambda R_: sheet_('rg', ''.join(ring(n) for n in R_))
-srch = lambda L_, s: sheet_('g12 lwh', ''.join(f'<div style="color:{MC[(i*s+i//3) % 5]}">{num(n)}</div>' for i, n in enumerate(L_)))
 for L_ in ('ث ب ث ت ت ث ب ث ث ت ث ب ب ث ت ث', 'ب ث ت ث ث ث ب ت ت ب ث ث ث ت ث ب'): assert [L_.count(x) for x in 'ثبت'] == [8, 4, 4]
 def pie14():   # عشرةٌ في القطاع الكبير وأربعةٌ في الصغير، بنسبة عددهما
     X, Y, R0 = 105, 148, 97; pt = lambda d, q: (X + q*math.cos(math.radians(d)), Y + q*math.sin(math.radians(d))); s = 360*4/14; a0 = -90 - s/2; a1 = a0 + s

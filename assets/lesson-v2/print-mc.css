@@ -3,3 +3,7 @@
 .q4.tb article{justify-content:flex-start;padding:calc(5*var(--u));border:calc(.8*var(--u)) solid var(--act);margin:calc(-.4*var(--u));gap:calc(2*var(--u))}.q4.tb img{width:100%;height:calc(34*var(--u))}.q4.tb h3{font-size:calc(11*var(--u))}
 .hd2.qb article{flex-direction:column;gap:calc(4*var(--u))}.hd2.qb h3{font-size:calc(34*var(--u))}
 .q4.tb img[src*="zuhr"]{object-position:50% 0}
+.srt{display:grid;grid-template-columns:2fr 1fr;padding:calc(9*var(--u))}.srt div{border:calc(.8*var(--u)) solid var(--act);margin:calc(-.4*var(--u));text-align:center;padding-top:calc(3*var(--u))}.srt h3{margin:0;height:calc(40*var(--u));display:grid;place-items:center;font:700 calc(10*var(--u))/1.4 'AlAwwal'}.srt b{font:700 calc(30*var(--u))/1.4 'Amiri',serif;color:var(--act)}.srt .o{background:#F7F4F0}
+.stp.fv div{grid-template-columns:repeat(5,1fr)}.tf2.fv{grid-template-rows:2fr 1fr}.tf2.fv div:last-child{grid-template-rows:1fr}
+.q4.nm5 h3{font-size:calc(20*var(--u))}.g16.nm img{width:calc(24*var(--u))}
+.g12.frz div{color:#111;font-size:calc(40*var(--u));line-height:1.5}.w3.mk h2{font-size:calc(38*var(--u))}.w3.mk em{font-style:normal;color:#B5311A}.q4.kl article{gap:calc(9*var(--u))}
