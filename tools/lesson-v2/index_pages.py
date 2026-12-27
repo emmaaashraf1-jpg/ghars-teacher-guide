@@ -74,7 +74,7 @@ def page(f, lead, ph, secs, navt, kind):
     open(f, 'w', encoding='utf-8', newline='\n').write(o); print(f, 'أقسام', len(secs), 'حجم', len(o) // 1024, 'ك')
 
 # ── خزانة المعلمة ──
-PR = [f for f in TR if re.search('print|cards', f) and re.match(r'(amn|am|mk|ln|fam|family|kitabi|qal|adab|lisani|maharati|ohb|surah)-', f) and 'prompts' not in f]
+PR = [f for f in TR if re.search('print|cards', f) and re.match(r'(amn|am|mk|ln|fam|family|kitabi|qal|adab|lisani|maharati|ohb|surah|markaz)-', f) and 'prompts' not in f]
 USE = collections.defaultdict(list)
 for f, l in LES.items():
     for h in set(re.findall(r'href="([^"#?]+\.html)', RAW[f])):
