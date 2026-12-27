@@ -104,6 +104,10 @@ LESSONS=[
  dict(f='amn-adab-lesson2',s='adab',alt='بطاقة «صح» خضراء وبطاقة «خطأ» حمراء، وأمامهما عبارة من آداب الزيارة',at=[(49.86,79.2,0,'أبدأ زيارتي<br>بتحية الإسلام',3.7)]),
  *lisani(), *maharati(), *kitabi(),
 ]
+# أنشطة «أنا مؤمن» المتنوّعة (صورها من acts-varied.py): وصف الصورة وحروفها من ملفّها
+import json
+for l in LESSONS:
+    if (x:=json.load(open(HERE+'/amn/acts-varied.json',encoding='utf-8')).get(l['f'])): l.update(alt=x['alt'],at=[],over=x['over'],ver=x['v'])
 # كلمات قشرة الصفحة القديمة وحدها (عناوين أعمدة ووحدات)، لا محتوى
 SKIP=set('مادة المدة ورقة للطباعة المعنى ① ② ③ د الكبيرة المؤشر بيان المصطلح وبطاقةُ وبطاقة قولها'.split())
 if U['p']!='amn': LESSONS=UM.LESSONS
@@ -210,7 +214,7 @@ for L in LESSONS:
     if L.get('alt'):  # لقاء بلا صورة نشاط يبقى كما هو في أصله
         h=re.sub(r'(<div class="imgwrap")(>[^<]{1,12}</div><div class="cap">مواضع الحرف<)',r'\1 style="font:400 40px/1.6 Amiri,serif;word-spacing:.1em"\2',h)   # أشكال الحرف بخطّ النسخ
         iw,ih=Image.open(f'assets/lesson-v2/act/{L.get("pic",L["f"])}.webp').size
-        h=sub1(h,re.search(r'<img src="assets/cards/'+L.get('src',L['f'])+r'-actful\.jpg"[^>]*>',h)[0],f'<div class="actim"><img src="assets/lesson-v2/act/{L.get("pic",L["f"])}.webp?v={V}{L.get("iv","")}" width="{iw}" height="{ih}" alt="آلية تنفيذ النشاط المصاحب: {L["alt"]}" loading="lazy"/>'+''.join(f'<span aria-hidden="true" style="left:{x}%;top:{y}%;rotate:{r}deg{f";font-size:{z[0]}cqw" if z else ""}">{t}</span>' for x,y,r,t,*z in L['at'])+'</div>')
+        h=sub1(h,re.search(r'<img src="assets/cards/'+L.get('src',L['f'])+r'-actful\.jpg"[^>]*>',h)[0],f'<div class="actim"><img src="assets/lesson-v2/act/{L.get("pic",L["f"])}.webp?v={L.get("ver") or V+L.get("iv","")}" width="{iw}" height="{ih}" alt="آلية تنفيذ النشاط المصاحب: {L["alt"]}" loading="lazy"/>'+''.join(f'<span aria-hidden="true" style="left:{x}%;top:{y}%;rotate:{r}deg{f";font-size:{z[0]}cqw" if z else ""}">{t}</span>' for x,y,r,t,*z in L['at'])+L.get('over','')+'</div>')
     # كلّ مادّة في مسار اليوم وفي السابق/التالي بلون ورقتها
     def leaf(m):
         k=palette.norm(m[4].split('·')[-1]); assert k in palette.LEAF,k

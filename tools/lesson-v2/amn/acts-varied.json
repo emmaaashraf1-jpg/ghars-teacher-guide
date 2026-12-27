@@ -1,0 +1,72 @@
+{
+ "amn-maharati-lesson2": {
+  "alt": "بطاقة الرقم ٦ وعلى حافّتها ٦ مشابك، مشبك عند كلّ دائرة، وبجانبها سلّة المشابك",
+  "over": "<span aria-hidden=\"true\" style=\"left:40.5%;top:47%;rotate:0deg;font-size:17cqw\"><i class=\"ns\">٦</i></span>",
+  "v": "46"
+ },
+ "amn-maharati-lesson3": {
+  "alt": "برجان من المكعّبات، ٦ مكعّبات و٧ مكعّبات، وأمام كلّ برجٍ بطاقةُ رقمه",
+  "over": "<span aria-hidden=\"true\" style=\"left:30.00%;top:84.78%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">٦</i></span><span aria-hidden=\"true\" style=\"left:69.25%;top:84.78%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">٧</i></span>",
+  "v": "47"
+ },
+ "amn-maharati-lesson4": {
+  "alt": "ثماني خرزات في خيطٍ في طرفه عقدة، وفوقها بطاقة الرقم ٨، وبجانبها وعاء الخرز",
+  "over": "<span aria-hidden=\"true\" style=\"left:47.42%;top:43.56%;rotate:0deg;font-size:17cqw\"><i class=\"ns\">٨</i></span>",
+  "v": "47"
+ },
+ "amn-maharati-lesson5": {
+  "alt": "كرتونةٌ بعشر خانات فيها تسع كراتٍ وخانةٌ فارغة، وبجانبها الكرة العاشرة، وفوقها بطاقتا الرقمين ٩ و١٠",
+  "over": "<span aria-hidden=\"true\" style=\"left:61.25%;top:23.89%;rotate:0deg;font-size:11cqw\"><i class=\"ns\">٩</i></span><span aria-hidden=\"true\" style=\"left:38.75%;top:23.89%;rotate:0deg;font-size:11cqw\"><i class=\"ns\">١٠</i></span>",
+  "v": "47"
+ },
+ "amn-lisani-lesson3": {
+  "alt": "بطاقة حرف الراء معلّقة وبجانبها صورة رُمّان، وأمامهما كراسيّ الأطفال متباعدة",
+  "over": "<span aria-hidden=\"true\" style=\"left:63.33%;top:21.11%;rotate:0deg;font-size:11cqw\"><i class=\"ns\">ر</i></span>",
+  "v": "47"
+ },
+ "amn-lisani-lesson5": {
+  "alt": "كيس قماشٍ فيه بطاقات الصور، وتحت بطاقة حرف الفاء صورتا فاكهة وفَراشة، وصورة حوت جانبًا",
+  "over": "<span aria-hidden=\"true\" style=\"left:29.17%;top:20.56%;rotate:0deg;font-size:11cqw\"><i class=\"ns\">ف</i></span>",
+  "v": "47"
+ },
+ "amn-lisani-lesson7": {
+  "alt": "بطاقات صورٍ على كلٍّ منها مشبكٌ معدنيّ فوق قماشٍ أزرق، وصنّارةٌ في خيطها مغناطيس، وبطاقة حرف الصاد",
+  "over": "<span aria-hidden=\"true\" style=\"left:11.67%;top:16.67%;rotate:0deg;font-size:9cqw\"><i class=\"ns\">ص</i></span>",
+  "v": "47"
+ },
+ "amn-lisani-lesson9": {
+  "alt": "لوحة حديقةٍ فيها أربع سيقان، على كلّ ساقٍ زهرةٌ فيها صورة: حديقة وحَمامة وحِصان وحوت",
+  "over": "",
+  "v": "47"
+ },
+ "amn-lisani-lesson11": {
+  "alt": "ثلاث صورٍ معلّقة تحت بطاقة حرف الذال، والكشّاف يضيء صورة الذهب",
+  "over": "<span aria-hidden=\"true\" style=\"left:50.00%;top:18.33%;rotate:0deg;font-size:10cqw\"><i class=\"ns\">ذ</i></span>",
+  "v": "47"
+ },
+ "amn-lisani-lesson4": {
+  "alt": "ثلاث بطاقاتٍ كبيرة، في كلّ بطاقةٍ حرفٌ من كلمة رَفَعَ، وتحتها بطاقة الكلمة كاملة",
+  "over": "<span aria-hidden=\"true\" style=\"left:78.75%;top:41.67%;rotate:0deg;font-size:17cqw\"><i class=\"ns\"><b style=\"color:#B8401F\">رَ</b></i></span><span aria-hidden=\"true\" style=\"left:50.00%;top:41.67%;rotate:0deg;font-size:17cqw\"><i class=\"ns\">فَ‍</i></span><span aria-hidden=\"true\" style=\"left:21.25%;top:41.67%;rotate:0deg;font-size:17cqw\"><i class=\"ns\">‍عَ</i></span><span aria-hidden=\"true\" style=\"left:50.00%;top:82.00%;rotate:0deg;font-size:7cqw\"><i class=\"ns\"><b style=\"color:#B8401F\">رَ</b>فَعَ</i></span>",
+  "v": "47"
+ },
+ "amn-lisani-lesson6": {
+  "alt": "ثلاثة مكعّبات، على كلّ مكعّبٍ حرفٌ من كلمة فَتَحَ، وتحتها بطاقة الكلمة كاملة",
+  "over": "<span aria-hidden=\"true\" style=\"left:71.50%;top:40.22%;rotate:0deg;font-size:8cqw\"><i class=\"ns\"><b style=\"color:#B8401F\">فَ‍</b></i></span><span aria-hidden=\"true\" style=\"left:50.00%;top:40.22%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">‍تَ‍</i></span><span aria-hidden=\"true\" style=\"left:28.50%;top:40.22%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">‍حَ</i></span><span aria-hidden=\"true\" style=\"left:50.00%;top:82.00%;rotate:0deg;font-size:7cqw\"><i class=\"ns\"><b style=\"color:#B8401F\">فَ</b>تَحَ</i></span>",
+  "v": "47"
+ },
+ "amn-lisani-lesson8": {
+  "alt": "ثلاث بطاقات: صَعِدَ والمشبك عند البداية، وحَصَدَ والمشبك عند الوسط، ونَقَصَ والمشبك عند النهاية",
+  "over": "<span aria-hidden=\"true\" style=\"left:82.08%;top:26.11%;rotate:0deg;font-size:8cqw\"><i class=\"ns\"><b style=\"color:#B8401F\">صَ</b>عِدَ</i></span><span aria-hidden=\"true\" style=\"left:90.83%;top:44.11%;rotate:0deg;font-size:1.9cqw\">البداية</span><span aria-hidden=\"true\" style=\"left:82.08%;top:44.11%;rotate:0deg;font-size:1.9cqw\">الوسط</span><span aria-hidden=\"true\" style=\"left:73.33%;top:44.11%;rotate:0deg;font-size:1.9cqw\">النهاية</span><span aria-hidden=\"true\" style=\"left:82.08%;top:83.56%;rotate:0deg;font-size:7cqw\"><i class=\"ns\">ص‍</i></span><span aria-hidden=\"true\" style=\"left:50.00%;top:26.11%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">حَ<b style=\"color:#B8401F\">صَ</b>دَ</i></span><span aria-hidden=\"true\" style=\"left:58.75%;top:44.11%;rotate:0deg;font-size:1.9cqw\">البداية</span><span aria-hidden=\"true\" style=\"left:50.00%;top:44.11%;rotate:0deg;font-size:1.9cqw\">الوسط</span><span aria-hidden=\"true\" style=\"left:41.25%;top:44.11%;rotate:0deg;font-size:1.9cqw\">النهاية</span><span aria-hidden=\"true\" style=\"left:50.00%;top:83.56%;rotate:0deg;font-size:7cqw\"><i class=\"ns\">‍ص‍</i></span><span aria-hidden=\"true\" style=\"left:17.92%;top:26.11%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">نَقَ<b style=\"color:#B8401F\">صَ</b></i></span><span aria-hidden=\"true\" style=\"left:26.67%;top:44.11%;rotate:0deg;font-size:1.9cqw\">البداية</span><span aria-hidden=\"true\" style=\"left:17.92%;top:44.11%;rotate:0deg;font-size:1.9cqw\">الوسط</span><span aria-hidden=\"true\" style=\"left:9.17%;top:44.11%;rotate:0deg;font-size:1.9cqw\">النهاية</span><span aria-hidden=\"true\" style=\"left:17.92%;top:83.56%;rotate:0deg;font-size:7cqw\"><i class=\"ns\">‍ص</i></span>",
+  "v": "47"
+ },
+ "amn-lisani-lesson10": {
+  "alt": "كلمات نقصت منها الحاء: حَضَرَ وُضعت فيها الحاء، وبَحَثَ ونَجَحَ ينتظران شكل الحرف",
+  "over": "<span aria-hidden=\"true\" style=\"left:87.25%;top:35.56%;rotate:0deg;font-size:8cqw\"><i class=\"ns\"><b style=\"color:#B8401F\">حَ‍</b></i></span><span aria-hidden=\"true\" style=\"left:75.83%;top:35.56%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">‍ضَ‍‍رَ</i></span><span aria-hidden=\"true\" style=\"left:59.33%;top:35.56%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">بَ‍</i></span><span aria-hidden=\"true\" style=\"left:41.00%;top:35.56%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">‍ثَ</i></span><span aria-hidden=\"true\" style=\"left:23.75%;top:35.56%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">نَ‍‍جَ‍</i></span><span aria-hidden=\"true\" style=\"left:50.00%;top:75.78%;rotate:0deg;font-size:6cqw\"><i class=\"ns\"><b style=\"color:#B8401F\">‍حَ‍</b></i></span><span aria-hidden=\"true\" style=\"left:17.92%;top:75.56%;rotate:0deg;font-size:6cqw\"><i class=\"ns\"><b style=\"color:#B8401F\">‍حَ</b></i></span>",
+  "v": "47"
+ },
+ "amn-lisani-lesson12": {
+  "alt": "ثلاث كلماتٍ من ثلاث قطع: ذَهَبَ ونَذَرَ مركّبتان، وأَخَذَ قطعُها متفرّقة",
+  "over": "<span aria-hidden=\"true\" style=\"left:71.67%;top:22.78%;rotate:0deg;font-size:8cqw\"><i class=\"ns\"><b style=\"color:#B8401F\">ذَ</b></i></span><span aria-hidden=\"true\" style=\"left:52.67%;top:22.78%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">هَ‍</i></span><span aria-hidden=\"true\" style=\"left:32.67%;top:22.78%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">‍بَ</i></span><span aria-hidden=\"true\" style=\"left:71.67%;top:50.00%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">نَ‍</i></span><span aria-hidden=\"true\" style=\"left:52.67%;top:50.00%;rotate:0deg;font-size:8cqw\"><i class=\"ns\"><b style=\"color:#B8401F\">‍ذَ</b></i></span><span aria-hidden=\"true\" style=\"left:32.67%;top:50.00%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">رَ</i></span><span aria-hidden=\"true\" style=\"left:77.92%;top:78.33%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">أَ</i></span><span aria-hidden=\"true\" style=\"left:52.67%;top:78.33%;rotate:0deg;font-size:8cqw\"><i class=\"ns\">خَ‍</i></span><span aria-hidden=\"true\" style=\"left:26.42%;top:78.33%;rotate:0deg;font-size:8cqw\"><i class=\"ns\"><b style=\"color:#B8401F\">‍ذَ</b></i></span>",
+  "v": "47"
+ }
+}

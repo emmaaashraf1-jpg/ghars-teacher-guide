@@ -19,3 +19,4 @@ for i,(ins,out) in enumerate(B):
     for x,y,n,w in [*zip((1098,857,1098,857),(393,393,638,638),ins.split(),(196,)*4),*zip((436,194),(553,553),out.split(),(188,188))]:
         if n!='-': im.paste(word(n,w),(x-w//2,y-w//2))
     save(im,2*i+1); save(Image.open(A+'base/letter-train.webp').convert('RGB'),2*i+2)
+    break   # حرف النون وحده؛ أنشطة بقيّة الحروف صورها من acts-varied.py

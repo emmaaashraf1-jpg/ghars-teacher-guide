@@ -17,7 +17,7 @@ def count(n):
     for i in range(3,n):
         c=round(CX[i]); z=a[CY-52:CY+53,c-52:c+53]; a[CY-52:CY+53,c-52:c+53]=src[i%3]*m+z*(1-m)
     return Image.fromarray(a.clip(0,255).astype('uint8')).transpose(Image.FLIP_LEFT_RIGHT)
-for n in(5,6,7,8): save(count(n),n-4)
+save(count(5),1)   # ٦–١٠ صورها أنشطةٌ متنوّعة: acts-varied.py وصورٌ مولّدة
 # ٥) تسع كرات ثمّ عشر، ومكان الرقم في أوّل كلّ شريط
 a=F(op(C0)).copy(); o=op(C0); strip(a,366); strip(a,592); im=Image.fromarray(a.clip(0,255).astype('uint8')); q=4
 R=Image.new('L',(1200*q,900*q),0); d=ImageDraw.Draw(R); P=[(250+k*84,y,k) for y,n in((CY,9),(CY+226,10)) for k in range(n)]
@@ -25,7 +25,7 @@ for x,y,k in P: d.ellipse([v*q for v in(x-38.5,y-38.5,x+38.5,y+38.5)],outline=20
 im.paste((120,104,90),(0,0),R.resize((1200,900),Image.LANCZOS))
 Y,X=np.mgrid[:90,:90]; m=Image.fromarray((np.clip((41-np.hypot(X-45,Y-45))/7,0,1)*255).astype('uint8')).resize((76,76),Image.LANCZOS)
 for x,y,k in P: c=round(CX[k%3]); im.paste(o.crop((c-45,CY-45,c+45,CY+45)).resize((76,76),Image.LANCZOS),(round(x)-38,y-38),m)
-save(im.transpose(Image.FLIP_LEFT_RIGHT),5)
+# save(im.transpose(Image.FLIP_LEFT_RIGHT),5)   استُبدلت بـ«كرتونة العشرة»
 # ٦) القلعة: قصاصات بحافّة ورقيّة بيضاء، ملصقة على ورق مقوّى
 col,hit,_=solids(1448,760,4); H,W=hit.shape; cut={}
 for n,cx in zip(('cube','pyramid','cone','sphere'),(2.95,.98,-.98,-2.95)):

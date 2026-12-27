@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """بطاقات وأوراق عمل «لساني عربي» الاثني عشر في «أنا مؤمن»: python -X utf8 tools/lesson-v2/amn/lisani_cards.py
 ستّة حروف، لكلّ حرفٍ لقاءان: التعرّف ثمّ المواضع. الكلمات والآيات من اللقاءات نفسها (tools/lesson-v2/src/amn-lisani-lesson*.html). عدّلي هنا لا في الناتج."""
-import sys
+import sys, math
 sys.path.insert(0, 'tools/lesson-v2/am')
 import cardkit
 from cardkit import *
 subject('lisani', 'amn-lisani-lesson', 'لساني عربي'); NOW['unit'] = 'أنا مؤمن'
-cardkit.CSS += (('print-al', 'a1'),); cardkit.WSX = (('print-al', 'a1'),)
+cardkit.CSS += (('print-al', 'a2'),); cardkit.WSX = (('print-al', 'a2'),)
 V = 'assets/lesson-v2/words/'
 WEB.update({w: V + f + '.webp' for w, f in {'نَخلة': 'nakhla', 'نَحلة': 'nahla', 'نَملة': 'namla', 'رَيحان': 'rayhan', 'رُمّان': 'rumman', 'رِيشة': 'reesha', 'رَمل': 'raml', 'فاكهة': 'fakiha', 'فَراشة': 'farasha', 'فَرَس': 'faras', 'فَأر': 'far',
   'صخرة': 'sakhra', 'صاروخ': 'sarukh', 'صَقر': 'saqr', 'صَحن': 'sahn', 'حديقة': 'hadiqa', 'حَمامة': 'hamama', 'حِصان': 'hisan', 'حوت': 'hut', 'ذهب': 'dhahab', 'ذِراع': 'dhiraa', 'ذَنَب': 'dhanab', 'ذُبابة': 'dhubaba'}.items()})
@@ -29,13 +29,21 @@ HX = {'ح': 60, 'ص': 65, 'ر': 67}
 def hous(h): y = HX.get(h[0], 69) - (7 if 'ِ' in h else 0); return f'<article class="c hs"><svg viewBox="0 0 100 92"><path d="M50 5 95 40H86V87H14V40H5Z"/><text x="50" y="{y}" text-anchor="middle">{h}</text></svg></article>'
 wcard = lambda w: f'<article class="c wd{"" if w in WEB else " big"}">{pic(w) if w in WEB else ""}<h2>{w}</h2></article>'
 label = lambda l, n: sheet_('', '<div class="fc lbl">' + f'<article><h2>{l}</h2><p>سلّة حرف {n}</p></article>'*2 + '</div>')
+# النشاط المصاحب: «فرز الصوت» بالسلّة في حرف النون، ثمّ نشاطٌ مختلف لكلّ حرف (والسلّة تبقى لركن الإدراك)
+ACT1 = {1: '', 3: 'أقف إذا سمعت الراء', 5: 'كيس الصور', 7: 'صيد الصاد', 9: 'حديقة الحاء', 11: 'كشّاف الذال'}
+def garden(W_):   # زهورٌ في كلٍّ منها صورة، ثمّ لوحة الحديقة من نصفين: ساقان في كلّ نصف
+    pet = ''.join(f'<circle cx="{50+33*math.cos(i*math.pi/4):.1f}" cy="{50+33*math.sin(i*math.pi/4):.1f}" r="16"/>' for i in range(8))
+    fl = ''.join(f'<article><svg viewBox="0 0 100 100"><g>{pet}</g><circle class="in" cx="50" cy="50" r="34"/></svg><img src="{WEB[w]}" alt="{w}"></article>' for w in W_)
+    st = lambda x: f'<path class="st" d="M{x} 300V150"/><path class="lf" d="M{x} 235C{x+6} 212 {x+26} 206 {x+40} 210C{x+34} 228 {x+18} 238 {x} 235ZM{x} 262C{x-6} 239 {x-26} 233 {x-40} 237C{x-34} 255 {x-18} 265 {x} 262Z"/>'
+    half = '<svg class="gd" viewBox="0 0 210 297">' + st(54) + st(156) + '<path class="gr" d="M0 278C35 268 70 272 105 276S175 270 210 278V297H0Z"/></svg>'
+    return sheet_('flw', f'<div>{fl}</div>') + sheet_('gdn', half)*2
 for k, (l, n, nq, mad, q, aya, loc, H, IN, OUT_, G_, P, bx) in ONE.items():
     N = 'ال' + n; ltr = l + 'َ'; noimg = [w for w in H if w not in WEB]
-    cards(str(k), f'بطاقات حرف {N}', [f'ورقة الآية، ثمّ صورة المدلول وكلمته، ثمّ بطاقة الحرف، ثمّ بيوت الحركات الثلاث مع كلماتها، ثمّ الحرف المفرّغ، ثمّ لوحتا سلّة الحرف وصور النشاط المصاحب «فرز صوت {N}»: أربعٌ تبدأ بصوت {N} وصورتان لا تبدآن به.' + (f' كلمة «{noimg[0]}» مكتوبةٌ بلا صورة.' if noimg else ''), 'بطاقتا المدلول تُفصلان على الخطّ: تُعرض الصورة أوّلًا، ثمّ الكلمة. ' + CUT + ' ' + UP],
+    cards(str(k), f'بطاقات حرف {N}', [f'ورقة الآية، ثمّ صورة المدلول وكلمته، ثمّ بطاقة الحرف، ثمّ بيوت الحركات الثلاث مع كلماتها، ثمّ الحرف المفرّغ، ' + (f'ثمّ لوحتا سلّة الحرف وصور النشاط المصاحب «فرز صوت {N}»' if k == 1 else f'ثمّ لوحتا سلّة الحرف لركن الإدراك، ثمّ صور النشاط المصاحب «{ACT1[k]}»') + f': أربعٌ تبدأ بصوت {N} وصورتان لا تبدآن به.' + (' وفي آخرها زهور الحديقة، ولوحة الحديقة من نصفين يُلصقان متجاورين.' if k == 9 else '') + (f' كلمة «{noimg[0]}» مكتوبةٌ بلا صورة.' if noimg else ''), 'بطاقتا المدلول تُفصلان على الخطّ: تُعرض الصورة أوّلًا، ثمّ الكلمة. ' + CUT + ' ' + UP],
       sheet_('big1 ay1', f'<h2>﴿{aya}﴾</h2><p class="ds">[{loc}]</p>') +
       sheet_('', f'<div class="fc mad"><article>{pic(mad)}<h2>{q}</h2></article><article><h2 class="na">{mad}</h2></article></div>') +
       letter(ltr, f'اسمه: {n} · صوته مع الفتحة: {ltr}', nq) +
-      grid(3, 'pw hh al', [hous(l + x) + wcard(w) for x, w in zip('َُِ'.replace('ُِ', 'ُِ'), H)]) + clay(l, '{} {} {} {}'.format(*bx)) + label(l, N) + grid(3, 'pw hh al', [wcard(w) for w in (IN + ' ' + OUT_).split()]))
+      grid(3, 'pw hh al', [hous(l + x) + wcard(w) for x, w in zip('َُِ'.replace('ُِ', 'ُِ'), H)]) + clay(l, '{} {} {} {}'.format(*bx)) + label(l, N) + grid(3, 'pw hh al', [wcard(w) for w in (IN + ' ' + OUT_).split()]) + (garden((IN + ' ' + OUT_).split()) if k == 9 else ''))
     A_ = [(f'أتتبّع حرف {N}', FING, f'<div class="trace">{tr(l, bx, 44 if bx[2] > 90 else 30)*(2 if bx[2] > 90 else 3)}</div>'),
           (f'ألوّن خانة حرف {N}', f'{N} {"لها نقطةٌ واحدة فوقها" if nq == DOT else "بلا نقاط"}.', lg(G_)),
           (f'ألوّن دائرة ما يبدأ بصوت «{ltr}»', SAY, opts(P.split()))]
@@ -57,13 +65,42 @@ TWO = {
  10: ('ح', 'الحاء', ('حـ', 'ـحـ', 'ـح'), ('|حَ|ضَرَ', 'بَ|حَ|ثَ', 'نَجَ|حَ|'), ('مَحَا', 'سَحَبَ', 'لَحِقَ'), (('الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', 'الفاتحة: ٢'), ('فَسَبِّحْ بِحَمْدِ رَبِّكَ', 'النصر: ٣')), ((-44, -40, 79, 52), (-42, -40, 87, 52), (-35, -35, 86, 98))),
  12: ('ذ', 'الذال', ('ذ', 'ـذ', 'ـذ'), ('|ذَ|هَبَ', 'نَ|ذَ|رَ', 'أَخَ|ذَ|'), ('لَذَّ', 'نَبَذَ', 'حَذِرَ'), (('إِذَا جَاءَ نَصْرُ اللَّهِ', 'النصر: ١'), ('الَّذِي أَطْعَمَهُم مِّن جُوعٍ', 'قريش: ٤')), ((-24, -73, 48, 83), (-29, -78, 64, 88), (-29, -78, 64, 88)))}
 ZW = chr(0x200d)
+ACT2 = {2: ('قطار المواضع', 'قطار المواضع للنشاط المصاحب: القاطرة وثلاث عرباتٍ تُلصق متتابعةً من اليمين، وتوضع كلّ كلمةٍ مع شكل حرفها في عربتها.'),
+  4: ('الكلمة البشريّة', 'بطاقات الحروف الكبيرة للنشاط المصاحب «الكلمة البشريّة»: كلّ كلمةٍ في ورقة، تُقصّ ثلاث بطاقات يحملها ثلاثة أطفال.'),
+  6: ('مكعّبات الكلمة', 'ملصقات الحروف للنشاط المصاحب «مكعّبات الكلمة»: كلّ كلمةٍ في صفّ، ويُلصق كلّ حرفٍ على مكعّب.'),
+  8: ('مشبك الموضع', 'بطاقات النشاط المصاحب «مشبك الموضع»: يُقصّ على الخطّ حتّى تصير الدوائر الثلاث عند الحافّة.'),
+  10: ('البطاقة الناقصة', 'بطاقات النشاط المصاحب «البطاقة الناقصة»: كلماتٌ نقص منها الحرف، وبجانب كلّ كلمةٍ شكل الحرف الذي يكملها.'),
+  12: ('أركّب الكلمة', 'قطع التركيب للنشاط المصاحب «أركّب الكلمة»: كلّ كلمةٍ في صفّ، تُقصّ ثلاث قطع.')}
+def forms(w):   # حروف الكلمة بأشكالها المتّصلة: [(الشكل، أهو الحرف المدروس؟)]
+    o, L_ = [], []; on = 0
+    for ch in w:
+        if ch == '|': on ^= 1
+        elif 0x64b <= ord(ch) <= 0x652: L_[-1][0] += ch
+        else: L_.append([ch, on])
+    pre = False
+    for i, (x, t) in enumerate(L_):
+        nx = x[0] not in 'اأإدذرزو' and i < len(L_)-1
+        o.append((ZW*pre + x + ZW*nx, t)); pre = nx
+    return o
+def puzz(w):   # ثلاث قطعٍ متشابكة، والكلمة تبدأ من اليمين
+    t = lambda x: f'V36C{x-3} 30 {x-13} 27 {x-13} 41S{x-3} 52 {x} 46V84'
+    return '<svg viewBox="-1 -1 188 86">' + f'<rect x="0" y="0" width="186" height="84" rx="4"/><path d="M62 0{t(62)}M124 0{t(124)}"/>' + ''.join(f'<text x="{x}" y="57" text-anchor="middle"{" class=on" if on else ""}>{f}</text>' for x, (f, on) in zip((156, 88, 25), forms(w))) + '</svg>'
+def act2(k, EX, F):
+    if k == 2: return train
+    let = lambda w: ''.join(f'<b{" class=on" if on else ""}>{f}</b>' for f, on in forms(w))
+    if k == 4: return ''.join(sheet_('lt3', f'<div>{let(w)}</div>') for w in EX)
+    if k == 6: return sheet_('lt9', '<div>' + ''.join(let(w) for w in EX) + '</div>')
+    e = lambda w: w.replace('|', '<em>', 1).replace('|', '</em>', 1)
+    if k == 8: return sheet_('pin', ''.join(f'<div><h2>{e(w)}</h2><p>' + ''.join(f'<span><small>{a}</small><i></i></span>' for a in PLC) + '</p></div>' for w in EX))
+    if k == 10: return sheet_('mis', ''.join('<div><h2>' + ''.join('<i></i>' if on else f'<span>{f}</span>' for f, on in forms(w)) + f'</h2><b>{f}</b></div>' for w, f in zip(EX, F)))
+    return sheet_('puz', ''.join(f'<div>{puzz(w)}</div>' for w in EX))
 for k, (l, N, F, EX, MORE, AY, BX) in TWO.items():
     e = lambda w: w.replace('|', '<em>', 1).replace('|', '</em>', 1)
     X = [w.replace('|', '') for w in EX]
-    cards(str(k), f'بطاقات مواضع حرف {N}', [f'ورقة الآيتين، ثمّ بطاقات المواضع: شكل الحرف وكلمته في كلّ موضع، ثمّ بطاقات الكلمات الستّ، ثمّ قطار المواضع للنشاط المصاحب: القاطرة وثلاث عرباتٍ تُلصق متتابعةً من اليمين، وتوضع كلّ كلمةٍ مع شكل حرفها في عربتها.', CUT + ' ' + UP],
+    cards(str(k), f'بطاقات مواضع حرف {N}', [f'ورقة الآيتين، ثمّ بطاقات المواضع: شكل الحرف وكلمته في كلّ موضع، ثمّ بطاقات الكلمات الستّ، ثمّ {ACT2[k][1]}', CUT + ' ' + UP],
       sheet_('big1 ay1 ay2', ''.join(f'<div><h2>﴿{a}﴾</h2><p class="ds">[{s}]</p></div>' for a, s in AY)) +
-      grid(3, 'pw ps', [f'<article class="c"><h2>{f}</h2><p>{a}</p></article><article class="c"><h2 class="wx">{e(x)}</h2><p>{a}</p></article>' for f, a, x in zip(F, PL, EX)]) + words([*X, *MORE], 3) + train)
-    ws(str(k), f'مواضع حرف {N}', f'ورقة لساني عربي {AR10[k]}: مواضع حرف {N}. تُستعمل بعد اللعب بقطار المواضع.', [
+      grid(3, 'pw ps', [f'<article class="c"><h2>{f}</h2><p>{a}</p></article><article class="c"><h2 class="wx">{e(x)}</h2><p>{a}</p></article>' for f, a, x in zip(F, PL, EX)]) + words([*X, *MORE], 3) + act2(k, EX, F))
+    ws(str(k), f'مواضع حرف {N}', f'ورقة لساني عربي {AR10[k]}: مواضع حرف {N}. تُستعمل بعد ' + ('اللعب بقطار المواضع.' if k == 2 else f'نشاط «{ACT2[k][0]}».'), [
       (f'أتتبّع حرف {N} في مواضعه', 'أبدأ من اليمين: أوّل الكلمة، ثمّ وسطها، ثمّ آخرها.', '<div class="trace">' + ''.join(f'<span class="tp">{tr(f.replace("ـ", ZW), b, round(b[2]*(.36 if BX[2][2] > 100 else .44)))}<small>{a}</small></span>' for f, b, a in zip(F, BX, PL)) + '</div>'),
       (f'أحيط حرف {N} بدائرة', 'تقرأ المعلمة الكلمة، ويبحث الطفل عن الحرف فيها.', '<div class="wordwrap">' + ''.join(f'<span class="wordcard">{w}</span>' for w in MORE) + '</div>'),
       ('في أيّ عربةٍ أضع الكلمة؟', 'ألوّن العربة: البداية، أو الوسط، أو النهاية.', '<div class="wh3 wg"><span></span>' + ''.join(f'<small>{a}</small>' for a in PLC) + ''.join(f'<b>{w}</b>' + MW*3 for w in (X[1], X[0], X[2])) + '</div>')])

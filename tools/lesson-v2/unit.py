@@ -107,7 +107,8 @@ def sheet(p):
     seen[key] = (i, name, time, pics, first); return seen[key]
 
 is_lesson = lambda p: bool(q(p, 'subj'))
-pic_of = lambda k: f'assets/lesson-v2/act/{k}.webp'
+VAR_ = json.load(open('tools/lesson-v2/amn/acts-varied.json', encoding='utf-8'))   # صور تغيّرت بعد النشر: رقمٌ يجدّدها
+pic_of = lambda k: f'assets/lesson-v2/act/{k}.webp' + ('?v=47' if k in VAR_ else '')
 PANX = {}
 if LN: exec(open('tools/lesson-v2/ln/unitpage.py', encoding='utf-8').read())
 # ── الأيام ──
