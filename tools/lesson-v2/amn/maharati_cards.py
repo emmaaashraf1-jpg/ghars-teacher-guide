@@ -6,7 +6,7 @@ sys.path[:0] = ['tools/lesson-v2/am', 'tools/lesson-v2/amn']
 import cardkit
 from solids import *
 subject('maharati', 'amn-maharati-lesson', 'مهاراتي'); NOW['unit'] = 'أنا مؤمن'
-cardkit.CSS += (('print-mh', 'h1'), ('print-mq', 'q1')); cardkit.WSX = (('print-mh', 'h1'), ('print-mq', 'q1'))
+cardkit.CSS += (('print-mh', 'h1'), ('print-mq', 'q2')); cardkit.WSX = (('print-mh', 'h1'), ('print-mq', 'q2'))
 PIC['قلم'] = r(39, 6, 22, 9, R, 3) + r(39, 15, 22, 6, '#C9D2D4') + r(39, 21, 22, 50, Y) + r(46, 21, 8, 50, '#F0CB6E') + p('M39 71H61L50 95Z', '#F0E3CF') + p('M46.300 87H53.700L50 95Z', K)
 A5 = '١٢٣٤٥٦'
 
@@ -17,6 +17,7 @@ def hol(n):
 ring = lambda n: f'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff" stroke="{CO[1]}" stroke-width="7"/><text x="50" y="66" text-anchor="middle">{num(n)}</text></svg>'
 rings = lambda n: sheet_('rg' + (' r3' if n > 6 else ''), ''.join(ring(i) for i in range(1, n+1)))
 roll = lambda L_: sheet_('rl r5' if len(L_) == 5 else 'rl r2', ''.join(f'<div><b>{num(n)}</b>{dots(n, CO[1], "", 5, True)}</div>' for n in L_))
+pegs = lambda N: sheet_('pg', '<div>' + ''.join(f'<article><b>{num(n)}</b><p>{"<i></i>"*n}</p></article>' for n in N) + '</div>')   # بطاقات «مشابك العدد»: دائرة عند الحافّة لكلّ مشبك
 things = lambda P: grid(2, 'pw mh qc', [f'<article class="c">{many(x, n, {10: 5, 7: 4, 8: 4}.get(n, 3))}</article>' for x, n in P])
 HANDXY = ((74, 17), (59, 8), (43, 8), (26, 18), (11, 43))   # أطراف الأصابع بالنسبة المئويّة من الصورة، من اليمين
 hand = sheet_('hd5', '<div><img src="assets/lesson-v2/cards/yad.webp" alt="نموذج اليد">' + ''.join(f'<b style="left:{x}%;top:{y}%">{num(i+1)}</b>' for i, (x, y) in enumerate(HANDXY)) + '</div><h2>كم إصبعًا خلق الله في أيدينا؟</h2>')
@@ -30,10 +31,10 @@ MIX = (3, 8, 0, 6, 9, 2, 7, 5, 1, 4)   # ترتيب الأرقام المفرّ�
 learned = lambda k: '<div class="ld">' + ''.join(hol(i) for i in MIX) + '</div>'
 for k, n in enumerate((5, 6, 7, 8), 1):
     w = num(n)
-    cards(str(k), f'بطاقات الرقم {w}', [f'ورقة الآية، {"ثمّ نموذج اليد وعلى كلّ إصبعٍ رقمه، " if n == 5 else ""}ثمّ بطاقة الرقم {w} ونقطه، ثمّ ورقة الرمل: يُرسم الغراء داخل الرقم ويغطّيه الطفل بالرمل، ثمّ بطاقات المعدود، ثمّ حلقات السلسلة على السبورة من ١ إلى {w}، ثمّ ورقة الكرات والملقاط للنشاط المصاحب.' + ('' if n == 5 else f' أوراق الكرات من ١ إلى ٥ في {FEW}.'),
-        'ورقة الرمل تُطبع على ورقٍ مقوّى ولا تُغلَّف ليثبت الغراء. وللمجموعة تُلصق أوراق الكرات على الرول. ' + CUT + ' ' + UP],
+    cards(str(k), f'بطاقات الرقم {w}', [f'ورقة الآية، {"ثمّ نموذج اليد وعلى كلّ إصبعٍ رقمه، " if n == 5 else ""}ثمّ بطاقة الرقم {w} ونقطه، ثمّ ورقة الرمل: يُرسم الغراء داخل الرقم ويغطّيه الطفل بالرمل، ثمّ بطاقات المعدود، ثمّ حلقات السلسلة على السبورة من ١ إلى {w}، ' + ('ثمّ بطاقات «مشابك العدد» من ١ إلى ٦ للنشاط المصاحب، ثمّ ورقة الكرات والملقاط لركن الإدراك.' if n == 6 else 'ثمّ ورقة الكرات والملقاط للنشاط المصاحب.') + ('' if n == 5 else f' أوراق الكرات من ١ إلى ٥ في {FEW}.'),
+        'ورقة الرمل تُطبع على ورقٍ مقوّى ولا تُغلَّف ليثبت الغراء. ' + ('في بطاقات المشابك يُقصّ على الخطّ حتّى تصير الدوائر عند الحافّة. ' if n == 6 else 'وللمجموعة تُلصق أوراق الكرات على الرول. ') + CUT + ' ' + UP],
       ayat([AY[n]]) + (hand if n == 5 else '') + num1((n,)) + sheet_('snd one', f'<div>{hol(n)}</div>') +
-      things([('قلم', n), ('مكعّب', n), ('كرة', n), ('مفتاح', n)]) + rings(n) + roll({5: (1, 2, 3, 4, 5), 6: (6, 6), 7: (6, 7), 8: (7, 8)}[n]))
+      things([('قلم', n), ('مكعّب', n), ('كرة', n), ('مفتاح', n)]) + rings(n) + (pegs(range(1, 7)) if n == 6 else '') + roll({5: (1, 2, 3, 4, 5), 6: (6, 6), 7: (6, 7), 8: (7, 8)}[n]))
     G_ = {5: (4, 5, 3), 6: (6, 4, 5), 7: (5, 6, 7), 8: (7, 8, 6)}[n]
     ws(str(k), f'الرقم {w}', f'ورقة مهاراتي {A5[k-1]}: الرقم {w}. تُستعمل بعد اكتشاف الرقم بالرمل.', [
       (f'أتتبّع الرقم {w}', FING, '<div class="trace nt">' + trd(n, 26)*4 + '</div>'),
