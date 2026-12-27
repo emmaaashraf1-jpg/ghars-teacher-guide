@@ -331,6 +331,7 @@ export default {
 "/amn-print-d7.html":["amn"],
 "/amn-print-d8.html":["amn"],
 "/amn-print-d9.html":["amn"],
+"/amn-rasuli-arkan-print.html":["amn"],
 "/amn-rasuli-lesson1-cards.html":["amn"],
 "/amn-rasuli-lesson1.html":["amn"],
 "/amn-rasuli-lesson2-cards.html":["amn"],
