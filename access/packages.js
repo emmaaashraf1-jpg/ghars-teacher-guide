@@ -45,6 +45,7 @@ export default {
 "/am-allamni-lesson5-cards.html":["am"],
 "/am-allamni-lesson5.html":["am"],
 "/am-allamni-lesson6-cards.html":["am"],
+"/am-allamni-lesson6-print.html":["am"],
 "/am-allamni-lesson6.html":["am"],
 "/am-allamni-lesson7-cards.html":["am"],
 "/am-allamni-lesson7.html":["am"],
