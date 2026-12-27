@@ -54,7 +54,7 @@ def extras(o):
     if at: ws+=f'<h3 class="mk-more">{at[1]}</h3><div class="mk-ind at">{at[2]}</div><p class="mk-hint">{at[3]}</p>'
     return opts,ws,fs
 def prints(f):   # روابط بطاقات المركز وورقته إن وُجدت
-    if not os.path.exists(f+'-cards.html'): return ''
+    if not all(os.path.exists(f'{f}-{k}.html') for k in ('cards','print')): return ''   # مراكز العائلة روابطها في «ملفات مساعدة»
     sys.path.insert(0,HERE+'/am'); import cards_links; return cards_links.links(f)[0]
 def body(o,L,V):
     sec=lambda a,z:o[o.index(a):o.index(z,o.index(a))]
