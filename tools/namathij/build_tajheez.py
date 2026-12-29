@@ -32,7 +32,7 @@ def split_dots(t):
         else: c+=ch
     r.append(c); return [re.sub('^وو','و',x.strip(' .،')) for x in r if x.strip(' .،')]
 # «جاهزةٌ للطباعة ↗» رابطٌ في الصفحة لا معنى له في ورقةٍ مطبوعة
-def li(b): return [re.sub(r' *(?:—|-) *جاهز\S* للطباعة *↗?|(?<=\S) *↗','',tx(x)) for x in re.findall(r'<li[^>]*>(.*?)</li>',b,re.S)]
+def li(b): return [re.sub(r' *(?:—|-) *جاهز\S* للطباعة *↗?| *[✅❎❌]|(?<=\S) *↗','',tx(x)) for x in re.findall(r'<li[^>]*>(.*?)</li>',b,re.S)]
 def prep(f):
     """أدوات اللقاء بلفظها من صفحة الدرس نفسها: قائمة التجهيز، وإلّا «الأدوات والكميات» (المراكز)، وإلّا «الأدوات» (النشاط)."""
     s=src(f); s=re.sub(r'<(style|script)\b.*?</\1>','',s,flags=re.S)
