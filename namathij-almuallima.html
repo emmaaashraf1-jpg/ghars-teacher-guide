@@ -253,7 +253,7 @@ body.nop .hero{min-height:430px}body.nop:not([data-form="1"]) .ht{padding-bottom
 <section class="sheet" id="sheet"></section>
 <noscript><p style="padding:40px 5%;font-size:20px">تحتاج الكرّاسة إلى تفعيل JavaScript في المتصفّح كي تُعبَّأ وتُطبع.</p></noscript>
 <div class="toast" id="toast" role="status"><span></span><button>تراجُع</button></div>
-<script src="namathij-data.js?v=8"></script>
+<script src="namathij-data.js?v=9"></script>
 <script>
 (function(){
   var D=window.TAJHEEZ, DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'], WN=['الأول','الثاني','الثالث','الرابع'];
@@ -286,9 +286,11 @@ body.nop .hero{min-height:430px}body.nop:not([data-form="1"]) .ht{padding-bottom
   function wkey(){return D[S.u][0]+':'+S.w}
   function R(){var k=wkey(); return S.r[k]||(S.r[k]={L:{},X:{}})}
   function dayOf(i){return D[S.u][2][S.w*5+i]||null}
+  // ما حُفظ قبل أن يُربط اللقاء بصفحته وحدها كان يحمل رقم ترتيبه في اليوم
+  function old(L,i,f){for(var k in L){var p=k.split('|');if(p.length===3&&p[0]===String(i)&&p[2]===f)return L[k]}}
   function items(i){
     var d=dayOf(i), r=R(), out=[];
-    (d?d[2]:[]).forEach(function(l,n){ var id=i+'|'+n+'|'+l[2], s=r.L[id]||{c:{},d:0,n:''}, tl=l[4].map(function(t){return {h:hash(t),t:t}}), c=tl.filter(function(x){return s.c[x.h]}).length;
+    (d?d[2]:[]).forEach(function(l,n){ var id=i+'|'+l[2], s=r.L[id]||old(r.L,i,l[2])||{c:{},d:0,n:''}, tl=l[4].map(function(t){return {h:hash(t),t:t}}), c=tl.filter(function(x){return s.c[x.h]}).length;
       out.push({id:id,s:l[0],t:l[1],f:l[2],tl:tl,st:s,c:c,k:C[l[0]]||C0,done:tl.length?c===tl.length:!!s.d}) });
     (r.X[i]||[]).forEach(function(x){out.push({id:x.id,s:'من عندي',t:x.t,tl:[],st:{c:{},d:x.d,n:x.n||''},c:0,k:C0,done:!!x.d,x:x})});
     return out;

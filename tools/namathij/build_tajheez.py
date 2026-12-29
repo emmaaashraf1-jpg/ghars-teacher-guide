@@ -15,9 +15,11 @@ for u,n in U:
     parts=re.split(r'<div class="daypanel[^"]*"[^>]*id="d(\d+)"',s); D=dict(zip(parts[1::2],parts[2::2])); days=[]
     for d,dn,dt in tabs:
         p=D[d]; order=re.findall(r'<button class="subtab[^"]*" data-s="([^"]+)"',p); L=[]
-        for k in order:
-            m=re.search(r'<div class="subpanel[^"]*" data-s="%s"><div class="day-head" style="--sc:(#\w+)"><span class="subj">(.*?)</span><h2>(.*?)</h2><a class="open" href="([^"]+)"'%k,p)
-            if m and k!='9': L.append([tx(m[2]),tx(m[3]),m[4],m[1]]); files[m[4].split('#')[0]]=1
+        for k in order:   # كلّ لقاءٍ في التبويب، ولو اجتمع فيه لقاءان؛ والمنظومة ليست لقاءً يُجهَّز
+            m=re.search(r'<div class="subpanel[^"]*" data-s="%s">(.*?)(?=<div class="subpanel|$)'%k,p,re.S)
+            for c,sj,h,f in re.findall(r'<div class="day-head" style="--sc:(#\w+)"><span class="subj">(.*?)</span><h2>(.*?)</h2><a class="open" href="([^"]+)"',m[1] if m else ''):
+                if k=='9' and tx(sj)=='منظومة الوحدة': continue
+                L.append([tx(sj),tx(h),f,c]); files[f.split('#')[0]]=1
         days.append([tx(dn),tx(dt),L])
     out.append([u,n,days]); print(u,[len(x[2]) for x in days])
 
@@ -29,7 +31,8 @@ def split_dots(t):
         if ch=='·' and d<=0 and ':' not in c: r.append(c);c=''  # «بطاقات: أ · ب» عنصرٌ واحد
         else: c+=ch
     r.append(c); return [re.sub('^وو','و',x.strip(' .،')) for x in r if x.strip(' .،')]
-def li(b): return [tx(x) for x in re.findall(r'<li[^>]*>(.*?)</li>',b,re.S)]
+# «جاهزةٌ للطباعة ↗» رابطٌ في الصفحة لا معنى له في ورقةٍ مطبوعة
+def li(b): return [re.sub(r' *(?:—|-) *جاهز\S* للطباعة *↗?|(?<=\S) *↗','',tx(x)) for x in re.findall(r'<li[^>]*>(.*?)</li>',b,re.S)]
 def prep(f):
     """أدوات اللقاء بلفظها من صفحة الدرس نفسها: قائمة التجهيز، وإلّا «الأدوات والكميات» (المراكز)، وإلّا «الأدوات» (النشاط)."""
     s=src(f); s=re.sub(r'<(style|script)\b.*?</\1>','',s,flags=re.S)
@@ -40,6 +43,8 @@ def prep(f):
         r=li(s[i:e])
         if r: return r,'قائمة'
     m=re.search(r'<h3>الأدوات والكميات</h3>\s*<ul>(.*?)</ul>',s,re.S)
+    if m: return li(m[1]),'مركز'
+    m=re.search(r'<h[34][^>]*>\s*الأدوات\s*</h[34]>\s*<ul[^>]*>(.*?)</ul>',s,re.S)
     if m: return li(m[1]),'مركز'
     m=re.search(r'<b>الأدوات</b>(.*?)</div>',s,re.S)
     if m: return split_dots(tx(m[1])),'نشاط'
